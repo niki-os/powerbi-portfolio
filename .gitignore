@@ -1,0 +1,43 @@
+# Local secrets and configuration
+.env
+.env.*
+!.env.example
+*.pfx
+*.pem
+*.key
+*.secret
+*.credentials.json
+**/secrets/**
+**/.config/**
+**/.cursor/mcp.json
+**/.vscode/settings.json
+
+# Private and raw datasets (public synthetic examples go under sample-data/)
+**/raw-data/**
+**/private-data/**
+**/exports/**
+**/*.parquet
+**/*.xlsx
+**/*.xls
+**/*.csv
+!**/sample-data/*.csv
+
+# Power BI local settings/cache
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/unappliedChanges.json
+**/.pbi/**/cache/**
+**/localSettings.json
+**/*.pbitmp
+
+# Node and Python
+node_modules/
+dist/
+.cache/
+__pycache__/
+*.pyc
+.venv/
+
+# OS/editor
+.DS_Store
+Thumbs.db
