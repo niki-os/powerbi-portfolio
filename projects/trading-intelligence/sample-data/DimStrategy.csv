@@ -1,0 +1,6 @@
+StrategyKey,StrategyCode,StrategyName,SetupFamily,HoldingStyle,PreferredSessionName,PlanSummary,DataClassification
+1,OD,Opening Drive,Momentum,Intraday,RTH Open,Enter in the direction of the first sustained push after the 09:30 ET cash open. Exit at a predefined multiple of initial risk or at the stop.,Synthetic
+2,VWAP,VWAP Reversion,Mean reversion,Intraday,RTH Midday,Fade a stretched move back toward the session volume-weighted average price during cash hours.,Synthetic
+3,TC,Trend Continuation,Trend,Intraday,RTH Midday,Enter a pullback in the direction of the session trend and exit at the planned target or stop.,Synthetic
+4,ORB,Opening Range Breakout,Breakout,Intraday,RTH Open,Enter when price breaks the opening range and exit at the planned target or stop.,Synthetic
+5,AC,Afternoon Continuation,Momentum,Intraday,RTH Afternoon,Enter a continuation setup in the afternoon and be flat by the cash close.,Synthetic

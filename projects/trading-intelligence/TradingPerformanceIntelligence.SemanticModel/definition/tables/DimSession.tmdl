@@ -1,0 +1,126 @@
+/// One row per entry session in America/New_York. The session is the session of the entry, including when the exit falls on the other side of midnight.
+table DimSession
+	lineageTag: 54602796-26b7-4938-8a57-54fbbadb885b
+
+	/// Surrogate key in session order.
+	column SessionKey
+		dataType: int64
+		isHidden
+		isUnique
+		isKey
+		displayFolder: Technical
+		lineageTag: 0667dd35-0ea7-4e0e-8bbb-5980fae991f6
+		summarizeBy: none
+		sourceColumn: SessionKey
+
+	/// Short code: ASIA, LONDON, PRE, RTH_OPEN, RTH_MID, RTH_AFT, AFTER.
+	column SessionCode
+		dataType: string
+		lineageTag: 4082d6f8-71b3-46c0-a58d-500ded849ba4
+		summarizeBy: none
+		sourceColumn: SessionCode
+
+	/// Entry session name, sorted by SortOrder rather than alphabetically.
+	column SessionName
+		dataType: string
+		lineageTag: f9398800-9c4f-49cc-8b95-20551fe2618b
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: SessionName
+		sortByColumn: SortOrder
+
+	/// Chronological display order for SessionName.
+	column SortOrder
+		dataType: int64
+		isHidden
+		displayFolder: Technical
+		lineageTag: 95ebc01c-3456-4fea-beae-2855f184a85c
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+	/// Session start in America/New_York, stored as text HH:mm.
+	column StartTimeLocal
+		dataType: string
+		lineageTag: f8464a84-e4dc-4628-a37b-faf195878342
+		summarizeBy: none
+		sourceColumn: StartTimeLocal
+
+	/// Session end in America/New_York, stored as text HH:mm.
+	column EndTimeLocal
+		dataType: string
+		lineageTag: 8a7e7743-ad10-494d-b00a-c0d653b1d971
+		summarizeBy: none
+		sourceColumn: EndTimeLocal
+
+	/// True only for Asia Overnight. Entries in this sample are evening entries; exits may fall after midnight.
+	column CrossesMidnight
+		dataType: boolean
+		lineageTag: 93dbedd8-0150-48ef-8bef-e7c6695eff0c
+		summarizeBy: none
+		sourceColumn: CrossesMidnight
+
+	/// True for RTH Open, RTH Midday, and RTH Afternoon.
+	column IsRTH
+		dataType: boolean
+		lineageTag: bafeb29a-ec23-40c2-8017-540667861c6c
+		summarizeBy: none
+		sourceColumn: IsRTH
+
+	/// Overnight, cash adjacent, or regular trading hours.
+	column SessionGroup
+		dataType: string
+		lineageTag: 4cf81330-c46d-4978-b071-fef0b3e38d7c
+		summarizeBy: none
+		sourceColumn: SessionGroup
+
+	/// Always Synthetic.
+	column DataClassification
+		dataType: string
+		isHidden
+		displayFolder: Technical
+		lineageTag: 183ef7c9-a3ac-4dfb-9efb-f9d2e7ce822e
+		summarizeBy: none
+		sourceColumn: DataClassification
+
+	/// Short session name for the matrix. SessionName remains the full business name.
+	column 'Session Label' =
+			SWITCH (
+			    DimSession[SessionName],
+			    "Asia Overnight", "Asia",
+			    "Pre-Market", "Pre-Mkt",
+			    "RTH Open", "Open",
+			    "RTH Midday", "Midday",
+			    "RTH Afternoon", "Afternoon",
+			    "After Hours", "After",
+			    DimSession[SessionName]
+			)
+		dataType: string
+		lineageTag: 1d388a95-bd62-47f1-b994-2032b8f0a79b
+		summarizeBy: none
+		sortByColumn: SortOrder
+
+	partition DimSession = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimSession.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    ExplicitTypes = Table.TransformColumnTypes(
+				        PromotedHeaders,
+				        {
+				            {"SessionKey", Int64.Type},
+				            {"SessionCode", type text},
+				            {"SessionName", type text},
+				            {"SortOrder", Int64.Type},
+				            {"StartTimeLocal", type text},
+				            {"EndTimeLocal", type text},
+				            {"CrossesMidnight", type logical},
+				            {"IsRTH", type logical},
+				            {"SessionGroup", type text},
+				            {"DataClassification", type text}
+				        },
+				        "en-US"
+				    )
+				in
+				    ExplicitTypes
+

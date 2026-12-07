@@ -1,0 +1,8 @@
+SessionKey,SessionCode,SessionName,SortOrder,StartTimeLocal,EndTimeLocal,CrossesMidnight,IsRTH,SessionGroup,DataClassification
+1,ASIA,Asia Overnight,1,18:00,02:00,true,false,Overnight,Synthetic
+2,LONDON,London,2,02:00,08:00,false,false,Overnight,Synthetic
+3,PRE,Pre-Market,3,08:00,09:30,false,false,Cash adjacent,Synthetic
+4,RTH_OPEN,RTH Open,4,09:30,11:00,false,true,Regular trading hours,Synthetic
+5,RTH_MID,RTH Midday,5,11:00,14:00,false,true,Regular trading hours,Synthetic
+6,RTH_AFT,RTH Afternoon,6,14:00,16:00,false,true,Regular trading hours,Synthetic
+7,AFTER,After Hours,7,16:00,17:00,false,false,Cash adjacent,Synthetic

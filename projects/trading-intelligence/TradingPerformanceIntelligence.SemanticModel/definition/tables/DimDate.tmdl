@@ -1,0 +1,237 @@
+/// Calendar for 2025, one row per day, with no gaps. The active relationship from FactTrades is the exit date. The entry date relationship is inactive.
+table DimDate
+	lineageTag: bf58a0a1-fd80-4e6f-b0d4-5b09de0e5033
+	dataCategory: Time
+
+	/// YYYYMMDD relationship key. Hidden. Analysts filter DimDate[Date].
+	column DateKey
+		dataType: int64
+		isHidden
+		isUnique
+		displayFolder: Technical
+		lineageTag: 6a837a93-e93b-4b7c-b244-75addb5dc346
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	/// Calendar date. Marked as the model date column. Continuous for all 365 days of 2025.
+	column Date
+		dataType: dateTime
+		isUnique
+		isKey
+		formatString: yyyy-MM-dd
+		lineageTag: 51a6c4a5-7bf7-4389-a303-0a2c55dc5145
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: Date
+
+	/// Calendar year. 2025 only in this sample.
+	column Year
+		dataType: int64
+		lineageTag: 597fbdd5-11d9-48f4-9a5a-35709fa11095
+		summarizeBy: none
+		sourceColumn: Year
+
+	/// Calendar quarter, 1 through 4. Sort column for QuarterLabel.
+	column Quarter
+		dataType: int64
+		lineageTag: e1c98da0-c144-4e20-a59e-ecff8cbebc29
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	/// Year and quarter label, such as 2025 Q1. Sorted by Quarter.
+	column QuarterLabel
+		dataType: string
+		lineageTag: 0785334f-0e3d-42c2-bfd3-b4ee95f47f42
+		summarizeBy: none
+		sourceColumn: QuarterLabel
+		sortByColumn: Quarter
+
+	/// Month number, 1 through 12. Sort column for MonthName and MonthShort.
+	column MonthNumber
+		dataType: int64
+		isHidden
+		displayFolder: Technical
+		lineageTag: 735b2650-9320-48a7-9619-658705c2921e
+		summarizeBy: none
+		sourceColumn: MonthNumber
+
+	/// English month name. Sorted by MonthNumber. Prefer YearMonth on a chart so a later year cannot collapse months.
+	column MonthName
+		dataType: string
+		lineageTag: 9ae14cfa-56f7-4562-acb0-99a03b47a5b5
+		summarizeBy: none
+		sourceColumn: MonthName
+		sortByColumn: MonthNumber
+
+	/// Three-letter month. Sorted by MonthNumber.
+	column MonthShort
+		dataType: string
+		lineageTag: b8c48e69-7aeb-4d08-9580-69d82f14ec95
+		summarizeBy: none
+		sourceColumn: MonthShort
+		sortByColumn: MonthNumber
+
+	/// Year-month label such as 2025-01. Sorts as text. Use this on the monthly chart.
+	column YearMonth
+		dataType: string
+		lineageTag: 2065a89b-41f3-46e8-8349-e52d183fb9a2
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	/// ISO week number. December 29-31 2025 are ISO week 1 of 2026. Do not group weeks by Year alone.
+	column IsoWeek
+		dataType: int64
+		lineageTag: fab73cb8-d97c-4220-941d-5d7d17be1c8c
+		summarizeBy: none
+		sourceColumn: IsoWeek
+
+	/// ISO week-year. Parent of IsoWeek. Differs from Year at the end of 2025.
+	column IsoYear
+		dataType: int64
+		lineageTag: dd40df10-cc92-40db-a73b-bcba5aa70e44
+		summarizeBy: none
+		sourceColumn: IsoYear
+
+	/// Day of the month, 1 through 31.
+	column DayOfMonth
+		dataType: int64
+		lineageTag: 2b78290f-f807-4534-9e4d-56f32a6ab789
+		summarizeBy: none
+		sourceColumn: DayOfMonth
+
+	/// ISO weekday, Monday = 1 through Sunday = 7. Sort column for DayName. This is the calendar date, not the entry timestamp.
+	column DayOfWeekNumber
+		dataType: int64
+		isHidden
+		displayFolder: Technical
+		lineageTag: 42e20ef3-ebc1-4c6a-8d0e-bd81c9b141e0
+		summarizeBy: none
+		sourceColumn: DayOfWeekNumber
+
+	/// Weekday of the calendar date. The drivers page uses the entry timestamp weekday instead, because the active relationship is the exit date.
+	column DayName
+		dataType: string
+		lineageTag: f43d76c7-d7b3-491a-9380-d5008ce27336
+		summarizeBy: none
+		sourceColumn: DayName
+		sortByColumn: DayOfWeekNumber
+
+	/// Three-letter weekday of the calendar date. Sorted Monday through Sunday.
+	column DayShort
+		dataType: string
+		lineageTag: 262b24de-e87a-4afd-b5af-1b64291b740a
+		summarizeBy: none
+		sourceColumn: DayShort
+		sortByColumn: DayOfWeekNumber
+
+	/// Saturday or Sunday.
+	column IsWeekend
+		dataType: boolean
+		lineageTag: 26cb9cd5-9129-4dda-aad6-66518cf47fa3
+		summarizeBy: none
+		sourceColumn: IsWeekend
+
+	/// Full US equity close. The Sunday evening before a Monday holiday is closed on IsFuturesTradingDay, not here.
+	column IsUSEquityHoliday
+		dataType: boolean
+		lineageTag: 1c1f2337-f66e-4d9e-84a2-dca7a3e13800
+		summarizeBy: none
+		sourceColumn: IsUSEquityHoliday
+
+	/// Holiday name, or blank when the date is not a full US equity holiday.
+	column HolidayName
+		dataType: string
+		lineageTag: 94927f04-c0e2-4b38-a201-6259cc90c613
+		summarizeBy: none
+		sourceColumn: HolidayName
+
+	/// A futures session can open. Sundays are true except the Sunday before a Monday holiday. Saturdays and full holidays are false.
+	column IsFuturesTradingDay
+		dataType: boolean
+		lineageTag: 5c1cda70-38cd-4c8b-b8f9-36ddd6274abc
+		summarizeBy: none
+		sourceColumn: IsFuturesTradingDay
+
+	/// Weekday that is not a full holiday.
+	column IsCashSessionDay
+		dataType: boolean
+		lineageTag: 406f6d3c-e743-4243-8982-45f5b43f1378
+		summarizeBy: none
+		sourceColumn: IsCashSessionDay
+
+	/// True on 2025-07-14 through 2025-07-18. The trader is away. The market is open.
+	column IsScheduledTimeOff
+		dataType: boolean
+		lineageTag: cde9debb-59c6-48d9-9c56-091b86ad1f69
+		summarizeBy: none
+		sourceColumn: IsScheduledTimeOff
+
+	/// Always Synthetic.
+	column DataClassification
+		dataType: string
+		isHidden
+		displayFolder: Technical
+		lineageTag: 67ab959b-de7c-4499-8463-04db3f8631ea
+		summarizeBy: none
+		sourceColumn: DataClassification
+
+	/// Calendar path for exit-date analysis. Month is the month name, sorted by month number.
+	hierarchy Calendar
+		lineageTag: 6ca9e892-7775-4ed9-9195-21655b2fd856
+
+		level Year
+			lineageTag: 9c4a88b1-f217-4e5c-b3a3-cdaccadd0ec9
+			column: Year
+
+		level Quarter
+			lineageTag: d3ddf3a3-2eb1-4681-8f13-7c9fc4f1c40d
+			column: Quarter
+
+		level Month
+			lineageTag: 38c683a7-e9de-4b91-b672-6d84db8dd004
+			column: MonthName
+
+		level Date
+			lineageTag: 9f35b390-2833-433b-b89d-2cc284751b8e
+			column: Date
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimDate.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    ParsedCalendarDate = Table.TransformColumns(
+				        PromotedHeaders,
+				        {{"Date", each Date.FromText(_, [Format = "yyyy-MM-dd", Culture = "en-US"]), type date}}
+				    ),
+				    ExplicitTypes = Table.TransformColumnTypes(
+				        ParsedCalendarDate,
+				        {
+				            {"DateKey", Int64.Type},
+				            {"Year", Int64.Type},
+				            {"Quarter", Int64.Type},
+				            {"QuarterLabel", type text},
+				            {"MonthNumber", Int64.Type},
+				            {"MonthName", type text},
+				            {"MonthShort", type text},
+				            {"YearMonth", type text},
+				            {"IsoWeek", Int64.Type},
+				            {"IsoYear", Int64.Type},
+				            {"DayOfMonth", Int64.Type},
+				            {"DayOfWeekNumber", Int64.Type},
+				            {"DayName", type text},
+				            {"DayShort", type text},
+				            {"IsWeekend", type logical},
+				            {"IsUSEquityHoliday", type logical},
+				            {"HolidayName", type text},
+				            {"IsFuturesTradingDay", type logical},
+				            {"IsCashSessionDay", type logical},
+				            {"IsScheduledTimeOff", type logical},
+				            {"DataClassification", type text}
+				        },
+				        "en-US"
+				    )
+				in
+				    ExplicitTypes
+

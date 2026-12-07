@@ -8,12 +8,12 @@ Developer-focused Power BI projects demonstrating semantic modeling, DAX, Power 
 
 | Project | Status | Skills |
 | --- | --- | --- |
-| [Trading Performance Intelligence](projects/trading-intelligence/README.md) | In development | Power Query, DAX, star schema, analytical reporting |
+| [Trading Performance Intelligence](projects/trading-intelligence/README.md) | Completed | Power Query, DAX, star schema, interactive reporting |
 | [Financial Intelligence](projects/financial-intelligence/README.md) | Planned | Financial modeling, variance analysis, report UX |
 | [Fabric Data Platform](projects/fabric-data-platform/README.md) | Planned | Lakehouse, pipelines, semantic model |
 | [Platform Observability](projects/platform-observability/README.md) | Planned | Monitoring, usage analysis, optimization |
 
-The initial Financials report was an MCP/CLI learning exercise, not yet a published portfolio project. Completed projects will include screenshots, reproducible data, validation notes and source code.
+The initial Financials report was an MCP/CLI learning exercise, not a published portfolio project. Trading Performance Intelligence is the first completed case study. Its site page is [docs/trading-intelligence.html](docs/trading-intelligence.html). The report is not embedded online.
 
 ## Development tools
 

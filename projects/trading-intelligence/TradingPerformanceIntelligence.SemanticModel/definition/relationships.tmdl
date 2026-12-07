@@ -1,0 +1,21 @@
+relationship 'FactTrades Exit Date'
+	fromColumn: FactTrades.ExitDateKey
+	toColumn: DimDate.DateKey
+
+relationship 'FactTrades Entry Date'
+	isActive: false
+	fromColumn: FactTrades.EntryDateKey
+	toColumn: DimDate.DateKey
+
+relationship 'FactTrades Instrument'
+	fromColumn: FactTrades.InstrumentKey
+	toColumn: DimInstrument.InstrumentKey
+
+relationship 'FactTrades Strategy'
+	fromColumn: FactTrades.StrategyKey
+	toColumn: DimStrategy.StrategyKey
+
+relationship 'FactTrades Session'
+	fromColumn: FactTrades.SessionKey
+	toColumn: DimSession.SessionKey
+

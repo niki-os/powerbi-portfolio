@@ -1,0 +1,29 @@
+/// Three documented risk-budget bands so a chart can show a band with zero trades. Not related to FactTrades. The count measure applies the band name.
+table 'Risk Band'
+	lineageTag: b683b271-6dcb-45be-92e4-887e247677fd
+
+	column Sort
+		isHidden
+		lineageTag: 2319152f-6ca1-47ea-ac21-50b7074926e5
+		summarizeBy: none
+		sourceColumn: [Sort]
+
+	column Band
+		lineageTag: c1b5f8ff-43f0-41bd-9444-55c02a499033
+		summarizeBy: none
+		sourceColumn: [Band]
+		sortByColumn: Sort
+
+	partition 'Risk Band' = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "Sort", INTEGER,
+				    "Band", STRING,
+				    {
+				        { 1, "Below band" },
+				        { 2, "Within band" },
+				        { 3, "Above band" }
+				    }
+				)
+

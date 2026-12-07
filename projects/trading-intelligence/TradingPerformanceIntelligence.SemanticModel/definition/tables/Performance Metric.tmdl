@@ -1,0 +1,47 @@
+/// Field parameter for Page 2. Switches strategy, instrument, session, and entry day/time visuals among Net P&L, Win Rate, Expectancy, Profit Factor, and Total Trades.
+table 'Performance Metric'
+	lineageTag: 871aea5b-baa8-46f9-9b65-42a13760e22e
+
+	column 'Performance Metric Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a91f0aee-3939-46d1-9202-a8c521d34b90
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+	column 'Performance Metric Fields'
+		dataType: string
+		isHidden
+		lineageTag: 1e12575c-6b6d-405e-8fd1-94cd46112006
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Performance Metric Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column 'Performance Metric'
+		dataType: string
+		lineageTag: 45925c4f-05eb-42d3-b41e-22cb44e1e028
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Performance Metric Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Performance Metric Fields'
+
+	partition 'Performance Metric' = calculated
+		mode: import
+		source =
+				{
+				    ("Net P&L", NAMEOF('FactTrades'[Driver Net P&L]), 0),
+				    ("Win Rate", NAMEOF('FactTrades'[Driver Win Rate]), 1),
+				    ("Expectancy", NAMEOF('FactTrades'[Expectancy]), 2),
+				    ("Profit Factor", NAMEOF('FactTrades'[Profit Factor]), 3),
+				    ("Total Trades", NAMEOF('FactTrades'[Trade Count]), 4)
+				}
+

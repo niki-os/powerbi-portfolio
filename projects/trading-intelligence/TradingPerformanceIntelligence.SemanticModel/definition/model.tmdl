@@ -1,0 +1,26 @@
+/// Synthetic closed-trade journal for ES, MES, NQ, and MNQ. One fact row is one closed trade. P&L is realized on the exit date. Demonstration data, not a brokerage record.
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
+
+ref table ModelParameters
+ref table DimInstrument
+ref table DimStrategy
+ref table DimSession
+ref table DimDate
+ref table FactTrades
+ref table 'Performance Metric'
+ref table 'Risk Band'
+
+ref cultureInfo en-US
+

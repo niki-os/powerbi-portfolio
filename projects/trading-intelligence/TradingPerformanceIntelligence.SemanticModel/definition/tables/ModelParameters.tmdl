@@ -1,0 +1,111 @@
+/// One disconnected row of synthetic model parameters. Holds the reference equity and the risk budget. Measures read this row. It is not a dimension of a trade.
+table ModelParameters
+	lineageTag: 4b3068da-dc0d-4601-ada2-0f00f40ce86c
+
+	/// Surrogate key of the single parameter row.
+	column ParameterKey
+		dataType: int64
+		isHidden
+		isUnique
+		isKey
+		displayFolder: Technical
+		lineageTag: 48112f56-9415-4d17-a834-5d813907d99f
+		summarizeBy: none
+		sourceColumn: ParameterKey
+
+	/// Starting equity used for simple return and the drawdown percent. Synthetic. Not a live account balance.
+	column ReferenceAccountEquity
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00)
+		lineageTag: 5db03949-c294-4e45-b5e0-cea236086157
+		summarizeBy: none
+		sourceColumn: ReferenceAccountEquity
+
+	/// Written risk budget per trade. 500.00 in this sample.
+	column PlannedRiskPerTrade
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00)
+		lineageTag: 26da5d9d-844d-4653-8978-06ac8d0386a3
+		summarizeBy: none
+		sourceColumn: PlannedRiskPerTrade
+
+	/// Lower bound of initial risk that still counts as inside the rule. 200.00 in this sample.
+	column AcceptableRiskLow
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00)
+		lineageTag: cdd63fd4-3723-4f3d-af67-0f77bc82829b
+		summarizeBy: none
+		sourceColumn: AcceptableRiskLow
+
+	/// Upper bound of initial risk that still counts as inside the rule. 750.00 in this sample.
+	column AcceptableRiskHigh
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00)
+		lineageTag: ae062c6c-2ae0-4d2f-a3cb-310a640403e8
+		summarizeBy: none
+		sourceColumn: AcceptableRiskHigh
+
+	/// Clock used for entry and exit timestamps. America/New_York. No offset is stored on the fact.
+	column PriceTimeZone
+		dataType: string
+		lineageTag: 40094647-f993-4c0f-b6f5-2b75b6864990
+		summarizeBy: none
+		sourceColumn: PriceTimeZone
+
+	/// Seed of the synthetic generator. 20251207.
+	column GeneratorSeed
+		dataType: int64
+		lineageTag: 69831347-f395-4dda-8149-3d31c99aaefc
+		summarizeBy: none
+		sourceColumn: GeneratorSeed
+
+	/// Generator version that wrote the CSV. 1.0.0.
+	column GeneratorVersion
+		dataType: string
+		lineageTag: bfa4a804-cffe-4007-a806-a0dc0f04881d
+		summarizeBy: none
+		sourceColumn: GeneratorVersion
+
+	/// Always Synthetic. Preserved so a copied row is still marked as demonstration data.
+	column DataClassification
+		dataType: string
+		isHidden
+		displayFolder: Technical
+		lineageTag: d55a206a-da8d-4016-afde-03dd2ba80883
+		summarizeBy: none
+		sourceColumn: DataClassification
+
+	/// Full synthetic-data sentence. Hidden from the field list. The report banner repeats it.
+	column Disclaimer
+		dataType: string
+		isHidden
+		displayFolder: Technical
+		lineageTag: baf1003d-0cde-42dc-8632-e03745b1b0e5
+		summarizeBy: none
+		sourceColumn: Disclaimer
+
+	partition ModelParameters = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "ModelParameters.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    ExplicitTypes = Table.TransformColumnTypes(
+				        PromotedHeaders,
+				        {
+				            {"ParameterKey", Int64.Type},
+				            {"ReferenceAccountEquity", Currency.Type},
+				            {"PlannedRiskPerTrade", Currency.Type},
+				            {"AcceptableRiskLow", Currency.Type},
+				            {"AcceptableRiskHigh", Currency.Type},
+				            {"PriceTimeZone", type text},
+				            {"GeneratorSeed", Int64.Type},
+				            {"GeneratorVersion", type text},
+				            {"DataClassification", type text},
+				            {"Disclaimer", type text}
+				        },
+				        "en-US"
+				    )
+				in
+				    ExplicitTypes
+

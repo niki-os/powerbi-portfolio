@@ -1,0 +1,1561 @@
+/// One row is one closed synthetic futures trade. P&L is stored on the row and realized at the exit. There is no running balance on this table. DataClassification is Synthetic.
+table FactTrades
+	lineageTag: d462bf32-28b9-47bd-ad52-b3aa9a1b11ad
+
+	/// Closed trades in the current filter. One row of FactTrades is one trade.
+	measure 'Trade Count' = COUNTROWS ( FactTrades )
+		formatString: #,0
+		displayFolder: Performance
+		lineageTag: 19911fe5-4bce-48b0-a196-96ba27762e9d
+
+	/// Sum of stored gross P&L before commission, in USD. Selected-period result. Matches the journal to the cent when types are fixed decimal.
+	measure 'Total Gross P&L' = SUM ( FactTrades[GrossPnL] )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Performance
+		lineageTag: 2f25cf8e-be16-45c9-8a1f-b68fd74630ff
+
+	/// Sum of stored round-turn commission, in USD. Selected-period result.
+	measure 'Total Commission' = SUM ( FactTrades[Commission] )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Performance
+		lineageTag: b0475a5d-d500-44f7-a0ea-73361b574999
+
+	/// Sum of stored net P&L, in USD. Headline money result for the current filter. Gross minus commission. Realized on the exit date.
+	measure 'Total Net P&L' = SUM ( FactTrades[NetPnL] )
+		formatString: $#,0;($#,0)
+		displayFolder: Performance
+		lineageTag: 300c7841-0bcf-4db8-a95a-8e17468de152
+
+	/// Trades whose Outcome is Win. A win is positive net P&L.
+	measure 'Win Count' = CALCULATE ( [Trade Count], FactTrades[Outcome] = "Win" )
+		formatString: #,0
+		displayFolder: Performance
+		lineageTag: 026bb392-764f-42c3-aab7-c4a34769a694
+
+	/// Trades whose Outcome is Loss. A price gain smaller than commission is a loss.
+	measure 'Loss Count' = CALCULATE ( [Trade Count], FactTrades[Outcome] = "Loss" )
+		formatString: #,0
+		displayFolder: Performance
+		lineageTag: 0d65d444-7905-4102-8405-34775d0e9f32
+
+	/// Trades whose Outcome is Breakeven. Returns 0 when the filter contains trades but none are breakeven, and blank when the filter has no trades. This sample has none. The catalog expression returns blank for an empty outcome, which is not a count of zero.
+	measure 'Breakeven Count' =
+			VAR Result =
+			    CALCULATE ( [Trade Count], FactTrades[Outcome] = "Breakeven" )
+			RETURN
+			    IF ( ISBLANK ( [Trade Count] ), BLANK (), COALESCE ( Result, 0 ) )
+		formatString: #,0
+		displayFolder: Performance
+		lineageTag: f1d3e007-aa70-43a5-8b39-3c8edf47fcaa
+
+	/// Sum of net P&L on winning trades. Hidden component of profit factor and average win.
+	measure 'Winning Net P&L' = CALCULATE ( [Total Net P&L], FactTrades[NetPnL] > 0 )
+		formatString: $#,0.00;($#,0.00)
+		isHidden
+		displayFolder: Performance
+		lineageTag: bd75edf2-abbb-46fe-8d0e-12664eb67cda
+
+	/// Sum of net P&L on losing trades. The number is negative. Hidden component of profit factor and average loss.
+	measure 'Losing Net P&L' = CALCULATE ( [Total Net P&L], FactTrades[NetPnL] < 0 )
+		formatString: $#,0.00;($#,0.00)
+		isHidden
+		displayFolder: Performance
+		lineageTag: 702be7f7-0481-4cec-ac58-cf7e7ced7a31
+
+	/// Wins divided by wins plus losses. Breakeven trades are excluded. Blank when the filter has no wins and no losses.
+	measure 'Win Rate' = DIVIDE ( [Win Count], [Win Count] + [Loss Count] )
+		formatString: 0.0%
+		displayFolder: Performance
+		lineageTag: 1bc91fba-b71c-484a-8cac-41f4b527f65c
+
+	/// Mean net P&L of winning trades. Blank when the filter has no wins.
+	measure 'Average Win' = DIVIDE ( [Winning Net P&L], [Win Count] )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Performance
+		lineageTag: eadaebc7-3141-4d96-92a7-a24200cc235f
+
+	/// Mean net P&L of losing trades. The number is negative. Do not take the absolute value here. The payoff ratio does.
+	measure 'Average Loss' = DIVIDE ( [Losing Net P&L], [Loss Count] )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Performance
+		lineageTag: 08af2c89-d2f3-4ecd-b1ca-79a980bdae20
+
+	/// Average win divided by the absolute value of average loss. Blank when the filter has no losses.
+	measure 'Payoff Ratio' = DIVIDE ( [Average Win], ABS ( [Average Loss] ) )
+		formatString: 0.000
+		displayFolder: Performance
+		lineageTag: 40d55b4b-13ab-4918-a8c1-31f5bafb0e39
+
+	/// Total net P&L divided by trade count. Breakeven trades stay in the denominator. Selected-period result, not a full-history account return.
+	measure Expectancy = DIVIDE ( [Total Net P&L], [Trade Count] )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Performance
+		lineageTag: 7bf22abf-dec8-4557-96b4-53dc9af57271
+
+	/// Sum of positive net P&L divided by the absolute sum of negative net P&L. Commission is already in the net. Blank when the filter has no losing trades.
+	measure 'Profit Factor' = DIVIDE ( [Winning Net P&L], ABS ( [Losing Net P&L] ) )
+		formatString: 0.00
+		displayFolder: Performance
+		lineageTag: 43234118-223b-4c88-bfd1-0e6808750c05
+
+	/// Mean of RMultiple. Each trade has equal weight. Format keeps four decimals so the validator can see 0.1189.
+	measure 'Average R' = AVERAGE ( FactTrades[RMultiple] )
+		formatString: 0.0000
+		displayFolder: Performance
+		lineageTag: 7d62b484-4b09-43ba-b8de-102fe4e54641
+
+	/// Total net P&L divided by total initial risk. Trades with larger risk weigh more than they do in Average R.
+	measure 'Realized R' = DIVIDE ( [Total Net P&L], SUM ( FactTrades[InitialRisk] ) )
+		formatString: 0.0000
+		displayFolder: Performance
+		lineageTag: f14a8271-7c4d-49bd-a41b-4ac785705309
+
+	/// Mean hold time in whole minutes.
+	measure 'Average Hold Minutes' = AVERAGE ( FactTrades[HoldMinutes] )
+		formatString: 0.0
+		displayFolder: Performance
+		lineageTag: cb2cb730-7f49-41de-a744-ddba096535ed
+
+	/// Median net P&L. MEDIANX averages the two central values when the count is even. Tolerance against the Python median is one cent.
+	measure 'Median Net P&L' = MEDIANX ( FactTrades, FactTrades[NetPnL] )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Performance
+		lineageTag: dcf8b8ff-0faa-4336-9975-e64b6c947135
+
+	/// Cumulative net P&L through the current date, inside the dates that remain selected. On a DimDate[Date] chart each point is the sum of exit-date net P&L on or before that date. This is a daily curve. A decline that starts and ends inside one day can be deeper than this line. Max Drawdown is the trade-level figure. January has no prior point. A filter on trades other than date still applies.
+	measure 'Running Net P&L' =
+			CALCULATE (
+			    [Total Net P&L],
+			    FILTER (
+			        ALLSELECTED ( DimDate[Date] ),
+			        DimDate[Date] <= MAX ( DimDate[Date] )
+			    )
+			)
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Consistency
+		lineageTag: 1f110086-bd42-4c73-af6c-5e46c86ee9fe
+
+	/// Total net P&L shifted one month earlier with DATEADD. January is blank. This is not a prior-year comparison. The date table is 2025 only.
+	measure 'Net P&L Prior Month' =
+			CALCULATE (
+			    [Total Net P&L],
+			    DATEADD ( DimDate[Date], -1, MONTH )
+			)
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Consistency
+		lineageTag: e9522281-f8dc-4b6f-8eab-9a18aa1a2caa
+
+	/// Count of YearMonth values that contain at least one trade in the current filter. Uses the active exit-date relationship.
+	measure 'Months With Trades' =
+			COUNTROWS (
+			    FILTER (
+			        SUMMARIZE (
+			            DimDate,
+			            DimDate[YearMonth],
+			            "@Trades", [Trade Count]
+			        ),
+			        [@Trades] > 0
+			    )
+			)
+		formatString: #,0
+		displayFolder: Consistency
+		lineageTag: 4ea9c8c1-46a3-49d3-83a2-5822b5c52bc3
+
+	/// Exit months in the current filter whose trade count is positive and whose net P&L is positive. A month that nets to zero counts as traded and not as positive.
+	measure 'Positive Month Count' =
+			COUNTROWS (
+			    FILTER (
+			        SUMMARIZE (
+			            DimDate,
+			            DimDate[YearMonth],
+			            "@PnL", [Total Net P&L],
+			            "@Trades", [Trade Count]
+			        ),
+			        [@Trades] > 0 && [@PnL] > 0
+			    )
+			)
+		formatString: #,0
+		displayFolder: Consistency
+		lineageTag: 941fd9ff-8ed1-44ef-b1f3-19722c3ceb53
+
+	/// Positive exit months divided by months that have trades.
+	measure 'Percent of Months Profitable' = DIVIDE ( [Positive Month Count], [Months With Trades] )
+		formatString: 0.0%
+		displayFolder: Consistency
+		lineageTag: 799139ec-e956-4943-80b8-a4750527c373
+
+	/// Largest single-trade net P&L in the current filter.
+	measure 'Best Trade' = MAXX ( FactTrades, FactTrades[NetPnL] )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Consistency
+		lineageTag: 5718b93e-2641-4a24-9279-77c4533b5b3b
+
+	/// Smallest single-trade net P&L in the current filter. This is the largest dollar loss, which can be a different trade from Worst R.
+	measure 'Worst Trade' = MINX ( FactTrades, FactTrades[NetPnL] )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Consistency
+		lineageTag: 38f980f6-383e-4b2b-b67a-5f4fa892b811
+
+	/// Selected-period net P&L divided by reference equity. The denominator is the full-history parameter, not equity at the start of the slice, and the result is not time-weighted.
+	measure 'Simple Return' = DIVIDE ( [Total Net P&L], [Reference Account Equity] )
+		formatString: 0.0%
+		displayFolder: Consistency
+		lineageTag: 955f2924-8e1f-4ef0-a8e6-5cdd0af6259c
+
+	/// Sum of initial risk at the entry stop, in USD. Realized loss can exceed this. Selected-period result.
+	measure 'Total Initial Risk' = SUM ( FactTrades[InitialRisk] )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Risk
+		lineageTag: 06bb757d-39e3-4c49-933f-5fbdb7ad2f6e
+
+	/// Mean initial risk per trade in the current filter.
+	measure 'Average Initial Risk' = AVERAGE ( FactTrades[InitialRisk] )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Risk
+		lineageTag: b1226387-60ad-4b73-8a51-c9bb68d1dbd7
+
+	/// Mean of the historized planned risk on the trades in the current filter. Every row in this sample is 500.00, so the average is 500.00.
+	measure 'Average Planned Risk' = AVERAGE ( FactTrades[PlannedRisk] )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Risk
+		lineageTag: fe4196f6-6f6f-4527-9524-7deace1919c1
+
+	/// Average initial risk divided by average planned risk. Above 1 means the filtered trades risked more dollars than the written budget, on average.
+	measure 'Average Risk vs Plan' = DIVIDE ( [Average Initial Risk], [Average Planned Risk] )
+		formatString: 0.00
+		displayFolder: Risk
+		lineageTag: ad828c60-6cbc-41d9-a7ca-54b6d99b61d1
+
+	/// Reference account equity from the disconnected ModelParameters row. Fact filters do not change it. This is the full-history starting equity, not the equity at the start of a selected period.
+	measure 'Reference Account Equity' = MAX ( ModelParameters[ReferenceAccountEquity] )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Risk
+		lineageTag: b748f3f5-4022-44d0-9226-320f65c33244
+
+	/// Average initial risk divided by reference equity. Unfiltered, 537.48 is 0.54 percent of the 100,000 reference. The written rule is 0.50 percent.
+	measure 'Average Risk % of Reference Equity' = DIVIDE ( [Average Initial Risk], [Reference Account Equity] )
+		formatString: 0.00%
+		displayFolder: Risk
+		lineageTag: e7e9d8f2-9b08-4819-b4f6-39302cbfa61d
+
+	/// Trades whose ExitReason is Stop exceeded. Unfiltered target is 23.
+	measure 'Stop Exceeded Count' = CALCULATE ( [Trade Count], FactTrades[ExitReason] = "Stop exceeded" )
+		formatString: #,0
+		displayFolder: Risk
+		lineageTag: f8ecd0d4-9cde-44ad-9696-cbb630487c21
+
+	/// Lowest R multiple in the current filter. This can be a different trade from Worst Trade, which is the largest dollar loss.
+	measure 'Worst R' = MIN ( FactTrades[RMultiple] )
+		formatString: 0.0000
+		displayFolder: Risk
+		lineageTag: 2a110bd3-0d7e-486a-9495-e9ecf7c28b0b
+
+	/// Trades with RuleAdherence Adherent.
+	measure 'Adherent Trades' = CALCULATE ( [Trade Count], FactTrades[RuleAdherence] = "Adherent" )
+		formatString: #,0
+		displayFolder: Discipline
+		lineageTag: b6fe1094-0877-4bac-8398-8f17cfc05376
+
+	/// Trades with RuleAdherence Broken. This is the non-adherent count.
+	measure 'Broken Trades' = CALCULATE ( [Trade Count], FactTrades[RuleAdherence] = "Broken" )
+		formatString: #,0
+		displayFolder: Discipline
+		lineageTag: e15f8081-643f-4283-8101-8e62810ad1d7
+
+	/// Adherent trades divided by trade count.
+	measure 'Rule Adherence Rate' = DIVIDE ( [Adherent Trades], [Trade Count] )
+		formatString: 0.0%
+		displayFolder: Discipline
+		lineageTag: e45e19cf-16ef-4d38-8bbe-2907e1922ce7
+
+	/// Net P&L of adherent trades in the current filter.
+	measure 'Net P&L Adherent' = CALCULATE ( [Total Net P&L], FactTrades[RuleAdherence] = "Adherent" )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Discipline
+		lineageTag: 59fad189-ab23-4bce-aa37-e5fd89659dd9
+
+	/// Net P&L of broken trades in the current filter. Negative in the full sample.
+	measure 'Net P&L Broken' = CALCULATE ( [Total Net P&L], FactTrades[RuleAdherence] = "Broken" )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Discipline
+		lineageTag: ec0dfd55-e1c5-4688-aefa-7804c6cd1195
+
+	/// Expectancy evaluated on adherent trades only. The base expectancy measure is recalculated under the adherence filter.
+	measure 'Expectancy Adherent' = CALCULATE ( [Expectancy], FactTrades[RuleAdherence] = "Adherent" )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Discipline
+		lineageTag: 19f578f5-859e-4998-b067-4eddd72f1ad2
+
+	/// Expectancy evaluated on broken trades only.
+	measure 'Expectancy Broken' = CALCULATE ( [Expectancy], FactTrades[RuleAdherence] = "Broken" )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Discipline
+		lineageTag: efad44d0-e511-40f8-aab5-128bbb8f2f94
+
+	/// Average R evaluated on adherent trades only. Each adherent trade has equal weight.
+	measure 'Average R Adherent' = CALCULATE ( [Average R], FactTrades[RuleAdherence] = "Adherent" )
+		formatString: 0.0000
+		displayFolder: Discipline
+		lineageTag: 838a08d9-e8e7-4a22-bcbe-c0e5a73123b3
+
+	/// Average R evaluated on broken trades only.
+	measure 'Average R Broken' = CALCULATE ( [Average R], FactTrades[RuleAdherence] = "Broken" )
+		formatString: 0.0000
+		displayFolder: Discipline
+		lineageTag: 0aaaf19c-50f7-4394-abc2-48a23543bc6b
+
+	/// Trade count in the current filter divided by the trade count still visible after other selections. ALLSELECTED removes the grouping of the visual and keeps slicers.
+	measure 'Share of Trades' = DIVIDE ( [Trade Count], CALCULATE ( [Trade Count], ALLSELECTED ( FactTrades ) ) )
+		formatString: 0.0%
+		displayFolder: Drivers
+		lineageTag: eeb790bc-aa67-4630-b040-b8d088b76f8b
+
+	/// Net P&L in the current filter divided by net P&L still visible after other selections. A losing slice is negative when the selected total is positive, and a slice can exceed 100 percent when other slices offset it.
+	measure 'Share of Net P&L' =
+			DIVIDE (
+			    [Total Net P&L],
+			    CALCULATE ( [Total Net P&L], ALLSELECTED ( FactTrades ) )
+			)
+		formatString: 0.0%
+		displayFolder: Drivers
+		lineageTag: 7aad38a6-0c49-40a5-b92a-ea4adae8489f
+
+	/// Largest peak-to-trough decline of cumulative net P&L, in USD. Trades in the current filter are ordered by exit timestamp, then TradeId. The sequence restarts at the first trade that remains, so a slicer does not continue the full-history equity curve. A blank result means the filter has no trades. The daily Running Net P&L line can hide a decline that reverses before the day ends.
+	measure 'Max Drawdown' =
+			VAR TradeLevel =
+			    ADDCOLUMNS (
+			        SUMMARIZE ( FactTrades, FactTrades[TradeId], FactTrades[ExitTimestamp] ),
+			        "@Net", CALCULATE ( SUM ( FactTrades[NetPnL] ) )
+			    )
+			VAR WithCumulative =
+			    ADDCOLUMNS (
+			        TradeLevel,
+			        "@Cumulative",
+			            VAR ExitAt = [ExitTimestamp]
+			            VAR TradeAt = [TradeId]
+			            RETURN
+			                SUMX (
+			                    FILTER (
+			                        TradeLevel,
+			                        [ExitTimestamp] < ExitAt
+			                            || ( [ExitTimestamp] = ExitAt && [TradeId] <= TradeAt )
+			                    ),
+			                    [@Net]
+			                )
+			    )
+			VAR WithPeak =
+			    ADDCOLUMNS (
+			        WithCumulative,
+			        "@Peak",
+			            VAR ExitAt = [ExitTimestamp]
+			            VAR TradeAt = [TradeId]
+			            RETURN
+			                MAXX (
+			                    FILTER (
+			                        WithCumulative,
+			                        [ExitTimestamp] < ExitAt
+			                            || ( [ExitTimestamp] = ExitAt && [TradeId] <= TradeAt )
+			                    ),
+			                    [@Cumulative]
+			                )
+			    )
+			RETURN
+			    MAXX ( WithPeak, [@Peak] - [@Cumulative] )
+		formatString: $#,0;($#,0)
+		displayFolder: Consistency
+		lineageTag: bbefd18e-e990-4593-9329-8308bb72f122
+
+	/// Max Drawdown divided by the equity peak at which that dollar decline occurred. Equity is reference equity plus cumulative net P&L. Reference equity is the full-history parameter. Cumulative net restarts on the trades in the current filter, so a slice is not the account's drawdown from its actual equity at the start of the slice. On the unfiltered journal the curve starts at the reference equity.
+	measure 'Max Drawdown (%)' =
+			VAR ReferenceEquity = [Reference Account Equity]
+			VAR TradeLevel =
+			    ADDCOLUMNS (
+			        SUMMARIZE ( FactTrades, FactTrades[TradeId], FactTrades[ExitTimestamp] ),
+			        "@Net", CALCULATE ( SUM ( FactTrades[NetPnL] ) )
+			    )
+			VAR WithCumulative =
+			    ADDCOLUMNS (
+			        TradeLevel,
+			        "@Cumulative",
+			            VAR ExitAt = [ExitTimestamp]
+			            VAR TradeAt = [TradeId]
+			            RETURN
+			                SUMX (
+			                    FILTER (
+			                        TradeLevel,
+			                        [ExitTimestamp] < ExitAt
+			                            || ( [ExitTimestamp] = ExitAt && [TradeId] <= TradeAt )
+			                    ),
+			                    [@Net]
+			                )
+			    )
+			VAR WithPeak =
+			    ADDCOLUMNS (
+			        WithCumulative,
+			        "@Peak",
+			            VAR ExitAt = [ExitTimestamp]
+			            VAR TradeAt = [TradeId]
+			            RETURN
+			                MAXX (
+			                    FILTER (
+			                        WithCumulative,
+			                        [ExitTimestamp] < ExitAt
+			                            || ( [ExitTimestamp] = ExitAt && [TradeId] <= TradeAt )
+			                    ),
+			                    [@Cumulative]
+			                )
+			    )
+			VAR MaxGap = MAXX ( WithPeak, [@Peak] - [@Cumulative] )
+			VAR EquityPeak =
+			    MAXX (
+			        FILTER ( WithPeak, [@Peak] - [@Cumulative] = MaxGap ),
+			        ReferenceEquity + [@Peak]
+			    )
+			RETURN
+			    DIVIDE ( MaxGap, EquityPeak )
+		formatString: 0.0%
+		displayFolder: Consistency
+		lineageTag: 8099c1c8-08bf-4389-9716-222213056581
+
+	/// Highest equity reached inside the current filter. Equity is reference equity plus cumulative net P&L in exit order. This is a scalar for the whole selection. On a date chart it recalculates for the trades in that date only, so it is not the equity-curve line. Use Running Net P&L for the daily curve. A slicer restarts the cumulative net. Reference equity itself does not change.
+	measure 'Running Equity Peak' =
+			VAR ReferenceEquity = [Reference Account Equity]
+			VAR TradeLevel =
+			    ADDCOLUMNS (
+			        SUMMARIZE ( FactTrades, FactTrades[TradeId], FactTrades[ExitTimestamp] ),
+			        "@Net", CALCULATE ( SUM ( FactTrades[NetPnL] ) )
+			    )
+			VAR WithCumulative =
+			    ADDCOLUMNS (
+			        TradeLevel,
+			        "@Cumulative",
+			            VAR ExitAt = [ExitTimestamp]
+			            VAR TradeAt = [TradeId]
+			            RETURN
+			                SUMX (
+			                    FILTER (
+			                        TradeLevel,
+			                        [ExitTimestamp] < ExitAt
+			                            || ( [ExitTimestamp] = ExitAt && [TradeId] <= TradeAt )
+			                    ),
+			                    [@Net]
+			                )
+			    )
+			VAR WithPeak =
+			    ADDCOLUMNS (
+			        WithCumulative,
+			        "@Peak",
+			            VAR ExitAt = [ExitTimestamp]
+			            VAR TradeAt = [TradeId]
+			            RETURN
+			                MAXX (
+			                    FILTER (
+			                        WithCumulative,
+			                        [ExitTimestamp] < ExitAt
+			                            || ( [ExitTimestamp] = ExitAt && [TradeId] <= TradeAt )
+			                    ),
+			                    [@Cumulative]
+			                )
+			    )
+			RETURN
+			    IF (
+			        ISBLANK ( COUNTROWS ( FactTrades ) ),
+			        BLANK (),
+			        ReferenceEquity + MAXX ( WithPeak, [@Peak] )
+			    )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Consistency
+		lineageTag: 740d731f-862b-42a0-924d-f2be688e4881
+
+	/// Drawdown at the last trade in the current filter, in exit order. This is how far the selected sequence finished below its own peak. It is not Max Drawdown. The sequence restarts on the filtered trades.
+	measure Drawdown =
+			VAR TradeLevel =
+			    ADDCOLUMNS (
+			        SUMMARIZE ( FactTrades, FactTrades[TradeId], FactTrades[ExitTimestamp] ),
+			        "@Net", CALCULATE ( SUM ( FactTrades[NetPnL] ) )
+			    )
+			VAR WithCumulative =
+			    ADDCOLUMNS (
+			        TradeLevel,
+			        "@Cumulative",
+			            VAR ExitAt = [ExitTimestamp]
+			            VAR TradeAt = [TradeId]
+			            RETURN
+			                SUMX (
+			                    FILTER (
+			                        TradeLevel,
+			                        [ExitTimestamp] < ExitAt
+			                            || ( [ExitTimestamp] = ExitAt && [TradeId] <= TradeAt )
+			                    ),
+			                    [@Net]
+			                )
+			    )
+			VAR WithPeak =
+			    ADDCOLUMNS (
+			        WithCumulative,
+			        "@Peak",
+			            VAR ExitAt = [ExitTimestamp]
+			            VAR TradeAt = [TradeId]
+			            RETURN
+			                MAXX (
+			                    FILTER (
+			                        WithCumulative,
+			                        [ExitTimestamp] < ExitAt
+			                            || ( [ExitTimestamp] = ExitAt && [TradeId] <= TradeAt )
+			                    ),
+			                    [@Cumulative]
+			                )
+			    )
+			VAR LastTrade =
+			    TOPN ( 1, WithPeak, [ExitTimestamp], DESC, [TradeId], DESC )
+			RETURN
+			    SUMX ( LastTrade, [@Peak] - [@Cumulative] )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Consistency
+		lineageTag: d330b8c3-a5dd-4f50-b57b-24617d1e7f03
+
+	/// Ending Drawdown divided by the equity peak through the last trade in the current filter. Equity is reference equity plus the selected-period cumulative net. Same filter behavior as Drawdown.
+	measure 'Drawdown (%)' =
+			VAR ReferenceEquity = [Reference Account Equity]
+			VAR TradeLevel =
+			    ADDCOLUMNS (
+			        SUMMARIZE ( FactTrades, FactTrades[TradeId], FactTrades[ExitTimestamp] ),
+			        "@Net", CALCULATE ( SUM ( FactTrades[NetPnL] ) )
+			    )
+			VAR WithCumulative =
+			    ADDCOLUMNS (
+			        TradeLevel,
+			        "@Cumulative",
+			            VAR ExitAt = [ExitTimestamp]
+			            VAR TradeAt = [TradeId]
+			            RETURN
+			                SUMX (
+			                    FILTER (
+			                        TradeLevel,
+			                        [ExitTimestamp] < ExitAt
+			                            || ( [ExitTimestamp] = ExitAt && [TradeId] <= TradeAt )
+			                    ),
+			                    [@Net]
+			                )
+			    )
+			VAR WithPeak =
+			    ADDCOLUMNS (
+			        WithCumulative,
+			        "@Peak",
+			            VAR ExitAt = [ExitTimestamp]
+			            VAR TradeAt = [TradeId]
+			            RETURN
+			                MAXX (
+			                    FILTER (
+			                        WithCumulative,
+			                        [ExitTimestamp] < ExitAt
+			                            || ( [ExitTimestamp] = ExitAt && [TradeId] <= TradeAt )
+			                    ),
+			                    [@Cumulative]
+			                )
+			    )
+			VAR LastTrade =
+			    TOPN ( 1, WithPeak, [ExitTimestamp], DESC, [TradeId], DESC )
+			RETURN
+			    DIVIDE (
+			        SUMX ( LastTrade, [@Peak] - [@Cumulative] ),
+			        SUMX ( LastTrade, ReferenceEquity + [@Peak] )
+			    )
+		formatString: 0.0%
+		displayFolder: Consistency
+		lineageTag: dbe50a58-ee0f-4147-ae82-2d0f3f810c2e
+
+	/// Longest run of wins in exit-timestamp order, then TradeId, among trades in the current filter. A loss or a breakeven resets the run. A slicer restarts the sequence, so a filtered streak is not the full-history streak. Returns 0 when the filter has trades but no wins, and blank when it has no trades.
+	measure 'Longest Winning Streak' =
+			VAR Trades =
+			    ADDCOLUMNS (
+			        SUMMARIZE ( FactTrades, FactTrades[TradeId] ),
+			        "@Exit", CALCULATE ( MAX ( FactTrades[ExitTimestamp] ) ),
+			        "@Outcome", CALCULATE ( SELECTEDVALUE ( FactTrades[Outcome] ) )
+			    )
+			VAR Ranked =
+			    ADDCOLUMNS (
+			        Trades,
+			        "@Rank",
+			            VAR ExitAt = [@Exit]
+			            VAR IdAt = FactTrades[TradeId]
+			            RETURN
+			                COUNTROWS (
+			                    FILTER (
+			                        Trades,
+			                        [@Exit] < ExitAt
+			                            || ( [@Exit] = ExitAt && FactTrades[TradeId] <= IdAt )
+			                    )
+			                )
+			    )
+			VAR WithGroup =
+			    ADDCOLUMNS (
+			        Ranked,
+			        "@Group",
+			            VAR ThisRank = [@Rank]
+			            RETURN
+			                IF (
+			                    [@Outcome] <> "Win",
+			                    BLANK (),
+			                    ThisRank
+			                        - COUNTROWS (
+			                            FILTER ( Ranked, [@Rank] <= ThisRank && [@Outcome] = "Win" )
+			                        )
+			                        + 1
+			                )
+			    )
+			VAR WinRows =
+			    FILTER ( WithGroup, [@Outcome] = "Win" )
+			VAR Longest =
+			    MAXX (
+			        WinRows,
+			        VAR ThisGroup = [@Group]
+			        RETURN
+			            COUNTROWS ( FILTER ( WinRows, [@Group] = ThisGroup ) )
+			    )
+			RETURN
+			    IF ( ISBLANK ( COUNTROWS ( FactTrades ) ), BLANK (), COALESCE ( Longest, 0 ) )
+		formatString: #,0
+		displayFolder: Consistency
+		lineageTag: d3681012-4a0b-4148-892c-b6c05c5d4d4e
+
+	/// Longest run of losses in exit-timestamp order, then TradeId, among trades in the current filter. A win or a breakeven resets the run. A slicer restarts the sequence. Returns 0 when the filter has trades but no losses, and blank when it has no trades.
+	measure 'Longest Losing Streak' =
+			VAR Trades =
+			    ADDCOLUMNS (
+			        SUMMARIZE ( FactTrades, FactTrades[TradeId] ),
+			        "@Exit", CALCULATE ( MAX ( FactTrades[ExitTimestamp] ) ),
+			        "@Outcome", CALCULATE ( SELECTEDVALUE ( FactTrades[Outcome] ) )
+			    )
+			VAR Ranked =
+			    ADDCOLUMNS (
+			        Trades,
+			        "@Rank",
+			            VAR ExitAt = [@Exit]
+			            VAR IdAt = FactTrades[TradeId]
+			            RETURN
+			                COUNTROWS (
+			                    FILTER (
+			                        Trades,
+			                        [@Exit] < ExitAt
+			                            || ( [@Exit] = ExitAt && FactTrades[TradeId] <= IdAt )
+			                    )
+			                )
+			    )
+			VAR WithGroup =
+			    ADDCOLUMNS (
+			        Ranked,
+			        "@Group",
+			            VAR ThisRank = [@Rank]
+			            RETURN
+			                IF (
+			                    [@Outcome] <> "Loss",
+			                    BLANK (),
+			                    ThisRank
+			                        - COUNTROWS (
+			                            FILTER ( Ranked, [@Rank] <= ThisRank && [@Outcome] = "Loss" )
+			                        )
+			                        + 1
+			                )
+			    )
+			VAR LossRows =
+			    FILTER ( WithGroup, [@Outcome] = "Loss" )
+			VAR Longest =
+			    MAXX (
+			        LossRows,
+			        VAR ThisGroup = [@Group]
+			        RETURN
+			            COUNTROWS ( FILTER ( LossRows, [@Group] = ThisGroup ) )
+			    )
+			RETURN
+			    IF ( ISBLANK ( COUNTROWS ( FactTrades ) ), BLANK (), COALESCE ( Longest, 0 ) )
+		formatString: #,0
+		displayFolder: Consistency
+		lineageTag: aa1fdbd9-1b66-4b38-ae95-53cf790cdbe5
+
+	/// Gross P&L recomputed from direction, prices, quantity, and DimInstrument point value. Hidden audit. Must match Total Gross P&L to the cent.
+	measure 'Audit Gross P&L' =
+			SUMX (
+			    FactTrades,
+			    FactTrades[DirectionSign]
+			        * ( FactTrades[ExitPrice] - FactTrades[EntryPrice] )
+			        * RELATED ( DimInstrument[PointValue] )
+			        * FactTrades[Quantity]
+			)
+		formatString: $#,0.00;($#,0.00)
+		isHidden
+		displayFolder: Audit
+		lineageTag: b333707e-ec85-4a81-8700-b68a259bc9e9
+
+	/// Commission recomputed from quantity and DimInstrument round-turn commission. Hidden audit.
+	measure 'Audit Commission' =
+			SUMX (
+			    FactTrades,
+			    RELATED ( DimInstrument[CommissionPerContractRoundTurn] ) * FactTrades[Quantity]
+			)
+		formatString: $#,0.00;($#,0.00)
+		isHidden
+		displayFolder: Audit
+		lineageTag: e77330f4-4298-4db2-a5e8-17c1e03db72d
+
+	/// Initial risk recomputed from the entry stop, point value, and quantity. Hidden audit.
+	measure 'Audit Initial Risk' =
+			SUMX (
+			    FactTrades,
+			    ABS ( FactTrades[EntryPrice] - FactTrades[StopPrice] )
+			        * RELATED ( DimInstrument[PointValue] )
+			        * FactTrades[Quantity]
+			)
+		formatString: $#,0.00;($#,0.00)
+		isHidden
+		displayFolder: Audit
+		lineageTag: ff8222f2-fe9b-4238-baef-78d414c8a919
+
+	/// Audit gross minus stored gross. Hidden. Must be 0.00.
+	measure 'Audit Gross Gap' = [Audit Gross P&L] - [Total Gross P&L]
+		formatString: $#,0.00;($#,0.00)
+		isHidden
+		displayFolder: Audit
+		lineageTag: 93effe5c-d1ff-43fb-97ba-58282c2867a9
+
+	/// Audit commission minus stored commission. Hidden. Must be 0.00.
+	measure 'Audit Commission Gap' = [Audit Commission] - [Total Commission]
+		formatString: $#,0.00;($#,0.00)
+		isHidden
+		displayFolder: Audit
+		lineageTag: aabca6fa-5c41-47ac-b085-2091b52eba5f
+
+	/// Audit initial risk minus stored initial risk. Hidden. Must be 0.00.
+	measure 'Audit Risk Gap' = [Audit Initial Risk] - [Total Initial Risk]
+		formatString: $#,0.00;($#,0.00)
+		isHidden
+		displayFolder: Audit
+		lineageTag: cf150929-14e0-4882-bd89-5e76aa86094a
+
+	/// Recomputed net, which is audit gross minus audit commission, minus stored net. Hidden. Must be 0.00.
+	measure 'Audit Net Gap' = ( [Audit Gross P&L] - [Audit Commission] ) - [Total Net P&L]
+		formatString: $#,0.00;($#,0.00)
+		isHidden
+		displayFolder: Audit
+		lineageTag: 013a9825-325a-417c-b756-fb480d79c87a
+
+	/// Absolute magnitude of Average Loss, for the comparison visual. Average Loss stays negative.
+	measure 'Average Loss (Absolute)' = ABS ( [Average Loss] )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Report
+		lineageTag: a7c3e1b2-4d58-4f0a-9c11-6e2b8d4f01aa
+
+	/// Filter-aware exit-date span of the trades in the current filter. Synthetic demonstration label, not a live account period.
+	measure 'Reporting Period' =
+			VAR StartDate =
+			    MIN ( FactTrades[ExitTimestamp] )
+			VAR EndDate =
+			    MAX ( FactTrades[ExitTimestamp] )
+			RETURN
+			    IF (
+			        ISBLANK ( StartDate ),
+			        "Exit dates: none in the current filter",
+			        "Exit dates: "
+			            & FORMAT ( StartDate, "MMM d, yyyy" )
+			            & " to "
+			            & FORMAT ( EndDate, "MMM d, yyyy" )
+			    )
+		displayFolder: Report
+		lineageTag: b8d4f2c3-5e69-401b-8d22-7f3c9e5012bb
+
+	/// Short filter-aware narrative for profitability, win rate, expectancy, and payoff. States that the figures are synthetic.
+	measure 'Performance Narrative' =
+			VAR Trades = [Trade Count]
+			VAR Net = [Total Net P&L]
+			VAR Rate = [Win Rate]
+			VAR ExpectancyAmt = [Expectancy]
+			VAR Payoff = [Payoff Ratio]
+			VAR Tone =
+			    IF ( Net > 0, "profitable", IF ( Net < 0, "unprofitable", "breakeven" ) )
+			VAR RateText =
+			    IF ( ISBLANK ( Rate ), "n/a", FORMAT ( Rate, "0.0%" ) )
+			VAR ExpectancyText =
+			    IF ( ISBLANK ( ExpectancyAmt ), "n/a", FORMAT ( ExpectancyAmt, "$#,0.00;($#,0.00)" ) )
+			VAR PayoffText =
+			    IF (
+			        ISBLANK ( Payoff ),
+			        "Average win and average loss cannot be compared in this filter.",
+			        "Average wins are " & FORMAT ( Payoff, "0.00" ) & " times average losses."
+			    )
+			RETURN
+			    IF (
+			        ISBLANK ( Trades ),
+			        "No closed trades match this filter. This is synthetic demonstration data, not actual trading results.",
+			        "This synthetic book is " & Tone
+			            & " in the current filter. Win rate is " & RateText
+			            & " and expectancy is " & ExpectancyText
+			            & ". " & PayoffText
+			            & " These are synthetic demonstration results, not actual trading results."
+			    )
+		displayFolder: Report
+		lineageTag: c9e503d4-6f70-412c-9e33-804daf6123cc
+
+	/// Page 2 display of Total Net P&L with cents. Page 1 cards keep the whole-dollar format on Total Net P&L.
+	measure 'Driver Net P&L' = [Total Net P&L]
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Report
+		lineageTag: 7251ac38-07bb-4e34-a4ae-660d06ce49d5
+
+	/// Page 2 display of Win Rate at two decimal places. Page 1 keeps Win Rate at one decimal place.
+	measure 'Driver Win Rate' = [Win Rate]
+		formatString: 0.00%
+		displayFolder: Report
+		lineageTag: b6dd7ca0-5821-432b-abbf-fb098f376365
+
+	/// Descriptive cutoff for flagging thin categories. Change this constant to move the cutoff. It is not a statistical significance test.
+	measure 'Minimum Sample Size' = 20
+		formatString: 0
+		displayFolder: Report
+		lineageTag: a35ad559-a01c-405c-96c3-3f6543c40d09
+
+	/// Numeric value of the Performance Metric field parameter. Used for ranking and color. Charts bind the parameter fields so each metric keeps its own format.
+	measure 'Selected Driver Value' =
+			SWITCH (
+			    [Selected Metric Name],
+			    "Win Rate", [Win Rate],
+			    "Expectancy", [Expectancy],
+			    "Profit Factor", [Profit Factor],
+			    "Total Trades", [Trade Count],
+			    [Total Net P&L]
+			)
+		displayFolder: Report
+		lineageTag: 542ea748-0f5b-4127-b0a7-e314160c8377
+
+	/// Name of the selected Performance Metric. Defaults to Net P&L when the selection is empty.
+	measure 'Selected Metric Name' =
+			VAR FieldRef =
+			    SELECTEDVALUE (
+			        'Performance Metric'[Performance Metric Fields],
+			        "'FactTrades'[Driver Net P&L]"
+			    )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        CONTAINSSTRING ( FieldRef, "Driver Win Rate" ), "Win Rate",
+			        CONTAINSSTRING ( FieldRef, "Expectancy" ), "Expectancy",
+			        CONTAINSSTRING ( FieldRef, "Profit Factor" ), "Profit Factor",
+			        CONTAINSSTRING ( FieldRef, "Trade Count" ), "Total Trades",
+			        "Net P&L"
+			    )
+		displayFolder: Report
+		lineageTag: b4e2439b-a4c1-4fb6-8630-8f78e1f9392c
+
+	/// States whether the current category is missing, below the descriptive trade-count cutoff, or at or above it.
+	measure 'Sample Size Note' =
+			VAR N = [Trade Count]
+			VAR Cutoff = [Minimum Sample Size]
+			RETURN
+			    IF (
+			        ISBLANK ( N ),
+			        "No closed trades. This is a missing observation, not a zero result.",
+			        IF (
+			            N < Cutoff,
+			            FORMAT ( N, "#,0" ) & " closed trades. Below the " & FORMAT ( Cutoff, "#,0" ) & "-trade descriptive cutoff. This is not a significance test.",
+			            FORMAT ( N, "#,0" ) & " closed trades. At or above the " & FORMAT ( Cutoff, "#,0" ) & "-trade descriptive cutoff."
+			        )
+			    )
+		displayFolder: Report
+		lineageTag: eb5a257e-c668-43e6-9e7b-0521ab763356
+
+	/// Filter-aware ranking of strategies and sessions on the selected metric, limited to categories at or above Minimum Sample Size.
+	measure 'Driver Narrative' =
+			VAR MetricName = [Selected Metric Name]
+			VAR Cutoff = [Minimum Sample Size]
+			VAR StrategyRows =
+			    FILTER (
+			        ADDCOLUMNS (
+			            VALUES ( DimStrategy[StrategyName] ),
+			            "@Value", [Selected Driver Value],
+			            "@Trades", [Trade Count]
+			        ),
+			        NOT ISBLANK ( [@Trades] ) && [@Trades] >= Cutoff && NOT ISBLANK ( [@Value] )
+			    )
+			VAR StrategyBest = MAXX ( StrategyRows, [@Value] )
+			VAR StrategyCount = COUNTROWS ( FILTER ( StrategyRows, [@Value] = StrategyBest ) )
+			VAR StrategyNames =
+			    CONCATENATEX (
+			        FILTER ( StrategyRows, [@Value] = StrategyBest ),
+			        DimStrategy[StrategyName] & " (" & FORMAT ( [@Trades], "#,0" ) & " trades)",
+			        ", ",
+			        DimStrategy[StrategyName], ASC
+			    )
+			VAR SessionRows =
+			    FILTER (
+			        ADDCOLUMNS (
+			            VALUES ( DimSession[SessionName] ),
+			            "@Value", [Selected Driver Value],
+			            "@Trades", [Trade Count]
+			        ),
+			        NOT ISBLANK ( [@Trades] ) && [@Trades] >= Cutoff && NOT ISBLANK ( [@Value] )
+			    )
+			VAR SessionBest = MAXX ( SessionRows, [@Value] )
+			VAR SessionCount = COUNTROWS ( FILTER ( SessionRows, [@Value] = SessionBest ) )
+			VAR SessionNames =
+			    CONCATENATEX (
+			        FILTER ( SessionRows, [@Value] = SessionBest ),
+			        DimSession[SessionName] & " (" & FORMAT ( [@Trades], "#,0" ) & " trades)",
+			        ", ",
+			        DimSession[SessionName], ASC
+			    )
+			VAR StrategySentence =
+			    IF (
+			        ISEMPTY ( StrategyRows ),
+			        "No strategy has at least " & FORMAT ( Cutoff, "#,0" ) & " closed trades in this filter, so none is ranked.",
+			        IF (
+			            StrategyCount > 1,
+			            "Strategies tied for the highest " & MetricName & " at or above " & FORMAT ( Cutoff, "#,0" ) & " trades: " & StrategyNames & ".",
+			            "Highest " & MetricName & " among strategies with at least " & FORMAT ( Cutoff, "#,0" ) & " trades: " & StrategyNames & "."
+			        )
+			    )
+			VAR SessionSentence =
+			    IF (
+			        ISEMPTY ( SessionRows ),
+			        "No trading session meets that trade-count cutoff.",
+			        IF (
+			            SessionCount > 1,
+			            "Sessions tied for the highest " & MetricName & ": " & SessionNames & ".",
+			            "Highest " & MetricName & " among sessions meeting the cutoff: " & SessionNames & "."
+			        )
+			    )
+			RETURN
+			    IF (
+			        ISBLANK ( [Trade Count] ),
+			        "No closed trades match this filter. This is synthetic demonstration data, not actual trading results.",
+			        StrategySentence & " " & SessionSentence & " The " & FORMAT ( Cutoff, "#,0" ) & "-trade line is a descriptive cutoff, not a significance test. Session results also reflect which strategies were traded in that session. These are synthetic demonstration results, not actual trading results."
+			    )
+		displayFolder: Report
+		lineageTag: dfd0d87f-0484-465f-bb7c-cfb43e7b2e52
+
+	measure 'Strategy Chart Title' = "Performance by strategy — " & [Selected Metric Name]
+		displayFolder: Report
+		lineageTag: 8d566130-cd8f-432f-8bbb-468cf4c9a90d
+
+	measure 'Instrument Chart Title' = "Performance by instrument — " & [Selected Metric Name]
+		displayFolder: Report
+		lineageTag: 6dcd9ab4-5209-4f45-94cc-c4eac4b4f549
+
+	measure 'Session Chart Title' = "Performance by session — " & [Selected Metric Name]
+		displayFolder: Report
+		lineageTag: e2ed635b-f305-4837-b66f-920f582fc19b
+
+	measure 'Entry Timing Title' = "Entry day and time — " & [Selected Metric Name]
+		displayFolder: Report
+		lineageTag: f4e2cb1a-3879-4fab-a03f-f2e8882e622f
+
+	/// Hex color for the selected driver metric. Win rate and trade count use a blue sequence. Net P&L and expectancy diverge at zero. Profit factor diverges at 1.
+	measure 'Driver Point Color' =
+			VAR MetricName = [Selected Metric Name]
+			VAR N = [Trade Count]
+			VAR V = [Selected Driver Value]
+			RETURN
+			    IF (
+			        ISBLANK ( N ) || ISBLANK ( V ),
+			        BLANK (),
+			        SWITCH (
+			            MetricName,
+			            "Win Rate",
+			                SWITCH ( TRUE (), V < 0.4, "#0E7490", V < 0.5, "#0284C7", V < 0.6, "#38BDF8", "#7DD3FC" ),
+			            "Total Trades",
+			                SWITCH ( TRUE (), V < 20, "#0E7490", V < 50, "#0284C7", V < 100, "#38BDF8", "#7DD3FC" ),
+			            "Profit Factor",
+			                SWITCH ( TRUE (), V > 1, "#34D399", V < 1, "#FB7185", "#F7C948" ),
+			            SWITCH ( TRUE (), V > 0, "#34D399", V < 0, "#FB7185", "#F7C948" )
+			        )
+			    )
+		displayFolder: Report
+		lineageTag: be4e06af-9907-46bc-a5b7-1f2cc0707ac3
+
+	/// Page 3 display of Max Drawdown with cents. The Page 1 card keeps the whole-dollar format on Max Drawdown.
+	measure 'Max Drawdown (Full)' = [Max Drawdown]
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Report
+		lineageTag: cef26979-2b86-4158-b42a-806b2adf0193
+
+	/// Page 3 display of Rule Adherence Rate at two decimal places. The base measure stays at one decimal place for existing tooltips.
+	measure 'Rule Adherence Rate (Detail)' = [Rule Adherence Rate]
+		formatString: 0.00%
+		displayFolder: Report
+		lineageTag: d90e9f8b-a287-47dc-a4e8-87ba8837b244
+
+	/// Synthetic $100,000 reference plus cumulative exit-date net P&L. Blank when that date has no running total. This is not a brokerage balance.
+	measure 'Reference Equity Curve' =
+			IF (
+			    ISBLANK ( [Running Net P&L] ),
+			    BLANK (),
+			    [Reference Account Equity] + [Running Net P&L]
+			)
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Report
+		lineageTag: a5c061e6-341d-499b-96ee-f10ccf796be8
+
+	/// Highest Reference Equity Curve on or before the current exit date, inside the selected dates. Daily grain. Not the closed-trade Max Drawdown.
+	measure 'Daily Equity Peak' =
+			VAR AsOfDate = MAX ( DimDate[Date] )
+			VAR PeakNet =
+			    MAXX (
+			        FILTER ( ALLSELECTED ( DimDate[Date] ), DimDate[Date] <= AsOfDate ),
+			        CALCULATE ( [Running Net P&L] )
+			    )
+			RETURN
+			    IF (
+			        ISBLANK ( [Running Net P&L] ),
+			        BLANK (),
+			        [Reference Account Equity] + PeakNet
+			    )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Report
+		lineageTag: b527580f-c200-487a-a062-c754317dac1c
+
+	/// Reference Equity Curve minus Daily Equity Peak. Zero at a peak and negative below it. Daily grain, so an intraday extreme can be deeper. The Max Drawdown card remains the closed-trade calculation.
+	measure 'Daily Drawdown' =
+			VAR Equity = [Reference Equity Curve]
+			VAR Peak = [Daily Equity Peak]
+			RETURN
+			    IF ( ISBLANK ( Equity ) || ISBLANK ( Peak ), BLANK (), Equity - Peak )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Report
+		lineageTag: 15ad7775-3317-4c58-917c-4486019eb045
+
+	/// Trades whose initial risk falls in the selected Risk Band label. Returns blank when the report filter has no trades, and 0 when the band is empty.
+	measure 'Risk Band Trade Count' =
+			VAR BandName = SELECTEDVALUE ( 'Risk Band'[Band] )
+			VAR TotalTrades = [Trade Count]
+			RETURN
+			    IF (
+			        ISBLANK ( TotalTrades ),
+			        BLANK (),
+			        COALESCE (
+			            CALCULATE ( [Trade Count], 'FactTrades'[Risk Budget Band] = BandName ),
+			            0
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Report
+		lineageTag: 96016a1f-7c88-4978-8d99-703aca182e97
+
+	/// Risk Band Trade Count divided by the trades in the current report filter.
+	measure 'Risk Band Share' = DIVIDE ( [Risk Band Trade Count], [Trade Count] )
+		formatString: 0.0%
+		displayFolder: Report
+		lineageTag: ed7a3520-89ae-4510-b613-83f54298cab2
+
+	/// Rose for negative R bins, gold for breakeven, green for positive bins.
+	measure 'R Bin Color' =
+			VAR SortKey = SELECTEDVALUE ( 'FactTrades'[R Bucket Sort] )
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( SortKey ), BLANK (), SortKey <= 3, "#FB7185", SortKey = 4, "#F7C948", "#34D399" )
+		displayFolder: Report
+		lineageTag: f1bc0ae0-198c-4c35-99a9-28962c5b87b2
+
+	/// Slate below the risk band, green inside it, rose above it.
+	measure 'Risk Band Color' =
+			SWITCH (
+			    SELECTEDVALUE ( 'Risk Band'[Band] ),
+			    "Below band", "#94A3B8",
+			    "Within band", "#34D399",
+			    "Above band", "#FB7185"
+			)
+		displayFolder: Report
+		lineageTag: a04932c5-9e5a-47fc-a28a-ef3f2ab7e22f
+
+	/// Filter-aware risk and discipline narrative. States adherence, adherent and non-adherent net, closed-trade drawdown, and the violation category with the largest absolute net. Synthetic data.
+	measure 'Risk Discipline Narrative' =
+			VAR Trades = [Trade Count]
+			VAR Rate = [Rule Adherence Rate]
+			VAR AdhNet = [Net P&L Adherent]
+			VAR BrkNet = [Net P&L Broken]
+			VAR AdhN = [Adherent Trades]
+			VAR BrkN = [Broken Trades]
+			VAR DD = [Max Drawdown]
+			VAR Cutoff = [Minimum Sample Size]
+			VAR Reasons =
+			    FILTER (
+			        ADDCOLUMNS (
+			            FILTER ( VALUES ( FactTrades[RuleBreakReason] ), FactTrades[RuleBreakReason] <> "None" ),
+			            "@Net", [Total Net P&L],
+			            "@Count", [Trade Count]
+			        ),
+			        NOT ISBLANK ( [@Count] )
+			    )
+			VAR Material = MAXX ( Reasons, ABS ( [@Net] ) )
+			VAR MaterialList =
+			    CONCATENATEX (
+			        FILTER ( Reasons, ABS ( [@Net] ) = Material ),
+			        FactTrades[RuleBreakReason]
+			            & " ("
+			            & FORMAT ( [@Net], "$#,0.00;($#,0.00)" )
+			            & " across "
+			            & FORMAT ( [@Count], "#,0" )
+			            & " trades)",
+			        "; "
+			    )
+			VAR Money = "$#,0.00;($#,0.00)"
+			VAR SampleNote =
+			    IF (
+			        NOT ISBLANK ( BrkN ) && BrkN < Cutoff,
+			        " The non-adherent count is under " & FORMAT ( Cutoff, "0" ) & " trades, so that comparison is a limited observation.",
+			        ""
+			    )
+			VAR ViolationSentence =
+			    IF (
+			        ISEMPTY ( Reasons ),
+			        "No rule-violation trades are in this filter.",
+			        "Largest absolute net among violation categories: "
+			            & MaterialList
+			            & ". A positive category total is not evidence that breaking the rule helped."
+			    )
+			RETURN
+			    IF (
+			        ISBLANK ( Trades ),
+			        "No closed trades match this filter. This is synthetic demonstration data, not actual trading results.",
+			        "Rule adherence is "
+			            & IF ( ISBLANK ( Rate ), "n/a", FORMAT ( Rate, "0.00%" ) )
+			            & ". Adherent trades net "
+			            & IF ( ISBLANK ( AdhNet ), "n/a", FORMAT ( AdhNet, Money ) )
+			            & " ("
+			            & IF ( ISBLANK ( AdhN ), "0", FORMAT ( AdhN, "#,0" ) )
+			            & " trades). Non-adherent trades net "
+			            & IF ( ISBLANK ( BrkNet ), "n/a", FORMAT ( BrkNet, Money ) )
+			            & " ("
+			            & IF ( ISBLANK ( BrkN ), "0", FORMAT ( BrkN, "#,0" ) )
+			            & " trades). Maximum closed-trade drawdown is "
+			            & IF ( ISBLANK ( DD ), "n/a", FORMAT ( DD, Money ) )
+			            & ". "
+			            & ViolationSentence
+			            & SampleNote
+			            & " These are synthetic demonstration results, not actual trading results."
+			    )
+		displayFolder: Report
+		lineageTag: 115be784-adac-47c7-9f88-198b21b0d630
+
+	/// Page 3 display of Average R as 0.00R. The base Average R measure keeps four decimal places.
+	measure 'Average R (Display)' = [Average R]
+		formatString: 0.00"R"
+		displayFolder: Report
+		lineageTag: 6279b95d-5430-4914-8a3f-46d43e30c9a2
+
+	/// Surrogate key, 1 through the row count. Drawdown and streaks break ties on this id after exit timestamp. Hidden.
+	column TradeId
+		dataType: int64
+		isHidden
+		isUnique
+		displayFolder: Technical
+		lineageTag: 17b329b6-4783-4d00-bb43-3abd84178aa9
+		summarizeBy: none
+		sourceColumn: TradeId
+
+	/// Synthetic trade code, SYN-2025- plus the id. Marks the row as demonstration data even if it is copied alone.
+	column TradeCode
+		dataType: string
+		lineageTag: 8b006410-ea2a-412c-af79-8fedf3699ad1
+		summarizeBy: none
+		sourceColumn: TradeCode
+
+	/// Always Synthetic.
+	column DataClassification
+		dataType: string
+		isHidden
+		displayFolder: Technical
+		lineageTag: 86aca549-0db1-4d44-952c-d8a17483c677
+		summarizeBy: none
+		sourceColumn: DataClassification
+
+	/// Foreign key to DimInstrument. Hidden. Filter by symbol.
+	column InstrumentKey
+		dataType: int64
+		isHidden
+		displayFolder: Technical
+		lineageTag: 7cfe7148-fff9-455b-b8dd-09623c2d5c0e
+		summarizeBy: none
+		sourceColumn: InstrumentKey
+
+	/// Foreign key to DimStrategy. Hidden. Filter by strategy name.
+	column StrategyKey
+		dataType: int64
+		isHidden
+		displayFolder: Technical
+		lineageTag: 9e6040f4-3f0f-47b2-886c-5d760e43d9a0
+		summarizeBy: none
+		sourceColumn: StrategyKey
+
+	/// Foreign key to DimSession. This is the session of the entry. Hidden.
+	column SessionKey
+		dataType: int64
+		isHidden
+		displayFolder: Technical
+		lineageTag: 110e5b5d-f0c5-477f-a59f-e864ea84b280
+		summarizeBy: none
+		sourceColumn: SessionKey
+
+	/// Root, month code, and two-digit year, such as ESH25. Chosen from the entry date by the quarterly roll rule.
+	column ContractCode
+		dataType: string
+		lineageTag: 891b981d-80a9-4321-bf0f-5b15e9c3247d
+		summarizeBy: none
+		sourceColumn: ContractCode
+
+	/// YYYYMMDD of the entry clock date. Inactive relationship to DimDate. Hidden.
+	column EntryDateKey
+		dataType: int64
+		isHidden
+		displayFolder: Technical
+		lineageTag: aa7a0a0c-e254-45e2-9a31-c94327c8f979
+		summarizeBy: none
+		sourceColumn: EntryDateKey
+
+	/// YYYYMMDD of the exit clock date. Active relationship to DimDate. P&L is realized on this date. Hidden.
+	column ExitDateKey
+		dataType: int64
+		isHidden
+		displayFolder: Technical
+		lineageTag: 8e9daf58-dbab-4a71-98a1-0025395a738c
+		summarizeBy: none
+		sourceColumn: ExitDateKey
+
+	/// Entry timestamp, minute resolution, America/New_York. Parsed with format yyyy-MM-dd HH:mm:ss.
+	column EntryTimestamp
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm:ss
+		lineageTag: 9b9a0b95-e031-4515-9ca5-7132f33c8fff
+		summarizeBy: none
+		sourceColumn: EntryTimestamp
+
+	/// Exit timestamp, after the entry, America/New_York. Drawdown and streaks sort by this timestamp, then TradeId.
+	column ExitTimestamp
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm:ss
+		lineageTag: 51c0dded-4c5f-4cd5-896f-b86a92cf91a1
+		summarizeBy: none
+		sourceColumn: ExitTimestamp
+
+	/// Hour of the entry timestamp, 0 through 23. Degenerate attribute for the hour chart.
+	column EntryHour
+		dataType: int64
+		lineageTag: b89ca357-2c87-4a09-964f-e1ccb385a16a
+		summarizeBy: none
+		sourceColumn: EntryHour
+
+	/// Minute of the entry timestamp. Used by the half-hour time bucket.
+	column EntryMinute
+		dataType: int64
+		lineageTag: 82afaabb-2219-451b-8c60-b88c8b9ef7e3
+		summarizeBy: none
+		sourceColumn: EntryMinute
+
+	/// Whole minutes from entry to exit.
+	column HoldMinutes
+		dataType: int64
+		lineageTag: 0e5f827d-364f-4291-a675-095d209237bf
+		summarizeBy: none
+		sourceColumn: HoldMinutes
+
+	/// Long or Short.
+	column Direction
+		dataType: string
+		lineageTag: 123b2c41-ee8c-4e36-8975-2d91eac8be61
+		summarizeBy: none
+		sourceColumn: Direction
+
+	/// +1 for long and -1 for short. Must agree with Direction. Hidden.
+	column DirectionSign
+		dataType: int64
+		isHidden
+		displayFolder: Technical
+		lineageTag: b4fe0365-6eec-42bb-8cbc-ffc49a2b4a93
+		summarizeBy: none
+		sourceColumn: DirectionSign
+
+	/// Contracts. Do not sum this across products. E-mini and micro sizes are not comparable.
+	column Quantity
+		dataType: int64
+		lineageTag: eba45d90-39f3-4db4-959e-6683b3496f61
+		summarizeBy: none
+		sourceColumn: Quantity
+
+	/// Entry fill, multiple of 0.25.
+	column EntryPrice
+		dataType: decimal
+		formatString: 0.00
+		lineageTag: 206cc0eb-c11e-415b-a8e2-4da6dc560b43
+		summarizeBy: none
+		sourceColumn: EntryPrice
+
+	/// Exit fill, multiple of 0.25.
+	column ExitPrice
+		dataType: decimal
+		formatString: 0.00
+		lineageTag: 11a1a11f-c326-4f49-aa79-345d1091b5cb
+		summarizeBy: none
+		sourceColumn: ExitPrice
+
+	/// Initial protective stop, multiple of 0.25, on the losing side of entry. Later slippage does not rewrite this price.
+	column StopPrice
+		dataType: decimal
+		formatString: 0.00
+		lineageTag: eb093126-f8dc-4c1d-89ac-e5989c8cd54a
+		summarizeBy: none
+		sourceColumn: StopPrice
+
+	/// Stored gross P&L in USD, before commission. Use the Total Gross P&L measure.
+	column GrossPnL
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00)
+		lineageTag: 599f76b5-e147-4607-bcb1-fb61fe70ff41
+		summarizeBy: sum
+		sourceColumn: GrossPnL
+
+	/// Stored round-turn commission in USD. Use the Total Commission measure.
+	column Commission
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00)
+		lineageTag: 88c3ce63-edc2-4bca-bd63-0c9bc7c8f314
+		summarizeBy: sum
+		sourceColumn: Commission
+
+	/// Stored net P&L in USD. Gross minus commission. Use the Total Net P&L measure.
+	column NetPnL
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00)
+		lineageTag: 7e291ba8-b7c5-41a4-9500-02226a6bbea1
+		summarizeBy: sum
+		sourceColumn: NetPnL
+
+	/// Dollar risk at the initial stop. Absolute distance from entry to stop, times point value, times quantity. It does not change if the stop is later ignored.
+	column InitialRisk
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00)
+		lineageTag: 7ba0f7c6-d415-4c94-b697-7ff17db2af2f
+		summarizeBy: sum
+		sourceColumn: InitialRisk
+
+	/// Historized planned risk for this trade. 500.00 on every row in this sample. A later year can change the budget without rewriting old trades.
+	column PlannedRisk
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00)
+		lineageTag: 7037005f-8085-4f05-864b-d7515cb57cbd
+		summarizeBy: none
+		sourceColumn: PlannedRisk
+
+	/// Net P&L divided by initial risk, stored at four decimal places. A full stop is slightly worse than -1R because commission and up to two ticks of slippage sit on the stop distance.
+	column RMultiple
+		dataType: decimal
+		formatString: 0.0000
+		lineageTag: 1099e93a-2c3c-42bc-a6f9-492e1d8f37bb
+		summarizeBy: none
+		sourceColumn: RMultiple
+
+	/// Win, Loss, or Breakeven from the sign of net P&L. A price gain smaller than commission is a loss.
+	column Outcome
+		dataType: string
+		lineageTag: 7592bf70-cf97-4c04-955b-0795bc12b216
+		summarizeBy: none
+		sourceColumn: Outcome
+
+	/// Adherent or Broken. Adherent only when RuleBreakReason is None.
+	column RuleAdherence
+		dataType: string
+		lineageTag: 082cb2dd-6428-40b1-9bb2-d46dcb9a981c
+		summarizeBy: none
+		sourceColumn: RuleAdherence
+
+	/// None when adherent. Otherwise Oversized, Stop not honored, No valid setup, or Revenge entry.
+	column RuleBreakReason
+		dataType: string
+		lineageTag: 1eae3b35-a29c-477a-a75d-b183a5463b95
+		summarizeBy: none
+		sourceColumn: RuleBreakReason
+
+	/// Target, Stop, Early scratch, Time stop, or Stop exceeded. Stop exceeded only when the break reason is Stop not honored.
+	column ExitReason
+		dataType: string
+		lineageTag: a468fa4b-6e55-4026-b27b-6782becd2c5e
+		summarizeBy: none
+		sourceColumn: ExitReason
+
+	/// ISO weekday of the entry timestamp. Monday is 1 and Sunday is 7. Sort column for Entry Day Name. This follows the entry clock, not the active exit-date relationship.
+	column 'Entry Day of Week Number' = WEEKDAY ( 'FactTrades'[EntryTimestamp], 2 )
+		dataType: int64
+		isHidden
+		displayFolder: Technical
+		lineageTag: 527981c3-1696-42a8-ac8e-085080c7ca66
+		summarizeBy: none
+
+	/// Weekday name of the entry timestamp. A Sunday night trade that exits Monday is Sunday here and Monday on the exit-date slicer.
+	column 'Entry Day Name' =
+			VAR DayNumber = 'FactTrades'[Entry Day of Week Number]
+			RETURN
+			    SWITCH (
+			        DayNumber,
+			        1, "Monday",
+			        2, "Tuesday",
+			        3, "Wednesday",
+			        4, "Thursday",
+			        5, "Friday",
+			        6, "Saturday",
+			        7, "Sunday"
+			    )
+		dataType: string
+		lineageTag: bc9a2ae7-80b8-4bdb-a5c6-b5be1c4f437e
+		summarizeBy: none
+		sortByColumn: 'Entry Day of Week Number'
+
+	/// Sort key for the half-hour entry bucket. Hidden.
+	column 'Entry Time Bucket Sort' =
+			'FactTrades'[EntryHour] * 60
+			    + IF ( 'FactTrades'[EntryMinute] < 30, 0, 30 )
+		dataType: int64
+		isHidden
+		displayFolder: Technical
+		lineageTag: bf0ac258-7239-4359-b2b2-813fbf9405d6
+		summarizeBy: none
+
+	/// Half-hour label of the entry clock, such as 09:00 or 09:30. Sorted by Entry Time Bucket Sort.
+	column 'Entry Time Bucket' =
+			VAR BucketMinute = IF ( 'FactTrades'[EntryMinute] < 30, 0, 30 )
+			RETURN
+			    FORMAT ( 'FactTrades'[EntryHour], "00" ) & ":" & FORMAT ( BucketMinute, "00" )
+		dataType: string
+		lineageTag: f53573b8-a820-438e-94ba-ffa95a851fc1
+		summarizeBy: none
+		sortByColumn: 'Entry Time Bucket Sort'
+
+	/// Sort key for R Bucket. Boundaries are inclusive on the right of each losing bin and on the right of each winning bin up to 2R. An exact zero is its own bin.
+	column 'R Bucket Sort' =
+			VAR ResultR = 'FactTrades'[RMultiple]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ResultR <= -1.5, 1,
+			        ResultR <= -0.5, 2,
+			        ResultR < 0, 3,
+			        ResultR = 0, 4,
+			        ResultR <= 1, 5,
+			        ResultR <= 2, 6,
+			        7
+			    )
+		dataType: int64
+		isHidden
+		displayFolder: Technical
+		lineageTag: 54f2004b-2e05-461b-9eb5-75367e530048
+		summarizeBy: none
+
+	/// R-multiple bin for the risk page. Sorted by R Bucket Sort. This sample has no exact-zero net, so the Breakeven bin is empty unless a filter creates one.
+	column 'R Bucket' =
+			SWITCH (
+			    'FactTrades'[R Bucket Sort],
+			    1, "1.5R or worse",
+			    2, "-1.5R to -0.5R",
+			    3, "-0.5R to 0",
+			    4, "Breakeven",
+			    5, "0 to 1R",
+			    6, "1R to 2R",
+			    "Above 2R"
+			)
+		dataType: string
+		lineageTag: b4639623-cebd-44ec-9588-2ff6c47dfefa
+		summarizeBy: none
+		sortByColumn: 'R Bucket Sort'
+
+	/// Abbreviated Eastern Time entry hour, such as 9a or 2p. Sorted by EntryHour. The half-hour Entry Time Bucket remains available.
+	column 'Entry Hour' =
+			VAR HourValue = 'FactTrades'[EntryHour]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        HourValue = 0, "12a",
+			        HourValue < 12, FORMAT ( HourValue, "0" ) & "a",
+			        HourValue = 12, "12p",
+			        FORMAT ( HourValue - 12, "0" ) & "p"
+			    )
+		dataType: string
+		lineageTag: e100ee22-0fd3-47d4-ae50-0714d8cf52e5
+		summarizeBy: none
+		sortByColumn: EntryHour
+
+	/// Sort key for Risk Budget Band. Hidden.
+	column 'Risk Budget Band Sort' =
+			VAR Low = MAX ( ModelParameters[AcceptableRiskLow] )
+			VAR High = MAX ( ModelParameters[AcceptableRiskHigh] )
+			VAR RiskAmount = 'FactTrades'[InitialRisk]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( RiskAmount ), BLANK (), RiskAmount < Low, 1, RiskAmount > High, 3, 2 )
+		dataType: int64
+		isHidden
+		displayFolder: Technical
+		lineageTag: e3797b72-71da-4836-97b3-cdbea15978c5
+		summarizeBy: none
+
+	/// Initial risk versus the documented acceptable band, $200 through $750 in this sample. Planned risk is $500. This is budget compliance, not realized loss.
+	column 'Risk Budget Band' =
+			SWITCH (
+			    'FactTrades'[Risk Budget Band Sort],
+			    1, "Below band",
+			    2, "Within band",
+			    3, "Above band"
+			)
+		dataType: string
+		lineageTag: b55e6648-38d7-49b5-9f3f-3621fd4a5d58
+		summarizeBy: none
+		sortByColumn: 'Risk Budget Band Sort'
+
+	/// Rule break reason for non-adherent trades. Blank when the reason is None, so adherent trades stay off the violation chart.
+	column 'Violation Reason' = IF ( 'FactTrades'[RuleBreakReason] = "None", BLANK (), 'FactTrades'[RuleBreakReason] )
+		dataType: string
+		lineageTag: 72e08905-830c-47af-bb1e-98696e0b3570
+		summarizeBy: none
+
+	partition FactTrades = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "FactTrades.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    ParsedTimestamps = Table.TransformColumns(
+				        PromotedHeaders,
+				        {
+				            {"EntryTimestamp", each DateTime.FromText(_, [Format = "yyyy-MM-dd HH:mm:ss", Culture = "en-US"]), type datetime},
+				            {"ExitTimestamp", each DateTime.FromText(_, [Format = "yyyy-MM-dd HH:mm:ss", Culture = "en-US"]), type datetime}
+				        }
+				    ),
+				    ExplicitTypes = Table.TransformColumnTypes(
+				        ParsedTimestamps,
+				        {
+				            {"TradeId", Int64.Type},
+				            {"TradeCode", type text},
+				            {"DataClassification", type text},
+				            {"InstrumentKey", Int64.Type},
+				            {"StrategyKey", Int64.Type},
+				            {"SessionKey", Int64.Type},
+				            {"ContractCode", type text},
+				            {"EntryDateKey", Int64.Type},
+				            {"ExitDateKey", Int64.Type},
+				            {"EntryHour", Int64.Type},
+				            {"EntryMinute", Int64.Type},
+				            {"HoldMinutes", Int64.Type},
+				            {"Direction", type text},
+				            {"DirectionSign", Int64.Type},
+				            {"Quantity", Int64.Type},
+				            {"EntryPrice", Currency.Type},
+				            {"ExitPrice", Currency.Type},
+				            {"StopPrice", Currency.Type},
+				            {"GrossPnL", Currency.Type},
+				            {"Commission", Currency.Type},
+				            {"NetPnL", Currency.Type},
+				            {"InitialRisk", Currency.Type},
+				            {"PlannedRisk", Currency.Type},
+				            {"RMultiple", Currency.Type},
+				            {"Outcome", type text},
+				            {"RuleAdherence", type text},
+				            {"RuleBreakReason", type text},
+				            {"ExitReason", type text}
+				        },
+				        "en-US"
+				    )
+				in
+				    ExplicitTypes
+

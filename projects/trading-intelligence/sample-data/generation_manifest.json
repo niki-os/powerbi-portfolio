@@ -1,0 +1,69 @@
+{
+  "data_classification": "Synthetic",
+  "disclaimer": "Synthetic demonstration data. Not a brokerage statement, not a real trading record, and not investment advice. Prices are a seeded random walk, not historical market data.",
+  "generator_version": "1.0.0",
+  "script": "data/generate_synthetic_trades.py",
+  "validator_script": "data/validate_expected_values.py",
+  "random_seed": 20251207,
+  "random_implementation": "CPython random.Random (Mersenne Twister)",
+  "price_timezone": "America/New_York",
+  "trade_year": 2025,
+  "grain": "One closed trade",
+  "reference_account_equity": "100000.00",
+  "planned_risk_per_trade": "500.00",
+  "acceptable_risk_low": "200.00",
+  "acceptable_risk_high": "750.00",
+  "starting_reference_prices": {
+    "ES": "6000.00",
+    "NQ": "21000.00"
+  },
+  "price_model": "Seeded Gaussian random walk snapped to a 0.25 tick. Not an open, high, low, or close, and not historical market data.",
+  "point_values": {
+    "ES": "50.00",
+    "MES": "5.00",
+    "NQ": "20.00",
+    "MNQ": "2.00"
+  },
+  "tick_size": "0.25",
+  "commissions_round_turn_per_contract": {
+    "ES": "4.50",
+    "MES": "1.24",
+    "NQ": "4.50",
+    "MNQ": "1.24"
+  },
+  "scheduled_time_off": [
+    "2025-07-14",
+    "2025-07-18"
+  ],
+  "stress_windows": [
+    [
+      "2025-04-07",
+      "2025-04-11"
+    ],
+    [
+      "2025-08-04",
+      "2025-08-08"
+    ]
+  ],
+  "contract_roll_rule": "Front quarterly contract (H, M, U, Z). Roll date is the third Friday of the contract month minus 8 days. An entry on the roll date uses the next contract.",
+  "fact_sort": "TradeId ascending, which is entry timestamp then creation order.",
+  "row_counts": {
+    "FactTrades": 536,
+    "DimDate": 365,
+    "DimInstrument": 4,
+    "DimStrategy": 5,
+    "DimSession": 7,
+    "ModelParameters": 1
+  },
+  "model_tables": [
+    "FactTrades.csv",
+    "DimDate.csv",
+    "DimInstrument.csv",
+    "DimStrategy.csv",
+    "DimSession.csv",
+    "ModelParameters.csv"
+  ],
+  "not_a_model_table": [
+    "validation/underlying_reference_path.json"
+  ]
+}

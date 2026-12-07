@@ -1,0 +1,4 @@
+/// Folder that contains the six synthetic CSV tables. Include a trailing slash. Replace this placeholder with the local sample-data folder before refresh. Table queries concatenate this folder with the file name.
+expression DataFolder = "C:/path/to/powerbi-portfolio/projects/trading-intelligence/sample-data/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 310a6481-b2b6-4301-b37c-e7fc0b8f837b
+

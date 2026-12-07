@@ -1,0 +1,2 @@
+ParameterKey,ReferenceAccountEquity,PlannedRiskPerTrade,AcceptableRiskLow,AcceptableRiskHigh,PriceTimeZone,GeneratorSeed,GeneratorVersion,DataClassification,Disclaimer
+1,100000.00,500.00,200.00,750.00,America/New_York,20251207,1.0.0,Synthetic,"Synthetic demonstration data. Not a brokerage statement, not a real trading record, and not investment advice. Prices are a seeded random walk, not historical market data."

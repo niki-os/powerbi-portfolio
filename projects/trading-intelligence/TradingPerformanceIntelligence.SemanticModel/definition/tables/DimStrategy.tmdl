@@ -1,0 +1,103 @@
+/// One row per teaching setup. Names are generic labels, not a private playbook and not a recommendation.
+table DimStrategy
+	lineageTag: 35ca7ac9-e2ff-4aa6-b793-7d5dbe19d39c
+
+	/// Surrogate key and display order: Opening Drive, VWAP Reversion, Trend Continuation, Opening Range Breakout, Afternoon Continuation.
+	column StrategyKey
+		dataType: int64
+		isHidden
+		isUnique
+		isKey
+		displayFolder: Technical
+		lineageTag: fc597f01-e36b-4fa6-a4d9-c30f02af5711
+		summarizeBy: none
+		sourceColumn: StrategyKey
+
+	/// Short code: OD, VWAP, TC, ORB, AC.
+	column StrategyCode
+		dataType: string
+		lineageTag: 9aafdcd6-ba64-4918-a5f5-e4b4ad24fad8
+		summarizeBy: none
+		sourceColumn: StrategyCode
+
+	/// Teaching setup name. Sorted by strategy key.
+	column StrategyName
+		dataType: string
+		lineageTag: 879f23d7-609b-4aeb-ba57-fa103ba453bb
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: StrategyName
+		sortByColumn: StrategyKey
+
+	/// Momentum, mean reversion, trend, or breakout.
+	column SetupFamily
+		dataType: string
+		lineageTag: 0f5bacbd-b697-47fa-9893-6d6507673bdf
+		summarizeBy: none
+		sourceColumn: SetupFamily
+
+	/// Intraday for every setup in this sample.
+	column HoldingStyle
+		dataType: string
+		lineageTag: e193c86d-2213-4719-aa5c-8a6390fa8d0d
+		summarizeBy: none
+		sourceColumn: HoldingStyle
+
+	/// Usual session for the setup. Trades also occur in other sessions.
+	column PreferredSessionName
+		dataType: string
+		lineageTag: 5373208e-b2f5-4836-a1f7-9a864b695b09
+		summarizeBy: none
+		sourceColumn: PreferredSessionName
+
+	/// One-sentence description of the teaching setup.
+	column PlanSummary
+		dataType: string
+		lineageTag: f3230e14-7090-44d1-91a1-05bc6c490429
+		summarizeBy: none
+		sourceColumn: PlanSummary
+
+	/// Always Synthetic.
+	column DataClassification
+		dataType: string
+		isHidden
+		displayFolder: Technical
+		lineageTag: a32f5716-473f-4953-91e8-f481d7b147f0
+		summarizeBy: none
+		sourceColumn: DataClassification
+
+	/// Setup family, then strategy name. Strategy name keeps the key order.
+	hierarchy Setup
+		lineageTag: e840909a-5233-4bd8-b2bd-45e4c9c687f3
+
+		level 'Setup Family'
+			lineageTag: ae44429a-e749-4dc9-acf2-e301942ddeee
+			column: SetupFamily
+
+		level 'Strategy Name'
+			lineageTag: 73da0485-5516-4548-8c88-0808e2d622c7
+			column: StrategyName
+
+	partition DimStrategy = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimStrategy.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    ExplicitTypes = Table.TransformColumnTypes(
+				        PromotedHeaders,
+				        {
+				            {"StrategyKey", Int64.Type},
+				            {"StrategyCode", type text},
+				            {"StrategyName", type text},
+				            {"SetupFamily", type text},
+				            {"HoldingStyle", type text},
+				            {"PreferredSessionName", type text},
+				            {"PlanSummary", type text},
+				            {"DataClassification", type text}
+				        },
+				        "en-US"
+				    )
+				in
+				    ExplicitTypes
+
