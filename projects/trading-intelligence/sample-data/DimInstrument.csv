@@ -1,0 +1,5 @@
+InstrumentKey,Symbol,InstrumentName,AssetClass,Underlying,ProductSize,Exchange,Currency,TickSize,TickValue,PointValue,CommissionPerContractRoundTurn,DataClassification
+1,ES,E-mini S&P 500,Equity index futures,S&P 500,E-mini,CME,USD,0.25,12.50,50.00,4.50,Synthetic
+2,MES,Micro E-mini S&P 500,Equity index futures,S&P 500,Micro E-mini,CME,USD,0.25,1.25,5.00,1.24,Synthetic
+3,NQ,E-mini Nasdaq-100,Equity index futures,Nasdaq-100,E-mini,CME,USD,0.25,5.00,20.00,4.50,Synthetic
+4,MNQ,Micro E-mini Nasdaq-100,Equity index futures,Nasdaq-100,Micro E-mini,CME,USD,0.25,0.50,2.00,1.24,Synthetic

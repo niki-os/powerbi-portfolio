@@ -1,0 +1,2927 @@
+{
+  "data_classification": "Synthetic",
+  "disclaimer": "Synthetic demonstration data. Not a brokerage statement, not a real trading record, and not investment advice. Prices are a seeded random walk, not historical market data.",
+  "note": "Daily reference levels anchor synthetic entry prices. They are not settlements and they are not a semantic-model table. SimulatorRegime is a generator input, not a market classification.",
+  "days": [
+    {
+      "Date": "2025-01-01",
+      "ES": "6000.00",
+      "NQ": "21000.00",
+      "Step": "carry",
+      "SimulatorRegime": "January range",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-01-02",
+      "ES": "5996.25",
+      "NQ": "21072.50",
+      "Step": "session",
+      "SimulatorRegime": "January range",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-01-03",
+      "ES": "6025.50",
+      "NQ": "20771.00",
+      "Step": "session",
+      "SimulatorRegime": "January range",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-01-04",
+      "ES": "6025.50",
+      "NQ": "20771.00",
+      "Step": "carry",
+      "SimulatorRegime": "January range",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-01-05",
+      "ES": "6039.25",
+      "NQ": "20789.50",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "January range",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-01-06",
+      "ES": "6062.50",
+      "NQ": "20700.50",
+      "Step": "session",
+      "SimulatorRegime": "January range",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-01-07",
+      "ES": "5994.75",
+      "NQ": "20764.25",
+      "Step": "session",
+      "SimulatorRegime": "January range",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-01-08",
+      "ES": "5980.75",
+      "NQ": "20974.75",
+      "Step": "session",
+      "SimulatorRegime": "January range",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-01-09",
+      "ES": "6028.50",
+      "NQ": "20945.25",
+      "Step": "session",
+      "SimulatorRegime": "January range",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-01-10",
+      "ES": "6063.25",
+      "NQ": "20919.25",
+      "Step": "session",
+      "SimulatorRegime": "January range",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-01-11",
+      "ES": "6063.25",
+      "NQ": "20919.25",
+      "Step": "carry",
+      "SimulatorRegime": "January range",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-01-12",
+      "ES": "6071.25",
+      "NQ": "20879.25",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "January range",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-01-13",
+      "ES": "6085.25",
+      "NQ": "20449.25",
+      "Step": "session",
+      "SimulatorRegime": "January range",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-01-14",
+      "ES": "6065.25",
+      "NQ": "20371.25",
+      "Step": "session",
+      "SimulatorRegime": "January range",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-01-15",
+      "ES": "6194.25",
+      "NQ": "20424.50",
+      "Step": "session",
+      "SimulatorRegime": "January range",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-01-16",
+      "ES": "6196.25",
+      "NQ": "20480.00",
+      "Step": "session",
+      "SimulatorRegime": "January range",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-01-17",
+      "ES": "6131.00",
+      "NQ": "20465.25",
+      "Step": "session",
+      "SimulatorRegime": "January range",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-01-18",
+      "ES": "6131.00",
+      "NQ": "20465.25",
+      "Step": "carry",
+      "SimulatorRegime": "January range",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-01-19",
+      "ES": "6131.00",
+      "NQ": "20465.25",
+      "Step": "carry",
+      "SimulatorRegime": "January range",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-01-20",
+      "ES": "6131.00",
+      "NQ": "20465.25",
+      "Step": "carry",
+      "SimulatorRegime": "January range",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-01-21",
+      "ES": "6134.50",
+      "NQ": "20190.75",
+      "Step": "session",
+      "SimulatorRegime": "January range",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-01-22",
+      "ES": "6153.25",
+      "NQ": "20451.25",
+      "Step": "session",
+      "SimulatorRegime": "January range",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-01-23",
+      "ES": "6131.75",
+      "NQ": "20301.75",
+      "Step": "session",
+      "SimulatorRegime": "January range",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-01-24",
+      "ES": "6216.75",
+      "NQ": "20345.00",
+      "Step": "session",
+      "SimulatorRegime": "January range",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-01-25",
+      "ES": "6216.75",
+      "NQ": "20345.00",
+      "Step": "carry",
+      "SimulatorRegime": "January range",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-01-26",
+      "ES": "6213.00",
+      "NQ": "20294.00",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "January range",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-01-27",
+      "ES": "6247.75",
+      "NQ": "20282.25",
+      "Step": "session",
+      "SimulatorRegime": "January range",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-01-28",
+      "ES": "6190.00",
+      "NQ": "20338.25",
+      "Step": "session",
+      "SimulatorRegime": "January range",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-01-29",
+      "ES": "6252.00",
+      "NQ": "20295.00",
+      "Step": "session",
+      "SimulatorRegime": "January range",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-01-30",
+      "ES": "6312.25",
+      "NQ": "20380.25",
+      "Step": "session",
+      "SimulatorRegime": "January range",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-01-31",
+      "ES": "6259.00",
+      "NQ": "20434.50",
+      "Step": "session",
+      "SimulatorRegime": "January range",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-02-01",
+      "ES": "6259.00",
+      "NQ": "20434.50",
+      "Step": "carry",
+      "SimulatorRegime": "February trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-02-02",
+      "ES": "6265.50",
+      "NQ": "20506.00",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "February trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-02-03",
+      "ES": "6332.25",
+      "NQ": "20492.50",
+      "Step": "session",
+      "SimulatorRegime": "February trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-02-04",
+      "ES": "6247.75",
+      "NQ": "20371.25",
+      "Step": "session",
+      "SimulatorRegime": "February trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-02-05",
+      "ES": "6209.00",
+      "NQ": "20328.00",
+      "Step": "session",
+      "SimulatorRegime": "February trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-02-06",
+      "ES": "6229.75",
+      "NQ": "20320.75",
+      "Step": "session",
+      "SimulatorRegime": "February trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-02-07",
+      "ES": "6302.00",
+      "NQ": "20199.25",
+      "Step": "session",
+      "SimulatorRegime": "February trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-02-08",
+      "ES": "6302.00",
+      "NQ": "20199.25",
+      "Step": "carry",
+      "SimulatorRegime": "February trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-02-09",
+      "ES": "6300.75",
+      "NQ": "20213.50",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "February trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-02-10",
+      "ES": "6355.25",
+      "NQ": "20015.75",
+      "Step": "session",
+      "SimulatorRegime": "February trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-02-11",
+      "ES": "6388.75",
+      "NQ": "20253.75",
+      "Step": "session",
+      "SimulatorRegime": "February trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-02-12",
+      "ES": "6443.75",
+      "NQ": "20363.00",
+      "Step": "session",
+      "SimulatorRegime": "February trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-02-13",
+      "ES": "6440.50",
+      "NQ": "20867.50",
+      "Step": "session",
+      "SimulatorRegime": "February trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-02-14",
+      "ES": "6376.50",
+      "NQ": "20823.00",
+      "Step": "session",
+      "SimulatorRegime": "February trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-02-15",
+      "ES": "6376.50",
+      "NQ": "20823.00",
+      "Step": "carry",
+      "SimulatorRegime": "February trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-02-16",
+      "ES": "6376.50",
+      "NQ": "20823.00",
+      "Step": "carry",
+      "SimulatorRegime": "February trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-02-17",
+      "ES": "6376.50",
+      "NQ": "20823.00",
+      "Step": "carry",
+      "SimulatorRegime": "February trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-02-18",
+      "ES": "6371.00",
+      "NQ": "20891.25",
+      "Step": "session",
+      "SimulatorRegime": "February trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-02-19",
+      "ES": "6520.25",
+      "NQ": "21088.00",
+      "Step": "session",
+      "SimulatorRegime": "February trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-02-20",
+      "ES": "6487.25",
+      "NQ": "21279.50",
+      "Step": "session",
+      "SimulatorRegime": "February trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-02-21",
+      "ES": "6514.00",
+      "NQ": "21576.25",
+      "Step": "session",
+      "SimulatorRegime": "February trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-02-22",
+      "ES": "6514.00",
+      "NQ": "21576.25",
+      "Step": "carry",
+      "SimulatorRegime": "February trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-02-23",
+      "ES": "6512.25",
+      "NQ": "21606.75",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "February trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-02-24",
+      "ES": "6522.75",
+      "NQ": "21590.25",
+      "Step": "session",
+      "SimulatorRegime": "February trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-02-25",
+      "ES": "6442.25",
+      "NQ": "21998.25",
+      "Step": "session",
+      "SimulatorRegime": "February trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-02-26",
+      "ES": "6435.00",
+      "NQ": "21996.50",
+      "Step": "session",
+      "SimulatorRegime": "February trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-02-27",
+      "ES": "6483.00",
+      "NQ": "22226.25",
+      "Step": "session",
+      "SimulatorRegime": "February trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-02-28",
+      "ES": "6468.00",
+      "NQ": "22176.25",
+      "Step": "session",
+      "SimulatorRegime": "February trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-03-01",
+      "ES": "6468.00",
+      "NQ": "22176.25",
+      "Step": "carry",
+      "SimulatorRegime": "March high volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-03-02",
+      "ES": "6475.50",
+      "NQ": "22208.50",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "March high volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-03-03",
+      "ES": "6377.75",
+      "NQ": "21910.25",
+      "Step": "session",
+      "SimulatorRegime": "March high volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-03-04",
+      "ES": "6399.25",
+      "NQ": "21471.50",
+      "Step": "session",
+      "SimulatorRegime": "March high volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-03-05",
+      "ES": "6436.50",
+      "NQ": "21468.00",
+      "Step": "session",
+      "SimulatorRegime": "March high volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-03-06",
+      "ES": "6497.00",
+      "NQ": "21646.75",
+      "Step": "session",
+      "SimulatorRegime": "March high volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-03-07",
+      "ES": "6590.25",
+      "NQ": "21782.75",
+      "Step": "session",
+      "SimulatorRegime": "March high volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-03-08",
+      "ES": "6590.25",
+      "NQ": "21782.75",
+      "Step": "carry",
+      "SimulatorRegime": "March high volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-03-09",
+      "ES": "6575.50",
+      "NQ": "21785.75",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "March high volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-03-10",
+      "ES": "6644.25",
+      "NQ": "22342.25",
+      "Step": "session",
+      "SimulatorRegime": "March high volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-03-11",
+      "ES": "6668.50",
+      "NQ": "22324.00",
+      "Step": "session",
+      "SimulatorRegime": "March high volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-03-12",
+      "ES": "6742.50",
+      "NQ": "22564.25",
+      "Step": "session",
+      "SimulatorRegime": "March high volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-03-13",
+      "ES": "6716.75",
+      "NQ": "22771.25",
+      "Step": "session",
+      "SimulatorRegime": "March high volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-03-14",
+      "ES": "6667.25",
+      "NQ": "22927.00",
+      "Step": "session",
+      "SimulatorRegime": "March high volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-03-15",
+      "ES": "6667.25",
+      "NQ": "22927.00",
+      "Step": "carry",
+      "SimulatorRegime": "March high volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-03-16",
+      "ES": "6682.25",
+      "NQ": "22884.25",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "March high volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-03-17",
+      "ES": "6592.75",
+      "NQ": "22789.00",
+      "Step": "session",
+      "SimulatorRegime": "March high volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-03-18",
+      "ES": "6593.00",
+      "NQ": "23377.25",
+      "Step": "session",
+      "SimulatorRegime": "March high volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-03-19",
+      "ES": "6402.25",
+      "NQ": "23585.50",
+      "Step": "session",
+      "SimulatorRegime": "March high volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-03-20",
+      "ES": "6351.50",
+      "NQ": "23663.25",
+      "Step": "session",
+      "SimulatorRegime": "March high volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-03-21",
+      "ES": "6362.75",
+      "NQ": "23924.75",
+      "Step": "session",
+      "SimulatorRegime": "March high volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-03-22",
+      "ES": "6362.75",
+      "NQ": "23924.75",
+      "Step": "carry",
+      "SimulatorRegime": "March high volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-03-23",
+      "ES": "6377.25",
+      "NQ": "23946.75",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "March high volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-03-24",
+      "ES": "6326.50",
+      "NQ": "23536.00",
+      "Step": "session",
+      "SimulatorRegime": "March high volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-03-25",
+      "ES": "6402.75",
+      "NQ": "23737.50",
+      "Step": "session",
+      "SimulatorRegime": "March high volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-03-26",
+      "ES": "6291.25",
+      "NQ": "23905.50",
+      "Step": "session",
+      "SimulatorRegime": "March high volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-03-27",
+      "ES": "6391.00",
+      "NQ": "23589.00",
+      "Step": "session",
+      "SimulatorRegime": "March high volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-03-28",
+      "ES": "6307.50",
+      "NQ": "23751.50",
+      "Step": "session",
+      "SimulatorRegime": "March high volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-03-29",
+      "ES": "6307.50",
+      "NQ": "23751.50",
+      "Step": "carry",
+      "SimulatorRegime": "March high volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-03-30",
+      "ES": "6320.25",
+      "NQ": "23673.75",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "March high volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-03-31",
+      "ES": "6432.50",
+      "NQ": "23044.50",
+      "Step": "session",
+      "SimulatorRegime": "March high volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-04-01",
+      "ES": "6409.00",
+      "NQ": "22799.25",
+      "Step": "session",
+      "SimulatorRegime": "April disrupted",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-04-02",
+      "ES": "6467.25",
+      "NQ": "22536.00",
+      "Step": "session",
+      "SimulatorRegime": "April disrupted",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-04-03",
+      "ES": "6592.25",
+      "NQ": "23049.00",
+      "Step": "session",
+      "SimulatorRegime": "April disrupted",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-04-04",
+      "ES": "6577.25",
+      "NQ": "23033.50",
+      "Step": "session",
+      "SimulatorRegime": "April disrupted",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-04-05",
+      "ES": "6577.25",
+      "NQ": "23033.50",
+      "Step": "carry",
+      "SimulatorRegime": "April disrupted",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-04-06",
+      "ES": "6581.75",
+      "NQ": "22993.50",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "April disrupted",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-04-07",
+      "ES": "6573.50",
+      "NQ": "22748.25",
+      "Step": "session",
+      "SimulatorRegime": "April disrupted",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-04-08",
+      "ES": "6799.25",
+      "NQ": "22853.00",
+      "Step": "session",
+      "SimulatorRegime": "April disrupted",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-04-09",
+      "ES": "6756.25",
+      "NQ": "22396.75",
+      "Step": "session",
+      "SimulatorRegime": "April disrupted",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-04-10",
+      "ES": "6869.25",
+      "NQ": "22763.50",
+      "Step": "session",
+      "SimulatorRegime": "April disrupted",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-04-11",
+      "ES": "7018.75",
+      "NQ": "23351.75",
+      "Step": "session",
+      "SimulatorRegime": "April disrupted",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-04-12",
+      "ES": "7018.75",
+      "NQ": "23351.75",
+      "Step": "carry",
+      "SimulatorRegime": "April disrupted",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-04-13",
+      "ES": "7022.25",
+      "NQ": "23305.00",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "April disrupted",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-04-14",
+      "ES": "7148.75",
+      "NQ": "23508.50",
+      "Step": "session",
+      "SimulatorRegime": "April disrupted",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-04-15",
+      "ES": "7053.00",
+      "NQ": "22937.00",
+      "Step": "session",
+      "SimulatorRegime": "April disrupted",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-04-16",
+      "ES": "6962.75",
+      "NQ": "23062.00",
+      "Step": "session",
+      "SimulatorRegime": "April disrupted",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-04-17",
+      "ES": "7094.50",
+      "NQ": "23135.75",
+      "Step": "session",
+      "SimulatorRegime": "April disrupted",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-04-18",
+      "ES": "7094.50",
+      "NQ": "23135.75",
+      "Step": "carry",
+      "SimulatorRegime": "April disrupted",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-04-19",
+      "ES": "7094.50",
+      "NQ": "23135.75",
+      "Step": "carry",
+      "SimulatorRegime": "April disrupted",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-04-20",
+      "ES": "7081.00",
+      "NQ": "23063.00",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "April disrupted",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-04-21",
+      "ES": "7277.00",
+      "NQ": "22187.50",
+      "Step": "session",
+      "SimulatorRegime": "April disrupted",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-04-22",
+      "ES": "7144.75",
+      "NQ": "22473.50",
+      "Step": "session",
+      "SimulatorRegime": "April disrupted",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-04-23",
+      "ES": "7272.00",
+      "NQ": "22206.00",
+      "Step": "session",
+      "SimulatorRegime": "April disrupted",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-04-24",
+      "ES": "7177.25",
+      "NQ": "22994.00",
+      "Step": "session",
+      "SimulatorRegime": "April disrupted",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-04-25",
+      "ES": "7181.00",
+      "NQ": "23740.50",
+      "Step": "session",
+      "SimulatorRegime": "April disrupted",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-04-26",
+      "ES": "7181.00",
+      "NQ": "23740.50",
+      "Step": "carry",
+      "SimulatorRegime": "April disrupted",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-04-27",
+      "ES": "7172.75",
+      "NQ": "23752.25",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "April disrupted",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-04-28",
+      "ES": "7274.50",
+      "NQ": "23505.50",
+      "Step": "session",
+      "SimulatorRegime": "April disrupted",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-04-29",
+      "ES": "7344.25",
+      "NQ": "23686.00",
+      "Step": "session",
+      "SimulatorRegime": "April disrupted",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-04-30",
+      "ES": "7343.00",
+      "NQ": "23601.00",
+      "Step": "session",
+      "SimulatorRegime": "April disrupted",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-05-01",
+      "ES": "7388.50",
+      "NQ": "23789.00",
+      "Step": "session",
+      "SimulatorRegime": "May lighter participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-05-02",
+      "ES": "7298.00",
+      "NQ": "23694.00",
+      "Step": "session",
+      "SimulatorRegime": "May lighter participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-05-03",
+      "ES": "7298.00",
+      "NQ": "23694.00",
+      "Step": "carry",
+      "SimulatorRegime": "May lighter participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-05-04",
+      "ES": "7294.75",
+      "NQ": "23618.25",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "May lighter participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-05-05",
+      "ES": "7204.00",
+      "NQ": "23370.25",
+      "Step": "session",
+      "SimulatorRegime": "May lighter participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-05-06",
+      "ES": "7185.00",
+      "NQ": "23618.25",
+      "Step": "session",
+      "SimulatorRegime": "May lighter participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-05-07",
+      "ES": "7127.25",
+      "NQ": "23514.75",
+      "Step": "session",
+      "SimulatorRegime": "May lighter participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-05-08",
+      "ES": "7143.50",
+      "NQ": "24014.50",
+      "Step": "session",
+      "SimulatorRegime": "May lighter participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-05-09",
+      "ES": "7096.25",
+      "NQ": "24152.75",
+      "Step": "session",
+      "SimulatorRegime": "May lighter participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-05-10",
+      "ES": "7096.25",
+      "NQ": "24152.75",
+      "Step": "carry",
+      "SimulatorRegime": "May lighter participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-05-11",
+      "ES": "7100.75",
+      "NQ": "24123.50",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "May lighter participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-05-12",
+      "ES": "7048.75",
+      "NQ": "24295.75",
+      "Step": "session",
+      "SimulatorRegime": "May lighter participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-05-13",
+      "ES": "6926.50",
+      "NQ": "24357.75",
+      "Step": "session",
+      "SimulatorRegime": "May lighter participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-05-14",
+      "ES": "6862.25",
+      "NQ": "24584.75",
+      "Step": "session",
+      "SimulatorRegime": "May lighter participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-05-15",
+      "ES": "6917.00",
+      "NQ": "24896.25",
+      "Step": "session",
+      "SimulatorRegime": "May lighter participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-05-16",
+      "ES": "6871.25",
+      "NQ": "25153.75",
+      "Step": "session",
+      "SimulatorRegime": "May lighter participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-05-17",
+      "ES": "6871.25",
+      "NQ": "25153.75",
+      "Step": "carry",
+      "SimulatorRegime": "May lighter participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-05-18",
+      "ES": "6862.75",
+      "NQ": "25119.00",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "May lighter participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-05-19",
+      "ES": "6894.00",
+      "NQ": "25154.75",
+      "Step": "session",
+      "SimulatorRegime": "May lighter participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-05-20",
+      "ES": "6978.75",
+      "NQ": "25406.50",
+      "Step": "session",
+      "SimulatorRegime": "May lighter participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-05-21",
+      "ES": "7048.50",
+      "NQ": "25126.50",
+      "Step": "session",
+      "SimulatorRegime": "May lighter participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-05-22",
+      "ES": "7062.75",
+      "NQ": "24896.50",
+      "Step": "session",
+      "SimulatorRegime": "May lighter participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-05-23",
+      "ES": "7074.50",
+      "NQ": "24879.25",
+      "Step": "session",
+      "SimulatorRegime": "May lighter participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-05-24",
+      "ES": "7074.50",
+      "NQ": "24879.25",
+      "Step": "carry",
+      "SimulatorRegime": "May lighter participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-05-25",
+      "ES": "7074.50",
+      "NQ": "24879.25",
+      "Step": "carry",
+      "SimulatorRegime": "May lighter participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-05-26",
+      "ES": "7074.50",
+      "NQ": "24879.25",
+      "Step": "carry",
+      "SimulatorRegime": "May lighter participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-05-27",
+      "ES": "7131.00",
+      "NQ": "25329.25",
+      "Step": "session",
+      "SimulatorRegime": "May lighter participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-05-28",
+      "ES": "7254.00",
+      "NQ": "25533.00",
+      "Step": "session",
+      "SimulatorRegime": "May lighter participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-05-29",
+      "ES": "7208.75",
+      "NQ": "25700.75",
+      "Step": "session",
+      "SimulatorRegime": "May lighter participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-05-30",
+      "ES": "7095.50",
+      "NQ": "25686.00",
+      "Step": "session",
+      "SimulatorRegime": "May lighter participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-05-31",
+      "ES": "7095.50",
+      "NQ": "25686.00",
+      "Step": "carry",
+      "SimulatorRegime": "May lighter participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-06-01",
+      "ES": "7098.50",
+      "NQ": "25667.50",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "June mean reversion",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-06-02",
+      "ES": "7085.50",
+      "NQ": "25557.75",
+      "Step": "session",
+      "SimulatorRegime": "June mean reversion",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-06-03",
+      "ES": "7026.75",
+      "NQ": "25644.25",
+      "Step": "session",
+      "SimulatorRegime": "June mean reversion",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-06-04",
+      "ES": "6914.75",
+      "NQ": "25844.00",
+      "Step": "session",
+      "SimulatorRegime": "June mean reversion",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-06-05",
+      "ES": "6894.50",
+      "NQ": "26049.00",
+      "Step": "session",
+      "SimulatorRegime": "June mean reversion",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-06-06",
+      "ES": "6839.00",
+      "NQ": "26112.75",
+      "Step": "session",
+      "SimulatorRegime": "June mean reversion",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-06-07",
+      "ES": "6839.00",
+      "NQ": "26112.75",
+      "Step": "carry",
+      "SimulatorRegime": "June mean reversion",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-06-08",
+      "ES": "6835.00",
+      "NQ": "26100.25",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "June mean reversion",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-06-09",
+      "ES": "6786.25",
+      "NQ": "25743.50",
+      "Step": "session",
+      "SimulatorRegime": "June mean reversion",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-06-10",
+      "ES": "6798.75",
+      "NQ": "25801.75",
+      "Step": "session",
+      "SimulatorRegime": "June mean reversion",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-06-11",
+      "ES": "6779.00",
+      "NQ": "25895.75",
+      "Step": "session",
+      "SimulatorRegime": "June mean reversion",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-06-12",
+      "ES": "6818.50",
+      "NQ": "25660.75",
+      "Step": "session",
+      "SimulatorRegime": "June mean reversion",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-06-13",
+      "ES": "6757.75",
+      "NQ": "25848.00",
+      "Step": "session",
+      "SimulatorRegime": "June mean reversion",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-06-14",
+      "ES": "6757.75",
+      "NQ": "25848.00",
+      "Step": "carry",
+      "SimulatorRegime": "June mean reversion",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-06-15",
+      "ES": "6769.75",
+      "NQ": "25799.50",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "June mean reversion",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-06-16",
+      "ES": "6773.00",
+      "NQ": "25735.00",
+      "Step": "session",
+      "SimulatorRegime": "June mean reversion",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-06-17",
+      "ES": "6814.00",
+      "NQ": "25690.25",
+      "Step": "session",
+      "SimulatorRegime": "June mean reversion",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-06-18",
+      "ES": "6774.00",
+      "NQ": "26093.25",
+      "Step": "session",
+      "SimulatorRegime": "June mean reversion",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-06-19",
+      "ES": "6774.00",
+      "NQ": "26093.25",
+      "Step": "carry",
+      "SimulatorRegime": "June mean reversion",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-06-20",
+      "ES": "6774.00",
+      "NQ": "25995.25",
+      "Step": "session",
+      "SimulatorRegime": "June mean reversion",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-06-21",
+      "ES": "6774.00",
+      "NQ": "25995.25",
+      "Step": "carry",
+      "SimulatorRegime": "June mean reversion",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-06-22",
+      "ES": "6764.50",
+      "NQ": "25865.50",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "June mean reversion",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-06-23",
+      "ES": "6770.75",
+      "NQ": "25628.25",
+      "Step": "session",
+      "SimulatorRegime": "June mean reversion",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-06-24",
+      "ES": "6773.25",
+      "NQ": "25610.75",
+      "Step": "session",
+      "SimulatorRegime": "June mean reversion",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-06-25",
+      "ES": "6758.50",
+      "NQ": "25525.00",
+      "Step": "session",
+      "SimulatorRegime": "June mean reversion",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-06-26",
+      "ES": "6801.75",
+      "NQ": "25678.00",
+      "Step": "session",
+      "SimulatorRegime": "June mean reversion",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-06-27",
+      "ES": "6833.25",
+      "NQ": "25878.50",
+      "Step": "session",
+      "SimulatorRegime": "June mean reversion",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-06-28",
+      "ES": "6833.25",
+      "NQ": "25878.50",
+      "Step": "carry",
+      "SimulatorRegime": "June mean reversion",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-06-29",
+      "ES": "6850.00",
+      "NQ": "25924.50",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "June mean reversion",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-06-30",
+      "ES": "6862.75",
+      "NQ": "26272.00",
+      "Step": "session",
+      "SimulatorRegime": "June mean reversion",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-07-01",
+      "ES": "6812.00",
+      "NQ": "26315.75",
+      "Step": "session",
+      "SimulatorRegime": "July quiet",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-07-02",
+      "ES": "6890.75",
+      "NQ": "26353.50",
+      "Step": "session",
+      "SimulatorRegime": "July quiet",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-07-03",
+      "ES": "6879.25",
+      "NQ": "26477.25",
+      "Step": "session",
+      "SimulatorRegime": "July quiet",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-07-04",
+      "ES": "6879.25",
+      "NQ": "26477.25",
+      "Step": "carry",
+      "SimulatorRegime": "July quiet",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-07-05",
+      "ES": "6879.25",
+      "NQ": "26477.25",
+      "Step": "carry",
+      "SimulatorRegime": "July quiet",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-07-06",
+      "ES": "6886.25",
+      "NQ": "26474.00",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "July quiet",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-07-07",
+      "ES": "6924.00",
+      "NQ": "26270.25",
+      "Step": "session",
+      "SimulatorRegime": "July quiet",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-07-08",
+      "ES": "6941.25",
+      "NQ": "26518.25",
+      "Step": "session",
+      "SimulatorRegime": "July quiet",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-07-09",
+      "ES": "6897.00",
+      "NQ": "26694.25",
+      "Step": "session",
+      "SimulatorRegime": "July quiet",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-07-10",
+      "ES": "6858.50",
+      "NQ": "27018.00",
+      "Step": "session",
+      "SimulatorRegime": "July quiet",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-07-11",
+      "ES": "6899.75",
+      "NQ": "26230.50",
+      "Step": "session",
+      "SimulatorRegime": "July quiet",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-07-12",
+      "ES": "6899.75",
+      "NQ": "26230.50",
+      "Step": "carry",
+      "SimulatorRegime": "July quiet",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-07-13",
+      "ES": "6925.50",
+      "NQ": "26201.00",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "July quiet",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-07-14",
+      "ES": "6973.00",
+      "NQ": "26288.25",
+      "Step": "session",
+      "SimulatorRegime": "July quiet",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-07-15",
+      "ES": "6981.00",
+      "NQ": "26302.50",
+      "Step": "session",
+      "SimulatorRegime": "July quiet",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-07-16",
+      "ES": "6960.50",
+      "NQ": "26416.50",
+      "Step": "session",
+      "SimulatorRegime": "July quiet",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-07-17",
+      "ES": "6964.25",
+      "NQ": "26386.75",
+      "Step": "session",
+      "SimulatorRegime": "July quiet",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-07-18",
+      "ES": "7009.50",
+      "NQ": "26116.50",
+      "Step": "session",
+      "SimulatorRegime": "July quiet",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-07-19",
+      "ES": "7009.50",
+      "NQ": "26116.50",
+      "Step": "carry",
+      "SimulatorRegime": "July quiet",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-07-20",
+      "ES": "7012.50",
+      "NQ": "26122.50",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "July quiet",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-07-21",
+      "ES": "6957.25",
+      "NQ": "26095.75",
+      "Step": "session",
+      "SimulatorRegime": "July quiet",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-07-22",
+      "ES": "6940.25",
+      "NQ": "25999.25",
+      "Step": "session",
+      "SimulatorRegime": "July quiet",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-07-23",
+      "ES": "6957.50",
+      "NQ": "26075.50",
+      "Step": "session",
+      "SimulatorRegime": "July quiet",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-07-24",
+      "ES": "6985.50",
+      "NQ": "26068.00",
+      "Step": "session",
+      "SimulatorRegime": "July quiet",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-07-25",
+      "ES": "6897.00",
+      "NQ": "26330.75",
+      "Step": "session",
+      "SimulatorRegime": "July quiet",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-07-26",
+      "ES": "6897.00",
+      "NQ": "26330.75",
+      "Step": "carry",
+      "SimulatorRegime": "July quiet",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-07-27",
+      "ES": "6900.00",
+      "NQ": "26302.25",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "July quiet",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-07-28",
+      "ES": "6910.50",
+      "NQ": "26215.75",
+      "Step": "session",
+      "SimulatorRegime": "July quiet",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-07-29",
+      "ES": "6915.50",
+      "NQ": "26096.50",
+      "Step": "session",
+      "SimulatorRegime": "July quiet",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-07-30",
+      "ES": "6845.25",
+      "NQ": "26317.00",
+      "Step": "session",
+      "SimulatorRegime": "July quiet",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-07-31",
+      "ES": "6903.25",
+      "NQ": "26295.25",
+      "Step": "session",
+      "SimulatorRegime": "July quiet",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-08-01",
+      "ES": "6988.50",
+      "NQ": "26208.75",
+      "Step": "session",
+      "SimulatorRegime": "August whipsaw",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-08-02",
+      "ES": "6988.50",
+      "NQ": "26208.75",
+      "Step": "carry",
+      "SimulatorRegime": "August whipsaw",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-08-03",
+      "ES": "6998.00",
+      "NQ": "26231.75",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "August whipsaw",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-08-04",
+      "ES": "7170.75",
+      "NQ": "26586.25",
+      "Step": "session",
+      "SimulatorRegime": "August whipsaw",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-08-05",
+      "ES": "7128.50",
+      "NQ": "27000.00",
+      "Step": "session",
+      "SimulatorRegime": "August whipsaw",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-08-06",
+      "ES": "7116.50",
+      "NQ": "26911.25",
+      "Step": "session",
+      "SimulatorRegime": "August whipsaw",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-08-07",
+      "ES": "7087.00",
+      "NQ": "27186.50",
+      "Step": "session",
+      "SimulatorRegime": "August whipsaw",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-08-08",
+      "ES": "7056.00",
+      "NQ": "26948.25",
+      "Step": "session",
+      "SimulatorRegime": "August whipsaw",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-08-09",
+      "ES": "7056.00",
+      "NQ": "26948.25",
+      "Step": "carry",
+      "SimulatorRegime": "August whipsaw",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-08-10",
+      "ES": "7070.75",
+      "NQ": "26764.25",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "August whipsaw",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-08-11",
+      "ES": "7221.50",
+      "NQ": "26751.75",
+      "Step": "session",
+      "SimulatorRegime": "August whipsaw",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-08-12",
+      "ES": "7337.75",
+      "NQ": "27626.75",
+      "Step": "session",
+      "SimulatorRegime": "August whipsaw",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-08-13",
+      "ES": "7407.25",
+      "NQ": "26904.50",
+      "Step": "session",
+      "SimulatorRegime": "August whipsaw",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-08-14",
+      "ES": "7254.25",
+      "NQ": "25904.00",
+      "Step": "session",
+      "SimulatorRegime": "August whipsaw",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-08-15",
+      "ES": "7271.50",
+      "NQ": "26621.50",
+      "Step": "session",
+      "SimulatorRegime": "August whipsaw",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-08-16",
+      "ES": "7271.50",
+      "NQ": "26621.50",
+      "Step": "carry",
+      "SimulatorRegime": "August whipsaw",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-08-17",
+      "ES": "7285.25",
+      "NQ": "26550.25",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "August whipsaw",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-08-18",
+      "ES": "7422.00",
+      "NQ": "26278.25",
+      "Step": "session",
+      "SimulatorRegime": "August whipsaw",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-08-19",
+      "ES": "7438.00",
+      "NQ": "26130.50",
+      "Step": "session",
+      "SimulatorRegime": "August whipsaw",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-08-20",
+      "ES": "7321.25",
+      "NQ": "25943.75",
+      "Step": "session",
+      "SimulatorRegime": "August whipsaw",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-08-21",
+      "ES": "7412.25",
+      "NQ": "25726.75",
+      "Step": "session",
+      "SimulatorRegime": "August whipsaw",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-08-22",
+      "ES": "7550.00",
+      "NQ": "25564.75",
+      "Step": "session",
+      "SimulatorRegime": "August whipsaw",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-08-23",
+      "ES": "7550.00",
+      "NQ": "25564.75",
+      "Step": "carry",
+      "SimulatorRegime": "August whipsaw",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-08-24",
+      "ES": "7547.25",
+      "NQ": "25605.75",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "August whipsaw",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-08-25",
+      "ES": "7466.75",
+      "NQ": "26732.00",
+      "Step": "session",
+      "SimulatorRegime": "August whipsaw",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-08-26",
+      "ES": "7581.75",
+      "NQ": "26783.50",
+      "Step": "session",
+      "SimulatorRegime": "August whipsaw",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-08-27",
+      "ES": "7519.75",
+      "NQ": "27217.25",
+      "Step": "session",
+      "SimulatorRegime": "August whipsaw",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-08-28",
+      "ES": "7393.50",
+      "NQ": "27365.25",
+      "Step": "session",
+      "SimulatorRegime": "August whipsaw",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-08-29",
+      "ES": "7453.00",
+      "NQ": "26934.50",
+      "Step": "session",
+      "SimulatorRegime": "August whipsaw",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-08-30",
+      "ES": "7453.00",
+      "NQ": "26934.50",
+      "Step": "carry",
+      "SimulatorRegime": "August whipsaw",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-08-31",
+      "ES": "7453.00",
+      "NQ": "26934.50",
+      "Step": "carry",
+      "SimulatorRegime": "August whipsaw",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-09-01",
+      "ES": "7453.00",
+      "NQ": "26934.50",
+      "Step": "carry",
+      "SimulatorRegime": "September trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-09-02",
+      "ES": "7483.50",
+      "NQ": "26293.00",
+      "Step": "session",
+      "SimulatorRegime": "September trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-09-03",
+      "ES": "7598.75",
+      "NQ": "26408.75",
+      "Step": "session",
+      "SimulatorRegime": "September trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-09-04",
+      "ES": "7532.25",
+      "NQ": "25889.50",
+      "Step": "session",
+      "SimulatorRegime": "September trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-09-05",
+      "ES": "7448.00",
+      "NQ": "25740.50",
+      "Step": "session",
+      "SimulatorRegime": "September trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-09-06",
+      "ES": "7448.00",
+      "NQ": "25740.50",
+      "Step": "carry",
+      "SimulatorRegime": "September trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-09-07",
+      "ES": "7443.25",
+      "NQ": "25718.50",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "September trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-09-08",
+      "ES": "7528.25",
+      "NQ": "25864.00",
+      "Step": "session",
+      "SimulatorRegime": "September trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-09-09",
+      "ES": "7536.50",
+      "NQ": "26220.00",
+      "Step": "session",
+      "SimulatorRegime": "September trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-09-10",
+      "ES": "7566.25",
+      "NQ": "26551.25",
+      "Step": "session",
+      "SimulatorRegime": "September trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-09-11",
+      "ES": "7716.00",
+      "NQ": "26928.00",
+      "Step": "session",
+      "SimulatorRegime": "September trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-09-12",
+      "ES": "7583.25",
+      "NQ": "26395.25",
+      "Step": "session",
+      "SimulatorRegime": "September trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-09-13",
+      "ES": "7583.25",
+      "NQ": "26395.25",
+      "Step": "carry",
+      "SimulatorRegime": "September trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-09-14",
+      "ES": "7577.25",
+      "NQ": "26317.00",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "September trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-09-15",
+      "ES": "7694.00",
+      "NQ": "26637.75",
+      "Step": "session",
+      "SimulatorRegime": "September trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-09-16",
+      "ES": "7614.50",
+      "NQ": "26241.50",
+      "Step": "session",
+      "SimulatorRegime": "September trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-09-17",
+      "ES": "7683.00",
+      "NQ": "26691.50",
+      "Step": "session",
+      "SimulatorRegime": "September trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-09-18",
+      "ES": "7577.00",
+      "NQ": "26453.50",
+      "Step": "session",
+      "SimulatorRegime": "September trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-09-19",
+      "ES": "7573.50",
+      "NQ": "26003.25",
+      "Step": "session",
+      "SimulatorRegime": "September trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-09-20",
+      "ES": "7573.50",
+      "NQ": "26003.25",
+      "Step": "carry",
+      "SimulatorRegime": "September trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-09-21",
+      "ES": "7554.75",
+      "NQ": "26017.50",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "September trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-09-22",
+      "ES": "7622.25",
+      "NQ": "25468.25",
+      "Step": "session",
+      "SimulatorRegime": "September trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-09-23",
+      "ES": "7658.75",
+      "NQ": "25195.75",
+      "Step": "session",
+      "SimulatorRegime": "September trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-09-24",
+      "ES": "7665.25",
+      "NQ": "25457.25",
+      "Step": "session",
+      "SimulatorRegime": "September trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-09-25",
+      "ES": "7601.00",
+      "NQ": "25423.75",
+      "Step": "session",
+      "SimulatorRegime": "September trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-09-26",
+      "ES": "7547.25",
+      "NQ": "25680.00",
+      "Step": "session",
+      "SimulatorRegime": "September trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-09-27",
+      "ES": "7547.25",
+      "NQ": "25680.00",
+      "Step": "carry",
+      "SimulatorRegime": "September trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-09-28",
+      "ES": "7553.00",
+      "NQ": "25636.75",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "September trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-09-29",
+      "ES": "7651.75",
+      "NQ": "25204.25",
+      "Step": "session",
+      "SimulatorRegime": "September trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-09-30",
+      "ES": "7563.00",
+      "NQ": "24764.00",
+      "Step": "session",
+      "SimulatorRegime": "September trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-10-01",
+      "ES": "7467.25",
+      "NQ": "24719.25",
+      "Step": "session",
+      "SimulatorRegime": "October mixed volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-10-02",
+      "ES": "7419.75",
+      "NQ": "24536.25",
+      "Step": "session",
+      "SimulatorRegime": "October mixed volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-10-03",
+      "ES": "7385.00",
+      "NQ": "24794.25",
+      "Step": "session",
+      "SimulatorRegime": "October mixed volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-10-04",
+      "ES": "7385.00",
+      "NQ": "24794.25",
+      "Step": "carry",
+      "SimulatorRegime": "October mixed volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-10-05",
+      "ES": "7380.00",
+      "NQ": "24844.50",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "October mixed volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-10-06",
+      "ES": "7337.50",
+      "NQ": "25011.25",
+      "Step": "session",
+      "SimulatorRegime": "October mixed volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-10-07",
+      "ES": "7396.00",
+      "NQ": "24878.50",
+      "Step": "session",
+      "SimulatorRegime": "October mixed volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-10-08",
+      "ES": "7240.50",
+      "NQ": "24640.75",
+      "Step": "session",
+      "SimulatorRegime": "October mixed volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-10-09",
+      "ES": "7155.50",
+      "NQ": "24242.50",
+      "Step": "session",
+      "SimulatorRegime": "October mixed volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-10-10",
+      "ES": "7189.00",
+      "NQ": "24558.00",
+      "Step": "session",
+      "SimulatorRegime": "October mixed volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-10-11",
+      "ES": "7189.00",
+      "NQ": "24558.00",
+      "Step": "carry",
+      "SimulatorRegime": "October mixed volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-10-12",
+      "ES": "7188.00",
+      "NQ": "24615.25",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "October mixed volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-10-13",
+      "ES": "7174.75",
+      "NQ": "24709.25",
+      "Step": "session",
+      "SimulatorRegime": "October mixed volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-10-14",
+      "ES": "7223.25",
+      "NQ": "24631.00",
+      "Step": "session",
+      "SimulatorRegime": "October mixed volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-10-15",
+      "ES": "7243.25",
+      "NQ": "24686.00",
+      "Step": "session",
+      "SimulatorRegime": "October mixed volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-10-16",
+      "ES": "7259.00",
+      "NQ": "24920.75",
+      "Step": "session",
+      "SimulatorRegime": "October mixed volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-10-17",
+      "ES": "7144.75",
+      "NQ": "24493.25",
+      "Step": "session",
+      "SimulatorRegime": "October mixed volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-10-18",
+      "ES": "7144.75",
+      "NQ": "24493.25",
+      "Step": "carry",
+      "SimulatorRegime": "October mixed volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-10-19",
+      "ES": "7166.25",
+      "NQ": "24514.75",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "October mixed volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-10-20",
+      "ES": "7096.75",
+      "NQ": "23981.50",
+      "Step": "session",
+      "SimulatorRegime": "October mixed volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-10-21",
+      "ES": "7077.75",
+      "NQ": "23638.75",
+      "Step": "session",
+      "SimulatorRegime": "October mixed volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-10-22",
+      "ES": "6959.75",
+      "NQ": "24068.25",
+      "Step": "session",
+      "SimulatorRegime": "October mixed volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-10-23",
+      "ES": "6975.50",
+      "NQ": "23665.00",
+      "Step": "session",
+      "SimulatorRegime": "October mixed volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-10-24",
+      "ES": "7123.50",
+      "NQ": "23754.50",
+      "Step": "session",
+      "SimulatorRegime": "October mixed volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-10-25",
+      "ES": "7123.50",
+      "NQ": "23754.50",
+      "Step": "carry",
+      "SimulatorRegime": "October mixed volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-10-26",
+      "ES": "7103.00",
+      "NQ": "23673.25",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "October mixed volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-10-27",
+      "ES": "7206.25",
+      "NQ": "23735.50",
+      "Step": "session",
+      "SimulatorRegime": "October mixed volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-10-28",
+      "ES": "7298.00",
+      "NQ": "24096.00",
+      "Step": "session",
+      "SimulatorRegime": "October mixed volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-10-29",
+      "ES": "7190.00",
+      "NQ": "24123.75",
+      "Step": "session",
+      "SimulatorRegime": "October mixed volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-10-30",
+      "ES": "7171.25",
+      "NQ": "24153.25",
+      "Step": "session",
+      "SimulatorRegime": "October mixed volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-10-31",
+      "ES": "7278.00",
+      "NQ": "24010.75",
+      "Step": "session",
+      "SimulatorRegime": "October mixed volatility",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-11-01",
+      "ES": "7278.00",
+      "NQ": "24010.75",
+      "Step": "carry",
+      "SimulatorRegime": "November trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-11-02",
+      "ES": "7283.75",
+      "NQ": "24076.50",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "November trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-11-03",
+      "ES": "7337.00",
+      "NQ": "24017.00",
+      "Step": "session",
+      "SimulatorRegime": "November trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-11-04",
+      "ES": "7389.50",
+      "NQ": "24493.00",
+      "Step": "session",
+      "SimulatorRegime": "November trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-11-05",
+      "ES": "7327.25",
+      "NQ": "24826.75",
+      "Step": "session",
+      "SimulatorRegime": "November trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-11-06",
+      "ES": "7274.50",
+      "NQ": "24949.25",
+      "Step": "session",
+      "SimulatorRegime": "November trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-11-07",
+      "ES": "7285.25",
+      "NQ": "25031.25",
+      "Step": "session",
+      "SimulatorRegime": "November trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-11-08",
+      "ES": "7285.25",
+      "NQ": "25031.25",
+      "Step": "carry",
+      "SimulatorRegime": "November trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-11-09",
+      "ES": "7275.50",
+      "NQ": "24953.25",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "November trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-11-10",
+      "ES": "7215.75",
+      "NQ": "24799.00",
+      "Step": "session",
+      "SimulatorRegime": "November trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-11-11",
+      "ES": "7135.75",
+      "NQ": "24712.75",
+      "Step": "session",
+      "SimulatorRegime": "November trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-11-12",
+      "ES": "7206.75",
+      "NQ": "24247.50",
+      "Step": "session",
+      "SimulatorRegime": "November trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-11-13",
+      "ES": "7244.00",
+      "NQ": "24039.25",
+      "Step": "session",
+      "SimulatorRegime": "November trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-11-14",
+      "ES": "7192.75",
+      "NQ": "24258.75",
+      "Step": "session",
+      "SimulatorRegime": "November trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-11-15",
+      "ES": "7192.75",
+      "NQ": "24258.75",
+      "Step": "carry",
+      "SimulatorRegime": "November trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-11-16",
+      "ES": "7197.50",
+      "NQ": "24290.75",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "November trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-11-17",
+      "ES": "7158.25",
+      "NQ": "24071.75",
+      "Step": "session",
+      "SimulatorRegime": "November trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-11-18",
+      "ES": "7120.00",
+      "NQ": "24129.25",
+      "Step": "session",
+      "SimulatorRegime": "November trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-11-19",
+      "ES": "7116.25",
+      "NQ": "24194.50",
+      "Step": "session",
+      "SimulatorRegime": "November trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-11-20",
+      "ES": "7163.75",
+      "NQ": "24082.25",
+      "Step": "session",
+      "SimulatorRegime": "November trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-11-21",
+      "ES": "7209.75",
+      "NQ": "24304.25",
+      "Step": "session",
+      "SimulatorRegime": "November trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-11-22",
+      "ES": "7209.75",
+      "NQ": "24304.25",
+      "Step": "carry",
+      "SimulatorRegime": "November trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-11-23",
+      "ES": "7204.75",
+      "NQ": "24296.50",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "November trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-11-24",
+      "ES": "7182.50",
+      "NQ": "24887.00",
+      "Step": "session",
+      "SimulatorRegime": "November trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-11-25",
+      "ES": "7147.50",
+      "NQ": "24523.50",
+      "Step": "session",
+      "SimulatorRegime": "November trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-11-26",
+      "ES": "7172.00",
+      "NQ": "24515.50",
+      "Step": "session",
+      "SimulatorRegime": "November trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-11-27",
+      "ES": "7172.00",
+      "NQ": "24515.50",
+      "Step": "carry",
+      "SimulatorRegime": "November trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-11-28",
+      "ES": "7105.25",
+      "NQ": "24755.00",
+      "Step": "session",
+      "SimulatorRegime": "November trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-11-29",
+      "ES": "7105.25",
+      "NQ": "24755.00",
+      "Step": "carry",
+      "SimulatorRegime": "November trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-11-30",
+      "ES": "7117.00",
+      "NQ": "24764.00",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "November trend",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-12-01",
+      "ES": "7181.50",
+      "NQ": "24687.25",
+      "Step": "session",
+      "SimulatorRegime": "December thin participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-12-02",
+      "ES": "7180.00",
+      "NQ": "24603.25",
+      "Step": "session",
+      "SimulatorRegime": "December thin participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-12-03",
+      "ES": "7158.00",
+      "NQ": "24580.00",
+      "Step": "session",
+      "SimulatorRegime": "December thin participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-12-04",
+      "ES": "7049.50",
+      "NQ": "24322.00",
+      "Step": "session",
+      "SimulatorRegime": "December thin participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-12-05",
+      "ES": "6996.50",
+      "NQ": "24279.75",
+      "Step": "session",
+      "SimulatorRegime": "December thin participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-12-06",
+      "ES": "6996.50",
+      "NQ": "24279.75",
+      "Step": "carry",
+      "SimulatorRegime": "December thin participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-12-07",
+      "ES": "7001.00",
+      "NQ": "24262.25",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "December thin participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-12-08",
+      "ES": "6911.50",
+      "NQ": "24039.25",
+      "Step": "session",
+      "SimulatorRegime": "December thin participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-12-09",
+      "ES": "7026.00",
+      "NQ": "23775.25",
+      "Step": "session",
+      "SimulatorRegime": "December thin participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-12-10",
+      "ES": "7035.75",
+      "NQ": "23964.00",
+      "Step": "session",
+      "SimulatorRegime": "December thin participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-12-11",
+      "ES": "7007.75",
+      "NQ": "24258.25",
+      "Step": "session",
+      "SimulatorRegime": "December thin participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-12-12",
+      "ES": "6942.50",
+      "NQ": "24219.75",
+      "Step": "session",
+      "SimulatorRegime": "December thin participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-12-13",
+      "ES": "6942.50",
+      "NQ": "24219.75",
+      "Step": "carry",
+      "SimulatorRegime": "December thin participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-12-14",
+      "ES": "6944.25",
+      "NQ": "24232.00",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "December thin participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-12-15",
+      "ES": "6969.25",
+      "NQ": "24630.00",
+      "Step": "session",
+      "SimulatorRegime": "December thin participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-12-16",
+      "ES": "6909.75",
+      "NQ": "24588.25",
+      "Step": "session",
+      "SimulatorRegime": "December thin participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-12-17",
+      "ES": "6988.00",
+      "NQ": "24344.75",
+      "Step": "session",
+      "SimulatorRegime": "December thin participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-12-18",
+      "ES": "7017.50",
+      "NQ": "24271.50",
+      "Step": "session",
+      "SimulatorRegime": "December thin participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-12-19",
+      "ES": "7078.25",
+      "NQ": "24650.50",
+      "Step": "session",
+      "SimulatorRegime": "December thin participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-12-20",
+      "ES": "7078.25",
+      "NQ": "24650.50",
+      "Step": "carry",
+      "SimulatorRegime": "December thin participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-12-21",
+      "ES": "7087.25",
+      "NQ": "24703.25",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "December thin participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-12-22",
+      "ES": "7214.50",
+      "NQ": "24415.25",
+      "Step": "session",
+      "SimulatorRegime": "December thin participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-12-23",
+      "ES": "7257.75",
+      "NQ": "24319.50",
+      "Step": "session",
+      "SimulatorRegime": "December thin participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-12-24",
+      "ES": "7203.00",
+      "NQ": "24005.00",
+      "Step": "session",
+      "SimulatorRegime": "December thin participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-12-25",
+      "ES": "7203.00",
+      "NQ": "24005.00",
+      "Step": "carry",
+      "SimulatorRegime": "December thin participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-12-26",
+      "ES": "7103.75",
+      "NQ": "23896.75",
+      "Step": "session",
+      "SimulatorRegime": "December thin participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-12-27",
+      "ES": "7103.75",
+      "NQ": "23896.75",
+      "Step": "carry",
+      "SimulatorRegime": "December thin participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-12-28",
+      "ES": "7105.50",
+      "NQ": "23777.00",
+      "Step": "sunday_gap",
+      "SimulatorRegime": "December thin participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-12-29",
+      "ES": "7164.50",
+      "NQ": "23971.00",
+      "Step": "session",
+      "SimulatorRegime": "December thin participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-12-30",
+      "ES": "7180.50",
+      "NQ": "24272.75",
+      "Step": "session",
+      "SimulatorRegime": "December thin participation",
+      "DataClassification": "Synthetic"
+    },
+    {
+      "Date": "2025-12-31",
+      "ES": "7099.25",
+      "NQ": "24244.50",
+      "Step": "session",
+      "SimulatorRegime": "December thin participation",
+      "DataClassification": "Synthetic"
+    }
+  ]
+}

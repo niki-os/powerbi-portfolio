@@ -1,0 +1,473 @@
+# DAX measure catalog
+
+**Status:** Proposed. None of this DAX has been executed in Power BI. The formulas are the implementation target. The numbers are the unfiltered expected results for seed `20251207`.
+
+Compare a measure to `validation/expected_values.json` with no slicer selected. Additive sums of gross, commission, net, and initial risk must match to the cent. Averages and ratios must match within $0.01 or 0.0001. The Python figures round half up; a DAX average may show a fraction of a cent more precision before the format string is applied.
+
+Slice checks use the same measure under a filter. Opening Drive must return 100 trades and net P&L of $11,742.42. Exit-month 2025-03 must return −$6,582.06. Those two are the acceptance probes in the business requirements.
+
+## Unfiltered targets
+
+| Measure | Expected value |
+| --- | --- |
+| Trade Count | 536 |
+| Win Count / Loss Count / Breakeven Count | 258 / 278 / 0 |
+| Total Gross P&L | 40061.00 |
+| Total Commission | 5724.38 |
+| Total Net P&L | 34336.62 |
+| Win Rate | 258/536 = 48.1% |
+| Average Win | 653.92 |
+| Average Loss | −483.36 |
+| Payoff Ratio | 1.353 |
+| Expectancy | 64.06 |
+| Profit Factor | 1.256 at three decimals. The unrounded ratio is in `expected_values.json` |
+| Average R | 0.1189 |
+| Realized R | 0.1192 |
+| Median Net P&L | −114.04 |
+| Average Hold Minutes | 41.4 |
+| Average Initial Risk | 537.48 |
+| Rule Adherence Rate | 438/536 = 81.7% |
+| Adherent Trades / Broken Trades | 438 / 98 |
+| Net P&L Adherent / Net P&L Broken | 39473.16 / −5136.54 |
+| Expectancy Adherent / Expectancy Broken | 90.12 / −52.41 |
+| Max Drawdown | 9871.31 |
+| Longest Winning Streak / Longest Losing Streak | 13 / 14 |
+| Positive Month Count / Months With Trades | 9 / 12 |
+
+Best trade `SYN-2025-0499` net $2,432.00. Worst trade `SYN-2025-0307` net −$1,268.00. Streak endpoints and the drawdown peak and trough are in `validation/validation-results.md`.
+
+## Performance
+
+```dax
+Trade Count = COUNTROWS(FactTrades)
+```
+
+Format `#,0`.
+
+```dax
+Total Gross P&L = SUM(FactTrades[GrossPnL])
+```
+
+```dax
+Total Commission = SUM(FactTrades[Commission])
+```
+
+```dax
+Total Net P&L = SUM(FactTrades[NetPnL])
+```
+
+Money format `$#,0.00;($#,0.00)` on every money measure below.
+
+```dax
+Win Count =
+CALCULATE([Trade Count], FactTrades[Outcome] = "Win")
+```
+
+```dax
+Loss Count =
+CALCULATE([Trade Count], FactTrades[Outcome] = "Loss")
+```
+
+```dax
+Breakeven Count =
+CALCULATE([Trade Count], FactTrades[Outcome] = "Breakeven")
+```
+
+```dax
+Winning Net P&L =
+CALCULATE([Total Net P&L], FactTrades[NetPnL] > 0)
+```
+
+```dax
+Losing Net P&L =
+CALCULATE([Total Net P&L], FactTrades[NetPnL] < 0)
+```
+
+Hide the two component measures. Profit factor and the expectancy cross-check use them.
+
+```dax
+Win Rate =
+DIVIDE([Win Count], [Win Count] + [Loss Count])
+```
+
+Format `0.0%`. Breakeven trades are out of the denominator.
+
+```dax
+Average Win = DIVIDE([Winning Net P&L], [Win Count])
+```
+
+```dax
+Average Loss = DIVIDE([Losing Net P&L], [Loss Count])
+```
+
+`Average Loss` is negative when the book has losses. Do not wrap it in `ABS` inside the measure. The payoff ratio takes the absolute value.
+
+```dax
+Payoff Ratio =
+DIVIDE([Average Win], ABS([Average Loss]))
+```
+
+Format `0.000`.
+
+```dax
+Expectancy = DIVIDE([Total Net P&L], [Trade Count])
+```
+
+```dax
+Profit Factor =
+DIVIDE([Winning Net P&L], ABS([Losing Net P&L]))
+```
+
+Format `0.000`. Blank when the filter has no losing trades, which is the correct `DIVIDE` result.
+
+```dax
+Average R = AVERAGE(FactTrades[RMultiple])
+```
+
+```dax
+Realized R =
+DIVIDE([Total Net P&L], SUM(FactTrades[InitialRisk]))
+```
+
+Format both R measures `0.0000` while validating, and `0.00` on the card if the card is tight. Average R weights trades equally. Realized R weights them by dollars of initial risk.
+
+```dax
+Average Hold Minutes = AVERAGE(FactTrades[HoldMinutes])
+```
+
+Format `0.0`.
+
+```dax
+Median Net P&L = MEDIANX(FactTrades, FactTrades[NetPnL])
+```
+
+`MEDIANX` averages the two central values when the count is even. The Python median does the same and then rounds to the cent. Tolerance is $0.01. Expected unfiltered value −114.04.
+
+## Consistency
+
+`Running Net P&L` uses the active exit-date relationship. On a line chart with `DimDate[Date]` on the axis, each point is the sum of net P&L for exits on or before that date, inside the current slicer selection.
+
+```dax
+Running Net P&L =
+CALCULATE(
+    [Total Net P&L],
+    FILTER(
+        ALLSELECTED(DimDate[Date]),
+        DimDate[Date] <= MAX(DimDate[Date])
+    )
+)
+```
+
+This is a daily curve. A decline that starts and ends inside one calendar day can be deeper than the daily line. The Max Drawdown KPI is trade-level for that reason. Say so in the overview caption.
+
+```dax
+Net P&L Prior Month =
+CALCULATE(
+    [Total Net P&L],
+    DATEADD(DimDate[Date], -1, MONTH)
+)
+```
+
+January is blank. That is expected. Do not add a prior-year measure to the overview.
+
+```dax
+Months With Trades =
+COUNTROWS(
+    FILTER(
+        SUMMARIZE(
+            DimDate,
+            DimDate[YearMonth],
+            "@Trades", [Trade Count]
+        ),
+        [@Trades] > 0
+    )
+)
+```
+
+```dax
+Positive Month Count =
+COUNTROWS(
+    FILTER(
+        SUMMARIZE(
+            DimDate,
+            DimDate[YearMonth],
+            "@PnL", [Total Net P&L],
+            "@Trades", [Trade Count]
+        ),
+        [@Trades] > 0 && [@PnL] > 0
+    )
+)
+```
+
+```dax
+Percent of Months Profitable =
+DIVIDE([Positive Month Count], [Months With Trades])
+```
+
+Unfiltered target: 9 positive months out of 12, which is 75.0%. A month with trades and a net of zero would count as traded and not as positive. This sample has no such month.
+
+```dax
+Best Trade = MAXX(FactTrades, FactTrades[NetPnL])
+```
+
+```dax
+Worst Trade = MINX(FactTrades, FactTrades[NetPnL])
+```
+
+Expected unfiltered values: 2432.00 and −1268.00.
+
+### Max drawdown
+
+Proposed, and not executed. The unfiltered expected value is **9871.31**. Do not put the measure on a page until Desktop returns that value on the full model.
+
+The pattern walks trades in the current filter, orders them by exit timestamp and `TradeId`, and returns the largest peak-to-trough gap of cumulative net P&L. It is quadratic in the trade count. At 536 rows that is acceptable.
+
+```dax
+Max Drawdown =
+VAR TradeLevel =
+    ADDCOLUMNS(
+        SUMMARIZE(
+            FactTrades,
+            FactTrades[TradeId],
+            FactTrades[ExitTimestamp]
+        ),
+        "@Net", CALCULATE(SUM(FactTrades[NetPnL]))
+    )
+VAR WithCumulative =
+    ADDCOLUMNS(
+        TradeLevel,
+        "@Cumulative",
+            VAR ExitAt = [ExitTimestamp]
+            VAR TradeAt = [TradeId]
+            RETURN
+                SUMX(
+                    FILTER(
+                        TradeLevel,
+                        [ExitTimestamp] < ExitAt
+                            || ([ExitTimestamp] = ExitAt && [TradeId] <= TradeAt)
+                    ),
+                    [@Net]
+                )
+    )
+VAR WithPeak =
+    ADDCOLUMNS(
+        WithCumulative,
+        "@Peak",
+            VAR ExitAt = [ExitTimestamp]
+            VAR TradeAt = [TradeId]
+            RETURN
+                MAXX(
+                    FILTER(
+                        WithCumulative,
+                        [ExitTimestamp] < ExitAt
+                            || ([ExitTimestamp] = ExitAt && [TradeId] <= TradeAt)
+                    ),
+                    [@Cumulative]
+                )
+    )
+RETURN
+    MAXX(WithPeak, [@Peak] - [@Cumulative])
+```
+
+Column names inside `SUMMARIZE` sometimes need the table prefix when this is pasted. If Desktop returns a blank or a different number, fix the column references and re-check against 9871.31 before changing the business definition. The daily `Running Net P&L` visual is not a substitute for this test.
+
+Percent of the reference-equity peak divides that dollar decline by the equity peak at which it occurred. The Python value is 8.8% when shown to one decimal. Implement the percent measure only after the dollar measure matches, using a curve that starts at `Reference Account Equity`.
+
+### Streaks
+
+Proposed, and not executed. Unfiltered targets: longest winning streak **13** (`SYN-2025-0233` through `SYN-2025-0245`) and longest losing streak **14** (`SYN-2025-0034` through `SYN-2025-0046`).
+
+Algorithm, in exit order then `TradeId`:
+
+1. Walk the filtered trades.
+2. A win extends the current win run and resets the loss run. A loss does the opposite.
+3. A breakeven resets both. This sample has no breakeven, so the rule is here for the definition.
+4. Return the longest run.
+
+A calculated column cannot answer this under a slicer, because the run depends on which trades remain and on their exit order. Implement the measure when the model exists, and ship it only after the unfiltered lengths and the endpoint trade codes match.
+
+## Risk
+
+```dax
+Total Initial Risk = SUM(FactTrades[InitialRisk])
+```
+
+```dax
+Average Initial Risk = AVERAGE(FactTrades[InitialRisk])
+```
+
+```dax
+Average Planned Risk = AVERAGE(FactTrades[PlannedRisk])
+```
+
+Unfiltered planned risk is 500.00 on every row, so the average is 500.00.
+
+```dax
+Average Risk vs Plan =
+DIVIDE([Average Initial Risk], [Average Planned Risk])
+```
+
+```dax
+Reference Account Equity =
+MAX(ModelParameters[ReferenceAccountEquity])
+```
+
+```dax
+Average Risk % of Reference Equity =
+DIVIDE([Average Initial Risk], [Reference Account Equity])
+```
+
+Format `0.00%`. Unfiltered average risk of 537.48 is 0.54% of the $100,000 reference. The written rule is 0.50%. The gap is contract granularity inside the $200–$750 band, plus the oversized trades.
+
+```dax
+Stop Exceeded Count =
+CALCULATE([Trade Count], FactTrades[ExitReason] = "Stop exceeded")
+```
+
+Unfiltered target: 23.
+
+```dax
+Worst R = MIN(FactTrades[RMultiple])
+```
+
+`Worst Trade` and `Worst R` can be different trades. The risk page should say which is which. `Worst Trade` is the largest dollar loss. `Worst R` is the worst multiple of that trade's own initial risk.
+
+## Discipline
+
+```dax
+Adherent Trades =
+CALCULATE([Trade Count], FactTrades[RuleAdherence] = "Adherent")
+```
+
+```dax
+Broken Trades =
+CALCULATE([Trade Count], FactTrades[RuleAdherence] = "Broken")
+```
+
+```dax
+Rule Adherence Rate = DIVIDE([Adherent Trades], [Trade Count])
+```
+
+```dax
+Net P&L Adherent =
+CALCULATE([Total Net P&L], FactTrades[RuleAdherence] = "Adherent")
+```
+
+```dax
+Net P&L Broken =
+CALCULATE([Total Net P&L], FactTrades[RuleAdherence] = "Broken")
+```
+
+```dax
+Expectancy Adherent =
+CALCULATE([Expectancy], FactTrades[RuleAdherence] = "Adherent")
+```
+
+```dax
+Expectancy Broken =
+CALCULATE([Expectancy], FactTrades[RuleAdherence] = "Broken")
+```
+
+```dax
+Average R Adherent =
+CALCULATE([Average R], FactTrades[RuleAdherence] = "Adherent")
+```
+
+```dax
+Average R Broken =
+CALCULATE([Average R], FactTrades[RuleAdherence] = "Broken")
+```
+
+The break-reason chart does not need a new measure. Put `RuleBreakReason` on the axis and `Total Net P&L` in the values, and add `Trade Count`, `Expectancy`, and `Average Initial Risk` to the table. Include the `None` reason so the adherent baseline is on the same axis.
+
+Unfiltered break totals to preserve when that visual is tested:
+
+| Reason | Trades | Net P&L | Average initial risk |
+| --- | ---: | ---: | ---: |
+| None | 438 | 39473.16 | 496.48 |
+| Oversized | 23 | 9099.50 | 1020.87 |
+| Stop not honored | 33 | −7126.13 | 481.82 |
+| No valid setup | 24 | −426.37 | 474.58 |
+| Revenge entry | 18 | −6683.54 | 1103.33 |
+
+## Drivers
+
+```dax
+Share of Trades =
+DIVIDE([Trade Count], CALCULATE([Trade Count], ALLSELECTED(FactTrades)))
+```
+
+```dax
+Share of Net P&L =
+DIVIDE(
+    [Total Net P&L],
+    CALCULATE([Total Net P&L], ALLSELECTED(FactTrades))
+)
+```
+
+`Share of Net P&L` is negative for a losing slice when the selected total is positive, and it can exceed 100% when slices offset each other. Prefer net P&L and expectancy on the drivers page, and use the share measures only where that behavior is labeled.
+
+Strategy, instrument, session, weekday, and hour visuals use the performance measures above. They do not need a private copy of net P&L.
+
+## Audit
+
+Hide this folder. These measures recompute the journal from prices and the instrument table. They are the in-model form of the Python check. On the full model each gap should be $0.00.
+
+```dax
+Audit Gross P&L =
+SUMX(
+    FactTrades,
+    FactTrades[DirectionSign]
+        * (FactTrades[ExitPrice] - FactTrades[EntryPrice])
+        * RELATED(DimInstrument[PointValue])
+        * FactTrades[Quantity]
+)
+```
+
+```dax
+Audit Commission =
+SUMX(
+    FactTrades,
+    RELATED(DimInstrument[CommissionPerContractRoundTurn]) * FactTrades[Quantity]
+)
+```
+
+```dax
+Audit Initial Risk =
+SUMX(
+    FactTrades,
+    ABS(FactTrades[EntryPrice] - FactTrades[StopPrice])
+        * RELATED(DimInstrument[PointValue])
+        * FactTrades[Quantity]
+)
+```
+
+```dax
+Audit Gross Gap = [Audit Gross P&L] - [Total Gross P&L]
+```
+
+```dax
+Audit Commission Gap = [Audit Commission] - [Total Commission]
+```
+
+```dax
+Audit Risk Gap = [Audit Initial Risk] - [Total Initial Risk]
+```
+
+```dax
+Audit Net Gap =
+([Audit Gross P&L] - [Audit Commission]) - [Total Net P&L]
+```
+
+If a gap is more than a cent, stop and reconcile before formatting the report. The Python validator already found an exact match on all 536 rows, so a nonzero gap means the import types, the relationships, or the direction sign drifted.
+
+## Folders
+
+| Folder | Measures |
+| --- | --- |
+| Performance | Trade Count through Average Hold Minutes, plus Median Net P&L |
+| Consistency | Running Net P&L, prior month, month counts, best and worst trade, max drawdown, streaks |
+| Risk | Initial risk, planned risk, reference equity, stop-exceeded count, worst R |
+| Discipline | Adherence counts, rates, and the adherent/broken expectancy and R |
+| Drivers | Share of Trades, Share of Net P&L |
+| Audit | The four audit totals and the four gaps. Hidden |
