@@ -24,6 +24,7 @@
 
 # Power BI local settings/cache
 **/.pbi/localSettings.json
+**/.pbi/editorSettings.json
 **/.pbi/cache.abf
 **/.pbi/unappliedChanges.json
 **/.pbi/**/cache/**
@@ -37,6 +38,9 @@ dist/
 __pycache__/
 *.pyc
 .venv/
+
+# Machine-specific Power BI refresh path. Not for the public repository.
+projects/trading-intelligence/local/
 
 # OS/editor
 .DS_Store

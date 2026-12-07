@@ -1,6 +1,6 @@
 # Business requirements
 
-**Status:** Specified. The report and semantic model are not built.
+**Status:** Implemented. The semantic model and three report pages are in the PBIP. This document remains the requirements record. It is not a claim that every later visual choice matches the first draft.
 
 ## Audience and decisions
 

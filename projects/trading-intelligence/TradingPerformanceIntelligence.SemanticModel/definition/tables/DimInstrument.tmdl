@@ -1,0 +1,150 @@
+/// One row per synthetic futures root. ES, MES, NQ, and MNQ. Point value and commission are the contract specification used by the audit measures.
+table DimInstrument
+	lineageTag: 950dca10-c724-42c3-9105-330231cc7cb2
+
+	/// Surrogate key. 1 ES, 2 MES, 3 NQ, 4 MNQ.
+	column InstrumentKey
+		dataType: int64
+		isHidden
+		isUnique
+		isKey
+		displayFolder: Technical
+		lineageTag: 5713db43-2fa9-4717-8953-ef65b341a8c2
+		summarizeBy: none
+		sourceColumn: InstrumentKey
+
+	/// Root symbol: ES, MES, NQ, or MNQ.
+	column Symbol
+		dataType: string
+		lineageTag: 5c3819d9-2db2-4559-a6cc-2b8c741d1741
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: Symbol
+
+	/// CME product name.
+	column InstrumentName
+		dataType: string
+		lineageTag: f768e9a1-a5ed-4b98-8c58-2e21c4b17133
+		summarizeBy: none
+		sourceColumn: InstrumentName
+
+	/// Equity index futures for every row in this sample.
+	column AssetClass
+		dataType: string
+		lineageTag: bbc6d317-1797-4c5a-a0d5-3912ebae252b
+		summarizeBy: none
+		sourceColumn: AssetClass
+
+	/// S&P 500 or Nasdaq-100. Micros follow the same synthetic path as the matching e-mini.
+	column Underlying
+		dataType: string
+		lineageTag: 26ff78b7-b503-4141-9846-fb70acda33be
+		summarizeBy: none
+		sourceColumn: Underlying
+
+	/// E-mini or Micro E-mini.
+	column ProductSize
+		dataType: string
+		lineageTag: 4ff4d2ca-34ca-4d38-8f32-ccb86664b9d5
+		summarizeBy: none
+		sourceColumn: ProductSize
+
+	/// CME.
+	column Exchange
+		dataType: string
+		lineageTag: 40febddf-e161-4638-a0a1-2f2222542dcf
+		summarizeBy: none
+		sourceColumn: Exchange
+
+	/// USD. Every money measure is in this currency.
+	column Currency
+		dataType: string
+		lineageTag: b60c01d0-aa44-440e-aee0-b80c5b075df2
+		summarizeBy: none
+		sourceColumn: Currency
+
+	/// Minimum price increment in index points. 0.25 for all four products.
+	column TickSize
+		dataType: decimal
+		formatString: 0.00
+		lineageTag: 0e9c19fa-53f6-47fe-9c16-8f5be22bfb01
+		summarizeBy: none
+		sourceColumn: TickSize
+
+	/// Dollars per tick per contract. Equals point value times tick size.
+	column TickValue
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00)
+		lineageTag: 41600131-bdb5-4581-aa00-1dfb01e47e5a
+		summarizeBy: none
+		sourceColumn: TickValue
+
+	/// Dollars per index point per contract. ES 50, MES 5, NQ 20, MNQ 2.
+	column PointValue
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00)
+		lineageTag: e5400339-1ae6-41d3-a175-72a99cd774e5
+		summarizeBy: none
+		sourceColumn: PointValue
+
+	/// Synthetic retail round-turn commission per contract. Not an exchange fee schedule.
+	column CommissionPerContractRoundTurn
+		dataType: decimal
+		formatString: $#,0.00;($#,0.00)
+		lineageTag: 75819e6e-4a2a-4aa1-a80e-0eee7b1f1bc2
+		summarizeBy: none
+		sourceColumn: CommissionPerContractRoundTurn
+
+	/// Always Synthetic.
+	column DataClassification
+		dataType: string
+		isHidden
+		displayFolder: Technical
+		lineageTag: 408f363b-d585-414d-9c23-2f7e2d8d770f
+		summarizeBy: none
+		sourceColumn: DataClassification
+
+	/// Underlying, product size, then symbol. Micros follow the same synthetic path as the matching e-mini.
+	hierarchy Product
+		lineageTag: 0a16967b-479e-4673-9dca-1169df2b5359
+
+		level Underlying
+			lineageTag: 82cb935c-ec4c-443f-a3fc-371f5528ea97
+			column: Underlying
+
+		level 'Product Size'
+			lineageTag: 53a75da3-1abb-4ccb-b659-90c7e15c9e69
+			column: ProductSize
+
+		level Symbol
+			lineageTag: 6748cbea-2aff-49c2-9714-a49d125d3d6a
+			column: Symbol
+
+	partition DimInstrument = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimInstrument.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    ExplicitTypes = Table.TransformColumnTypes(
+				        PromotedHeaders,
+				        {
+				            {"InstrumentKey", Int64.Type},
+				            {"Symbol", type text},
+				            {"InstrumentName", type text},
+				            {"AssetClass", type text},
+				            {"Underlying", type text},
+				            {"ProductSize", type text},
+				            {"Exchange", type text},
+				            {"Currency", type text},
+				            {"TickSize", Currency.Type},
+				            {"TickValue", Currency.Type},
+				            {"PointValue", Currency.Type},
+				            {"CommissionPerContractRoundTurn", Currency.Type},
+				            {"DataClassification", type text}
+				        },
+				        "en-US"
+				    )
+				in
+				    ExplicitTypes
+

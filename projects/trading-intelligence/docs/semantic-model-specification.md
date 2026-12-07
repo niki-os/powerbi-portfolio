@@ -1,6 +1,6 @@
 # Semantic model specification
 
-**Status:** Not built. This is the design the later PBIP / TMDL model should follow. No relationships have been created and no DAX has been executed.
+**Status:** Built in the local Desktop model and exported to this project's PBIP. This document remains the design. Validation is in [semantic model validation](../validation/semantic-model-validation.md). Decisions that go beyond this design are in [modeling decisions](modeling-decisions.md).
 
 ## Storage and refresh
 

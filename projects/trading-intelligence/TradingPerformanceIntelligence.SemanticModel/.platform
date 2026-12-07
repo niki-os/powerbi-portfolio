@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "TradingPerformanceIntelligence"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6713595a-59e9-41e9-be33-0938ec23f0c9"
+  }
+}

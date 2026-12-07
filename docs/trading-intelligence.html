@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Case study: Trading Performance Intelligence, a Power BI star schema and three-page report on synthetic futures trades.">
+<title>Trading Performance Intelligence | Niki Bird-Keith</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131e31;--line:#2d3e59;--text:#f4f7fc;--sub:#bac8dd;--accent:#f7c948}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,sans-serif}a{color:var(--accent)}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.wrap{max-width:1080px;margin:auto;padding:0 26px}header{border-bottom:1px solid var(--line)}nav{display:flex;gap:24px;align-items:center;justify-content:space-between;padding:18px 0}nav .links{display:flex;gap:22px;flex-wrap:wrap}.mark{font-size:1.35rem;font-weight:800;color:white;text-decoration:none}.hero{padding:64px 0 24px}.eyebrow{color:var(--accent);text-transform:uppercase;font-size:.8rem;letter-spacing:.16em;font-weight:750}h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.12;margin:14px 0 12px}h2{font-size:1.45rem;margin-top:2.2rem}p,li{color:var(--sub)}.lead{max-width:760px;font-size:1.12rem}.section{padding:8px 0 64px}figure{margin:22px 0}img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}figcaption{color:var(--sub);font-size:.92rem;margin-top:8px}ul{padding-left:1.2rem}.note{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:16px 18px}.stack{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.stack li{border:1px solid var(--line);border-radius:50px;padding:6px 12px;color:var(--sub);font-size:.87rem}footer{border-top:1px solid var(--line);padding:26px 0;color:var(--sub)}
+</style>
+</head>
+<body>
+<header><nav class="wrap"><a class="mark" href="./">NBK.</a><div class="links"><a href="./">Portfolio</a><a href="#report">Report</a><a href="#model">Model</a><a href="https://github.com/niki-os/powerbi-portfolio/tree/main/projects/trading-intelligence">Source</a></div></nav></header>
+<main class="wrap">
+<section class="hero">
+<div class="eyebrow">Completed · Power BI development</div>
+<h1>Trading Performance Intelligence</h1>
+<p class="lead">A three-page Power BI report on a synthetic closed-trade futures journal. It separates profitability, the sources of that result, and whether risk and rules stayed inside the plan.</p>
+<p class="note">Synthetic demonstration data. These numbers are not actual trading results and they do not show that a setup caused a profit. The report is not embedded on this site. Open the PBIP locally to use the slicers.</p>
+</section>
+<section class="section" id="report">
+<h2>Report</h2>
+<figure>
+<img src="assets/trading-intelligence/performance-overview.png" alt="Performance Overview page showing net profit, win rate, profit factor, trade count, expectancy, and maximum drawdown for the synthetic 2025 journal.">
+<figcaption>Performance Overview. Unfiltered synthetic journal, 536 closed trades.</figcaption>
+</figure>
+<figure>
+<img src="assets/trading-intelligence/performance-drivers.png" alt="Performance Drivers page comparing strategy, instrument, and session results, with an entry-time heatmap and a strategy by session matrix.">
+<figcaption>Performance Drivers, with Net P&amp;L selected. Titles and colors follow the selected metric.</figcaption>
+</figure>
+<figure>
+<img src="assets/trading-intelligence/risk-discipline.png" alt="Risk and Discipline page showing drawdown, R-multiple distribution, risk-budget bands, monthly adherence, and profit by rule violation.">
+<figcaption>Risk &amp; Discipline. The drawdown card is the closed-trade maximum. The lines are daily exit-date observations.</figcaption>
+</figure>
+<figure>
+<img src="assets/trading-intelligence/semantic-model.png" alt="Semantic model diagram with FactTrades related to date, instrument, strategy, and session, and ModelParameters, Performance Metric, and Risk Band disconnected.">
+<figcaption>Import star schema. Four relationships filter the fact, and the entry-date relationship is inactive. Model parameters, the metric field parameter, and the risk-band list are not related.</figcaption>
+</figure>
+<p>The report captures include the Power BI filter rail at the right edge.</p>
+</section>
+<section class="section" id="questions">
+<h2>Questions and what the sample shows</h2>
+<ul>
+<li>Is the book profitable? The synthetic year nets $34,336.62. Win rate is 48.13% and expectancy is $64.06. The median trade is a loss, so the average depends on larger winners.</li>
+<li>Where does it come from? Opening Drive is the largest strategy net in the sample. After Hours is the only negative session. Small groups stay visible, and a 20-trade note marks a thin sample. It is not a significance test.</li>
+<li>Did risk and rules hold? Closed-trade maximum drawdown is $9,871.31. Planned risk is $500, inside a $200–$750 band. Adherent trades net $39,473.16. Non-adherent trades net −$5,136.54. A positive total for oversized trades is not evidence that breaking the rule helped.</li>
+</ul>
+</section>
+<section class="section" id="model">
+<h2>How it is built</h2>
+<ul>
+<li>Eight tables in an import star schema. Five relationships: four filter the fact, and the entry-date relationship is inactive.</li>
+<li>86 DAX measures, including drawdown, streaks, adherence, and hidden audit checks that recompute P&amp;L from price and contract specs.</li>
+<li>A native field parameter switches the driver charts among net P&amp;L, win rate, expectancy, profit factor, and trade count.</li>
+<li>Synced slicers for exit date, instrument, strategy, and session. Narratives change with the filter and state that the data are synthetic. Chart and matrix colors follow the selected metric or the sign of the result.</li>
+<li>Unfiltered results were compared with an independent expected-values file. Stored P&amp;L was not an input to that file.</li>
+</ul>
+<p>Niki Bird-Keith set the questions, the metric definitions, the model direction, and the visual approval. AI assistance implemented the PBIP, DAX, and report files. Those files were checked against the expected values. They were not accepted only because they had been generated.</p>
+<h2>Technology</h2>
+<ul class="stack">
+<li>Power BI Desktop</li>
+<li>PBIP and PBIR</li>
+<li>TMDL</li>
+<li>Power Query</li>
+<li>DAX</li>
+<li>Field parameters</li>
+</ul>
+</section>
+<section class="section">
+<h2>Open it locally</h2>
+<ol>
+<li>Clone <a href="https://github.com/niki-os/powerbi-portfolio">the repository</a>.</li>
+<li>Open <code>projects/trading-intelligence/TradingPerformanceIntelligence.pbip</code> in Power BI Desktop.</li>
+<li>Replace the <code>DataFolder</code> placeholder with the full path to your local <code>sample-data</code> folder. Keep the trailing slash. The published value is not a working path.</li>
+<li>Refresh, then clear the slicers. The unfiltered book should show 536 trades and $34,336.62 of net P&amp;L.</li>
+</ol>
+<p>The source link points at <code>main</code> and resolves after this project is merged. Until then, the files are on the <code>feature/trading-intelligence</code> branch. The case study in the repository is <a href="https://github.com/niki-os/powerbi-portfolio/blob/main/projects/trading-intelligence/README.md">projects/trading-intelligence/README.md</a>.</p>
+<h2>Known limitations</h2>
+<ul>
+<li>One synthetic year, with no open positions, deposits, or withdrawals.</li>
+<li>A filtered drawdown restarts. It is not the account path through that slice.</li>
+<li>The 20-trade note is a display cutoff, not a significance test. Heatmap color is banded.</li>
+<li>Another developer must set <code>DataFolder</code> before refresh. The report is not published to the Power BI service and is not embedded here.</li>
+</ul>
+</section>
+</main>
+<footer><div class="wrap">Niki Bird-Keith · Synthetic demonstration data · Not a live trading record.</div></footer>
+</body>
+</html>

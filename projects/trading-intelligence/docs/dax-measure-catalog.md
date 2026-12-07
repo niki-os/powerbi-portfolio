@@ -1,6 +1,28 @@
 # DAX measure catalog
 
-**Status:** Proposed. None of this DAX has been executed in Power BI. The formulas are the implementation target. The numbers are the unfiltered expected results for seed `20251207`.
+**Status:** Implemented in the live Desktop model and exported to the PBIP. The formulas below were the implementation target. Unfiltered results for seed `20251207` are unchanged. Query results are in [semantic model validation](../validation/semantic-model-validation.md).
+
+The prompt names and the measure names in the model:
+
+| Prompt name | Measure |
+| --- | --- |
+| Total Trades | Trade Count |
+| Winning Trades | Win Count |
+| Losing Trades | Loss Count |
+| Breakeven Trades | Breakeven Count |
+| Gross P&L | Total Gross P&L |
+| Net P&L | Total Net P&L |
+| Average R-Multiple | Average R |
+| Aggregate Realized R | Realized R |
+| Cumulative Net P&L | Running Net P&L |
+| Reference Equity | Reference Account Equity |
+| Non-Adherent Trades | Broken Trades |
+| Adherent Net P&L | Net P&L Adherent |
+| Non-Adherent Net P&L | Net P&L Broken |
+| Adherent Expectancy | Expectancy Adherent |
+| Non-Adherent Expectancy | Expectancy Broken |
+| Maximum Drawdown | Max Drawdown |
+| Maximum Drawdown Percentage | Max Drawdown (%) |
 
 Compare a measure to `validation/expected_values.json` with no slicer selected. Additive sums of gross, commission, net, and initial risk must match to the cent. Averages and ratios must match within $0.01 or 0.0001. The Python figures round half up; a DAX average may show a fraction of a cent more precision before the format string is applied.
 
@@ -70,8 +92,13 @@ CALCULATE([Trade Count], FactTrades[Outcome] = "Loss")
 
 ```dax
 Breakeven Count =
-CALCULATE([Trade Count], FactTrades[Outcome] = "Breakeven")
+VAR Result =
+    CALCULATE ( [Trade Count], FactTrades[Outcome] = "Breakeven" )
+RETURN
+    IF ( ISBLANK ( [Trade Count] ), BLANK (), COALESCE ( Result, 0 ) )
 ```
+
+The original `CALCULATE` returns blank when no row is a breakeven. A count of none, while other trades remain, is 0. An empty filter stays blank so a date with no trades does not become a zero.
 
 ```dax
 Winning Net P&L =
@@ -378,7 +405,7 @@ Average R Broken =
 CALCULATE([Average R], FactTrades[RuleAdherence] = "Broken")
 ```
 
-The break-reason chart does not need a new measure. Put `RuleBreakReason` on the axis and `Total Net P&L` in the values, and add `Trade Count`, `Expectancy`, and `Average Initial Risk` to the table. Include the `None` reason so the adherent baseline is on the same axis.
+The catalog does not need a separate net measure for a break-reason chart. Page 3 uses `Violation Reason`, which is blank when `RuleBreakReason` is None, so the violation chart shows only the four non-adherent reasons. Each trade has one reason, so those four nets sum to the non-adherent total without double-counting. A sum over `Violation Reason` that includes the blank row also includes the 438 adherent trades. The chart value is `Driver Net P&L`, which equals `Total Net P&L` and shows cents. Tooltips use `Trade Count`, `Expectancy`, `Average Initial Risk`, and `Average R`.
 
 Unfiltered break totals to preserve when that visual is tested:
 
@@ -466,8 +493,96 @@ If a gap is more than a cent, stop and reconcile before formatting the report. T
 | Folder | Measures |
 | --- | --- |
 | Performance | Trade Count through Average Hold Minutes, plus Median Net P&L |
-| Consistency | Running Net P&L, prior month, month counts, best and worst trade, max drawdown, streaks |
+| Consistency | Running Net P&L, prior month, month counts, best and worst trade, simple return, running equity peak, drawdown, max drawdown, streaks |
 | Risk | Initial risk, planned risk, reference equity, stop-exceeded count, worst R |
 | Discipline | Adherence counts, rates, and the adherent/broken expectancy and R |
 | Drivers | Share of Trades, Share of Net P&L |
-| Audit | The four audit totals and the four gaps. Hidden |
+| Audit | Audit Gross P&L, Audit Commission, Audit Initial Risk, and the four gap measures. Hidden |
+| Report | Average Loss (Absolute), Reporting Period, Performance Narrative, the Page 2 driver measures, and the Page 3 display, equity, risk-band, color, and narrative measures. Average Loss itself stays negative |
+
+## Filter context
+
+Selected-period measures, including sums, rates, expectancy, streaks, and max drawdown, use only the trades that remain in the filter. Streaks and drawdown sort those trades by exit timestamp, then `TradeId`. A slicer restarts that sequence. It does not continue the full-history equity curve.
+
+`Reference Account Equity` reads the disconnected parameter row. Fact filters do not change it.
+
+`Simple Return` divides selected-period net P&L by that constant. It is not the return from equity at the start of the slice, and it is not time-weighted.
+
+`Running Net P&L` is the daily curve. On a `DimDate[Date]` axis, each point sums exit-date net P&L on or before that date, inside the dates that remain selected. A query that filters one date and does not place the other dates in the selection does not accumulate earlier dates. That is `ALLSELECTED`.
+
+`Max Drawdown` is trade-level because a decline can start and end inside one calendar day. `Max Drawdown (%)` divides that dollar decline by reference equity plus the cumulative net at the peak where the decline occurred. On a slice, cumulative net restarts, so the percent is not the account's drawdown from its actual equity at the start of the slice. On the unfiltered journal the curve starts at the reference equity.
+
+`Running Equity Peak` is the highest reference-equity balance inside the current filter. It is a scalar for the whole selection. `Drawdown` is the gap at the last trade in that same sequence. It is not the maximum gap.
+
+## Additions
+
+These measures were not given a formula in the original catalog. Drawdown and streaks use the exit order defined above.
+
+```dax
+Simple Return =
+DIVIDE ( [Total Net P&L], [Reference Account Equity] )
+```
+
+```dax
+Max Drawdown (%) =
+VAR ReferenceEquity = [Reference Account Equity]
+VAR TradeLevel =
+    ADDCOLUMNS (
+        SUMMARIZE ( FactTrades, FactTrades[TradeId], FactTrades[ExitTimestamp] ),
+        "@Net", CALCULATE ( SUM ( FactTrades[NetPnL] ) )
+    )
+VAR WithCumulative =
+    ADDCOLUMNS (
+        TradeLevel,
+        "@Cumulative",
+            VAR ExitAt = [ExitTimestamp]
+            VAR TradeAt = [TradeId]
+            RETURN
+                SUMX (
+                    FILTER (
+                        TradeLevel,
+                        [ExitTimestamp] < ExitAt
+                            || ( [ExitTimestamp] = ExitAt && [TradeId] <= TradeAt )
+                    ),
+                    [@Net]
+                )
+    )
+VAR WithPeak =
+    ADDCOLUMNS (
+        WithCumulative,
+        "@Peak",
+            VAR ExitAt = [ExitTimestamp]
+            VAR TradeAt = [TradeId]
+            RETURN
+                MAXX (
+                    FILTER (
+                        WithCumulative,
+                        [ExitTimestamp] < ExitAt
+                            || ( [ExitTimestamp] = ExitAt && [TradeId] <= TradeAt )
+                    ),
+                    [@Cumulative]
+                )
+    )
+VAR MaxGap = MAXX ( WithPeak, [@Peak] - [@Cumulative] )
+VAR EquityPeak =
+    MAXX (
+        FILTER ( WithPeak, [@Peak] - [@Cumulative] = MaxGap ),
+        ReferenceEquity + [@Peak]
+    )
+RETURN
+    DIVIDE ( MaxGap, EquityPeak )
+```
+
+`Running Equity Peak`, `Drawdown`, and `Drawdown (%)` use the same trade ordering. `Longest Winning Streak` and `Longest Losing Streak` group consecutive outcomes in that order. A breakeven resets both runs. The expressions are in `FactTrades.tmdl`.
+
+The Performance Overview page uses three more measures. `Average Loss (Absolute)` is `ABS ( [Average Loss] )` so the comparison visual can show magnitude while `Average Loss` stays negative. `Reporting Period` formats the earliest and latest exit timestamps still in the filter. `Performance Narrative` uses the existing `Payoff Ratio` and states whether the filtered book is profitable, unprofitable, or breakeven, plus the win rate, expectancy, and how average wins compare with average losses. An empty filter says there are no closed trades. The text says the figures are synthetic.
+
+Performance Drivers adds twelve measures and the `Performance Metric` field parameter. `Driver Net P&L` and `Driver Win Rate` equal the base measures and carry the Page 2 formats `$#,0.00;($#,0.00)` and `0.00%`. Expectancy, Profit Factor, and Trade Count are used directly because their formats already match the page. `Minimum Sample Size` is 20. `Sample Size Note` says whether the current category is missing, under that cutoff, or at or above it. `Selected Metric Name` reads the field parameter's hidden fields column. `Selected Driver Value` returns the numeric measure for that name and is used for ranking and color, not as a chart value. `Driver Narrative` names the highest strategy and session on the selected metric among categories with at least 20 trades, including ties, an empty filter, and a filter where nothing qualifies. `Driver Point Color` returns a hex color for the selected metric. Four title measures prefix the selected metric name. The expressions are in `FactTrades.tmdl`.
+
+Risk & Discipline adds ten measures. `Max Drawdown (Full)`, `Rule Adherence Rate (Detail)`, and `Average R (Display)` repeat the base measures with formats `$#,0.00;($#,0.00)`, `0.00%`, and `0.00"R"`. Unfiltered Average R of 0.1189 displays as 0.12R. The Page 1 card keeps the whole-dollar drawdown format, and existing tooltips keep the one-decimal adherence format. `Reference Equity Curve` adds `Running Net P&L` to the synthetic $100,000 reference. `Daily Equity Peak` is the highest of that curve on or before the current exit date inside the selected dates. `Daily Drawdown` is the curve minus that peak, so it is zero or negative. These three are daily exit-date grain. They are not the closed-trade `Max Drawdown`. `Risk Band Trade Count` counts trades in the selected `Risk Band` label and returns 0 when that band is empty and the filter still has trades. `Risk Band Share` divides that count by `Trade Count`. `R Bin Color` and `Risk Band Color` return hex colors. `Risk Discipline Narrative` states adherence, adherent and non-adherent net, closed-trade drawdown, and the violation category with the largest absolute net. It says a positive category total is not evidence that breaking the rule helped. An empty filter says no closed trades match. The text says the figures are synthetic. The expressions are in `FactTrades.tmdl`.
+
+`Reference Equity Curve`, `Daily Equity Peak`, `Daily Drawdown`, and the risk-band counts are not rows in `validation/expected_values.json`. The display wrappers were checked against the existing drawdown and adherence values.
+
+## Inventory at publication
+
+The model has 8 tables, 109 columns, 11 calculated columns, 2 calculated tables, 86 measures, 5 relationships, 3 hierarchies, and 1 Power Query parameter. All 86 measures are on `FactTrades`. Display folders are Performance, Consistency, Risk, Discipline, Drivers, Audit, Report, and Technical.
