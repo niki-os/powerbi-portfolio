@@ -1,0 +1,97 @@
+{
+  "featuredId": "trading-performance-intelligence",
+  "categories": [
+    {
+      "id": "analytics",
+      "name": "Analytics & BI",
+      "tagline": "Turning data into decisions.",
+      "accent": "teal",
+      "projects": [
+        {
+          "id": "trading-performance-intelligence",
+          "name": "Trading Performance Intelligence",
+          "summary": "A three-page Power BI report and import star schema for a synthetic futures journal, covering profitability, drivers, and risk.",
+          "tags": ["Power BI", "DAX", "Power Query", "Python", "Dimensional modeling"],
+          "image": "assets/trading-intelligence/performance-overview.png",
+          "imageAlt": "Performance Overview page showing net profit, win rate, profit factor, trade count, expectancy, and maximum drawdown for the synthetic 2025 journal.",
+          "links": {
+            "caseStudy": "trading-intelligence.html",
+            "source": "https://github.com/niki-os/powerbi-portfolio/tree/main/projects/trading-intelligence"
+          }
+        },
+        {
+          "id": "financial-intelligence",
+          "name": "Financial Intelligence",
+          "status": "Coming soon!",
+          "summary": "Budget-versus-actual reporting, variance analysis, and executive financial review."
+        },
+        {
+          "id": "fabric-analytics-platform",
+          "name": "Fabric Analytics Platform",
+          "status": "Coming soon!",
+          "summary": "An ingestion-to-reporting workflow with a documented semantic layer."
+        }
+      ]
+    },
+    {
+      "id": "automation",
+      "name": "Automation",
+      "tagline": "Making repetitive work disappear.",
+      "accent": "amber",
+      "projects": [
+        {
+          "id": "automated-cleanup",
+          "name": "Automated Cleanup",
+          "status": "Coming soon!",
+          "summary": "Identifies low-activity items, sends a notification, keeps exceptions, and deletes the stale items that remain."
+        },
+        {
+          "id": "automated-provisioning",
+          "name": "Automated Provisioning",
+          "status": "Coming soon!",
+          "summary": "Repeatable setup of environments and access."
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "name": "Architecture & Engineering",
+      "tagline": "Building systems that last.",
+      "accent": "indigo",
+      "projects": [
+        {
+          "id": "platform-observability",
+          "name": "Platform Observability",
+          "status": "Coming soon!",
+          "summary": "Operational health and usage analytics on synthetic telemetry."
+        },
+        {
+          "id": "ai-report-authoring-agent",
+          "name": "AI Report Authoring Agent",
+          "status": "Coming soon!",
+          "summary": "Authors a report only after checking whether a tenant already has one with the same data and insights."
+        }
+      ]
+    },
+    {
+      "id": "personal",
+      "name": "Personal Projects",
+      "tagline": "Solving real-life problems with technology.",
+      "accent": "rose",
+      "projects": [
+        {
+          "id": "chief-of-staff",
+          "name": "Chief of Staff (CoS)",
+          "status": "Coming soon!",
+          "summary": "An AI-powered personal productivity and workflow assistant."
+        },
+        {
+          "id": "intelligent-household-management",
+          "name": "Intelligent Household Management",
+          "status": "Coming soon!",
+          "summary": "A future demonstration of automation, scheduling, and intelligent workflows for recurring household operations."
+        }
+      ]
+    }
+  ]
+}
