@@ -3,22 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Power BI and Microsoft Fabric development portfolio showcasing DAX, semantic modeling, report design and AI-assisted development.">
-<title>Niki Bird-Keith | Power BI & Fabric Portfolio</title>
+<meta name="description" content="Niki Bird-Keith builds practical technology solutions across business intelligence, automation, systems engineering, and everyday problem-solving.">
+<title>Niki Bird-Keith | Technology Portfolio</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#131e31;--line:#2d3e59;--text:#f4f7fc;--sub:#bac8dd;--accent:#f7c948}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,sans-serif}a{color:var(--accent)}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.wrap{max-width:1080px;margin:auto;padding:0 26px}header{border-bottom:1px solid var(--line)}nav{display:flex;gap:24px;align-items:center;justify-content:space-between;padding:18px 0}nav .links{display:flex;gap:22px;flex-wrap:wrap}.mark{font-size:1.35rem;font-weight:800;color:white;text-decoration:none}.hero{padding:90px 0 66px}.eyebrow{color:var(--accent);text-transform:uppercase;font-size:.8rem;letter-spacing:.16em;font-weight:750}h1{font-size:clamp(2.5rem,6vw,4.7rem);line-height:1.08;margin:18px 0 16px}h2{font-size:1.8rem}.lead{max-width:740px;color:var(--sub);font-size:1.18rem}.pill{display:inline-block;border:1px solid var(--line);border-radius:50px;padding:7px 14px;color:var(--sub);font-size:.87rem;margin:8px 8px 0 0}.section{padding:42px 0 72px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.project{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:28px;min-height:205px}.project h3{margin:8px 0}.project p,.muted{color:var(--sub)}.status{color:var(--accent);font-size:.76rem;letter-spacing:.12em;font-weight:700;text-transform:uppercase}.project a{font-weight:650}footer{border-top:1px solid var(--line);padding:26px 0;color:var(--sub)}@media(max-width:680px){.grid{grid-template-columns:1fr}.hero{padding:60px 0 32px}nav{align-items:flex-start}.links{gap:12px}}
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131e31;--line:#2d3e59;--text:#f4f7fc;--sub:#c5d0e0;--accent:#f7c948;--teal:#7ee6d4;--amber:#f6b73c;--indigo:#b7c0ff;--rose:#fecdd3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+a{color:var(--accent)}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.skip{position:absolute;left:12px;top:-40px;background:var(--accent);color:#111;padding:8px 12px;z-index:2}
+.skip:focus{top:12px}
+.wrap{max-width:1120px;margin:auto;padding:0 26px}
+header{border-bottom:1px solid var(--line)}
+nav{display:flex;gap:24px;align-items:center;justify-content:space-between;padding:18px 0}
+nav .links{display:flex;gap:22px;flex-wrap:wrap}
+.mark{font-size:1.35rem;font-weight:800;color:#fff;text-decoration:none}
+.hero{padding:72px 0 28px}
+.eyebrow{margin:0 0 8px;color:var(--accent);text-transform:uppercase;font-size:.78rem;letter-spacing:.14em;font-weight:750}
+h1{font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.08;margin:8px 0 14px}
+h2{font-size:clamp(1.6rem,3vw,2rem);line-height:1.2;margin:0 0 10px}
+h3,h4{font-size:1.05rem;line-height:1.35;margin:0;font-weight:650}
+.lead{max-width:760px;color:var(--sub);font-size:1.12rem;margin:0 0 12px}
+.tagline{color:var(--text);font-size:1.05rem;margin:0 0 16px}
+.section{padding:28px 0 64px}
+.muted{color:var(--sub)}
+.featured{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:center;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:28px}
+.featured-name{font-size:clamp(1.7rem,3vw,2.15rem);line-height:1.2;margin:8px 0 0}
+.featured p{color:var(--sub);margin:10px 0 0}
+.featured-figure{margin:0}
+.featured-figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#0f172a}
+.tags,.actions,.project-list{padding:0;margin:0;list-style:none}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags li{border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--sub);font-size:.84rem}
+.actions{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px}
+.actions a,.project-row a{font-weight:650}
+.status{display:inline-flex;align-items:center;gap:7px;color:var(--cat,var(--accent));font-size:.74rem;letter-spacing:.08em;font-weight:750;text-transform:uppercase;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch;margin-top:18px}
+.category{display:flex;flex-direction:column;height:100%;border:1px solid var(--line);border-top:3px solid var(--cat);border-radius:16px;background:var(--panel);padding:22px}
+.category-head{display:flex;gap:14px;align-items:flex-start}
+.icon{display:grid;place-items:center;width:42px;height:42px;flex:none;border:1px solid var(--line);border-color:color-mix(in srgb,var(--cat) 45%,var(--line));border-radius:12px;color:var(--cat)}
+.icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.category h3{font-size:1.25rem}
+.category .tagline{color:var(--sub);font-size:.98rem;margin:2px 0 0}
+.project-list{display:flex;flex-direction:column;gap:16px;margin-top:18px}
+.project-row{display:flex;flex-direction:column;gap:4px;padding-top:16px;border-top:1px solid var(--line)}
+.project-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.project-row p{color:var(--sub);margin:0}
+[data-accent="teal"]{--cat:var(--teal)}
+[data-accent="amber"]{--cat:var(--amber)}
+[data-accent="indigo"]{--cat:var(--indigo)}
+[data-accent="rose"]{--cat:var(--rose)}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--sub)}
+@media(max-width:800px){
+  .featured,.category-grid{grid-template-columns:1fr}
+  .hero{padding:48px 0 12px}
+  nav{align-items:flex-start}
+  .links{gap:14px}
+}
 </style>
 </head>
 <body>
-<header><nav class="wrap"><a class="mark" href="./">NBK.</a><div class="links"><a href="#projects">Projects</a><a href="#about">About</a><a href="https://github.com/niki-os/powerbi-portfolio">GitHub</a></div></nav></header>
+<a class="skip" href="#projects">Skip to projects</a>
+<header>
+<nav class="wrap" aria-label="Primary">
+<a class="mark" href="./">NBK.</a>
+<div class="links">
+<a href="./">Home</a>
+<a href="#projects">Projects</a>
+<a href="#about">About</a>
+<a href="https://github.com/niki-os/powerbi-portfolio">GitHub</a>
+</div>
+</nav>
+</header>
 <main class="wrap">
-<section class="hero"><div class="eyebrow">Power BI · Microsoft Fabric · Analytics Development</div><h1>Niki Bird-Keith</h1><p class="lead">Simplifier. Builder. Operator. Teacher.</p><p class="lead">I build understandable, dependable analytics solutions—from well-designed semantic models to business-ready reports. This portfolio documents hands-on Power BI development, practical problem solving, and responsible AI-assisted workflows.</p><div><span class="pill">DAX & data modeling</span><span class="pill">Power Query</span><span class="pill">Report design</span><span class="pill">AI-assisted development</span></div></section>
-<section class="section" id="projects"><h2>Selected Projects</h2><p class="muted">Completed work includes a case study and source. Planned projects stay listed until they are validated.</p><div class="grid">
-<article class="project"><div class="status">Completed</div><h3>Trading Performance Intelligence</h3><p>A three-page Power BI report and star schema for profitability, drivers, and risk, built on synthetic futures trades.</p><a href="trading-intelligence.html">Case study</a></article>
-<article class="project"><div class="status">Planned</div><h3>Financial Intelligence</h3><p>Financial reporting with budget-versus-actual comparisons, variance analysis and executive insight.</p><a href="https://github.com/niki-os/powerbi-portfolio/tree/main/projects/financial-intelligence">Project details</a></article>
-<article class="project"><div class="status">Planned</div><h3>Fabric Data Platform</h3><p>Reproducible ingestion-to-reporting workflow with a documented semantic layer.</p><a href="https://github.com/niki-os/powerbi-portfolio/tree/main/projects/fabric-data-platform">Project details</a></article>
-<article class="project"><div class="status">Planned</div><h3>Platform Observability</h3><p>Analytics for operational health, usage patterns and resource optimization with synthetic data.</p><a href="https://github.com/niki-os/powerbi-portfolio/tree/main/projects/platform-observability">Project details</a></article>
-</div></section>
-<section class="section" id="about"><h2>About the work</h2><p class="lead">My background spans business intelligence development and large-scale Power BI platform operations. I focus here on practical developer deliverables: thoughtful models, validated calculations, clear report experiences, maintainable source files and transparent technical documentation.</p><p><a href="https://github.com/niki-os/powerbi-portfolio">Explore the repository</a></p></section>
-</main><footer><div class="wrap">Niki Bird-Keith · Power BI & Microsoft Fabric portfolio · Public demonstrations use synthetic or licensed data.</div></footer>
-</body></html>
+<section class="hero">
+<p class="eyebrow">Technology portfolio</p>
+<h1>Niki Bird-Keith</h1>
+<p class="tagline">Simplifier | Builder | Operator | Teacher</p>
+<p class="lead">I build practical technology solutions that simplify complexity, turn data into meaningful insights, and eliminate unnecessary manual work. My projects span business intelligence, automation, systems engineering, and everyday problem-solving.</p>
+</section>
+
+<section class="section" aria-labelledby="featured-heading">
+<h2 id="featured-heading" class="visually-hidden" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0">Featured project</h2>
+<div class="featured" data-featured>
+<p>Loading the featured project.</p>
+</div>
+</section>
+
+<section class="section" id="projects">
+<h2>Projects</h2>
+<p class="muted">Four areas of work. Coming soon names are roadmap entries. A case study link appears when a project page is ready.</p>
+<div class="category-grid" data-categories></div>
+</section>
+
+<section class="section" id="about">
+<h2>About</h2>
+<p class="lead">This site is a public record of professional capabilities, personal technical interests, and work in progress. Trading Performance Intelligence is the Power BI case study, with the model, calculations, report, and the checks behind them.</p>
+<p><a href="https://github.com/niki-os/powerbi-portfolio">Explore the repository</a></p>
+</section>
+</main>
+<footer><div class="wrap">Niki Bird-Keith · Public demonstrations use synthetic or licensed data.</div></footer>
+<noscript>
+<p class="wrap">Project categories load with JavaScript. The case study is available at <a href="trading-intelligence.html">trading-intelligence.html</a>.</p>
+</noscript>
+<script src="portfolio.js"></script>
+</body>
+</html>

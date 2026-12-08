@@ -1,19 +1,42 @@
-# Power BI & Microsoft Fabric Portfolio
+# Niki Bird-Keith
 
-Developer-focused Power BI projects demonstrating semantic modeling, DAX, Power Query, interactive reporting, validation, and AI-assisted report authoring.
+Public technology portfolio for business intelligence, automation, systems engineering, and practical problem-solving.
 
-**Portfolio website:** https://niki-os.github.io/powerbi-portfolio/ (available after GitHub Pages is enabled)
+**Portfolio website:** https://niki-os.github.io/powerbi-portfolio/
 
-## Projects
+The published URL stays on this repository. The site documents finished work in detail. Coming soon names are roadmap entries.
 
-| Project | Status | Skills |
-| --- | --- | --- |
-| [Trading Performance Intelligence](projects/trading-intelligence/README.md) | Completed | Power Query, DAX, star schema, interactive reporting |
-| [Financial Intelligence](projects/financial-intelligence/README.md) | Planned | Financial modeling, variance analysis, report UX |
-| [Fabric Data Platform](projects/fabric-data-platform/README.md) | Planned | Lakehouse, pipelines, semantic model |
-| [Platform Observability](projects/platform-observability/README.md) | Planned | Monitoring, usage analysis, optimization |
+## Homepage data
 
-The initial Financials report was an MCP/CLI learning exercise, not a published portfolio project. Trading Performance Intelligence is the first completed case study. Its site page is [docs/trading-intelligence.html](docs/trading-intelligence.html). The report is not embedded online.
+Edit [docs/portfolio.json](docs/portfolio.json) to change the site. [docs/portfolio.js](docs/portfolio.js) renders that file. No build step is required.
+
+To add a project, add an object to a category `projects` array:
+
+- `id`: stable lowercase identifier
+- `name`: display name
+- `status`: `Coming soon!` or `In Development`. Leave it off when a project has a case study and should not show a status.
+- `summary`: one sentence
+- `links.caseStudy`: a relative page such as `trading-intelligence.html`, only after that page exists
+- `links.source`: a public repository URL, only when that source is meant to be public
+- `tags`, `image`, and `imageAlt`: used when the project is featured
+
+Set `featuredId` to the `id` of the project that should appear in the featured section. Add a case-study link only when the page exists. Do not add a category page for a roadmap entry.
+
+## Categories
+
+| Category | Project | Status | Where it lives |
+| --- | --- | --- | --- |
+| Analytics & BI | [Trading Performance Intelligence](projects/trading-intelligence/README.md) | | [Case study](docs/trading-intelligence.html) |
+| Analytics & BI | [Financial Intelligence](projects/financial-intelligence/README.md) | Coming soon! | `projects/financial-intelligence/` |
+| Analytics & BI | Fabric Analytics Platform | Coming soon! | Folder remains `projects/fabric-data-platform/` |
+| Automation | Automated Cleanup | Coming soon! | Homepage description only |
+| Automation | Automated Provisioning | Coming soon! | Homepage roadmap only |
+| Architecture & Engineering | [Platform Observability](projects/platform-observability/README.md) | Coming soon! | `projects/platform-observability/` |
+| Architecture & Engineering | AI Report Authoring Agent | Coming soon! | Homepage roadmap only |
+| Personal Projects | Chief of Staff (CoS) | Coming soon! | Public description only |
+| Personal Projects | Intelligent Household Management | Coming soon! | Public description only |
+
+Trading Performance Intelligence is the case study. The report is not embedded on the site. Its public `DataFolder` parameter remains a placeholder that must be set to a local `sample-data` path before refresh.
 
 ## Development tools
 
@@ -24,11 +47,11 @@ Power BI Desktop, PBIP/PBIR, TMDL, Power BI Authoring MCP, Microsoft report-auth
 1. Clone this repository.
 2. Create a feature branch.
 3. Keep datasets synthetic, public, or explicitly sanitized.
-4. Build and validate the Power BI project in Desktop and with the report-authoring CLI.
+4. Build and validate a Power BI project in Desktop and with the report-authoring CLI.
 5. Add screenshots and documentation only after reviewing them.
 
 See [agent instructions](AGENTS.md), [project template](shared/templates/PROJECT-README.md), and [learning log](learning-log/README.md).
 
 ## Privacy and publishing
 
-Never commit real trading account information, proprietary employer artifacts, secrets, tokens, raw personal exports, or sensitive data. This repository is public. Use synthetic datasets for demonstrations. Review Power BI source files for connection strings, personal paths and hidden metadata before committing.
+Never commit real trading account information, proprietary employer artifacts, secrets, tokens, raw personal exports, or sensitive data. This repository is public. Use synthetic datasets for demonstrations. Review Power BI source files for connection strings, personal paths, and hidden metadata before committing. Personal projects on the homepage use public descriptions only.
