@@ -81,9 +81,9 @@
       "projects": [
         {
           "id": "chief-of-staff",
-          "name": "Niki OS — AI-Powered Chief of Staff",
-          "summary": "A personalized AI operating system that transforms unstructured input into actionable plans through modular workflows, persistent context, and calendar automation.",
-          "tags": ["AI agents", "ChatGPT", "YAML", "Calendar automation"],
+          "name": "AI-Powered Chief of Staff",
+          "summary": "Turns mental clutter into a clear plan for the week, the menu, and the day.",
+          "tags": ["ChatGPT", "Markdown", "YAML", "Calendars"],
           "links": {
             "caseStudy": "chief-of-staff.html"
           }

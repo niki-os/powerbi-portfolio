@@ -33,10 +33,10 @@ Set `featuredId` to the `id` of the project that should appear in the featured s
 | Automation | Automated Provisioning | Coming soon! | Homepage roadmap only |
 | Architecture & Engineering | [Platform Observability](projects/platform-observability/README.md) | Coming soon! | `projects/platform-observability/` |
 | Architecture & Engineering | AI Report Authoring Agent | Coming soon! | Homepage roadmap only |
-| Personal Projects | [Niki OS — AI-Powered Chief of Staff](docs/chief-of-staff.html) | | Case study |
+| Personal Projects | [AI-Powered Chief of Staff](docs/chief-of-staff.html) | | Case study |
 | Personal Projects | Intelligent Household Management | Coming soon! | Public description only |
 
-Trading Performance Intelligence is the Power BI case study. [Niki OS — AI-Powered Chief of Staff](docs/chief-of-staff.html) is the personal-systems case study. The report is not embedded on the site. Its public `DataFolder` parameter remains a placeholder that must be set to a local `sample-data` path before refresh.
+Trading Performance Intelligence is the Power BI case study. [AI-Powered Chief of Staff](docs/chief-of-staff.html) is the personal-systems case study. The report is not embedded on the site. Its public `DataFolder` parameter remains a placeholder that must be set to a local `sample-data` path before refresh.
 
 ## Development tools
 
@@ -54,4 +54,4 @@ See [agent instructions](AGENTS.md), [project template](shared/templates/PROJECT
 
 ## Privacy and publishing
 
-Never commit real trading account information, proprietary employer artifacts, secrets, tokens, raw personal exports, or sensitive data. This repository is public. Use synthetic datasets for demonstrations. Review Power BI source files for connection strings, personal paths, and hidden metadata before committing. The Niki OS case study uses fictional demonstrations and does not include the private operating instructions. Other personal-project roadmap entries use public descriptions only.
+Never commit real trading account information, proprietary employer artifacts, secrets, tokens, raw personal exports, or sensitive data. This repository is public. Use synthetic datasets for demonstrations. Review Power BI source files for connection strings, personal paths, and hidden metadata before committing. The Chief of Staff case study uses fictional demonstrations and does not include the private operating instructions. Other personal-project roadmap entries use public descriptions only.
