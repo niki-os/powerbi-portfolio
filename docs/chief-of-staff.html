@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Case study: Niki OS, an AI-powered Chief of Staff that turns unstructured input into weekly, menu, and daily plans.">
+<title>Niki OS — AI-Powered Chief of Staff | Niki Bird-Keith</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131e31;--line:#2d3e59;--text:#f4f7fc;--sub:#bac8dd;--accent:#f7c948;--teal:#7ee6d4;--amber:#f6b73c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+a{color:var(--accent)}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.skip{position:absolute;left:12px;top:-40px;background:var(--accent);color:#111;padding:8px 12px;z-index:2}
+.skip:focus{top:12px}
+.wrap{max-width:1080px;margin:auto;padding:0 26px}
+header{border-bottom:1px solid var(--line)}
+nav{display:flex;gap:24px;align-items:center;justify-content:space-between;padding:18px 0}
+nav .links{display:flex;gap:22px;flex-wrap:wrap}
+.mark{font-size:1.35rem;font-weight:800;color:#fff;text-decoration:none}
+.hero{padding:64px 0 12px}
+.eyebrow{margin:0 0 8px;color:var(--accent);text-transform:uppercase;font-size:.8rem;letter-spacing:.16em;font-weight:750}
+h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.12;margin:14px 0 12px}
+h2{font-size:1.45rem;margin:0 0 12px}
+h3{font-size:1.05rem;line-height:1.35;margin:8px 0;font-weight:650}
+p,li{color:var(--sub)}
+.lead{max-width:760px;font-size:1.12rem}
+.section{padding:28px 0}
+.note,.card,.day,.stage,.decision,.swap{border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.note{padding:16px 18px}
+.cards,.decisions,.swap-grid,.split{display:grid;gap:16px}
+.cards,.decisions{grid-template-columns:repeat(3,minmax(0,1fr))}
+.split,.swap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.spaced{margin-top:16px}
+.card,.decision,.swap{padding:16px 16px 18px}
+.card p,.decision p,.swap p{margin:0}
+.card a{font-weight:650}
+.legend,.route,.stack,.checks{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:14px 0 0;list-style:none}
+.legend li,.route li,.stack li{border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--sub);font-size:.92rem}
+.stack{margin-top:0}
+.kicker{display:inline-flex;align-items:center;border-radius:999px;padding:2px 8px;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;font-weight:750}
+.reviewed{color:#06241e;background:var(--teal)}
+.reported{color:#2a1d04;background:var(--amber)}
+.mixed{color:#2a2208;background:var(--accent)}
+.sample{color:var(--sub);border:1px solid var(--line)}
+.swatch{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.swatch.reviewed{background:var(--teal)}
+.swatch.reported{background:var(--amber)}
+.swatch.mixed{background:var(--accent)}
+.diagram{overflow-x:auto;max-width:100%;margin:18px 0;border:1px solid var(--line);border-radius:12px;background:#0f172a}
+.diagram img{display:block;width:100%;height:auto;border:0;border-radius:0;background:transparent}
+figcaption{color:var(--sub);font-size:.92rem;margin-top:8px}
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.day{padding:12px}
+.dow{display:block;color:var(--accent);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;font-weight:750}
+.day ul,.plain{margin:8px 0 0;padding-left:1.05rem}
+.day li,.plain li{margin:4px 0}
+.dinner{color:var(--text)}
+.pipeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.stage{padding:12px}
+.stage span{color:var(--accent);font-size:.75rem;letter-spacing:.08em;font-weight:750}
+.blocks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.blocks li{display:grid;grid-template-columns:7.6rem minmax(0,1fr) auto;gap:10px;align-items:baseline;border-left:3px solid var(--accent);background:#0f172a;border-radius:8px;padding:8px 10px}
+.blocks li.open{border-left-color:var(--line)}
+.blocks time,.blocks em{color:var(--sub);font-style:normal}
+.blocks strong{color:var(--text);font-weight:650}
+.checks{display:grid;gap:8px}
+.checks li{display:flex;gap:10px;align-items:baseline}
+.met{flex:none;color:#06241e;background:var(--teal);border-radius:999px;padding:1px 8px;font-size:.75rem;font-weight:750;letter-spacing:.04em}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid var(--line);color:var(--sub);font-size:.92rem}
+th{color:var(--text);font-weight:650}
+caption{caption-side:bottom;text-align:left;color:var(--sub);font-size:.92rem;padding:10px 12px 12px}
+blockquote{margin:0;color:var(--text)}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--sub)}
+@media(max-width:800px){
+  .hero{padding:48px 0 8px}
+  nav{align-items:flex-start}
+  .links{gap:14px}
+  .cards,.decisions,.split,.swap-grid,.pipeline{grid-template-columns:1fr}
+  .week{grid-template-columns:1fr}
+  .diagram img{width:960px;max-width:none}
+  .diagram.flow img{width:760px}
+  .diagram.pipeline img{width:1080px}
+}
+@media(max-width:560px){
+  .blocks li{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+<nav class="wrap" aria-label="Primary">
+<a class="mark" href="./">NBK.</a>
+<div class="links">
+<a href="./">Portfolio</a>
+<a href="#architecture">Architecture</a>
+<a href="#workflows">Workflows</a>
+<a href="#decisions">Decisions</a>
+<a href="#limitations">Limits</a>
+</div>
+</nav>
+</header>
+<main class="wrap" id="content">
+<section class="hero">
+<p class="eyebrow">Personal project</p>
+<h1>Niki OS — AI-Powered Chief of Staff</h1>
+<p class="lead">A personal operating model that turns unstructured input into a weekly plan, a dinner menu, and a realistic day. The Chief of Staff selects the workflow. ChatGPT is the execution environment the owner uses. This is not a standalone application or a custom-built model.</p>
+<p class="note">The demonstrations below are fictional. They are not execution records, and no calendar was changed while building this page. <a href="#limitations">Evidence and limits</a></p>
+<ul class="legend">
+<li><span class="swatch reviewed" aria-hidden="true"></span>Reviewed in the private instruction set</li>
+<li><span class="swatch reported" aria-hidden="true"></span>Owner-reported ChatGPT operation</li>
+<li><span class="swatch mixed" aria-hidden="true"></span>Mixed evidence</li>
+</ul>
+</section>
+
+<section class="section" id="problem">
+<h2>Problem</h2>
+<p>Predictable automation expects a form. Everyday planning arrives as a messy note: fixed events, loose obligations, preferences, and a changing amount of energy, spread across a task list and more than one calendar.</p>
+<div class="cards">
+<article class="card">
+<h3>Unstructured input</h3>
+<p>A person should be able to talk in a paragraph. The system extracts the work instead of asking for a pre-sorted list.</p>
+</article>
+<article class="card">
+<h3>Competing constraints</h3>
+<p>Deadlines, energy, repetition, and open time all apply at once. Filling every gap is a failed plan.</p>
+</article>
+<article class="card">
+<h3>Split systems</h3>
+<p>A week plan, a dinner list, and a calendar are different jobs. One routine has to decide which workflow owns each result.</p>
+</article>
+</div>
+</section>
+
+<section class="section" id="solution">
+<h2>Solution</h2>
+<p>The Chief of Staff interprets the request, sets attention, and hands the work to a specialized workflow. Rules live in Markdown. Changing task memory lives in YAML. The owner reports that ChatGPT runs the routine, including a scheduled weekly start.</p>
+<div class="cards">
+<article class="card">
+<span class="kicker reported">Owner-reported</span>
+<h3>Weekly Reset</h3>
+<p>A scheduled pass reviews the week, places recurring work, and delegates dinners.</p>
+<p><a href="#weekly">See the week</a></p>
+</article>
+<article class="card">
+<span class="kicker reported">Owner-reported</span>
+<h3>Menu planning</h3>
+<p>A constrained pass builds seven dinners, accepts a swap, and keeps history in step.</p>
+<p><a href="#menu">See the menu</a></p>
+</article>
+<article class="card">
+<span class="kicker reviewed">Reviewed skill</span>
+<h3>Daily planning</h3>
+<p>A brain dump becomes one day, a minimum success set, and an explicit list of what can wait.</p>
+<p><a href="#daily">See the day</a></p>
+</article>
+</div>
+</section>
+
+<section class="section" id="architecture">
+<h2>Shared architecture</h2>
+<p>The boxes are roles in one operating model, not separately deployed services. Git versions the instruction set that was reviewed. The owner reports that Weekly Reset, menu planning, the schedule, and the calendar routing run in ChatGPT. Those full definitions were not in the reviewed set.</p>
+<figure>
+<div class="diagram">
+<img src="assets/chief-of-staff/architecture.svg" alt="Architecture diagram. Inputs reach the Chief of Staff, which chooses Weekly Reset, menu planning, or daily planning. Markdown rules, YAML state, and a ChatGPT session support the work. Results can go to Git, Google Calendar, Outlook Calendar, and human review.">
+</div>
+<figcaption>Scroll sideways on a narrow screen. Teal is reviewed, amber is owner-reported, and gold is mixed.</figcaption>
+</figure>
+<ul class="plain">
+<li>Reviewed: Chief of Staff instructions, Daily Planning, Markdown planning rules, and the YAML task-state schema.</li>
+<li>Owner-reported: ChatGPT execution, the weekly schedule, Weekly Reset, menu planning, and Outlook dinner delivery.</li>
+<li>Mixed: Google Calendar. Daily Planning instructions describe timed plan blocks when a session can already write. Week-level routing is owner-reported. Neither path was executed for this page.</li>
+</ul>
+</section>
+
+<section class="section" id="workflows">
+<h2>Workflows</h2>
+<p>Three routines, one orchestration point. The samples share a fictional week where the week plan and the menu meet. The daily sample is a separate fictional day.</p>
+</section>
+
+<section class="section" id="weekly">
+<span class="kicker reported">Owner-reported operation</span>
+<h2>Weekly Reset</h2>
+<p>The owner reports a recurring ChatGPT automation that opens the week, reads commitments and outstanding work, includes recurring household items, and spreads that work across the days. Dinner planning is delegated. Planning outcomes are routed to Google Calendar, and dinner titles are routed to Outlook. A later message can move a piece of work.</p>
+<ul class="route" aria-label="Weekly orchestration path">
+<li>Scheduled run</li>
+<li>Weekly Reset</li>
+<li>Menu planning</li>
+<li>Google and Outlook</li>
+</ul>
+<figure>
+<div class="diagram flow">
+<img src="assets/chief-of-staff/weekly-reset.svg" alt="Weekly Reset flow: scheduled start, load context, place the week, delegate dinners, Google Calendar, Outlook Calendar, and revise in chat.">
+</div>
+<figcaption>Owner-reported sequence. The complete Weekly Reset definition was not in the reviewed repository.</figcaption>
+</figure>
+<h3>Illustrative week</h3>
+<p class="sample kicker">Fictional sample</p>
+<ul class="plain">
+<li>Fixed: Monday 9:00 project check-in, Wednesday 2:00 design review, Thursday 5:30 evening class, Friday 11:00 status readout.</li>
+<li>Due: draft brief on Wednesday, expense notes on Friday.</li>
+<li>Recurring: trash Tuesday evening, laundry Wednesday, groceries Saturday morning.</li>
+<li>Waiting: a vendor reply. It is tracked and not forced onto a day.</li>
+<li>Dinners: produced by the menu workflow below.</li>
+</ul>
+<ol class="week">
+<li class="day"><span class="dow">Mon</span><ul><li>9:00 project check-in</li><li>Start the draft brief</li><li class="dinner">Dinner: chicken stir-fry</li></ul></li>
+<li class="day"><span class="dow">Tue</span><ul><li>Continue the draft brief</li><li>Evening: trash to the curb</li><li class="dinner">Dinner: leftover stir-fry</li></ul></li>
+<li class="day"><span class="dow">Wed</span><ul><li>2:00 design review</li><li>Finish the draft brief</li><li>Laundry</li><li class="dinner">Dinner: black bean bowls</li></ul></li>
+<li class="day"><span class="dow">Thu</span><ul><li>5:30 evening class</li><li>Vendor reply stays waiting</li><li class="dinner">Dinner: takeout burgers</li></ul></li>
+<li class="day"><span class="dow">Fri</span><ul><li>11:00 status readout</li><li>Submit expense notes</li><li class="dinner">Dinner: baked fish and greens</li></ul></li>
+<li class="day"><span class="dow">Sat</span><ul><li>Morning groceries</li><li>Longer cook at home</li><li class="dinner">Dinner: roast pork and apples</li></ul></li>
+<li class="day"><span class="dow">Sun</span><ul><li>No assigned work</li><li>Open time stays open</li><li class="dinner">Dinner: beef skillet</li></ul></li>
+</ol>
+<div class="split spaced">
+<article class="card">
+<h3>Before the edit</h3>
+<p>Wednesday carries the design review, the brief deadline, and laundry. Thursday evening is already an evening class, so dinner is the one takeout meal.</p>
+</article>
+<article class="card">
+<h3>After “Move laundry to Thursday at 7:00”</h3>
+<p>Wednesday keeps the review and the brief. Thursday gains laundry at 7:00, before the class. The other days, the waiting vendor item, and the dinners stay put. This edit was not sent to a calendar.</p>
+</article>
+</div>
+</section>
+
+<section class="section" id="menu">
+<span class="kicker reported">Owner-reported operation</span>
+<h2>Intelligent menu planning</h2>
+<p>The owner reports a menu workflow that builds seven dinners from household preferences, restrictions, and recent meals. It balances effort against the week, plans leftovers, caps takeout, accepts a spoken swap, and sends titles to Outlook. The full skill definition was not in the reviewed repository. The menu below is an illustration that satisfies its own fictional rules. It is not a mathematical optimizer and not a recorded run.</p>
+<figure>
+<div class="diagram flow">
+<img src="assets/chief-of-staff/menu-planning.svg" alt="Menu planning flow: load preferences and history, apply constraints, propose seven dinners, accept an edit, reconcile state, and send titles to Outlook.">
+</div>
+<figcaption>Owner-reported sequence. Preferences in the sample were invented for this page.</figcaption>
+</figure>
+<h3>Illustrative rules and recent meals</h3>
+<p class="sample kicker">Fictional sample</p>
+<ul class="plain">
+<li>Weeknight cooking stays within 35 minutes. Saturday may take about an hour.</li>
+<li>Include at least one meatless dinner and exactly one leftover dinner.</li>
+<li>At most one restaurant or takeout meal. Thursday has an evening class, so that slot is the takeout.</li>
+<li>No peanuts. Do not repeat chili, grilled salmon, or beef tacos from the fictional prior week.</li>
+<li>Do not repeat a main protein on back-to-back nights, except the planned leftover.</li>
+</ul>
+<ol class="week">
+<li class="day"><span class="dow">Mon</span><ul><li class="dinner">Chicken and vegetable stir-fry</li><li>30 minutes</li><li>Chicken</li></ul></li>
+<li class="day"><span class="dow">Tue</span><ul><li class="dinner">Leftover stir-fry</li><li>Leftover night</li><li>Chicken, planned</li></ul></li>
+<li class="day"><span class="dow">Wed</span><ul><li class="dinner">Black bean bowls</li><li>30 minutes</li><li>Meatless</li></ul></li>
+<li class="day"><span class="dow">Thu</span><ul><li class="dinner">Takeout burgers</li><li>Evening class</li><li>The one takeout</li></ul></li>
+<li class="day"><span class="dow">Fri</span><ul><li class="dinner">Baked fish and greens</li><li>30 minutes</li><li>Fish, not salmon</li></ul></li>
+<li class="day"><span class="dow">Sat</span><ul><li class="dinner">Roast pork and apples</li><li>About 60 minutes</li><li>Weekend cook</li></ul></li>
+<li class="day"><span class="dow">Sun</span><ul><li class="dinner">Beef and vegetable skillet</li><li>30 minutes</li><li>Beef, not tacos</li></ul></li>
+</ol>
+<h3>Constraint check</h3>
+<ul class="checks">
+<li><span class="met">Met</span><span>Seven dinners, each matched to the day.</span></li>
+<li><span class="met">Met</span><span>Weeknights are 35 minutes or less. Saturday is the long cook.</span></li>
+<li><span class="met">Met</span><span>Wednesday is meatless. Tuesday is the leftover night.</span></li>
+<li><span class="met">Met</span><span>Takeout appears once, on the evening-class night.</span></li>
+<li><span class="met">Met</span><span>No peanuts, chili, grilled salmon, or beef tacos.</span></li>
+<li><span class="met">Met</span><span>Back-to-back proteins differ, except Monday into the Tuesday leftover.</span></li>
+</ul>
+<div class="swap-grid spaced">
+<article class="swap">
+<h3>Manual edit</h3>
+<p>“Change Sunday to pasta primavera.” The swap is a 30-minute meatless dinner. It adds a second meatless meal, which the “at least one” rule allows. It does not add takeout, remove the leftover night, or bring back a banned recent meal.</p>
+</article>
+<article class="swap">
+<h3>Illustrative reconciliation</h3>
+<p>The saved Sunday becomes pasta primavera. A later week would treat that dish as recent. An Outlook title for that evening would read “Dinner: Pasta primavera.” Nothing was written to a calendar or a history file for this page.</p>
+</article>
+</div>
+</section>
+
+<section class="section" id="daily">
+<span class="kicker reviewed">Reviewed skill</span>
+<h2>Daily planning and brain dump</h2>
+<p>The reviewed instructions accept a messy note, pull out tasks, and separate fixed commitments from preferences. Attention uses four levels: MUST, SHOULD, COULD, and NOT NOW. The day is shaped after those choices. Low energy shrinks the plan. A Minimum Successful Day states the smallest set that still counts. Everything else that is competing for attention is named, so it can wait without being forgotten.</p>
+<figure>
+<div class="diagram pipeline">
+<img src="assets/chief-of-staff/brain-dump.svg" alt="Five stages from a raw brain dump to extracted tasks, priorities, a daily schedule, and deferred items.">
+</div>
+<figcaption>Reviewed instruction pattern. The text in the cards is a fictional day, separate from the sample week.</figcaption>
+</figure>
+<p class="sample kicker">Fictional sample</p>
+<ol class="pipeline">
+<li class="stage"><span>1 Raw</span><h3>Brain dump</h3><blockquote>“Meeting at 10 to review the draft. I still need to finish that draft, grab groceries, run a load of laundry, and I was hoping to sketch a personal project. I’m wiped, and I don’t want to stuff the evening.”</blockquote></li>
+<li class="stage"><span>2 Extract</span><h3>Tasks</h3><ul class="plain"><li>10:00 meeting, fixed</li><li>Finish the draft</li><li>Groceries</li><li>Laundry</li><li>Project sketch</li><li>Low energy</li></ul></li>
+<li class="stage"><span>3 Prioritize</span><h3>Attention</h3><ul class="plain"><li>Meeting: fixed</li><li>Draft: MUST</li><li>Groceries: SHOULD</li><li>Laundry: COULD</li><li>Sketch: NOT NOW</li></ul></li>
+<li class="stage"><span>4 Schedule</span><h3>Proposed day</h3><ul class="plain"><li>10:00–10:45 meeting</li><li>1:00–2:30 draft</li><li>Evening left open</li></ul></li>
+<li class="stage"><span>5 Defer</span><h3>Not today</h3><ul class="plain"><li>Laundry</li><li>Project sketch</li><li>Groceries only if energy remains</li></ul></li>
+</ol>
+<div class="split spaced">
+<article class="card">
+<h3>Minimum Successful Day</h3>
+<ul class="plain"><li>Attend the 10:00 meeting</li><li>Finish the draft</li></ul>
+<p>If those two happen, the day counts. Groceries are optional. The evening stays empty because the note says energy is low.</p>
+</article>
+<article class="card">
+<h3>Proposed blocks</h3>
+<ol class="blocks">
+<li><time>10:00–10:45</time><strong>Meeting</strong><em>Fixed</em></li>
+<li><time>1:00–2:30</time><strong>Finish the draft</strong><em>Proposed</em></li>
+<li class="open"><time>After work</time><strong>Open</strong><em>Left empty</em></li>
+</ol>
+<p>The reviewed instructions allow Google Calendar events prefixed with “Plan:” when that session can already write. None were created here.</p>
+</article>
+</div>
+<h3>When the day changes</h3>
+<p>Follow-up: “The meeting moved to 1:00–2:00. Skip groceries.” The meeting stays fixed at the new time. The draft moves behind it so the blocks do not overlap. Groceries join the deferred list. The evening stays open.</p>
+<div class="split">
+<article class="card">
+<h3>Revised proposed day</h3>
+<ol class="blocks">
+<li><time>1:00–2:00</time><strong>Meeting</strong><em>Fixed</em></li>
+<li><time>2:15–3:45</time><strong>Finish the draft</strong><em>Proposed</em></li>
+<li class="open"><time>After 3:45</time><strong>Open</strong><em>Left empty</em></li>
+</ol>
+</article>
+<article class="card">
+<h3>What the state would remember</h3>
+<ul class="plain">
+<li>The draft stays active until it is done.</li>
+<li>Laundry stays on the recurring list.</li>
+<li>The sketch stays deferred.</li>
+<li>Groceries are no longer an optional today item.</li>
+</ul>
+<p>Daily Planning, as reviewed, recommends these updates. The Chief of Staff routine owns the file writes. This page does not show a file being saved.</p>
+</article>
+</div>
+</section>
+
+<section class="section" id="decisions">
+<h2>Engineering decisions</h2>
+<div class="decisions">
+<article class="decision">
+<h3>Separate attention from execution</h3>
+<p>The Chief of Staff decides what matters and which workflow runs. Daily Planning, as reviewed, only shapes the day. The owner reports that Weekly Reset delegates dinners instead of planning meals inside the weekly pass.</p>
+</article>
+<article class="decision">
+<h3>Keep rules and memory apart</h3>
+<p>Behavioral rules are Markdown. Task memory is YAML: in play, later, waiting, recurring, and finished. A new obligation does not require rewriting the instructions.</p>
+</article>
+<article class="decision">
+<h3>Use a session, not an app</h3>
+<p>The owner reports ChatGPT as the runtime, including the weekly schedule. Git versions the reviewed instructions. It is not a claim that every operational definition lives in Git.</p>
+</article>
+<article class="decision">
+<h3>Give each calendar a job</h3>
+<p>The owner reports Google Calendar for planning outcomes and Outlook for dinner titles. Reviewed Daily Planning instructions add a narrower rule: timed “Plan:” blocks only, and only when write access already exists.</p>
+</article>
+<article class="decision">
+<h3>Leave a revision path</h3>
+<p>The first answer is not the last edit. A person can move laundry, swap a dinner, or replan an afternoon in the same conversation. Fixed commitments stay put while flexible work moves.</p>
+</article>
+<article class="decision">
+<h3>Treat rules as guidance</h3>
+<p>Priority names, energy limits, and menu constraints are instructions for the agent session. This system does not add a separate engine that deterministically enforces them.</p>
+</article>
+</div>
+</section>
+
+<section class="section" id="competencies">
+<h2>Technical competencies</h2>
+<div class="table-wrap">
+<table>
+<caption>Short readings of the three workflows. “Reviewed” means the private instruction set was inspected. “Owner-reported” means the owner described an operational ChatGPT workflow whose full definition was not in that set.</caption>
+<thead>
+<tr><th scope="col">Competency</th><th scope="col">Weekly Reset</th><th scope="col">Menu planning</th><th scope="col">Daily planning</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Orchestration</th><td>Owner reports a handoff to menu planning and two calendars.</td><td>Called for dinners rather than buried in the week plan.</td><td>Reviewed handoff from the Chief of Staff for day-shaping.</td></tr>
+<tr><th scope="row">Trigger</th><td>Owner-reported recurring ChatGPT schedule.</td><td>Runs when the weekly pass delegates.</td><td>Starts from a person’s note or request.</td></tr>
+<tr><th scope="row">State</th><td>Owner reports a review of outstanding and recurring work.</td><td>Owner reports preferences, history, and a reconciled swap.</td><td>Reviewed YAML schema. The skill recommends updates and does not own the writes.</td></tr>
+<tr><th scope="row">Language</th><td>A later message can move a task.</td><td>A spoken dinner swap is applied and checked.</td><td>Reviewed brain-dump capture without a required command format.</td></tr>
+<tr><th scope="row">Constraints</th><td>Fixed events, due dates, and recurring chores share the week.</td><td>Diet, effort, leftovers, repetition, and a takeout cap.</td><td>Fixed events, energy, a small outcome set, and open time.</td></tr>
+<tr><th scope="row">Calendars</th><td>Owner reports Google for plans and Outlook for dinners.</td><td>Owner reports Outlook titles.</td><td>Reviewed “Plan:” blocks on Google Calendar when write access already exists.</td></tr>
+<tr><th scope="row">Human revision</th><td>Laundry can move without a new week.</td><td>One dinner can change and the rest is rechecked.</td><td>A moved meeting is kept, and the draft slides behind it.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="section" id="technology">
+<h2>Technology</h2>
+<h3>Reviewed instruction set</h3>
+<ul class="stack">
+<li>Markdown agent and skill instructions</li>
+<li>YAML task state</li>
+<li>Git version control</li>
+</ul>
+<h3>Owner-reported execution</h3>
+<ul class="stack">
+<li>ChatGPT</li>
+<li>Scheduled ChatGPT automation</li>
+<li>Google Calendar</li>
+<li>Microsoft Outlook Calendar</li>
+</ul>
+<p>No custom model is trained. Live calendar calls and the weekly schedule were not run while this page was built.</p>
+</section>
+
+<section class="section" id="outcomes">
+<h2>Outcomes</h2>
+<div class="cards">
+<article class="card">
+<h3>A bounded day</h3>
+<p>A messy note can become a short plan, a minimum definition of success, and a named list of what waits.</p>
+</article>
+<article class="card">
+<h3>A separated week</h3>
+<p>The weekly pass can place commitments and chores, then hand dinners to a workflow with its own constraints.</p>
+</article>
+<article class="card">
+<h3>A correction loop</h3>
+<p>A person can change one assumption in plain language and keep the commitments that did not change.</p>
+</article>
+</div>
+<p>No time-saved or reliability figure has been measured.</p>
+</section>
+
+<section class="section" id="limitations">
+<h2>Source and limitations</h2>
+<p>The operating instructions stay in a private repository. This page does not link to it. Niki Bird-Keith defined the operating model. This case study was prepared with AI assistance and reviewed before publication.</p>
+<ul class="plain">
+<li>Chief of Staff instructions, Daily Planning, planning principles, and the YAML task-state schema were reviewed.</li>
+<li>Weekly Reset and menu planning are owner-reported ChatGPT workflows. Their complete definitions were not in the reviewed repository.</li>
+<li>Scheduled runs, Google Calendar writes, and Outlook writes were not tested for this page.</li>
+<li>The week, menu, and day above are illustrations. They are not transcripts or saved operational history.</li>
+<li>Instruction-following is agent behavior. There is no separate engine that guarantees every rule.</li>
+<li>Task files, menus, and calendars were not shown to be fully synchronized.</li>
+</ul>
+</section>
+</main>
+<footer><div class="wrap">Niki Bird-Keith · Fictional demonstrations · Private instructions stay unpublished.</div></footer>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 900" role="img">
+  <title>Niki OS shared architecture</title>
+  <desc>Input enters the Chief of Staff, which selects Weekly Reset, menu planning, or daily planning. Markdown rules and YAML state sit beside a ChatGPT session. Git versions the reviewed instructions. Google Calendar, Outlook Calendar, and human review receive the results.</desc>
+  <rect width="960" height="900" fill="#0f172a"/>
+  <rect x="20" y="18" width="920" height="58" rx="12" fill="#131e31" stroke="#2d3e59"/>
+  <circle cx="44" cy="47" r="7" fill="#7ee6d4"/>
+  <text x="60" y="52" fill="#f4f7fc" font-family="Segoe UI, system-ui, sans-serif" font-size="14">Reviewed instructions</text>
+  <circle cx="250" cy="47" r="7" fill="#f6b73c"/>
+  <text x="266" y="52" fill="#f4f7fc" font-family="Segoe UI, system-ui, sans-serif" font-size="14">Owner-reported</text>
+  <circle cx="430" cy="47" r="7" fill="#f7c948"/>
+  <text x="446" y="52" fill="#f4f7fc" font-family="Segoe UI, system-ui, sans-serif" font-size="14">Mixed evidence</text>
+
+  <g font-family="Segoe UI, system-ui, sans-serif">
+    <rect x="20" y="100" width="220" height="112" rx="12" fill="#131e31" stroke="#f6b73c" stroke-width="2"/>
+    <text x="38" y="136" fill="#f4f7fc" font-size="16" font-weight="700">Scheduled run</text>
+    <text x="38" y="160" fill="#bac8dd" font-size="13">Weekly trigger</text>
+    <text x="38" y="186" fill="#f6b73c" font-size="12">Owner-reported</text>
+
+    <rect x="250" y="100" width="220" height="112" rx="12" fill="#131e31" stroke="#f7c948" stroke-width="2"/>
+    <text x="268" y="136" fill="#f4f7fc" font-size="16" font-weight="700">Direct request</text>
+    <text x="268" y="160" fill="#bac8dd" font-size="13">Person starts</text>
+    <text x="268" y="186" fill="#f7c948" font-size="12">Mixed evidence</text>
+
+    <rect x="480" y="100" width="220" height="112" rx="12" fill="#131e31" stroke="#7ee6d4" stroke-width="2"/>
+    <text x="498" y="136" fill="#f4f7fc" font-size="16" font-weight="700">Brain dump</text>
+    <text x="498" y="160" fill="#bac8dd" font-size="13">Unstructured input</text>
+    <text x="498" y="186" fill="#7ee6d4" font-size="12">Reviewed capture</text>
+
+    <rect x="710" y="100" width="230" height="112" rx="12" fill="#131e31" stroke="#f7c948" stroke-width="2"/>
+    <text x="728" y="136" fill="#f4f7fc" font-size="16" font-weight="700">Later revision</text>
+    <text x="728" y="160" fill="#bac8dd" font-size="13">Plain-language edit</text>
+    <text x="728" y="186" fill="#f7c948" font-size="12">Mixed evidence</text>
+
+    <line x1="480" y1="212" x2="480" y2="246" stroke="#2d3e59" stroke-width="2"/>
+
+    <rect x="20" y="248" width="920" height="108" rx="14" fill="#131e31" stroke="#7ee6d4" stroke-width="2"/>
+    <text x="40" y="288" fill="#f4f7fc" font-size="20" font-weight="700">Chief of Staff</text>
+    <text x="40" y="316" fill="#bac8dd" font-size="15">Interpret the request, set attention, and choose a workflow</text>
+    <text x="40" y="340" fill="#7ee6d4" font-size="12">Reviewed instructions</text>
+
+    <line x1="480" y1="356" x2="480" y2="388" stroke="#2d3e59" stroke-width="2"/>
+
+    <rect x="20" y="390" width="300" height="124" rx="12" fill="#131e31" stroke="#f6b73c" stroke-width="2"/>
+    <text x="38" y="430" fill="#f4f7fc" font-size="16" font-weight="700">Weekly Reset</text>
+    <text x="38" y="454" fill="#bac8dd" font-size="13">Schedule, place work, delegate</text>
+    <text x="38" y="484" fill="#f6b73c" font-size="12">Owner-reported</text>
+
+    <rect x="330" y="390" width="300" height="124" rx="12" fill="#131e31" stroke="#f6b73c" stroke-width="2"/>
+    <text x="348" y="430" fill="#f4f7fc" font-size="16" font-weight="700">Menu planning</text>
+    <text x="348" y="454" fill="#bac8dd" font-size="13">Seven dinners, then reconcile</text>
+    <text x="348" y="484" fill="#f6b73c" font-size="12">Owner-reported</text>
+
+    <rect x="640" y="390" width="300" height="124" rx="12" fill="#131e31" stroke="#7ee6d4" stroke-width="2"/>
+    <text x="658" y="430" fill="#f4f7fc" font-size="16" font-weight="700">Daily planning</text>
+    <text x="658" y="454" fill="#bac8dd" font-size="13">One realistic day</text>
+    <text x="658" y="484" fill="#7ee6d4" font-size="12">Reviewed skill</text>
+
+    <line x1="480" y1="514" x2="480" y2="546" stroke="#2d3e59" stroke-width="2"/>
+
+    <rect x="20" y="548" width="300" height="112" rx="12" fill="#131e31" stroke="#7ee6d4" stroke-width="2"/>
+    <text x="38" y="584" fill="#f4f7fc" font-size="16" font-weight="700">Markdown rules</text>
+    <text x="38" y="608" fill="#bac8dd" font-size="13">Behavioral instructions</text>
+    <text x="38" y="634" fill="#7ee6d4" font-size="12">Reviewed</text>
+
+    <rect x="330" y="548" width="300" height="112" rx="12" fill="#131e31" stroke="#7ee6d4" stroke-width="2"/>
+    <text x="348" y="584" fill="#f4f7fc" font-size="16" font-weight="700">YAML task state</text>
+    <text x="348" y="608" fill="#bac8dd" font-size="13">Active, later, waiting, recurring</text>
+    <text x="348" y="634" fill="#7ee6d4" font-size="12">Reviewed schema</text>
+
+    <rect x="640" y="548" width="300" height="112" rx="12" fill="#131e31" stroke="#f6b73c" stroke-width="2"/>
+    <text x="658" y="584" fill="#f4f7fc" font-size="16" font-weight="700">ChatGPT session</text>
+    <text x="658" y="608" fill="#bac8dd" font-size="13">Execution environment</text>
+    <text x="658" y="634" fill="#f6b73c" font-size="12">Owner-reported</text>
+
+    <line x1="480" y1="660" x2="480" y2="692" stroke="#2d3e59" stroke-width="2"/>
+
+    <rect x="20" y="694" width="220" height="112" rx="12" fill="#131e31" stroke="#7ee6d4" stroke-width="2"/>
+    <text x="38" y="730" fill="#f4f7fc" font-size="16" font-weight="700">Git</text>
+    <text x="38" y="754" fill="#bac8dd" font-size="13">Reviewed instructions</text>
+    <text x="38" y="780" fill="#7ee6d4" font-size="12">Not every workflow</text>
+
+    <rect x="250" y="694" width="220" height="112" rx="12" fill="#131e31" stroke="#f7c948" stroke-width="2"/>
+    <text x="268" y="730" fill="#f4f7fc" font-size="16" font-weight="700">Google Calendar</text>
+    <text x="268" y="754" fill="#bac8dd" font-size="13">Plan blocks</text>
+    <text x="268" y="780" fill="#f7c948" font-size="12">Mixed evidence</text>
+
+    <rect x="480" y="694" width="220" height="112" rx="12" fill="#131e31" stroke="#f6b73c" stroke-width="2"/>
+    <text x="498" y="730" fill="#f4f7fc" font-size="16" font-weight="700">Outlook Calendar</text>
+    <text x="498" y="754" fill="#bac8dd" font-size="13">Dinner titles</text>
+    <text x="498" y="780" fill="#f6b73c" font-size="12">Owner-reported</text>
+
+    <rect x="710" y="694" width="230" height="112" rx="12" fill="#131e31" stroke="#f7c948" stroke-width="2"/>
+    <text x="728" y="730" fill="#f4f7fc" font-size="16" font-weight="700">Human review</text>
+    <text x="728" y="754" fill="#bac8dd" font-size="13">Revise in conversation</text>
+    <text x="728" y="780" fill="#f7c948" font-size="12">Mixed evidence</text>
+  </g>
+  <text x="20" y="848" fill="#bac8dd" font-family="Segoe UI, system-ui, sans-serif" font-size="14">Git stores the reviewed instruction set. The owner reports ChatGPT as the environment that runs the full routine.</text>
+</svg>
