@@ -81,9 +81,12 @@
       "projects": [
         {
           "id": "chief-of-staff",
-          "name": "Chief of Staff (CoS)",
-          "status": "Coming soon!",
-          "summary": "An AI-powered personal productivity and workflow assistant."
+          "name": "AI-Powered Chief of Staff",
+          "summary": "Turns mental clutter into a clear plan for the week, the menu, and the day.",
+          "tags": ["ChatGPT", "Markdown", "YAML", "Calendars"],
+          "links": {
+            "caseStudy": "chief-of-staff.html"
+          }
         },
         {
           "id": "intelligent-household-management",

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AI-Powered Chief of Staff turns mental clutter into a weekly plan, a dinner menu, and a realistic day.">
+<title>AI-Powered Chief of Staff | Niki Bird-Keith</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--line:#2d3e59;--text:#f4f7fc;--sub:#bac8dd;--accent:#f7c948}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:18px/1.6 "Segoe UI",system-ui,sans-serif}
+a{color:var(--accent)}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.skip{position:absolute;left:12px;top:-40px;background:var(--accent);color:#111;padding:8px 12px;z-index:2}
+.skip:focus{top:12px}
+.wrap{max-width:880px;margin:auto;padding:0 28px}
+header{border-bottom:1px solid var(--line)}
+nav{display:flex;gap:24px;align-items:center;justify-content:space-between;padding:18px 0}
+nav .links{display:flex;gap:22px;flex-wrap:wrap}
+.mark{font-size:1.35rem;font-weight:800;color:#fff;text-decoration:none}
+h1{font-size:clamp(2.6rem,7vw,4.4rem);line-height:1.05;font-weight:650;letter-spacing:-.03em;margin:0 0 12px}
+h2{font-size:clamp(1.6rem,3vw,2rem);line-height:1.2;font-weight:650;margin:0 0 6px}
+h3{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:750;color:var(--accent);margin:0 0 8px}
+p{color:var(--sub);margin:0}
+.hero{padding:48px 0 4px}
+.lead{max-width:16em;font-size:clamp(1.25rem,2.5vw,1.6rem);line-height:1.35;color:var(--text)}
+.section{padding:32px 0}
+.pair,.io{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.work{margin-top:28px}
+.work+.work{margin-top:36px}
+.io{margin-top:14px}
+.io > div{min-width:0}
+.io h3,.io ul,.io .quote{margin-left:0;margin-right:0}
+.io ul{margin:0;padding-left:1.15em;color:var(--sub);list-style-position:outside}
+.io li{margin:4px 0}
+.quote{margin:0;padding:0;color:var(--text);font-size:1.05rem}
+.follow{margin-top:12px}
+figure{margin:16px 0 0}
+figure img{display:block;width:100%;height:auto}
+.tech{margin-top:12px;color:var(--text)}
+details{margin-top:14px}
+summary{cursor:pointer;color:var(--accent);font-weight:650}
+summary:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+details p{margin-top:8px;max-width:40em}
+footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--sub)}
+@media(max-width:700px){
+  .hero{padding:36px 0 0}
+  .section{padding:24px 0}
+  nav{align-items:flex-start}
+  .pair,.io{grid-template-columns:1fr;gap:16px}
+  .work,.work+.work{margin-top:24px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+<nav class="wrap" aria-label="Primary">
+<a class="mark" href="./">NBK.</a>
+<div class="links">
+<a href="./">Portfolio</a>
+<a href="#workflows">Workflows</a>
+<a href="#how">How it works</a>
+</div>
+</nav>
+</header>
+<main class="wrap" id="content">
+<section class="hero">
+<h1>AI-Powered Chief of Staff</h1>
+<p class="lead">Turning mental clutter into clear, actionable plans.</p>
+</section>
+
+<section class="section" id="idea">
+<div class="pair">
+<div>
+<h2>The problem</h2>
+<p>Too many responsibilities, competing priorities, and decisions to keep track of.</p>
+</div>
+<div>
+<h2>The solution</h2>
+<p>One AI-powered Chief of Staff that organizes information, applies personal rules, and turns it into realistic plans.</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="workflows">
+<h2>Three workflows. One system.</h2>
+
+<article class="work">
+<h2>Weekly Reset</h2>
+<p>An organized week without the mental overhead.</p>
+<div class="io">
+<div>
+<h3>Given</h3>
+<ul>
+<li>Monday 9:00 project check-in</li>
+<li>Wednesday 2:00 design review, and a brief due that day</li>
+<li>Thursday 5:30 evening class</li>
+<li>Friday expense notes</li>
+<li>Trash Tuesday, laundry once, groceries Saturday</li>
+</ul>
+</div>
+<div>
+<h3>Returned</h3>
+<ul>
+<li>Mon — check-in, start the brief</li>
+<li>Tue — continue the brief, trash</li>
+<li>Wed — review, finish the brief, laundry</li>
+<li>Thu — evening class</li>
+<li>Fri — expense notes</li>
+<li>Sat — groceries</li>
+<li>Sun — left open</li>
+</ul>
+</div>
+</div>
+<p class="follow">Dinners are handed to menu planning. Say “move laundry to Thursday” and the rest of the week stays put.</p>
+</article>
+
+<article class="work">
+<h2>Intelligent Menu Planning</h2>
+<p>A weekly dinner menu that fits real life.</p>
+<div class="io">
+<div>
+<h3>Given</h3>
+<ul>
+<li>Weeknight cooking stays short</li>
+<li>One leftover night</li>
+<li>At least one day between a meal and its leftovers</li>
+<li>One takeout, on the class night</li>
+<li>Skip last week’s chili, salmon, and tacos</li>
+</ul>
+</div>
+<div>
+<h3>Returned</h3>
+<ul>
+<li>Mon — chicken stir-fry</li>
+<li>Tue — black bean bowls</li>
+<li>Wed — leftover stir-fry</li>
+<li>Thu — takeout burgers</li>
+<li>Fri — baked fish</li>
+<li>Sat — roast pork</li>
+<li>Sun — beef skillet</li>
+</ul>
+</div>
+</div>
+<p class="follow">“Change Sunday to pasta primavera.” Wednesday’s leftovers and Thursday’s takeout stay. The weekly menu can be added to a shared family calendar.</p>
+</article>
+
+<article class="work">
+<h2>Daily Planning &amp; Brain Dump</h2>
+<p>Messy thoughts transformed into a manageable day.</p>
+<div class="io">
+<div>
+<h3>Given</h3>
+<blockquote class="quote">“I have a meeting at 10 and really need to finish that report today. Oh, and we're almost out of groceries. I still haven't done the laundry. I wanted to spend some time on my personal project, but I'm pretty tired. I should probably respond to those emails too. Actually, I don't even know what we're having for dinner. I'd love to squeeze in a walk if I have time. I feel like there's something else I'm forgetting. I just don't want to spend the entire day working through a to-do list.”</blockquote>
+</div>
+<div>
+<h3>Returned</h3>
+<ul>
+<li>10:00 — meeting</li>
+<li>11:15–12:45 — finish the report</li>
+<li>Evening — open</li>
+<li>Not today — laundry, emails, personal project</li>
+<li>If energy remains — groceries or a short walk</li>
+</ul>
+</div>
+</div>
+<p class="follow">The meeting moves to 1:00. The report follows at 2:15, with no overlap. Laundry, emails, and the project stay off the list. A timed block can be added to a calendar.</p>
+</article>
+</section>
+
+<section class="section" id="how">
+<h2>How it works</h2>
+<p>A request or a schedule reaches the Chief of Staff. It chooses a workflow and returns a plan.</p>
+<figure>
+<img src="assets/chief-of-staff/architecture.svg" alt="Flow from a request or scheduled start, through the Chief of Staff, into Weekly Reset, menu planning, or daily planning, and out to a plan or calendar entry. Instructions, preferences, and memory support each step.">
+</figure>
+</section>
+
+<section class="section" id="behind">
+<h2>Behind the scenes</h2>
+<p>The Chief of Staff chooses which workflow runs. Each workflow has its own instructions. Memory carries tasks forward, and everyday language is enough to start. Plans respect time, energy, and the limits you set. A week can start on a schedule. You can change the result in conversation, and a calendar can hold what you decided.</p>
+<p class="tech">ChatGPT · Markdown · YAML · GitHub · Google Calendar · Microsoft Outlook</p>
+<details>
+<summary>More on how it is built</summary>
+<p>Instructions are written in Markdown. Changing task memory is YAML: what is in play, what is waiting, what repeats, and what can wait. GitHub versions the instructions that were reviewed. It does not hold every workflow. Weekly Reset and menu planning run in ChatGPT. Google Calendar is for plan blocks. Outlook is for dinner titles.</p>
+</details>
+</section>
+
+<section class="section" id="outcome">
+<h2>Outcome</h2>
+<p>Fewer decisions to hold at once. Competing responsibilities become a plan, with a clear next step, and the plan can change when the day changes.</p>
+</section>
+</main>
+<footer><div class="wrap">Niki Bird-Keith · Public demonstrations use synthetic or licensed data.</div></footer>
+</body>
+</html>

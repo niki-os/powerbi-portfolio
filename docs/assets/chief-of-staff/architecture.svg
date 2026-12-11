@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 820" role="img">
+  <title>How the Chief of Staff works</title>
+  <desc>A request or a scheduled start goes to the Chief of Staff, then to Weekly Reset, menu planning, or daily planning, and comes back as a plan or a calendar entry. Instructions, preferences, and memory support every step.</desc>
+  <rect width="640" height="820" fill="#0b1220"/>
+  <g font-family="Segoe UI, system-ui, sans-serif" fill="#f4f7fc" text-anchor="middle">
+    <text x="320" y="64" font-size="32" font-weight="650">Request or scheduled start</text>
+    <path d="M320 88 v40" stroke="#f7c948" stroke-width="2"/>
+    <text x="320" y="176" font-size="36" font-weight="700">Chief of Staff</text>
+    <text x="320" y="212" font-size="20" fill="#bac8dd">Chooses the workflow</text>
+    <path d="M320 232 v36" stroke="#f7c948" stroke-width="2"/>
+    <text x="320" y="308" font-size="28" font-weight="650">Weekly Reset</text>
+    <text x="320" y="356" font-size="28" font-weight="650">Menu planning</text>
+    <text x="320" y="404" font-size="28" font-weight="650">Daily planning</text>
+    <path d="M320 424 v40" stroke="#f7c948" stroke-width="2"/>
+    <text x="320" y="512" font-size="32" font-weight="650">A plan, or a calendar entry</text>
+    <text x="320" y="680" font-size="22" fill="#bac8dd">Instructions, preferences, and memory</text>
+    <text x="320" y="714" font-size="22" fill="#bac8dd">stay available the whole way</text>
+  </g>
+</svg>
