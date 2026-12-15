@@ -6,7 +6,7 @@
 <meta name="description" content="Case study: Trading Performance Intelligence, a Power BI star schema and three-page report on a closed-trade futures journal.">
 <title>Trading Performance Intelligence | Niki Bird-Keith</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#131e31;--line:#2d3e59;--text:#f4f7fc;--sub:#bac8dd;--accent:#f7c948}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,sans-serif}a{color:var(--accent)}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.wrap{max-width:1080px;margin:auto;padding:0 26px}header{border-bottom:1px solid var(--line)}nav{display:flex;gap:24px;align-items:center;justify-content:space-between;padding:18px 0}nav .links{display:flex;gap:22px;flex-wrap:wrap}.mark{font-size:1.35rem;font-weight:800;color:white;text-decoration:none}.hero{padding:64px 0 24px}.eyebrow{color:var(--accent);text-transform:uppercase;font-size:.8rem;letter-spacing:.16em;font-weight:750}h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.12;margin:14px 0 12px}h2{font-size:1.45rem;margin-top:2.2rem}p,li{color:var(--sub)}.lead{max-width:760px;font-size:1.12rem}.section{padding:8px 0 64px}figure{margin:22px 0}img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}figcaption{color:var(--sub);font-size:.92rem;margin-top:8px}ul{padding-left:1.2rem}code{overflow-wrap:break-word}.stack{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.stack li{border:1px solid var(--line);border-radius:50px;padding:6px 12px;color:var(--sub);font-size:.87rem}footer{border-top:1px solid var(--line);padding:26px 0;color:var(--sub)}
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131e31;--line:#2d3e59;--text:#f4f7fc;--sub:#bac8dd;--accent:#f7c948}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,sans-serif}a{color:var(--accent)}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.wrap{max-width:1080px;margin:auto;padding:0 26px}header{border-bottom:1px solid var(--line)}nav{display:flex;gap:24px;align-items:center;justify-content:space-between;padding:18px 0}nav .links{display:flex;gap:22px;flex-wrap:wrap}.mark{font-size:1.35rem;font-weight:800;color:white;text-decoration:none}.hero{padding:64px 0 24px}.eyebrow{color:var(--accent);text-transform:uppercase;font-size:.8rem;letter-spacing:.16em;font-weight:750}h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.12;margin:14px 0 12px}h2{font-size:1.45rem;margin-top:2.2rem}p,li{color:var(--sub)}.lead{max-width:760px;font-size:1.12rem}.section{padding:8px 0 64px}figure{margin:22px 0}img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}figcaption{color:var(--sub);font-size:.92rem;margin-top:8px}ul{padding-left:1.2rem}code{overflow-wrap:break-word}.stack{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.stack li{border:1px solid var(--line);border-radius:50px;padding:6px 12px;color:var(--sub);font-size:.87rem}.report-actions{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 8px}.report-actions p{margin:0}.report-embed{position:relative;width:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0f172a}.report-embed::before{content:"";display:block;padding-bottom:calc(56.25% + 56px)}.report-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}details.preview{margin-top:12px}details.preview summary{cursor:pointer;width:fit-content;color:var(--accent);font-weight:650}details.preview summary:focus-visible{outline:3px solid var(--accent);outline-offset:4px}footer{border-top:1px solid var(--line);padding:26px 0;color:var(--sub)}
 </style>
 </head>
 <body>
@@ -20,6 +20,15 @@
 </section>
 <section class="section" id="report">
 <h2>Report</h2>
+<div class="report-actions">
+<p>Explore the interactive report.</p>
+<a href="https://app.powerbi.com/view?r=eyJrIjoiOWJjNGQ5NjItMjQ2NC00MzdjLWE1NTgtMjI3NWNiYjBiNTI4IiwidCI6IjZhMTE2NmE1LTBkNjMtNGZhNS04ZDdhLTlmMjZmM2ExOWYyOCIsImMiOjZ9" target="_blank" rel="noopener noreferrer">Open full report</a>
+</div>
+<div class="report-embed">
+<iframe title="Trading Performance Intelligence" src="https://app.powerbi.com/view?r=eyJrIjoiOWJjNGQ5NjItMjQ2NC00MzdjLWE1NTgtMjI3NWNiYjBiNTI4IiwidCI6IjZhMTE2NmE1LTBkNjMtNGZhNS04ZDdhLTlmMjZmM2ExOWYyOCIsImMiOjZ9" allowfullscreen></iframe>
+</div>
+<details class="preview">
+<summary>Static preview</summary>
 <figure>
 <img src="assets/trading-intelligence/performance-overview.png" alt="Performance Overview page showing net profit, win rate, profit factor, trade count, expectancy, and maximum drawdown for the 2025 trading journal.">
 <figcaption>Performance Overview. Unfiltered journal, 536 closed trades.</figcaption>
@@ -37,6 +46,7 @@
 <figcaption>Import star schema. Four relationships filter the fact, and the entry-date relationship is inactive. Model parameters, the metric field parameter, and the risk-band list are not related.</figcaption>
 </figure>
 <p>The report captures include the Power BI filter rail at the right edge.</p>
+</details>
 </section>
 <section class="section" id="questions">
 <h2>Questions and what the sample shows</h2>
@@ -80,7 +90,7 @@
 <li>One year of closed trades, with no open positions, deposits, or withdrawals.</li>
 <li>A filtered drawdown restarts. It is not the account path through that slice.</li>
 <li>The 20-trade note is a display cutoff, not a significance test. Heatmap color is banded.</li>
-<li>Another developer must set <code>DataFolder</code> before refresh. The report is not published to the Power BI service and is not embedded here.</li>
+<li>Another developer must set <code>DataFolder</code> before a local refresh. The published report is embedded above.</li>
 </ul>
 </section>
 </main>
