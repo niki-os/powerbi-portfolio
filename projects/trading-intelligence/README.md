@@ -1,8 +1,6 @@
 # Trading Performance Intelligence
 
-A three-page Power BI report and import star schema for a synthetic closed-trade futures journal. The question is whether a trading record is profitable, where that result comes from, and whether risk and rules stayed inside the plan.
-
-These figures are synthetic demonstration results. They are not investment performance, not a live account, and not evidence that a setup causes a profit.
+A three-page Power BI report and import star schema for a closed-trade futures journal. The question is whether a trading record is profitable, where that result comes from, and whether risk and rules stayed inside the plan.
 
 ## Executive summary
 
@@ -12,7 +10,7 @@ Niki Bird-Keith defined the business questions, the metric contract, the star-sc
 
 ## Business problem
 
-A one-year journal can look successful on a single net-profit number while hiding a deep drawdown, a thin sample, or a rule that was ignored. The report has to keep the sample size, the risk budget, and the synthetic-data label next to the result.
+A one-year journal can look successful on a single net-profit number while hiding a deep drawdown, a thin sample, or a rule that was ignored. The report has to keep the sample size, the risk budget, and a demonstration-data label next to the result.
 
 ## Business questions
 
@@ -24,13 +22,13 @@ A one-year journal can look successful on a single net-profit number while hidin
 
 ## Solution overview
 
-Import-mode star schema. Exit date is the active date role because P&L is realized on the exit. Entry date is an inactive relationship. `ModelParameters`, the metric field parameter, and the risk-band list are disconnected. The report is a PBIP with enhanced PBIR and a dark theme, 1600 × 900, with one synthetic-data banner on every page.
+Import-mode star schema. Exit date is the active date role because P&L is realized on the exit. Entry date is an inactive relationship. `ModelParameters`, the metric field parameter, and the risk-band list are disconnected. The report is a PBIP with enhanced PBIR and a dark theme, 1600 × 900, with one demonstration-data banner on every page.
 
-![Performance Overview, unfiltered synthetic journal](../../docs/assets/trading-intelligence/performance-overview.png)
+![Performance Overview, unfiltered journal](../../docs/assets/trading-intelligence/performance-overview.png)
 
 ![Performance Drivers on Net P&L](../../docs/assets/trading-intelligence/performance-drivers.png)
 
-![Risk & Discipline, unfiltered synthetic journal](../../docs/assets/trading-intelligence/risk-discipline.png)
+![Risk & Discipline, unfiltered journal](../../docs/assets/trading-intelligence/risk-discipline.png)
 
 ![Star schema: FactTrades in the center, with date, instrument, strategy, and session related, and three disconnected tables](../../docs/assets/trading-intelligence/semantic-model.png)
 
@@ -51,7 +49,9 @@ Import-mode star schema. Exit date is the active date role because P&L is realiz
 
 ## Data
 
-The CSVs under `sample-data/` are synthetic. `DataClassification` is Synthetic. Trade codes look like `SYN-2025-0001`. The generator is `data/generate_synthetic_trades.py`, seed `20251207`. Do not hand-edit the CSVs. Do not replace them with a personal journal.
+The trading records were generated for demonstration purposes. They are not actual trading results, a live account, or evidence that a setup caused a profit.
+
+`DataClassification` is Synthetic. Trade codes look like `SYN-2025-0001`. The generator is `data/generate_synthetic_trades.py`, seed `20251207`. Do not hand-edit the CSVs. Do not replace them with a personal journal.
 
 `DataFolder` in `definition/expressions.tmdl` is a required text parameter and must end with a slash. The committed value is the placeholder `C:/path/to/powerbi-portfolio/projects/trading-intelligence/sample-data/`. Power Query `File.Contents` does not use a portable relative path here, so another developer replaces that placeholder with the local `sample-data` folder before the first refresh. Table queries only concatenate the parameter with the file name.
 
@@ -69,14 +69,14 @@ The full expressions are in [docs/dax-measure-catalog.md](docs/dax-measure-catal
 
 ## Interaction
 
-Synced slicers on all three pages: exit date, instrument, strategy, and trading session. The group names in the PBIR are ExitDate, Instrument, Strategy, and Session. Dynamic titles and narratives respond to the filter and, on the drivers page, to the selected metric. Chart and matrix colors follow that metric or the sign of the result. Narratives say the figures are synthetic. An empty selection says no closed trades match.
+Synced slicers on all three pages: exit date, instrument, strategy, and trading session. The group names in the PBIR are ExitDate, Instrument, Strategy, and Session. Dynamic titles and narratives respond to the filter and, on the drivers page, to the selected metric. Chart and matrix colors follow that metric or the sign of the result. An empty selection says no closed trades match.
 
-## Synthetic findings
+## What the journal shows
 
-These are properties of the seeded sample, not trading advice.
+These figures describe this journal. They are not trading advice.
 
 - Net P&L is $34,336.62 on 536 trades. Win rate is 48.13%. Expectancy is $64.06. The median trade is a loss, so the average is carried by larger winners.
-- Maximum closed-trade drawdown is $9,871.31, about 8.8% of the equity peak on a curve that starts at the synthetic $100,000 reference.
+- Maximum closed-trade drawdown is $9,871.31, about 8.8% of the equity peak on a curve that starts at the $100,000 reference.
 - Opening Drive is the largest strategy net in the sample ($11,742.42, 100 trades). After Hours is the only session with a negative total.
 - Adherent trades net $39,473.16 (438). Non-adherent trades net −$5,136.54 (98). Oversized trades are positive in aggregate and also carry about $1,021 of average initial risk. A positive category total is not evidence that breaking the rule helped.
 - Rule adherence is 81.72%. The longest winning streak is 13 and the longest losing streak is 14.
@@ -112,7 +112,7 @@ CPython 3.11 or newer. This sample was generated with CPython 3.12.3. Do not reg
 
 ## Limitations
 
-- One synthetic year. No prior-year comparison.
+- One year of closed trades. No prior-year comparison.
 - No open positions, partial fills, deposits, or withdrawals.
 - Drawdown on a filtered slice restarts. It is not the account path through that slice.
 - The 20-trade note is a display cutoff, not a significance test.
@@ -134,8 +134,8 @@ Power BI Desktop, PBIP, enhanced PBIR, TMDL, Power Query, DAX, a field parameter
 
 ## Resume description
 
-Built a three-page Power BI performance report on an import star schema, with tested DAX for profitability, drawdown, rule adherence, and a field-parameter driver view. Validated 536 synthetic trades against an independent expected-values file before treating the report as finished.
+Built a three-page Power BI performance report on an import star schema, with tested DAX for profitability, drawdown, rule adherence, and a field-parameter driver view. Validated 536 trades against an independent expected-values file before treating the report as finished.
 
 - Modeled a closed-trade star schema in TMDL, with an active exit-date relationship, an inactive entry-date relationship, and disconnected parameter tables.
 - Wrote and checked DAX for net P&L, expectancy, profit factor, trade-level drawdown, streaks, and rule-break totals against an independent calculation.
-- Designed an interactive report with synced slicers, dynamic narratives, and a metric field parameter, and kept synthetic results labeled as demonstration data.
+- Designed an interactive report with synced slicers, dynamic narratives, and a metric field parameter.
