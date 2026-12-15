@@ -1,0 +1,1455 @@
+{
+  "schema_version": "1.0.0",
+  "source": "validate_expected_values.py read the sample-data CSVs. It did not import generate_sales.py.",
+  "seed": 20251215,
+  "generator_version": "1.0.0",
+  "as_of_date": "2026-11-30",
+  "status": "dataset validation only; DAX and report behavior are not executed here",
+  "tolerances": {
+    "money": "0.01",
+    "counts": "exact",
+    "ratios": "0.0001 absolute",
+    "percentage_points": "0.01 absolute on the scaled measure value"
+  },
+  "contracts": {
+    "blank": null,
+    "revenue_means": "net revenue",
+    "percentage_point_measure": "Ratio difference times 100. A raw difference of -0.02 is measure value -2.0 and displays as -2.0 pp. It is not a percent format.",
+    "budget_classes": {
+      "complete": "Every month x category x region cell in the filter exists. Variance and attainment are actual minus budget.",
+      "incomplete_coverage": "At least one expected cell is missing. available_budget identifies the stored amount. budget_net_revenue, variance, and attainment are null.",
+      "unsupported_grain": "Product, account, segment, channel, or a partial month. Budget amounts, completeness, variance, and attainment are null. Do not allocate.",
+      "zero_budget": "A stored zero would be present coverage. This dataset has no zero budget. Attainment on a zero budget is null.",
+      "no_actuals": "Actual measures are null, not zero. Variance and attainment are null even when budget coverage is complete."
+    },
+    "as_of_date": "2026-11-30. The default headline uses actuals, budget, and prior-year actuals through that month-day. December 2026 budget stays on the monthly trend only.",
+    "order_count": "Distinct OrderId inside the requested period. Do not sum order counts across months or categories.",
+    "calculation_group": "Prior-year and year-to-date items recalculate in that period or return null. They must not repeat the current value under a comparison label."
+  },
+  "percentage_point_examples": [
+    {
+      "name": "positive",
+      "raw_difference": "0.02",
+      "measure_value": "2.0",
+      "display": "2.0 pp"
+    },
+    {
+      "name": "negative",
+      "raw_difference": "-0.02",
+      "measure_value": "-2.0",
+      "display": "-2.0 pp"
+    },
+    {
+      "name": "zero",
+      "raw_difference": "0",
+      "measure_value": "0.0",
+      "display": "0.0 pp"
+    },
+    {
+      "name": "blank",
+      "raw_difference": null,
+      "measure_value": null,
+      "display": null
+    }
+  ],
+  "narrative": [
+    {
+      "name": "Net revenue exceeds budget",
+      "passed": true
+    },
+    {
+      "name": "Net revenue exceeds the prior-year period",
+      "passed": true
+    },
+    {
+      "name": "Gross margin is below the budget margin",
+      "passed": true
+    },
+    {
+      "name": "Gross profit growth is slower than revenue growth",
+      "passed": true
+    },
+    {
+      "name": "South exceeds its revenue plan",
+      "passed": true
+    },
+    {
+      "name": "Midwest is below its revenue plan",
+      "passed": true
+    },
+    {
+      "name": "Furniture discount rate is higher than the prior year",
+      "passed": true
+    },
+    {
+      "name": "Furniture margin is lower than the prior year",
+      "passed": true
+    },
+    {
+      "name": "Technology unit cost is higher than the prior year",
+      "passed": true
+    },
+    {
+      "name": "Technology revenue growth exceeds profit growth",
+      "passed": true
+    },
+    {
+      "name": "Partner discount rate is higher than Direct",
+      "passed": true
+    },
+    {
+      "name": "Partner margin is lower than Direct",
+      "passed": true
+    }
+  ],
+  "slices": [
+    {
+      "id": "unfiltered",
+      "label": "All dates in the model, including December 2026 budget",
+      "source_actual": {
+        "gross_sales": "3578946.40",
+        "discounts": "440233.67",
+        "net_revenue": "3138712.73",
+        "cogs": "2108077.60",
+        "gross_profit": "1030635.13",
+        "quantity": 64258,
+        "order_count": 4008,
+        "gross_margin": "0.3283623633820097960987974838",
+        "discount_rate": "0.1230064999017587969464979973",
+        "average_order_value": "783.1119585828343313373253493",
+        "unit_cost": "32.80646145227053440816707647"
+      },
+      "source_budget": {
+        "class": "incomplete_coverage",
+        "expected_cells": 576,
+        "available_cells": 575,
+        "missing_keys": [
+          "2024-01-01|CAT-TECH|REG-WE"
+        ],
+        "available_net_revenue": "2924362.02",
+        "available_gross_profit": "1176610.39",
+        "available_gross_margin": "0.4023477195891088751043210444"
+      },
+      "semantic_model": {
+        "budget_class": "incomplete_coverage",
+        "budget_is_complete": false,
+        "budget_cells_expected": 576,
+        "budget_cells_available": 575,
+        "budget_completeness": "0.9982638888888888888888888889",
+        "available_budget_net_revenue": "2924362.02",
+        "available_budget_gross_profit": "1176610.39",
+        "budget_net_revenue": null,
+        "budget_gross_profit": null,
+        "budget_gross_margin": null,
+        "revenue_variance": null,
+        "revenue_variance_pct": null,
+        "gross_profit_variance": null,
+        "gross_profit_variance_pct": null,
+        "revenue_attainment": null,
+        "gross_profit_attainment": null,
+        "margin_variance_vs_budget_pp": null
+      },
+      "comparison": {}
+    },
+    {
+      "id": "full_year_2025",
+      "label": "Calendar year 2025",
+      "source_actual": {
+        "gross_sales": "1136555.85",
+        "discounts": "128137.45",
+        "net_revenue": "1008418.40",
+        "cogs": "636479.70",
+        "gross_profit": "371938.70",
+        "quantity": 21710,
+        "order_count": 1329,
+        "gross_margin": "0.3688337102932671597424243746",
+        "discount_rate": "0.1127418859354777858034869118",
+        "average_order_value": "758.7798344620015048908954101",
+        "unit_cost": "29.31735145094426531552280055"
+      },
+      "source_budget": {
+        "class": "complete",
+        "expected_cells": 192,
+        "available_cells": 192,
+        "missing_keys": [],
+        "available_net_revenue": "938088.40",
+        "available_gross_profit": "374738.86",
+        "available_gross_margin": "0.3994707321825960112074725580"
+      },
+      "semantic_model": {
+        "budget_class": "complete",
+        "budget_is_complete": true,
+        "budget_cells_expected": 192,
+        "budget_cells_available": 192,
+        "budget_completeness": "1",
+        "available_budget_net_revenue": "938088.40",
+        "available_budget_gross_profit": "374738.86",
+        "budget_net_revenue": "938088.40",
+        "budget_gross_profit": "374738.86",
+        "budget_gross_margin": "0.3994707321825960112074725580",
+        "revenue_variance": "70330.00",
+        "revenue_variance_pct": "0.07497161248342906702609263690",
+        "gross_profit_variance": "-2800.16",
+        "gross_profit_variance_pct": "-0.007472296841592569289451326185",
+        "revenue_attainment": "1.074971612483429067026092637",
+        "gross_profit_attainment": "0.9925277031584074307105486738",
+        "margin_variance_vs_budget_pp": "-3.063702188932885146504818340"
+      },
+      "comparison": {
+        "prior_actual": {
+          "gross_sales": "1008820.90",
+          "discounts": "116171.72",
+          "net_revenue": "892649.18",
+          "cogs": "568507.55",
+          "gross_profit": "324141.63",
+          "quantity": 20358,
+          "order_count": 1257,
+          "gross_margin": "0.3631232036756029955687630834",
+          "discount_rate": "0.1151559409603825614635858555",
+          "average_order_value": "710.1425457438345266507557677",
+          "unit_cost": "27.92551085568326947637292465"
+        },
+        "revenue_change": "115769.22",
+        "revenue_change_pct": "0.1296917339911744499670071954",
+        "gross_profit_change": "47797.07",
+        "gross_profit_change_pct": "0.1474573630051777058071806451",
+        "margin_variance_vs_prior_pp": "0.5710506617664164173661291200",
+        "discount_rate_change_pp": "-0.2414055024904775660098943700",
+        "unit_cost_change": "1.39184059526099583914987590"
+      },
+      "gross_profit_bridge": {
+        "prior_gross_profit": "324141.63",
+        "gross_sales_change": "127734.95",
+        "discount_effect": "-11965.73",
+        "cogs_effect": "-67972.15",
+        "current_gross_profit": "371938.70",
+        "reconciled": true
+      }
+    },
+    {
+      "id": "ytd_2026",
+      "label": "1 Jan 2026 through 30 Nov 2026",
+      "source_actual": {
+        "gross_sales": "1433569.65",
+        "discounts": "195924.50",
+        "net_revenue": "1237645.15",
+        "cogs": "903090.35",
+        "gross_profit": "334554.80",
+        "quantity": 22190,
+        "order_count": 1422,
+        "gross_margin": "0.2703156070219319325898865277",
+        "discount_rate": "0.1366689787273328505524653092",
+        "average_order_value": "870.3552390998593530239099859",
+        "unit_cost": "40.69807796304641730509238396"
+      },
+      "source_budget": {
+        "class": "complete",
+        "expected_cells": 176,
+        "available_cells": 176,
+        "missing_keys": [],
+        "available_net_revenue": "1078794.58",
+        "available_gross_profit": "440092.55",
+        "available_gross_margin": "0.4079484251765521476757882858"
+      },
+      "semantic_model": {
+        "budget_class": "complete",
+        "budget_is_complete": true,
+        "budget_cells_expected": 176,
+        "budget_cells_available": 176,
+        "budget_completeness": "1",
+        "available_budget_net_revenue": "1078794.58",
+        "available_budget_gross_profit": "440092.55",
+        "budget_net_revenue": "1078794.58",
+        "budget_gross_profit": "440092.55",
+        "budget_gross_margin": "0.4079484251765521476757882858",
+        "revenue_variance": "158850.57",
+        "revenue_variance_pct": "0.1472482092003094787517378888",
+        "gross_profit_variance": "-105537.75",
+        "gross_profit_variance_pct": "-0.2398080812774494819328343550",
+        "revenue_attainment": "1.147248209200309478751737889",
+        "gross_profit_attainment": "0.7601919187225505180671656450",
+        "margin_variance_vs_budget_pp": "-13.76328181546202150859017581"
+      },
+      "comparison": {
+        "prior_actual": {
+          "gross_sales": "1064986.85",
+          "discounts": "120197.09",
+          "net_revenue": "944789.76",
+          "cogs": "596318.30",
+          "gross_profit": "348471.46",
+          "quantity": 20359,
+          "order_count": 1250,
+          "gross_margin": "0.3688349247138326308701736987",
+          "discount_rate": "0.1128625109314730036338007366",
+          "average_order_value": "755.831808",
+          "unit_cost": "29.29015668746009136008644825"
+        },
+        "revenue_change": "292855.39",
+        "revenue_change_pct": "0.3099688442855265493139976454",
+        "gross_profit_change": "-13916.66",
+        "gross_profit_change_pct": "-0.03993629779609498005948607671",
+        "margin_variance_vs_prior_pp": "-9.851931769190069828028717100",
+        "discount_rate_change_pp": "2.380646779585984691866457260",
+        "unit_cost_change": "11.40792127558632594500593571"
+      },
+      "gross_profit_bridge": {
+        "prior_gross_profit": "348471.46",
+        "gross_sales_change": "368582.80",
+        "discount_effect": "-75727.41",
+        "cogs_effect": "-306772.05",
+        "current_gross_profit": "334554.80",
+        "reconciled": true
+      }
+    },
+    {
+      "id": "ytd_2025",
+      "label": "1 Jan 2025 through 30 Nov 2025",
+      "source_actual": {
+        "gross_sales": "1064986.85",
+        "discounts": "120197.09",
+        "net_revenue": "944789.76",
+        "cogs": "596318.30",
+        "gross_profit": "348471.46",
+        "quantity": 20359,
+        "order_count": 1250,
+        "gross_margin": "0.3688349247138326308701736987",
+        "discount_rate": "0.1128625109314730036338007366",
+        "average_order_value": "755.831808",
+        "unit_cost": "29.29015668746009136008644825"
+      },
+      "source_budget": {
+        "class": "complete",
+        "expected_cells": 176,
+        "available_cells": 176,
+        "missing_keys": [],
+        "available_net_revenue": "881462.30",
+        "available_gross_profit": "352117.01",
+        "available_gross_margin": "0.3994691661798808638781261547"
+      },
+      "semantic_model": {
+        "budget_class": "complete",
+        "budget_is_complete": true,
+        "budget_cells_expected": 176,
+        "budget_cells_available": 176,
+        "budget_completeness": "1",
+        "available_budget_net_revenue": "881462.30",
+        "available_budget_gross_profit": "352117.01",
+        "budget_net_revenue": "881462.30",
+        "budget_gross_profit": "352117.01",
+        "budget_gross_margin": "0.3994691661798808638781261547",
+        "revenue_variance": "63327.46",
+        "revenue_variance_pct": "0.07184363982441449849868791893",
+        "gross_profit_variance": "-3645.55",
+        "gross_profit_variance_pct": "-0.01035323456824764018074559931",
+        "revenue_attainment": "1.071843639824414498498687919",
+        "gross_profit_attainment": "0.9896467654317523598192544007",
+        "margin_variance_vs_budget_pp": "-3.063424146604823300795245600"
+      },
+      "comparison": {}
+    },
+    {
+      "id": "march_2026",
+      "label": "March 2026",
+      "source_actual": {
+        "gross_sales": "113012.40",
+        "discounts": "17035.71",
+        "net_revenue": "95976.69",
+        "cogs": "70970.35",
+        "gross_profit": "25006.34",
+        "quantity": 1882,
+        "order_count": 118,
+        "gross_margin": "0.2605459721521965385553513046",
+        "discount_rate": "0.1507419539802711914798730051",
+        "average_order_value": "813.3617796610169491525423729",
+        "unit_cost": "37.71006907545164718384697131"
+      },
+      "source_budget": {
+        "class": "complete",
+        "expected_cells": 16,
+        "available_cells": 16,
+        "missing_keys": [],
+        "available_net_revenue": "91509.55",
+        "available_gross_profit": "37323.39",
+        "available_gross_margin": "0.4078633322970116233770136560"
+      },
+      "semantic_model": {
+        "budget_class": "complete",
+        "budget_is_complete": true,
+        "budget_cells_expected": 16,
+        "budget_cells_available": 16,
+        "budget_completeness": "1",
+        "available_budget_net_revenue": "91509.55",
+        "available_budget_gross_profit": "37323.39",
+        "budget_net_revenue": "91509.55",
+        "budget_gross_profit": "37323.39",
+        "budget_gross_margin": "0.4078633322970116233770136560",
+        "revenue_variance": "4467.14",
+        "revenue_variance_pct": "0.04881610717132801986240780334",
+        "gross_profit_variance": "-12317.05",
+        "gross_profit_variance_pct": "-0.3300088764712958817513628853",
+        "revenue_attainment": "1.048816107171328019862407803",
+        "gross_profit_attainment": "0.6699911235287041182486371147",
+        "margin_variance_vs_budget_pp": "-14.73173601448150848216623514"
+      },
+      "comparison": {
+        "prior_actual": {
+          "gross_sales": "91487.50",
+          "discounts": "10939.49",
+          "net_revenue": "80548.01",
+          "cogs": "51093.60",
+          "gross_profit": "29454.41",
+          "quantity": 1739,
+          "order_count": 106,
+          "gross_margin": "0.3656752041422252393324180200",
+          "discount_rate": "0.1195736029512228446509085941",
+          "average_order_value": "759.8868867924528301886792453",
+          "unit_cost": "29.38102357676825761932144911"
+        },
+        "revenue_change": "15428.68",
+        "revenue_change_pct": "0.1915463833308855178420919399",
+        "gross_profit_change": "-4448.07",
+        "gross_profit_change_pct": "-0.1510154167067002869858876820",
+        "margin_variance_vs_prior_pp": "-10.51292319900287007770667154",
+        "discount_rate_change_pp": "3.116835102904834682896441100",
+        "unit_cost_change": "8.32904549868338956452552220"
+      }
+    },
+    {
+      "id": "south_2025",
+      "label": "South, calendar year 2025",
+      "source_actual": {
+        "gross_sales": "309785.60",
+        "discounts": "34062.92",
+        "net_revenue": "275722.68",
+        "cogs": "173433.95",
+        "gross_profit": "102288.73",
+        "quantity": 5978,
+        "order_count": 368,
+        "gross_margin": "0.3709840989504381721518157302",
+        "discount_rate": "0.1099564343855879679365341707",
+        "average_order_value": "749.2464130434782608695652174",
+        "unit_cost": "29.01203579792572766811642690"
+      },
+      "source_budget": {
+        "class": "complete",
+        "expected_cells": 48,
+        "available_cells": 48,
+        "missing_keys": [],
+        "available_net_revenue": "234232.33",
+        "available_gross_profit": "93597.02",
+        "available_gross_margin": "0.3995905262095971124054480438"
+      },
+      "semantic_model": {
+        "budget_class": "complete",
+        "budget_is_complete": true,
+        "budget_cells_expected": 48,
+        "budget_cells_available": 48,
+        "budget_completeness": "1",
+        "available_budget_net_revenue": "234232.33",
+        "available_budget_gross_profit": "93597.02",
+        "budget_net_revenue": "234232.33",
+        "budget_gross_profit": "93597.02",
+        "budget_gross_margin": "0.3995905262095971124054480438",
+        "revenue_variance": "41490.35",
+        "revenue_variance_pct": "0.1771333188719080752003790425",
+        "gross_profit_variance": "8691.71",
+        "gross_profit_variance_pct": "0.09286310611171167629054856661",
+        "revenue_attainment": "1.177133318871908075200379042",
+        "gross_profit_attainment": "1.092863106111711676290548567",
+        "margin_variance_vs_budget_pp": "-2.860642725915894025363231360"
+      },
+      "comparison": {}
+    },
+    {
+      "id": "furniture_ytd_2026",
+      "label": "Furniture, January\u2013November 2026",
+      "source_actual": {
+        "gross_sales": "399816.00",
+        "discounts": "84283.15",
+        "net_revenue": "315532.85",
+        "cogs": "239889.60",
+        "gross_profit": "75643.25",
+        "quantity": 974,
+        "order_count": 558,
+        "gross_margin": "0.2397317743620038293952594793",
+        "discount_rate": "0.2108048452288052504151909879",
+        "average_order_value": "565.4710573476702508960573477",
+        "unit_cost": "246.2932238193018480492813142"
+      },
+      "source_budget": {
+        "class": "complete",
+        "expected_cells": 44,
+        "available_cells": 44,
+        "missing_keys": [],
+        "available_net_revenue": "325908.72",
+        "available_gross_profit": "115645.03",
+        "available_gross_margin": "0.3548387106672076770452781994"
+      },
+      "semantic_model": {
+        "budget_class": "complete",
+        "budget_is_complete": true,
+        "budget_cells_expected": 44,
+        "budget_cells_available": 44,
+        "budget_completeness": "1",
+        "available_budget_net_revenue": "325908.72",
+        "available_budget_gross_profit": "115645.03",
+        "budget_net_revenue": "325908.72",
+        "budget_gross_profit": "115645.03",
+        "budget_gross_margin": "0.3548387106672076770452781994",
+        "revenue_variance": "-10375.87",
+        "revenue_variance_pct": "-0.03183673637207375120248393477",
+        "gross_profit_variance": "-40001.78",
+        "gross_profit_variance_pct": "-0.3459014191963113330508020967",
+        "revenue_attainment": "0.9681632636279262487975160652",
+        "gross_profit_attainment": "0.6540985808036886669491979033",
+        "margin_variance_vs_budget_pp": "-11.51069363052038476500187201"
+      },
+      "comparison": {
+        "prior_actual": {
+          "gross_sales": "381093.00",
+          "discounts": "45591.98",
+          "net_revenue": "335501.02",
+          "cogs": "228655.80",
+          "gross_profit": "106845.22",
+          "quantity": 917,
+          "order_count": 492,
+          "gross_margin": "0.3184646651744903785985509075",
+          "discount_rate": "0.1196347873091345157218841595",
+          "average_order_value": "681.9126422764227642276422764",
+          "unit_cost": "249.3520174482006543075245365"
+        },
+        "revenue_change": "-19968.17",
+        "revenue_change_pct": "-0.05951746435823056514105381855",
+        "gross_profit_change": "-31201.97",
+        "gross_profit_change_pct": "-0.2920296294022325004338050874",
+        "margin_variance_vs_prior_pp": "-7.873289081248654920329142820",
+        "discount_rate_change_pp": "9.117005791967073469330682840",
+        "unit_cost_change": "-3.0587936288988062582432223"
+      }
+    },
+    {
+      "id": "tech_ytd_2026",
+      "label": "Technology Accessories, January\u2013November 2026",
+      "source_actual": {
+        "gross_sales": "688258.00",
+        "discounts": "74108.85",
+        "net_revenue": "614149.15",
+        "cogs": "470205.30",
+        "gross_profit": "143943.85",
+        "quantity": 5319,
+        "order_count": 942,
+        "gross_margin": "0.2343793034639875346241218440",
+        "discount_rate": "0.1076759732542157156182710553",
+        "average_order_value": "651.9630042462845010615711253",
+        "unit_cost": "88.40107163000564015792442188"
+      },
+      "source_budget": {
+        "class": "complete",
+        "expected_cells": 44,
+        "available_cells": 44,
+        "missing_keys": [],
+        "available_net_revenue": "463124.63",
+        "available_gross_profit": "208951.75",
+        "available_gross_margin": "0.4511782282017693595782197980"
+      },
+      "semantic_model": {
+        "budget_class": "complete",
+        "budget_is_complete": true,
+        "budget_cells_expected": 44,
+        "budget_cells_available": 44,
+        "budget_completeness": "1",
+        "available_budget_net_revenue": "463124.63",
+        "available_budget_gross_profit": "208951.75",
+        "budget_net_revenue": "463124.63",
+        "budget_gross_profit": "208951.75",
+        "budget_gross_margin": "0.4511782282017693595782197980",
+        "revenue_variance": "151024.52",
+        "revenue_variance_pct": "0.3260990891371940205382728187",
+        "gross_profit_variance": "-65007.90",
+        "gross_profit_variance_pct": "-0.3111144079913185699569398198",
+        "revenue_attainment": "1.326099089137194020538272819",
+        "gross_profit_attainment": "0.6888855920086814300430601802",
+        "margin_variance_vs_budget_pp": "-21.67989247377818249540979540"
+      },
+      "comparison": {
+        "prior_actual": {
+          "gross_sales": "345626.00",
+          "discounts": "37629.15",
+          "net_revenue": "307996.85",
+          "cogs": "178396.00",
+          "gross_profit": "129600.85",
+          "quantity": 3231,
+          "order_count": 626,
+          "gross_margin": "0.4207862840155670423252705344",
+          "discount_rate": "0.1088724517252752975759925469",
+          "average_order_value": "492.0077476038338658146964856",
+          "unit_cost": "55.21386567626121943670690189"
+        },
+        "revenue_change": "306152.30",
+        "revenue_change_pct": "0.9940111400489972543550364233",
+        "gross_profit_change": "14343.00",
+        "gross_profit_change_pct": "0.1106705704476475270031022173",
+        "margin_variance_vs_prior_pp": "-18.64069805515795077011486904",
+        "discount_rate_change_pp": "-0.1196478471059581957721491600",
+        "unit_cost_change": "33.18720595374442072121751999"
+      }
+    },
+    {
+      "id": "south_ytd_2026",
+      "label": "South, January\u2013November 2026",
+      "source_actual": {
+        "gross_sales": "435160.95",
+        "discounts": "57441.43",
+        "net_revenue": "377719.52",
+        "cogs": "273855.45",
+        "gross_profit": "103864.07",
+        "quantity": 6865,
+        "order_count": 439,
+        "gross_margin": "0.2749767075845060906568980073",
+        "discount_rate": "0.1320004242108580744664703945",
+        "average_order_value": "860.4089293849658314350797267",
+        "unit_cost": "39.89154406409322651128914785"
+      },
+      "source_budget": {
+        "class": "complete",
+        "expected_cells": 44,
+        "available_cells": 44,
+        "missing_keys": [],
+        "available_net_revenue": "269953.38",
+        "available_gross_profit": "110129.98",
+        "available_gross_margin": "0.4079592557796461003748128658"
+      },
+      "semantic_model": {
+        "budget_class": "complete",
+        "budget_is_complete": true,
+        "budget_cells_expected": 44,
+        "budget_cells_available": 44,
+        "budget_completeness": "1",
+        "available_budget_net_revenue": "269953.38",
+        "available_budget_gross_profit": "110129.98",
+        "budget_net_revenue": "269953.38",
+        "budget_gross_profit": "110129.98",
+        "budget_gross_margin": "0.4079592557796461003748128658",
+        "revenue_variance": "107766.14",
+        "revenue_variance_pct": "0.3992027808653479352620070917",
+        "gross_profit_variance": "-6265.91",
+        "gross_profit_variance_pct": "-0.05689558828576923377267479754",
+        "revenue_attainment": "1.399202780865347935262007092",
+        "gross_profit_attainment": "0.9431044117142307662273252025",
+        "margin_variance_vs_budget_pp": "-13.29825481951400097179148585"
+      },
+      "comparison": {}
+    },
+    {
+      "id": "midwest_ytd_2026",
+      "label": "Midwest, January\u2013November 2026",
+      "source_actual": {
+        "gross_sales": "288706.95",
+        "discounts": "39690.16",
+        "net_revenue": "249016.79",
+        "cogs": "181526.95",
+        "gross_profit": "67489.84",
+        "quantity": 4646,
+        "order_count": 303,
+        "gross_margin": "0.2710252589795250352395916757",
+        "discount_rate": "0.1374755959286743876446341177",
+        "average_order_value": "821.8375907590759075907590759",
+        "unit_cost": "39.07166379681446405510116229"
+      },
+      "source_budget": {
+        "class": "complete",
+        "expected_cells": 44,
+        "available_cells": 44,
+        "missing_keys": [],
+        "available_net_revenue": "280222.55",
+        "available_gross_profit": "114327.65",
+        "available_gross_margin": "0.4079887575072027572370603294"
+      },
+      "semantic_model": {
+        "budget_class": "complete",
+        "budget_is_complete": true,
+        "budget_cells_expected": 44,
+        "budget_cells_available": 44,
+        "budget_completeness": "1",
+        "available_budget_net_revenue": "280222.55",
+        "available_budget_gross_profit": "114327.65",
+        "budget_net_revenue": "280222.55",
+        "budget_gross_profit": "114327.65",
+        "budget_gross_margin": "0.4079887575072027572370603294",
+        "revenue_variance": "-31205.76",
+        "revenue_variance_pct": "-0.1113606310412920016608227996",
+        "gross_profit_variance": "-46837.81",
+        "gross_profit_variance_pct": "-0.4096805103577306102242108536",
+        "revenue_attainment": "0.8886393689587079983391772004",
+        "gross_profit_attainment": "0.5903194896422693897757891464",
+        "margin_variance_vs_budget_pp": "-13.69634985276777219974686537"
+      },
+      "comparison": {}
+    },
+    {
+      "id": "year_2024",
+      "label": "Calendar year 2024, includes the missing budget cell",
+      "source_actual": {
+        "gross_sales": "1008820.90",
+        "discounts": "116171.72",
+        "net_revenue": "892649.18",
+        "cogs": "568507.55",
+        "gross_profit": "324141.63",
+        "quantity": 20358,
+        "order_count": 1257,
+        "gross_margin": "0.3631232036756029955687630834",
+        "discount_rate": "0.1151559409603825614635858555",
+        "average_order_value": "710.1425457438345266507557677",
+        "unit_cost": "27.92551085568326947637292465"
+      },
+      "source_budget": {
+        "class": "incomplete_coverage",
+        "expected_cells": 192,
+        "available_cells": 191,
+        "missing_keys": [
+          "2024-01-01|CAT-TECH|REG-WE"
+        ],
+        "available_net_revenue": "838108.96",
+        "available_gross_profit": "333480.28",
+        "available_gross_margin": "0.3978960921739817696257536729"
+      },
+      "semantic_model": {
+        "budget_class": "incomplete_coverage",
+        "budget_is_complete": false,
+        "budget_cells_expected": 192,
+        "budget_cells_available": 191,
+        "budget_completeness": "0.9947916666666666666666666667",
+        "available_budget_net_revenue": "838108.96",
+        "available_budget_gross_profit": "333480.28",
+        "budget_net_revenue": null,
+        "budget_gross_profit": null,
+        "budget_gross_margin": null,
+        "revenue_variance": null,
+        "revenue_variance_pct": null,
+        "gross_profit_variance": null,
+        "gross_profit_variance_pct": null,
+        "revenue_attainment": null,
+        "gross_profit_attainment": null,
+        "margin_variance_vs_budget_pp": null
+      },
+      "comparison": {}
+    },
+    {
+      "id": "west_all",
+      "label": "West, all budget months",
+      "source_actual": {
+        "gross_sales": "706762.75",
+        "discounts": "88834.34",
+        "net_revenue": "617928.41",
+        "cogs": "418017.75",
+        "gross_profit": "199910.66",
+        "quantity": 12271,
+        "order_count": 763,
+        "gross_margin": "0.3235175090913848741798422895",
+        "discount_rate": "0.1256918817523985241157658634",
+        "average_order_value": "809.8668545216251638269986894",
+        "unit_cost": "34.06549995925352457012468421"
+      },
+      "source_budget": {
+        "class": "incomplete_coverage",
+        "expected_cells": 144,
+        "available_cells": 143,
+        "missing_keys": [
+          "2024-01-01|CAT-TECH|REG-WE"
+        ],
+        "available_net_revenue": "611432.44",
+        "available_gross_profit": "245859.52",
+        "available_gross_margin": "0.4021041474345064190575168043"
+      },
+      "semantic_model": {
+        "budget_class": "incomplete_coverage",
+        "budget_is_complete": false,
+        "budget_cells_expected": 144,
+        "budget_cells_available": 143,
+        "budget_completeness": "0.9930555555555555555555555556",
+        "available_budget_net_revenue": "611432.44",
+        "available_budget_gross_profit": "245859.52",
+        "budget_net_revenue": null,
+        "budget_gross_profit": null,
+        "budget_gross_margin": null,
+        "revenue_variance": null,
+        "revenue_variance_pct": null,
+        "gross_profit_variance": null,
+        "gross_profit_variance_pct": null,
+        "revenue_attainment": null,
+        "gross_profit_attainment": null,
+        "margin_variance_vs_budget_pp": null
+      },
+      "comparison": {}
+    },
+    {
+      "id": "tech_all",
+      "label": "Technology Accessories, all budget months",
+      "source_actual": {
+        "gross_sales": "1326789.00",
+        "discounts": "142609.59",
+        "net_revenue": "1184179.41",
+        "cogs": "799630.30",
+        "gross_profit": "384549.11",
+        "quantity": 11420,
+        "order_count": 2149,
+        "gross_margin": "0.3247388923946921184856608848",
+        "discount_rate": "0.1074847545465028727250527401",
+        "average_order_value": "551.0374174034434620753838995",
+        "unit_cost": "70.02016637478108581436077058"
+      },
+      "source_budget": {
+        "class": "incomplete_coverage",
+        "expected_cells": 144,
+        "available_cells": 143,
+        "missing_keys": [
+          "2024-01-01|CAT-TECH|REG-WE"
+        ],
+        "available_net_revenue": "1017247.47",
+        "available_gross_profit": "458959.90",
+        "available_gross_margin": "0.4511782172336098314405244970"
+      },
+      "semantic_model": {
+        "budget_class": "incomplete_coverage",
+        "budget_is_complete": false,
+        "budget_cells_expected": 144,
+        "budget_cells_available": 143,
+        "budget_completeness": "0.9930555555555555555555555556",
+        "available_budget_net_revenue": "1017247.47",
+        "available_budget_gross_profit": "458959.90",
+        "budget_net_revenue": null,
+        "budget_gross_profit": null,
+        "budget_gross_margin": null,
+        "revenue_variance": null,
+        "revenue_variance_pct": null,
+        "gross_profit_variance": null,
+        "gross_profit_variance_pct": null,
+        "revenue_attainment": null,
+        "gross_profit_attainment": null,
+        "margin_variance_vs_budget_pp": null
+      },
+      "comparison": {}
+    },
+    {
+      "id": "west_tech_all_months",
+      "label": "West x Technology Accessories, all months",
+      "source_actual": {
+        "gross_sales": "267158.00",
+        "discounts": "28878.42",
+        "net_revenue": "238279.58",
+        "cogs": "162572.60",
+        "gross_profit": "75706.98",
+        "quantity": 2183,
+        "order_count": 412,
+        "gross_margin": "0.3177233231651658946184142174",
+        "discount_rate": "0.1080949101280889960248242613",
+        "average_order_value": "578.3484951456310679611650485",
+        "unit_cost": "74.47210261108566193311956024"
+      },
+      "source_budget": {
+        "class": "incomplete_coverage",
+        "expected_cells": 36,
+        "available_cells": 35,
+        "missing_keys": [
+          "2024-01-01|CAT-TECH|REG-WE"
+        ],
+        "available_net_revenue": "210724.13",
+        "available_gross_profit": "95074.17",
+        "available_gross_margin": "0.4511783724056661190154160323"
+      },
+      "semantic_model": {
+        "budget_class": "incomplete_coverage",
+        "budget_is_complete": false,
+        "budget_cells_expected": 36,
+        "budget_cells_available": 35,
+        "budget_completeness": "0.9722222222222222222222222222",
+        "available_budget_net_revenue": "210724.13",
+        "available_budget_gross_profit": "95074.17",
+        "budget_net_revenue": null,
+        "budget_gross_profit": null,
+        "budget_gross_margin": null,
+        "revenue_variance": null,
+        "revenue_variance_pct": null,
+        "gross_profit_variance": null,
+        "gross_profit_variance_pct": null,
+        "revenue_attainment": null,
+        "gross_profit_attainment": null,
+        "margin_variance_vs_budget_pp": null
+      },
+      "comparison": {}
+    },
+    {
+      "id": "january_2024",
+      "label": "January 2024, all categories and regions",
+      "source_actual": {
+        "gross_sales": "74453.30",
+        "discounts": "9228.98",
+        "net_revenue": "65224.32",
+        "cogs": "41828.05",
+        "gross_profit": "23396.27",
+        "quantity": 1432,
+        "order_count": 92,
+        "gross_margin": "0.3587046978795639417934905262",
+        "discount_rate": "0.1239566278459114639646597263",
+        "average_order_value": "708.96",
+        "unit_cost": "29.20953212290502793296089385"
+      },
+      "source_budget": {
+        "class": "incomplete_coverage",
+        "expected_cells": 16,
+        "available_cells": 15,
+        "missing_keys": [
+          "2024-01-01|CAT-TECH|REG-WE"
+        ],
+        "available_net_revenue": "56424.47",
+        "available_gross_profit": "22264.93",
+        "available_gross_margin": "0.3945970604597615183625118676"
+      },
+      "semantic_model": {
+        "budget_class": "incomplete_coverage",
+        "budget_is_complete": false,
+        "budget_cells_expected": 16,
+        "budget_cells_available": 15,
+        "budget_completeness": "0.9375",
+        "available_budget_net_revenue": "56424.47",
+        "available_budget_gross_profit": "22264.93",
+        "budget_net_revenue": null,
+        "budget_gross_profit": null,
+        "budget_gross_margin": null,
+        "revenue_variance": null,
+        "revenue_variance_pct": null,
+        "gross_profit_variance": null,
+        "gross_profit_variance_pct": null,
+        "revenue_attainment": null,
+        "gross_profit_attainment": null,
+        "margin_variance_vs_budget_pp": null
+      },
+      "comparison": {}
+    },
+    {
+      "id": "missing_budget_cell",
+      "label": "West x Technology Accessories x January 2024",
+      "source_actual": {
+        "gross_sales": "3470.00",
+        "discounts": "346.80",
+        "net_revenue": "3123.20",
+        "cogs": "1802.00",
+        "gross_profit": "1321.20",
+        "quantity": 41,
+        "order_count": 7,
+        "gross_margin": "0.4230276639344262295081967213",
+        "discount_rate": "0.09994236311239193083573487032",
+        "average_order_value": "446.1714285714285714285714286",
+        "unit_cost": "43.95121951219512195121951220"
+      },
+      "source_budget": {
+        "class": "incomplete_coverage",
+        "expected_cells": 1,
+        "available_cells": 0,
+        "missing_keys": [
+          "2024-01-01|CAT-TECH|REG-WE"
+        ],
+        "available_net_revenue": null,
+        "available_gross_profit": null,
+        "available_gross_margin": null
+      },
+      "semantic_model": {
+        "budget_class": "incomplete_coverage",
+        "budget_is_complete": false,
+        "budget_cells_expected": 1,
+        "budget_cells_available": 0,
+        "budget_completeness": "0",
+        "available_budget_net_revenue": null,
+        "available_budget_gross_profit": null,
+        "budget_net_revenue": null,
+        "budget_gross_profit": null,
+        "budget_gross_margin": null,
+        "revenue_variance": null,
+        "revenue_variance_pct": null,
+        "gross_profit_variance": null,
+        "gross_profit_variance_pct": null,
+        "revenue_attainment": null,
+        "gross_profit_attainment": null,
+        "margin_variance_vs_budget_pp": null
+      },
+      "comparison": {}
+    },
+    {
+      "id": "december_2026",
+      "label": "December 2026",
+      "source_actual": {
+        "gross_sales": null,
+        "discounts": null,
+        "net_revenue": null,
+        "cogs": null,
+        "gross_profit": null,
+        "quantity": null,
+        "order_count": null,
+        "gross_margin": null,
+        "discount_rate": null,
+        "average_order_value": null,
+        "unit_cost": null
+      },
+      "source_budget": {
+        "class": "complete",
+        "expected_cells": 16,
+        "available_cells": 16,
+        "missing_keys": [],
+        "available_net_revenue": "69370.08",
+        "available_gross_profit": "28298.70",
+        "available_gross_margin": "0.4079381197196255215505013112"
+      },
+      "semantic_model": {
+        "budget_class": "complete",
+        "budget_is_complete": true,
+        "budget_cells_expected": 16,
+        "budget_cells_available": 16,
+        "budget_completeness": "1",
+        "available_budget_net_revenue": "69370.08",
+        "available_budget_gross_profit": "28298.70",
+        "budget_net_revenue": "69370.08",
+        "budget_gross_profit": "28298.70",
+        "budget_gross_margin": "0.4079381197196255215505013112",
+        "revenue_variance": null,
+        "revenue_variance_pct": null,
+        "gross_profit_variance": null,
+        "gross_profit_variance_pct": null,
+        "revenue_attainment": null,
+        "gross_profit_attainment": null,
+        "margin_variance_vs_budget_pp": null
+      },
+      "comparison": {
+        "prior_actual": {
+          "gross_sales": "71569.00",
+          "discounts": "7940.36",
+          "net_revenue": "63628.64",
+          "cogs": "40161.40",
+          "gross_profit": "23467.24",
+          "quantity": 1351,
+          "order_count": 79,
+          "gross_margin": "0.3688156779714292180376635427",
+          "discount_rate": "0.1109469183585071748941580852",
+          "average_order_value": "805.4258227848101265822784810",
+          "unit_cost": "29.72716506291635825314581791"
+        },
+        "revenue_change": null,
+        "revenue_change_pct": null,
+        "gross_profit_change": null,
+        "gross_profit_change_pct": null,
+        "margin_variance_vs_prior_pp": null,
+        "discount_rate_change_pp": null,
+        "unit_cost_change": null
+      }
+    },
+    {
+      "id": "partner_ytd_2026",
+      "label": "Partner, January\u2013November 2026",
+      "source_actual": {
+        "gross_sales": "501741.60",
+        "discounts": "106100.75",
+        "net_revenue": "395640.85",
+        "cogs": "317387.40",
+        "gross_profit": "78253.45",
+        "quantity": 7404,
+        "order_count": 491,
+        "gross_margin": "0.1977891059530379635975405472",
+        "discount_rate": "0.2114649253719444431157392570",
+        "average_order_value": "805.7858452138492871690427699",
+        "unit_cost": "42.86701782820097244732576985"
+      },
+      "source_budget": {
+        "class": "unsupported_grain",
+        "expected_cells": null,
+        "available_cells": null,
+        "missing_keys": [],
+        "available_net_revenue": null,
+        "available_gross_profit": null,
+        "available_gross_margin": null
+      },
+      "semantic_model": {
+        "budget_class": "unsupported_grain",
+        "budget_is_complete": null,
+        "budget_cells_expected": null,
+        "budget_cells_available": null,
+        "budget_completeness": null,
+        "available_budget_net_revenue": null,
+        "available_budget_gross_profit": null,
+        "budget_net_revenue": null,
+        "budget_gross_profit": null,
+        "budget_gross_margin": null,
+        "revenue_variance": null,
+        "revenue_variance_pct": null,
+        "gross_profit_variance": null,
+        "gross_profit_variance_pct": null,
+        "revenue_attainment": null,
+        "gross_profit_attainment": null,
+        "margin_variance_vs_budget_pp": null
+      },
+      "comparison": {}
+    },
+    {
+      "id": "direct_ytd_2026",
+      "label": "Direct, January\u2013November 2026",
+      "source_actual": {
+        "gross_sales": "649879.80",
+        "discounts": "56108.19",
+        "net_revenue": "593771.61",
+        "cogs": "409241.00",
+        "gross_profit": "184530.61",
+        "quantity": 10363,
+        "order_count": 652,
+        "gross_margin": "0.3107770848121216169294453132",
+        "discount_rate": "0.08633625787414841944618066295",
+        "average_order_value": "910.6926533742331288343558282",
+        "unit_cost": "39.49059152754993727685033292"
+      },
+      "source_budget": {
+        "class": "unsupported_grain",
+        "expected_cells": null,
+        "available_cells": null,
+        "missing_keys": [],
+        "available_net_revenue": null,
+        "available_gross_profit": null,
+        "available_gross_margin": null
+      },
+      "semantic_model": {
+        "budget_class": "unsupported_grain",
+        "budget_is_complete": null,
+        "budget_cells_expected": null,
+        "budget_cells_available": null,
+        "budget_completeness": null,
+        "available_budget_net_revenue": null,
+        "available_budget_gross_profit": null,
+        "budget_net_revenue": null,
+        "budget_gross_profit": null,
+        "budget_gross_margin": null,
+        "revenue_variance": null,
+        "revenue_variance_pct": null,
+        "gross_profit_variance": null,
+        "gross_profit_variance_pct": null,
+        "revenue_attainment": null,
+        "gross_profit_attainment": null,
+        "margin_variance_vs_budget_pp": null
+      },
+      "comparison": {}
+    },
+    {
+      "id": "sku_prd_01",
+      "label": "PRD-01, all actual dates",
+      "source_actual": {
+        "gross_sales": "121804.00",
+        "discounts": "13787.01",
+        "net_revenue": "108016.99",
+        "cogs": "73082.40",
+        "gross_profit": "34934.59",
+        "quantity": 6584,
+        "order_count": 713,
+        "gross_margin": "0.3234175475543245557944171560",
+        "discount_rate": "0.1131901251190437095661883025",
+        "average_order_value": "151.4964796633941093969144460",
+        "unit_cost": "11.10"
+      },
+      "source_budget": {
+        "class": "unsupported_grain",
+        "expected_cells": null,
+        "available_cells": null,
+        "missing_keys": [],
+        "available_net_revenue": null,
+        "available_gross_profit": null,
+        "available_gross_margin": null
+      },
+      "semantic_model": {
+        "budget_class": "unsupported_grain",
+        "budget_is_complete": null,
+        "budget_cells_expected": null,
+        "budget_cells_available": null,
+        "budget_completeness": null,
+        "available_budget_net_revenue": null,
+        "available_budget_gross_profit": null,
+        "budget_net_revenue": null,
+        "budget_gross_profit": null,
+        "budget_gross_margin": null,
+        "revenue_variance": null,
+        "revenue_variance_pct": null,
+        "gross_profit_variance": null,
+        "gross_profit_variance_pct": null,
+        "revenue_attainment": null,
+        "gross_profit_attainment": null,
+        "margin_variance_vs_budget_pp": null
+      },
+      "comparison": {}
+    },
+    {
+      "id": "customer_acct_001",
+      "label": "ACCT-001, all actual dates",
+      "source_actual": {
+        "gross_sales": "58092.00",
+        "discounts": "7131.39",
+        "net_revenue": "50960.61",
+        "cogs": "34233.65",
+        "gross_profit": "16726.96",
+        "quantity": 1088,
+        "order_count": 62,
+        "gross_margin": "0.3282331196584970234853939150",
+        "discount_rate": "0.1227602768023135715761206362",
+        "average_order_value": "821.9453225806451612903225806",
+        "unit_cost": "31.46475183823529411764705882"
+      },
+      "source_budget": {
+        "class": "unsupported_grain",
+        "expected_cells": null,
+        "available_cells": null,
+        "missing_keys": [],
+        "available_net_revenue": null,
+        "available_gross_profit": null,
+        "available_gross_margin": null
+      },
+      "semantic_model": {
+        "budget_class": "unsupported_grain",
+        "budget_is_complete": null,
+        "budget_cells_expected": null,
+        "budget_cells_available": null,
+        "budget_completeness": null,
+        "available_budget_net_revenue": null,
+        "available_budget_gross_profit": null,
+        "budget_net_revenue": null,
+        "budget_gross_profit": null,
+        "budget_gross_margin": null,
+        "revenue_variance": null,
+        "revenue_variance_pct": null,
+        "gross_profit_variance": null,
+        "gross_profit_variance_pct": null,
+        "revenue_attainment": null,
+        "gross_profit_attainment": null,
+        "margin_variance_vs_budget_pp": null
+      },
+      "comparison": {}
+    },
+    {
+      "id": "public_sector",
+      "label": "Public Sector, all actual dates",
+      "source_actual": {
+        "gross_sales": "605191.25",
+        "discounts": "110887.89",
+        "net_revenue": "494303.36",
+        "cogs": "356037.70",
+        "gross_profit": "138265.66",
+        "quantity": 10675,
+        "order_count": 691,
+        "gross_margin": "0.2797182280937762591781694545",
+        "discount_rate": "0.1832278473953481647330492634",
+        "average_order_value": "715.3449493487698986975397974",
+        "unit_cost": "33.35247775175644028103044496"
+      },
+      "source_budget": {
+        "class": "unsupported_grain",
+        "expected_cells": null,
+        "available_cells": null,
+        "missing_keys": [],
+        "available_net_revenue": null,
+        "available_gross_profit": null,
+        "available_gross_margin": null
+      },
+      "semantic_model": {
+        "budget_class": "unsupported_grain",
+        "budget_is_complete": null,
+        "budget_cells_expected": null,
+        "budget_cells_available": null,
+        "budget_completeness": null,
+        "available_budget_net_revenue": null,
+        "available_budget_gross_profit": null,
+        "budget_net_revenue": null,
+        "budget_gross_profit": null,
+        "budget_gross_margin": null,
+        "revenue_variance": null,
+        "revenue_variance_pct": null,
+        "gross_profit_variance": null,
+        "gross_profit_variance_pct": null,
+        "revenue_attainment": null,
+        "gross_profit_attainment": null,
+        "margin_variance_vs_budget_pp": null
+      },
+      "comparison": {}
+    },
+    {
+      "id": "new_product",
+      "label": "PRD-23, all actual dates",
+      "source_actual": {
+        "gross_sales": "66787.00",
+        "discounts": "7124.00",
+        "net_revenue": "59663.00",
+        "cogs": "44979.00",
+        "gross_profit": "14684.00",
+        "quantity": 1363,
+        "order_count": 321,
+        "gross_margin": "0.2461156830866701305666828688",
+        "discount_rate": "0.1066674652252683905550481381",
+        "average_order_value": "185.8660436137071651090342679",
+        "unit_cost": "33.00"
+      },
+      "source_budget": {
+        "class": "unsupported_grain",
+        "expected_cells": null,
+        "available_cells": null,
+        "missing_keys": [],
+        "available_net_revenue": null,
+        "available_gross_profit": null,
+        "available_gross_margin": null
+      },
+      "semantic_model": {
+        "budget_class": "unsupported_grain",
+        "budget_is_complete": null,
+        "budget_cells_expected": null,
+        "budget_cells_available": null,
+        "budget_completeness": null,
+        "available_budget_net_revenue": null,
+        "available_budget_gross_profit": null,
+        "budget_net_revenue": null,
+        "budget_gross_profit": null,
+        "budget_gross_margin": null,
+        "revenue_variance": null,
+        "revenue_variance_pct": null,
+        "gross_profit_variance": null,
+        "gross_profit_variance_pct": null,
+        "revenue_attainment": null,
+        "gross_profit_attainment": null,
+        "margin_variance_vs_budget_pp": null
+      },
+      "comparison": {
+        "prior_actual": {
+          "gross_sales": null,
+          "discounts": null,
+          "net_revenue": null,
+          "cogs": null,
+          "gross_profit": null,
+          "quantity": null,
+          "order_count": null,
+          "gross_margin": null,
+          "discount_rate": null,
+          "average_order_value": null,
+          "unit_cost": null
+        },
+        "revenue_change": null,
+        "revenue_change_pct": null,
+        "gross_profit_change": null,
+        "gross_profit_change_pct": null,
+        "margin_variance_vs_prior_pp": null,
+        "discount_rate_change_pp": null,
+        "unit_cost_change": null
+      }
+    },
+    {
+      "id": "new_product_2025",
+      "label": "PRD-23 in 2025",
+      "source_actual": {
+        "gross_sales": null,
+        "discounts": null,
+        "net_revenue": null,
+        "cogs": null,
+        "gross_profit": null,
+        "quantity": null,
+        "order_count": null,
+        "gross_margin": null,
+        "discount_rate": null,
+        "average_order_value": null,
+        "unit_cost": null
+      },
+      "source_budget": {
+        "class": "unsupported_grain",
+        "expected_cells": null,
+        "available_cells": null,
+        "missing_keys": [],
+        "available_net_revenue": null,
+        "available_gross_profit": null,
+        "available_gross_margin": null
+      },
+      "semantic_model": {
+        "budget_class": "unsupported_grain",
+        "budget_is_complete": null,
+        "budget_cells_expected": null,
+        "budget_cells_available": null,
+        "budget_completeness": null,
+        "available_budget_net_revenue": null,
+        "available_budget_gross_profit": null,
+        "budget_net_revenue": null,
+        "budget_gross_profit": null,
+        "budget_gross_margin": null,
+        "revenue_variance": null,
+        "revenue_variance_pct": null,
+        "gross_profit_variance": null,
+        "gross_profit_variance_pct": null,
+        "revenue_attainment": null,
+        "gross_profit_attainment": null,
+        "margin_variance_vs_budget_pp": null
+      },
+      "comparison": {}
+    },
+    {
+      "id": "discontinued_2026",
+      "label": "PRD-06 in 2026",
+      "source_actual": {
+        "gross_sales": null,
+        "discounts": null,
+        "net_revenue": null,
+        "cogs": null,
+        "gross_profit": null,
+        "quantity": null,
+        "order_count": null,
+        "gross_margin": null,
+        "discount_rate": null,
+        "average_order_value": null,
+        "unit_cost": null
+      },
+      "source_budget": {
+        "class": "unsupported_grain",
+        "expected_cells": null,
+        "available_cells": null,
+        "missing_keys": [],
+        "available_net_revenue": null,
+        "available_gross_profit": null,
+        "available_gross_margin": null
+      },
+      "semantic_model": {
+        "budget_class": "unsupported_grain",
+        "budget_is_complete": null,
+        "budget_cells_expected": null,
+        "budget_cells_available": null,
+        "budget_completeness": null,
+        "available_budget_net_revenue": null,
+        "available_budget_gross_profit": null,
+        "budget_net_revenue": null,
+        "budget_gross_profit": null,
+        "budget_gross_margin": null,
+        "revenue_variance": null,
+        "revenue_variance_pct": null,
+        "gross_profit_variance": null,
+        "gross_profit_variance_pct": null,
+        "revenue_attainment": null,
+        "gross_profit_attainment": null,
+        "margin_variance_vs_budget_pp": null
+      },
+      "comparison": {
+        "prior_actual": {
+          "gross_sales": "27658.80",
+          "discounts": "3069.06",
+          "net_revenue": "24589.74",
+          "cogs": "16666.20",
+          "gross_profit": "7923.54",
+          "quantity": 1773,
+          "order_count": 200,
+          "gross_margin": "0.3222295152368426831678578139",
+          "discount_rate": "0.1109614299969629918868497549",
+          "average_order_value": "122.9487",
+          "unit_cost": "9.40"
+        },
+        "revenue_change": null,
+        "revenue_change_pct": null,
+        "gross_profit_change": null,
+        "gross_profit_change_pct": null,
+        "margin_variance_vs_prior_pp": null,
+        "discount_rate_change_pp": null,
+        "unit_cost_change": null
+      }
+    }
+  ]
+}

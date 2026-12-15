@@ -1,0 +1,5 @@
+RegionKey,RegionName,RegionSort
+REG-NE,Northeast,1
+REG-MW,Midwest,2
+REG-SO,South,3
+REG-WE,West,4

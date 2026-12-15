@@ -1,0 +1,4 @@
+ChannelKey,ChannelName,ChannelSort
+CH-DIRECT,Direct,1
+CH-PARTNER,Partner,2
+CH-ECOM,Ecommerce,3
