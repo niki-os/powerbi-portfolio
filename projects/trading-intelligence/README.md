@@ -118,7 +118,7 @@ CPython 3.11 or newer. This sample was generated with CPython 3.12.3. Do not reg
 - The 20-trade note is a display cutoff, not a significance test.
 - Heatmap color is banded, not a continuous scale.
 - Dropdown slicers on pages 2 and 3 are shorter than the PBIR validator prefers. One caption is at the text-height floor. Report schema 3.4.0 and visual container schema 2.15.0 could not be downloaded during validation.
-- The report is not published to the Power BI service and is not embedded in the portfolio site.
+- The case study embeds the Publish to web report. A local refresh still requires `DataFolder`.
 
 ## Technology
 

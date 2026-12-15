@@ -36,7 +36,7 @@ Set `featuredId` to the `id` of the project that should appear in the featured s
 | Personal Projects | [AI-Powered Chief of Staff](docs/chief-of-staff.html) | | Case study |
 | Personal Projects | Intelligent Household Management | Coming soon! | Public description only |
 
-Trading Performance Intelligence is the Power BI case study. [AI-Powered Chief of Staff](docs/chief-of-staff.html) is the personal-systems case study. The report is not embedded on the site. Its public `DataFolder` parameter remains a placeholder that must be set to a local `sample-data` path before refresh.
+Trading Performance Intelligence is the Power BI case study. [AI-Powered Chief of Staff](docs/chief-of-staff.html) is the personal-systems case study. The case study embeds the published report. Its public `DataFolder` parameter remains a placeholder that must be set to a local `sample-data` path before refresh.
 
 ## Development tools
 
