@@ -10,10 +10,10 @@
         {
           "id": "trading-performance-intelligence",
           "name": "Trading Performance Intelligence",
-          "summary": "A three-page Power BI report and import star schema for a synthetic futures journal, covering profitability, drivers, and risk.",
+          "summary": "A three-page Power BI report and import star schema for a futures trading journal, covering profitability, drivers, and risk.",
           "tags": ["Power BI", "DAX", "Power Query", "Python", "Dimensional modeling"],
           "image": "assets/trading-intelligence/performance-overview.png",
-          "imageAlt": "Performance Overview page showing net profit, win rate, profit factor, trade count, expectancy, and maximum drawdown for the synthetic 2025 journal.",
+          "imageAlt": "Performance Overview page showing net profit, win rate, profit factor, trade count, expectancy, and maximum drawdown for the 2025 trading journal.",
           "links": {
             "caseStudy": "trading-intelligence.html",
             "source": "https://github.com/niki-os/powerbi-portfolio/tree/main/projects/trading-intelligence"
