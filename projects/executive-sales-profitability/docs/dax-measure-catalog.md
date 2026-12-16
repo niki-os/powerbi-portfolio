@@ -34,6 +34,10 @@ Reporting measures cut the current filter at 30 November 2026. Prior-year measur
 
 Use the uncapped `Net Revenue` and `Budget Net Revenue` on a monthly chart. Use `Reporting` or `YTD` measures on headline cards when the slicer includes December 2026.
 
+`Reporting Budget Gross Margin %` and `Reporting Gross Profit Attainment %` use that same capped budget. `Reporting Revenue Variance %` and `Reporting Gross Profit Variance %` divide those capped variances by the capped budget. `Reporting Revenue Status` returns the attainment sentence used on the revenue card. `Reporting Period` is a short header label for the capped window, such as Jan–Nov 2026. `Executive Insight` states the budget, margin, and year-over-year result without repeating that period. These measures were added for the report pages. They do not change the validated measures.
+
+`Revenue`, `Margin`, `Discount`, `vs. Budget`, and `YoY Margin` are presentation measures. Each one returns the measure named in its expression. `Capped Gross Profit` returns `Reporting Gross Profit`. `Discount` is `DIVIDE ( [Reporting Discounts], [Reporting Gross Sales] )`. `Revenue`, `Capped Gross Profit`, and `vs. Budget` keep full currency format strings because a compact custom format rendered as a stray thousands suffix. The channel matrix uses the same presentation measures so its headers stay Revenue, Margin, and Discount. KPI support lines are `FORMAT` text measures and do not replace the numeric measures. This report file format rejects a field-parameter alias, so the gross-profit column header is the measure name.
+
 The explicit prior-year and year-to-date measures are the test contract. The `Time Comparison` calculation group matches them for net revenue, gross profit, quantity, and order count. It returns blank for variance, percentage points, coverage, bridge, insight, and audit measures.
 
 ## Bridge and insight

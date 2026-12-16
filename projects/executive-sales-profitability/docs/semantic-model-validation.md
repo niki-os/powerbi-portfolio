@@ -39,7 +39,7 @@ The South bridge under the 2026 year filter also reconciled to the current gross
 
 Under the 2026 year filter:
 
-> From January 2026 through November 2026, net revenue is $1,237,645, 14.7% above budget, while gross margin is 27.0% versus a 40.8% plan. Gross profit is $334,555, 4.0% below the prior-year period.
+> Revenue is 14.7% above budget, but gross margin is 13.8 pp below plan. Gross profit declined 4.0% year over year.
 
 Other live contexts: South states revenue above budget and margin below plan. Midwest states revenue up 12.0% and gross profit down 17.9%, and does not claim a budget beat. Furniture states revenue down 6.0% and gross profit down 29.2%. Partner and a product say budget is not defined. December 2026 says there are no actual sales. Calendar 2024 says coverage is incomplete and does not show a variance. The missing budget cell says the same and returns available cells of 0.
 

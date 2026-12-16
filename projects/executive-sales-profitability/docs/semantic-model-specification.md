@@ -65,7 +65,7 @@ Under a 2026 year filter, net revenue, prior-year net revenue, and year-to-date 
 
 ## Calculation group
 
-`Time Comparison` has Current Period, Prior Year, YoY Change, YoY Change %, Year to Date, Prior Year to Date, YTD Change, and YTD Change %. Precedence is 10.
+`Time Comparison` has Current, Prior Year, YoY Change, YoY %, Year to Date, Prior Year to Date, YTD Change, and YTD Change %. Precedence is 10. The Current and YoY % names are the column labels on the calculation-group matrix.
 
 Additive amounts, quantity, order count, margin, discount rate, average order value, and the official budget amounts are shifted. Order count is a distinct count in the shifted period. Margin, discount rate, and average order value are recomputed. Their year-over-year change items are blank. Variance, attainment, percentage points, coverage, bridge, insight, audit, and measures that are already time-shifted return blank on every comparison item.
 

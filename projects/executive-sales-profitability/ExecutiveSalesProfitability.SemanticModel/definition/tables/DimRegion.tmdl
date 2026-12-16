@@ -1,17 +1,20 @@
 /// Sales and budget region. One region filter reaches both facts.
 table DimRegion
+	lineageTag: fc4f4da9-e714-4d0b-9e12-071a82f39d5d
 
 	column 'Region Key'
 		dataType: string
 		isHidden
 		isUnique
 		displayFolder: Technical
+		lineageTag: e5ad9f28-de95-4d61-86b3-bf2ea4402f47
 		summarizeBy: none
 		sourceColumn: Region Key
 
 	/// Region name used on slicers and charts.
 	column Region
 		dataType: string
+		lineageTag: baa0bb4b-50b1-46eb-9f6c-8df2836d21ee
 		isDefaultLabel
 		summarizeBy: none
 		sourceColumn: Region
@@ -21,6 +24,7 @@ table DimRegion
 		dataType: int64
 		isHidden
 		displayFolder: Technical
+		lineageTag: a57c51c9-7107-4938-b117-5a925a815f15
 		summarizeBy: none
 		sourceColumn: Region Sort
 
@@ -34,3 +38,4 @@ table DimRegion
 				    Typed = Table.TransformColumnTypes(Renamed, {{"Region Key", type text}, {"Region", type text}, {"Region Sort", Int64.Type}}, "en-US")
 				in
 				    Typed
+

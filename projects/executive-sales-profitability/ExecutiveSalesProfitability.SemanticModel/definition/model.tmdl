@@ -13,6 +13,8 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_QueryOrder = ["DimCategory","DimChannel","DimRegion","DimProduct","DimCustomer","DimDate","FactSales","FactBudget","Metrics","Bridge Step","Time Comparison","DataFolder"]
 
+annotation PBI_ProTooling = ["DevMode"]
+
 ref table DimCategory
 ref table DimChannel
 ref table DimRegion
@@ -26,3 +28,4 @@ ref table 'Bridge Step'
 ref table 'Time Comparison'
 
 ref cultureInfo en-US
+

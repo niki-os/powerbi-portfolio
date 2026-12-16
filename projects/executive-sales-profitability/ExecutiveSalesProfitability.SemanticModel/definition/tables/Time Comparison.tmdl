@@ -1,14 +1,13 @@
 /// Reusable time intelligence. Comparison items return blank for variance, coverage, bridge, insight, audit, and measures that are already shifted. They do not repeat the current value under another label.
 table 'Time Comparison'
+	lineageTag: 93076128-25d6-47de-838b-5224a66be389
 
 	calculationGroup
 		precedence: 10
 
-		calculationItem 'Current Period' =
-				SELECTEDMEASURE ()
-			ordinal: 0
-			formatStringDefinition =
-					SELECTEDMEASUREFORMATSTRING ()
+		calculationItem Current = SELECTEDMEASURE ()
+
+			formatStringDefinition = SELECTEDMEASUREFORMATSTRING ()
 
 		calculationItem 'Prior Year' =
 				VAR _Shift =
@@ -39,9 +38,8 @@ table 'Time Comparison'
 				        BLANK (),
 				        CALCULATE ( SELECTEDMEASURE (), REMOVEFILTERS ( 'DimDate' ), SAMEPERIODLASTYEAR ( _Dates ) )
 				    )
-			ordinal: 1
-			formatStringDefinition =
-					SELECTEDMEASUREFORMATSTRING ()
+
+			formatStringDefinition = SELECTEDMEASUREFORMATSTRING ()
 
 		calculationItem 'YoY Change' =
 				VAR _Change =
@@ -75,7 +73,7 @@ table 'Time Comparison'
 				        BLANK (),
 				        _Current - _Prior
 				    )
-			ordinal: 2
+
 			formatStringDefinition =
 					IF (
 					    NOT (
@@ -100,7 +98,7 @@ table 'Time Comparison'
 					    )
 					)
 
-		calculationItem 'YoY Change %' =
+		calculationItem 'YoY %' =
 				VAR _Change =
 				    SELECTEDMEASURENAME ()
 				        IN {
@@ -132,7 +130,7 @@ table 'Time Comparison'
 				        BLANK (),
 				        DIVIDE ( _Current - _Prior, _Prior )
 				    )
-			ordinal: 3
+
 			formatStringDefinition =
 					IF (
 					    SELECTEDMEASURENAME ()
@@ -183,9 +181,8 @@ table 'Time Comparison'
 				            'DimDate'[Date] <= _Anchor
 				        )
 				    )
-			ordinal: 4
-			formatStringDefinition =
-					SELECTEDMEASUREFORMATSTRING ()
+
+			formatStringDefinition = SELECTEDMEASUREFORMATSTRING ()
 
 		calculationItem 'Prior Year to Date' =
 				VAR _Shift =
@@ -220,9 +217,8 @@ table 'Time Comparison'
 				            'DimDate'[Date] <= _PriorAnchor
 				        )
 				    )
-			ordinal: 5
-			formatStringDefinition =
-					SELECTEDMEASUREFORMATSTRING ()
+
+			formatStringDefinition = SELECTEDMEASUREFORMATSTRING ()
 
 		calculationItem 'YTD Change' =
 				VAR _Change =
@@ -263,7 +259,7 @@ table 'Time Comparison'
 				        BLANK (),
 				        _Current - _Prior
 				    )
-			ordinal: 6
+
 			formatStringDefinition =
 					IF (
 					    NOT (
@@ -327,7 +323,7 @@ table 'Time Comparison'
 				        BLANK (),
 				        DIVIDE ( _Current - _Prior, _Prior )
 				    )
-			ordinal: 7
+
 			formatStringDefinition =
 					IF (
 					    SELECTEDMEASURENAME ()
@@ -348,6 +344,7 @@ table 'Time Comparison'
 
 	column 'Time Comparison'
 		dataType: string
+		lineageTag: 5b09cf82-ef79-4bf8-a700-2d06b4633059
 		summarizeBy: none
 		sourceColumn: Name
 		sortByColumn: Ordinal
@@ -355,8 +352,10 @@ table 'Time Comparison'
 	column Ordinal
 		dataType: int64
 		isHidden
+		lineageTag: 6c321ecb-a078-48c8-b331-4e7c1b3efa23
 		summarizeBy: sum
 		sourceColumn: Ordinal
 
 	partition 'Time Comparison' = calculationGroup
 		mode: import
+

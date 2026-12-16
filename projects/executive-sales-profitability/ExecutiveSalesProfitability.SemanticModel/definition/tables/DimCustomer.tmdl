@@ -1,17 +1,20 @@
 /// Customer account. Account, segment, and customer filters make budget measures blank. Region is on DimRegion.
 table DimCustomer
+	lineageTag: 8b0b63ce-91ca-4767-b410-43e31ea2d36c
 
 	column 'Customer Key'
 		dataType: string
 		isHidden
 		isUnique
 		displayFolder: Technical
+		lineageTag: 7f209c5c-b811-48f1-b97a-c3f43610d2a7
 		summarizeBy: none
 		sourceColumn: Customer Key
 
 	/// Account label. These are synthetic account ids, not company names.
 	column Account
 		dataType: string
+		lineageTag: 54b04268-2b89-4068-b6bb-2d915e164c95
 		isDefaultLabel
 		summarizeBy: none
 		sourceColumn: Account
@@ -19,6 +22,7 @@ table DimCustomer
 	/// Customer segment. A segment filter makes budget measures blank.
 	column Segment
 		dataType: string
+		lineageTag: 69d70240-e048-497d-b61b-6f6045d0911e
 		summarizeBy: none
 		sourceColumn: Segment
 
@@ -26,6 +30,7 @@ table DimCustomer
 		dataType: string
 		isHidden
 		displayFolder: Technical
+		lineageTag: 32fb7055-fec7-4872-ab74-c86f5d20e0ea
 		summarizeBy: none
 		sourceColumn: Region Key
 
@@ -50,3 +55,4 @@ table DimCustomer
 				    )
 				in
 				    Typed
+

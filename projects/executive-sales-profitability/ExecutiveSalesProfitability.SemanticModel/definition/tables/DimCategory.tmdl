@@ -1,5 +1,6 @@
 /// Product category. Filters both sales, through the product, and budget directly.
 table DimCategory
+	lineageTag: 05d52ef5-074a-449e-8fd2-b6cea27e80b6
 
 	/// Surrogate key. Hidden.
 	column 'Category Key'
@@ -7,12 +8,14 @@ table DimCategory
 		isHidden
 		isUnique
 		displayFolder: Technical
+		lineageTag: 01083bd0-c04b-4620-a1a4-99d3e0fc8326
 		summarizeBy: none
 		sourceColumn: Category Key
 
 	/// Category name used on slicers and charts.
 	column Category
 		dataType: string
+		lineageTag: b547a6cf-a2f3-4709-8005-9376f6984b1c
 		isDefaultLabel
 		summarizeBy: none
 		sourceColumn: Category
@@ -23,6 +26,7 @@ table DimCategory
 		dataType: int64
 		isHidden
 		displayFolder: Technical
+		lineageTag: 3bcd82c5-2362-4fbc-8b0c-6a2858f537cd
 		summarizeBy: none
 		sourceColumn: Category Sort
 
@@ -36,3 +40,4 @@ table DimCategory
 				    Typed = Table.TransformColumnTypes(Renamed, {{"Category Key", type text}, {"Category", type text}, {"Category Sort", Int64.Type}}, "en-US")
 				in
 				    Typed
+

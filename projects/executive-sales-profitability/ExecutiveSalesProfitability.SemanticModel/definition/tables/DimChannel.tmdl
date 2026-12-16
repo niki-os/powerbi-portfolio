@@ -1,17 +1,20 @@
 /// Sales channel. Channel filters sales only. Budget is not allocated to a channel.
 table DimChannel
+	lineageTag: 30494211-9ea5-4409-aaa3-1b5e7a511cfe
 
 	column 'Channel Key'
 		dataType: string
 		isHidden
 		isUnique
 		displayFolder: Technical
+		lineageTag: cb84bebb-0bc3-4cdd-b02a-100f08cf0dc9
 		summarizeBy: none
 		sourceColumn: Channel Key
 
 	/// Channel name. A channel filter makes budget measures blank.
 	column Channel
 		dataType: string
+		lineageTag: f05b99c8-fe02-40f7-83e7-edc2753b16e5
 		isDefaultLabel
 		summarizeBy: none
 		sourceColumn: Channel
@@ -21,6 +24,7 @@ table DimChannel
 		dataType: int64
 		isHidden
 		displayFolder: Technical
+		lineageTag: decee4fa-d7b3-4c47-bb02-c72366b68300
 		summarizeBy: none
 		sourceColumn: Channel Sort
 
@@ -34,3 +38,4 @@ table DimChannel
 				    Typed = Table.TransformColumnTypes(Renamed, {{"Channel Key", type text}, {"Channel", type text}, {"Channel Sort", Int64.Type}}, "en-US")
 				in
 				    Typed
+

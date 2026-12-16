@@ -1,17 +1,20 @@
 /// Product. A product filter reaches sales and does not pull the category budget. Filter DimCategory for a category.
 table DimProduct
+	lineageTag: dd058aea-246b-4f2b-90f3-3082e1470eb5
 
 	column 'Product Key'
 		dataType: string
 		isHidden
 		isUnique
 		displayFolder: Technical
+		lineageTag: 1034d0a4-621e-48bc-aac1-d2c7d336d19b
 		summarizeBy: none
 		sourceColumn: Product Key
 
 	/// Product name. Filtering this column makes budget measures blank.
 	column 'Product Name'
 		dataType: string
+		lineageTag: d6d52029-d9ba-4f67-93e5-cec5d529a4c2
 		isDefaultLabel
 		summarizeBy: none
 		sourceColumn: Product Name
@@ -21,6 +24,7 @@ table DimProduct
 		dataType: string
 		isHidden
 		displayFolder: Technical
+		lineageTag: 1f798890-5c89-4774-90a2-0687442fdc16
 		summarizeBy: none
 		sourceColumn: Category Key
 
@@ -28,12 +32,14 @@ table DimProduct
 	column 'List Unit Price'
 		dataType: decimal
 		formatString: $#,0.00
+		lineageTag: c1dfc25c-3518-4cd8-b171-d9b19a3c0f4e
 		summarizeBy: none
 		sourceColumn: List Unit Price
 
 	column 'Launch Date'
 		dataType: dateTime
 		formatString: yyyy-MM-dd
+		lineageTag: f837b76b-fef2-44bb-a536-169b42cd7efc
 		summarizeBy: none
 		sourceColumn: Launch Date
 
@@ -42,6 +48,7 @@ table DimProduct
 	column 'Discontinue Date'
 		dataType: dateTime
 		formatString: yyyy-MM-dd
+		lineageTag: e9e43501-a53f-4e26-8da9-dbddeba27b8e
 		summarizeBy: none
 		sourceColumn: Discontinue Date
 
@@ -51,6 +58,7 @@ table DimProduct
 		dataType: int64
 		isHidden
 		displayFolder: Technical
+		lineageTag: 181ff32c-4a62-400c-98b2-1aa33d448dbc
 		summarizeBy: none
 		sourceColumn: Product Sort
 
@@ -92,3 +100,4 @@ table DimProduct
 				    )
 				in
 				    Typed
+
