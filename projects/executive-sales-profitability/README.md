@@ -1,6 +1,6 @@
 # Executive Sales & Profitability Intelligence
 
-Two-page executive sales and profitability report for Harborline Supply. The company and these business records were created for demonstration.
+Two-page executive sales and profitability report for Harborline Supply. The company and these business records were created for demonstration. The public case study is [docs/executive-sales-profitability.html](../../docs/executive-sales-profitability.html).
 
 The report has an Executive Overview and a Performance Drivers page. Overview shows the January–November 2026 headlines, budget and prior-year comparisons, the executive insight, monthly actual and budget, and regional actual and budget. Drivers shows category and channel matrices, a calculation-group comparison, customer-segment revenue, and the gross-profit bridge. Year, Region, and Product Category slicers are on both pages.
 

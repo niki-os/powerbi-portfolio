@@ -27,7 +27,7 @@ Set `featuredId` to the `id` of the project that should appear in the featured s
 | Category | Project | Status | Where it lives |
 | --- | --- | --- | --- |
 | Analytics & BI | [Trading Performance Intelligence](projects/trading-intelligence/README.md) | | [Case study](docs/trading-intelligence.html) |
-| Analytics & BI | [Financial Intelligence](projects/financial-intelligence/README.md) | Coming soon! | `projects/financial-intelligence/` |
+| Analytics & BI | [Executive Sales & Profitability Intelligence](projects/executive-sales-profitability/README.md) | | [Case study](docs/executive-sales-profitability.html) |
 | Analytics & BI | Fabric Analytics Platform | Coming soon! | Folder remains `projects/fabric-data-platform/` |
 | Automation | Automated Cleanup | Coming soon! | Homepage description only |
 | Automation | Automated Provisioning | Coming soon! | Homepage roadmap only |
@@ -36,7 +36,7 @@ Set `featuredId` to the `id` of the project that should appear in the featured s
 | Personal Projects | [AI-Powered Chief of Staff](docs/chief-of-staff.html) | | Case study |
 | Personal Projects | Intelligent Household Management | Coming soon! | Public description only |
 
-Trading Performance Intelligence is the Power BI case study. [AI-Powered Chief of Staff](docs/chief-of-staff.html) is the personal-systems case study. The case study embeds the published report. Its public `DataFolder` parameter remains a placeholder that must be set to a local `sample-data` path before refresh.
+Trading Performance Intelligence is the featured project. [Executive Sales & Profitability Intelligence](docs/executive-sales-profitability.html) is the second Power BI case study. [AI-Powered Chief of Staff](docs/chief-of-staff.html) is the personal-systems case study. Each Power BI case study embeds its published report. The public `DataFolder` parameter remains a placeholder that must be set to a local `sample-data` path before refresh.
 
 ## Development tools
 
