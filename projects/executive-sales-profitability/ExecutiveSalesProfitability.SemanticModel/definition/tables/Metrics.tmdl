@@ -1,0 +1,1153 @@
+/// Report measures. Base amounts follow the current filter. Reporting and year-to-date measures stop on 30 November 2026. Budget measures stay blank when the grain is unsupported or coverage is incomplete.
+table Metrics
+	lineageTag: adfc0f1d-7d05-43ff-a9c8-3aef679de4ed
+
+	/// Fixed actuals cutoff. This does not use TODAY().
+	measure 'As Of Date' = DATE ( 2026, 11, 30 )
+		formatString: yyyy-MM-dd
+		isHidden
+		displayFolder: Technical
+		lineageTag: f0a17c2a-3d26-438c-8a78-154bb880eca4
+
+	/// True when the filter is whole months, categories, and regions only.
+	measure 'Budget Grain Supported' =
+			VAR _Product =
+			    ISFILTERED ( 'DimProduct'[Product Key] )
+			        || ISFILTERED ( 'DimProduct'[Product Name] )
+			        || ISFILTERED ( 'DimProduct'[Product Sort] )
+			        || ISFILTERED ( 'DimProduct'[Launch Date] )
+			        || ISFILTERED ( 'DimProduct'[Discontinue Date] )
+			        || ISFILTERED ( 'DimProduct'[List Unit Price] )
+			        || ISFILTERED ( 'FactSales'[Product Key] )
+			VAR _Customer =
+			    ISFILTERED ( 'DimCustomer'[Customer Key] )
+			        || ISFILTERED ( 'DimCustomer'[Account] )
+			        || ISFILTERED ( 'DimCustomer'[Segment] )
+			        || ISFILTERED ( 'FactSales'[Customer Key] )
+			VAR _Channel =
+			    ISFILTERED ( 'DimChannel'[Channel Key] )
+			        || ISFILTERED ( 'DimChannel'[Channel] )
+			        || ISFILTERED ( 'FactSales'[Channel Key] )
+			VAR _FactDate =
+			    ISFILTERED ( 'FactSales'[Order Date] )
+			        || ISFILTERED ( 'FactSales'[Order Date Key] )
+			VAR _VisibleDays = COUNTROWS ( 'DimDate' )
+			VAR _DaysInMonths =
+			    CALCULATE (
+			        COUNTROWS ( 'DimDate' ),
+			        REMOVEFILTERS ( 'DimDate' ),
+			        TREATAS ( VALUES ( 'DimDate'[Month Start] ), 'DimDate'[Month Start] )
+			    )
+			VAR _PartialMonth =
+			    NOT ISBLANK ( _VisibleDays ) && _VisibleDays <> _DaysInMonths
+			RETURN
+			    NOT ( _Product || _Customer || _Channel || _FactDate || _PartialMonth )
+		isHidden
+		displayFolder: Technical
+		lineageTag: 937297a1-1cfc-4916-bf88-de457bcb9216
+
+	/// Month, category, and region cells the filter should contain. This is not a count of stored budget rows.
+	measure 'Budget Cells Expected' =
+			IF (
+			    NOT [Budget Grain Supported],
+			    BLANK (),
+			    COUNTROWS (
+			        CROSSJOIN (
+			            VALUES ( 'DimDate'[Month Start] ),
+			            VALUES ( 'DimCategory'[Category Key] ),
+			            VALUES ( 'DimRegion'[Region Key] )
+			        )
+			    )
+			)
+		formatString: #,0
+		displayFolder: Coverage
+		lineageTag: 6a2d20a0-2783-4a8c-ae38-35fba7da21cc
+
+	/// Stored budget rows in a supported filter.
+	measure 'Budget Cells Available' =
+			IF (
+			    NOT [Budget Grain Supported],
+			    BLANK (),
+			    COALESCE ( COUNTROWS ( 'FactBudget' ), 0 )
+			)
+		formatString: #,0
+		displayFolder: Coverage
+		lineageTag: 41610d61-ad19-4a28-bbe4-bf77b8631930
+
+	/// Available cells divided by expected cells. Blank when the grain is unsupported.
+	measure 'Budget Coverage %' =
+			IF (
+			    NOT [Budget Grain Supported],
+			    BLANK (),
+			    DIVIDE ( COALESCE ( [Budget Cells Available], 0 ), [Budget Cells Expected] )
+			)
+		formatString: 0.00%
+		displayFolder: Coverage
+		lineageTag: c73d0120-4dbc-41a0-8222-790429ecaf9b
+
+	/// True only when every expected cell is present. Blank when budget does not apply.
+	measure 'Budget Is Complete' =
+			IF (
+			    NOT [Budget Grain Supported],
+			    BLANK (),
+			    VAR _Expected = [Budget Cells Expected]
+			    VAR _Available = COALESCE ( [Budget Cells Available], 0 )
+			    RETURN
+			        IF ( ISBLANK ( _Expected ) || _Expected = 0, BLANK (), _Available = _Expected )
+			)
+		isHidden
+		displayFolder: Technical
+		lineageTag: 71562f61-58ef-4ef2-abda-132426d95625
+
+	/// Complete, incomplete coverage, unsupported grain, no applicable budget, or zero budget.
+	measure 'Budget Status' =
+			VAR _AvailableNet = [Available Budget Net Revenue]
+			VAR _AvailableProfit = [Available Budget Gross Profit]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        NOT [Budget Grain Supported], "Unsupported grain",
+			        ISBLANK ( [Budget Cells Expected] ) || [Budget Cells Expected] = 0, "No applicable budget",
+			        NOT [Budget Is Complete], "Incomplete coverage",
+			        _AvailableNet = 0 && _AvailableProfit = 0, "Zero budget",
+			        "Complete"
+			    )
+		displayFolder: Coverage
+		lineageTag: 7d5fef62-ec6d-4a12-b472-a4ad6359e483
+
+	measure 'Gross Sales' = SUM ( 'FactSales'[Gross Sales] )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Actuals
+		lineageTag: 2da02c46-4617-4eb5-b8f4-a2b2c2878961
+
+	measure Discounts = SUM ( 'FactSales'[Discount Amount] )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Actuals
+		lineageTag: 3c0205ac-9897-49f0-8809-7fbbc20b7274
+
+	/// Stored net revenue. Blank when the filter has no sales lines.
+	measure 'Net Revenue' = SUM ( 'FactSales'[Net Revenue] )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Actuals
+		lineageTag: afae1f2d-e305-41b5-a12f-6143d729a0d1
+
+	measure 'Cost of Goods Sold' = SUM ( 'FactSales'[Cost of Goods Sold] )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Actuals
+		lineageTag: 6a164564-7f89-4fdf-bd96-5de16fec05c8
+
+	/// Net revenue minus cost of goods sold.
+	measure 'Gross Profit' = [Net Revenue] - [Cost of Goods Sold]
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Actuals
+		lineageTag: 820d82e6-8be2-410c-b0bc-04bf2a38b40c
+
+	measure 'Sales Quantity' = SUM ( 'FactSales'[Quantity] )
+		formatString: #,0
+		displayFolder: Actuals
+		lineageTag: 3dd0d6ae-9a1b-49b6-8e55-de56b008289a
+
+	/// Distinct orders in the current filter. A time calculation recalculates this count.
+	measure 'Order Count' = DISTINCTCOUNT ( 'FactSales'[Order Id] )
+		formatString: #,0
+		displayFolder: Actuals
+		lineageTag: 46305eef-9e7c-4e4f-80f9-c36b4c9f22ef
+
+	/// Gross profit divided by net revenue. Blank when revenue is blank or zero.
+	measure 'Gross Margin %' = DIVIDE ( [Gross Profit], [Net Revenue] )
+		formatString: 0.00%
+		displayFolder: Rates
+		lineageTag: 2230d7e0-c4c2-4fcd-acd9-d93d09b673fe
+
+	/// Discounts divided by gross sales.
+	measure 'Discount Rate %' = DIVIDE ( [Discounts], [Gross Sales] )
+		formatString: 0.00%
+		displayFolder: Rates
+		lineageTag: 98aa8422-ae29-4850-a96c-355198922c8d
+
+	/// Net revenue divided by distinct orders.
+	measure 'Average Order Value' = DIVIDE ( [Net Revenue], [Order Count] )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Rates
+		lineageTag: 9d93b533-f83a-4baf-ad1f-8a962af3759e
+
+	/// Sum of stored budget net revenue when the grain is supported, including a partial grid.
+	measure 'Available Budget Net Revenue' = IF ( NOT [Budget Grain Supported], BLANK (), SUM ( 'FactBudget'[Budget Net Revenue Amount] ) )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Budget
+		lineageTag: 39cf359c-30c9-4a33-a1f3-4af2be0d3601
+
+	measure 'Available Budget Gross Profit' = IF ( NOT [Budget Grain Supported], BLANK (), SUM ( 'FactBudget'[Budget Gross Profit Amount] ) )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Budget
+		lineageTag: 59c1faa8-f468-44a5-9684-a17e47fa6168
+
+	/// Official budget net revenue. Blank unless every expected cell exists.
+	measure 'Budget Net Revenue' = IF ( [Budget Is Complete] <> TRUE (), BLANK (), [Available Budget Net Revenue] )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Budget
+		lineageTag: f02e4bd6-21b4-4208-b1f2-3562b270ae25
+
+	measure 'Budget Gross Profit' = IF ( [Budget Is Complete] <> TRUE (), BLANK (), [Available Budget Gross Profit] )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Budget
+		lineageTag: a1a57d65-33dd-4b25-9f37-4a38e3c57681
+
+	measure 'Budget Gross Margin %' = DIVIDE ( [Budget Gross Profit], [Budget Net Revenue] )
+		formatString: 0.00%
+		displayFolder: Budget
+		lineageTag: 013d491c-d7df-4b8b-9d4f-f11f7e9ab41e
+
+	/// Actual net revenue minus official budget. Blank when either amount is blank.
+	measure 'Revenue Variance' =
+			VAR _Actual = [Net Revenue]
+			VAR _Budget = [Budget Net Revenue]
+			RETURN
+			    IF ( ISBLANK ( _Actual ) || ISBLANK ( _Budget ), BLANK (), _Actual - _Budget )
+		formatString: +$#,0.00;-$#,0.00;$0.00
+		displayFolder: Variance
+		lineageTag: aa413e7f-5d66-40b8-b7b1-f09e3da24189
+
+	measure 'Revenue Variance %' = DIVIDE ( [Revenue Variance], [Budget Net Revenue] )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Variance
+		lineageTag: 5c93f2e7-4a2e-4201-89f5-5a90ac8d4877
+
+	measure 'Gross Profit Variance' =
+			VAR _Actual = [Gross Profit]
+			VAR _Budget = [Budget Gross Profit]
+			RETURN
+			    IF ( ISBLANK ( _Actual ) || ISBLANK ( _Budget ), BLANK (), _Actual - _Budget )
+		formatString: +$#,0.00;-$#,0.00;$0.00
+		displayFolder: Variance
+		lineageTag: a823c6b5-d8d6-4fb0-a9c3-6adcee2e2199
+
+	measure 'Gross Profit Variance %' = DIVIDE ( [Gross Profit Variance], [Budget Gross Profit] )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Variance
+		lineageTag: 4542885f-a0f8-4868-af65-31f575d47e85
+
+	/// Difference between actual and budget margin, multiplied by 100. Displayed in percentage points, not as a percent.
+	measure 'Margin Variance (pp)' =
+			VAR _Actual = [Gross Margin %]
+			VAR _Budget = [Budget Gross Margin %]
+			RETURN
+			    IF ( ISBLANK ( _Actual ) || ISBLANK ( _Budget ), BLANK (), ( _Actual - _Budget ) * 100 )
+		formatString: +0.00 pp;-0.00 pp;0.00 pp
+		displayFolder: Variance
+		lineageTag: 21b53dc6-5a5e-4e25-837f-d2809960b069
+
+	measure 'Revenue Attainment %' = DIVIDE ( [Net Revenue], [Budget Net Revenue] )
+		formatString: 0.00%
+		displayFolder: Variance
+		lineageTag: 46573178-e114-49c3-a19a-fd10a21053ef
+
+	measure 'Gross Profit Attainment %' = DIVIDE ( [Gross Profit], [Budget Gross Profit] )
+		formatString: 0.00%
+		displayFolder: Variance
+		lineageTag: 3974890e-f965-4d84-bd41-1b9a335f7e1e
+
+	/// Current filter cut off at the as-of date. Use this on headline cards when the year includes December 2026.
+	measure 'Reporting Gross Sales' = CALCULATE ( [Gross Sales], KEEPFILTERS ( 'DimDate'[Date] <= DATE ( 2026, 11, 30 ) ) )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Time
+		lineageTag: 806c1779-e647-40a7-9e0a-14fefba7d0f4
+
+	measure 'Reporting Discounts' = CALCULATE ( [Discounts], KEEPFILTERS ( 'DimDate'[Date] <= DATE ( 2026, 11, 30 ) ) )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Time
+		lineageTag: cb4f2f72-de09-4cc6-861d-9b534e5830e8
+
+	measure 'Reporting Net Revenue' = CALCULATE ( [Net Revenue], KEEPFILTERS ( 'DimDate'[Date] <= DATE ( 2026, 11, 30 ) ) )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Time
+		lineageTag: ee02bfcb-3545-4348-99b1-8a68fb7dbf92
+
+	measure 'Reporting Cost of Goods Sold' = CALCULATE ( [Cost of Goods Sold], KEEPFILTERS ( 'DimDate'[Date] <= DATE ( 2026, 11, 30 ) ) )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Time
+		lineageTag: f36ca030-502e-4d0d-a45e-9215c3728d30
+
+	measure 'Reporting Gross Profit' = CALCULATE ( [Gross Profit], KEEPFILTERS ( 'DimDate'[Date] <= DATE ( 2026, 11, 30 ) ) )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Time
+		lineageTag: 5d1c9cb6-278b-4ad6-8e23-97f259845632
+
+	measure 'Reporting Gross Margin %' = DIVIDE ( [Reporting Gross Profit], [Reporting Net Revenue] )
+		formatString: 0.00%
+		displayFolder: Time
+		lineageTag: da1aa4aa-15a0-4329-8148-d1fadad2e8a5
+
+	measure 'Reporting Budget Net Revenue' = CALCULATE ( [Budget Net Revenue], KEEPFILTERS ( 'DimDate'[Date] <= DATE ( 2026, 11, 30 ) ) )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Time
+		lineageTag: bb3cd329-ea62-464b-b406-21ae9aa5a277
+
+	measure 'Reporting Budget Gross Profit' = CALCULATE ( [Budget Gross Profit], KEEPFILTERS ( 'DimDate'[Date] <= DATE ( 2026, 11, 30 ) ) )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Time
+		lineageTag: 8b5d4b29-a946-4af7-8447-11f6227a6dec
+
+	measure 'Reporting Revenue Variance' =
+			VAR _Actual = [Reporting Net Revenue]
+			VAR _Budget = [Reporting Budget Net Revenue]
+			RETURN
+			    IF ( ISBLANK ( _Actual ) || ISBLANK ( _Budget ), BLANK (), _Actual - _Budget )
+		formatString: +$#,0.00;-$#,0.00;$0.00
+		displayFolder: Time
+		lineageTag: cd0612a6-0b5a-4e69-b55c-5f93045d6016
+
+	measure 'Reporting Revenue Attainment %' = DIVIDE ( [Reporting Net Revenue], [Reporting Budget Net Revenue] )
+		formatString: 0.00%
+		displayFolder: Time
+		lineageTag: b1f265c5-2106-4afc-af0b-c3d1747b3d3e
+
+	measure 'Reporting Gross Profit Variance' =
+			VAR _Actual = [Reporting Gross Profit]
+			VAR _Budget = [Reporting Budget Gross Profit]
+			RETURN
+			    IF ( ISBLANK ( _Actual ) || ISBLANK ( _Budget ), BLANK (), _Actual - _Budget )
+		formatString: +$#,0.00;-$#,0.00;$0.00
+		displayFolder: Time
+		lineageTag: be971361-f16b-4d61-839d-90b2d6e603c5
+
+	measure 'Reporting Margin Variance (pp)' =
+			VAR _Actual = [Reporting Gross Margin %]
+			VAR _Budget =
+			    DIVIDE ( [Reporting Budget Gross Profit], [Reporting Budget Net Revenue] )
+			RETURN
+			    IF ( ISBLANK ( _Actual ) || ISBLANK ( _Budget ), BLANK (), ( _Actual - _Budget ) * 100 )
+		formatString: +0.00 pp;-0.00 pp;0.00 pp
+		displayFolder: Time
+		lineageTag: b41eecd1-de75-4ca9-8ad9-6bb53a4db0b8
+
+	/// Plan margin on the same capped window as the headline cards. December budget stays off this result.
+	measure 'Reporting Budget Gross Margin %' = DIVIDE ( [Reporting Budget Gross Profit], [Reporting Budget Net Revenue] )
+		formatString: 0.00%
+		displayFolder: Time
+		lineageTag: b19a5c06-faa6-436f-ac31-77a78713650e
+
+	/// Gross profit divided by capped budget gross profit. Blank when budget is blank or zero.
+	measure 'Reporting Gross Profit Attainment %' = DIVIDE ( [Reporting Gross Profit], [Reporting Budget Gross Profit] )
+		formatString: 0.00%
+		displayFolder: Time
+		lineageTag: c74ebd33-ed64-45cb-9ba9-8a58ee197274
+
+	/// Header label for the capped reporting window. Same start and end rule as Executive Insight.
+	measure 'Reporting Period' =
+			VAR _AsOf = [As Of Date]
+			VAR _RawStart = MIN ( 'DimDate'[Date] )
+			VAR _RawEnd = MAX ( 'DimDate'[Date] )
+			VAR _ReportEnd = IF ( ISBLANK ( _RawEnd ), BLANK (), MIN ( _RawEnd, _AsOf ) )
+			VAR _SameYear = YEAR ( _RawStart ) = YEAR ( _ReportEnd )
+			VAR _SameMonth = _SameYear && MONTH ( _RawStart ) = MONTH ( _ReportEnd )
+			RETURN
+			    IF (
+			        ISBLANK ( _RawStart ) || ISBLANK ( _ReportEnd ) || _RawStart > _ReportEnd,
+			        "No actuals",
+			        IF (
+			            _SameMonth,
+			            FORMAT ( _RawStart, "mmm yyyy" ),
+			            IF (
+			                _SameYear,
+			                FORMAT ( _RawStart, "mmm" ) & "–" & FORMAT ( _ReportEnd, "mmm yyyy" ),
+			                FORMAT ( _RawStart, "mmm yyyy" ) & " – " & FORMAT ( _ReportEnd, "mmm yyyy" )
+			            )
+			        )
+			    )
+		formatString: @
+		displayFolder: Insight
+		lineageTag: 8ca9ec96-fa68-46df-99af-4a56b1c889f4
+
+	/// Dates on or before the as-of date, shifted one year. December 2026 does not pull December 2025 into a headline.
+	measure 'Prior Year Gross Sales' =
+			VAR _Dates =
+			    CALCULATETABLE (
+			        VALUES ( 'DimDate'[Date] ),
+			        KEEPFILTERS ( 'DimDate'[Date] <= DATE ( 2026, 11, 30 ) )
+			    )
+			RETURN
+			    CALCULATE (
+			        [Gross Sales],
+			        REMOVEFILTERS ( 'DimDate' ),
+			        SAMEPERIODLASTYEAR ( _Dates )
+			    )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Time
+		lineageTag: e3531086-227c-4871-8f94-34c788fa3b88
+
+	measure 'Prior Year Discounts' =
+			VAR _Dates =
+			    CALCULATETABLE (
+			        VALUES ( 'DimDate'[Date] ),
+			        KEEPFILTERS ( 'DimDate'[Date] <= DATE ( 2026, 11, 30 ) )
+			    )
+			RETURN
+			    CALCULATE (
+			        [Discounts],
+			        REMOVEFILTERS ( 'DimDate' ),
+			        SAMEPERIODLASTYEAR ( _Dates )
+			    )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Time
+		lineageTag: 01925139-0b7e-47f2-b77c-4d584c5828f0
+
+	measure 'Prior Year Net Revenue' =
+			VAR _Dates =
+			    CALCULATETABLE (
+			        VALUES ( 'DimDate'[Date] ),
+			        KEEPFILTERS ( 'DimDate'[Date] <= DATE ( 2026, 11, 30 ) )
+			    )
+			RETURN
+			    CALCULATE (
+			        [Net Revenue],
+			        REMOVEFILTERS ( 'DimDate' ),
+			        SAMEPERIODLASTYEAR ( _Dates )
+			    )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Time
+		lineageTag: 62c35d2a-b39e-42bf-94ff-e43462b561ef
+
+	measure 'Prior Year Cost of Goods Sold' =
+			VAR _Dates =
+			    CALCULATETABLE (
+			        VALUES ( 'DimDate'[Date] ),
+			        KEEPFILTERS ( 'DimDate'[Date] <= DATE ( 2026, 11, 30 ) )
+			    )
+			RETURN
+			    CALCULATE (
+			        [Cost of Goods Sold],
+			        REMOVEFILTERS ( 'DimDate' ),
+			        SAMEPERIODLASTYEAR ( _Dates )
+			    )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Time
+		lineageTag: d81633a0-3625-4586-8f20-d7b88021cf01
+
+	measure 'Prior Year Gross Profit' =
+			VAR _Dates =
+			    CALCULATETABLE (
+			        VALUES ( 'DimDate'[Date] ),
+			        KEEPFILTERS ( 'DimDate'[Date] <= DATE ( 2026, 11, 30 ) )
+			    )
+			RETURN
+			    CALCULATE (
+			        [Gross Profit],
+			        REMOVEFILTERS ( 'DimDate' ),
+			        SAMEPERIODLASTYEAR ( _Dates )
+			    )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Time
+		lineageTag: 3609c25c-388f-495f-9d47-417448fa9f56
+
+	measure 'Prior Year Sales Quantity' =
+			VAR _Dates =
+			    CALCULATETABLE (
+			        VALUES ( 'DimDate'[Date] ),
+			        KEEPFILTERS ( 'DimDate'[Date] <= DATE ( 2026, 11, 30 ) )
+			    )
+			RETURN
+			    CALCULATE (
+			        [Sales Quantity],
+			        REMOVEFILTERS ( 'DimDate' ),
+			        SAMEPERIODLASTYEAR ( _Dates )
+			    )
+		formatString: #,0
+		displayFolder: Time
+		lineageTag: 8f07dcec-6b88-487c-a18f-78fd433395a4
+
+	measure 'Prior Year Order Count' =
+			VAR _Dates =
+			    CALCULATETABLE (
+			        VALUES ( 'DimDate'[Date] ),
+			        KEEPFILTERS ( 'DimDate'[Date] <= DATE ( 2026, 11, 30 ) )
+			    )
+			RETURN
+			    CALCULATE (
+			        [Order Count],
+			        REMOVEFILTERS ( 'DimDate' ),
+			        SAMEPERIODLASTYEAR ( _Dates )
+			    )
+		formatString: #,0
+		displayFolder: Time
+		lineageTag: 4e7fc0a3-b226-4c08-beb2-6c4fe3d79202
+
+	measure 'Prior Year Gross Margin %' = DIVIDE ( [Prior Year Gross Profit], [Prior Year Net Revenue] )
+		formatString: 0.00%
+		displayFolder: Time
+		lineageTag: 95c9b3b7-d383-46b7-92ac-02edf44fadb6
+
+	measure 'Prior Year Discount Rate %' = DIVIDE ( [Prior Year Discounts], [Prior Year Gross Sales] )
+		formatString: 0.00%
+		displayFolder: Time
+		lineageTag: 1f1d626a-cc51-48e5-9f48-83e36901ef4f
+
+	measure 'Revenue Change' =
+			VAR _Current = [Reporting Net Revenue]
+			VAR _Prior = [Prior Year Net Revenue]
+			RETURN
+			    IF ( ISBLANK ( _Current ) || ISBLANK ( _Prior ), BLANK (), _Current - _Prior )
+		formatString: +$#,0.00;-$#,0.00;$0.00
+		displayFolder: Time
+		lineageTag: 45bb486c-ae38-49ba-a196-5253329ac51a
+
+	measure 'Revenue Change %' = DIVIDE ( [Revenue Change], [Prior Year Net Revenue] )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Time
+		lineageTag: 0d33ac47-a20d-4b15-bb63-a97e2f6f9af0
+
+	measure 'Gross Profit Change' =
+			VAR _Current = [Reporting Gross Profit]
+			VAR _Prior = [Prior Year Gross Profit]
+			RETURN
+			    IF ( ISBLANK ( _Current ) || ISBLANK ( _Prior ), BLANK (), _Current - _Prior )
+		formatString: +$#,0.00;-$#,0.00;$0.00
+		displayFolder: Time
+		lineageTag: 5c991fb5-312f-4ed8-8070-930549e79a03
+
+	measure 'Gross Profit Change %' = DIVIDE ( [Gross Profit Change], [Prior Year Gross Profit] )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Time
+		lineageTag: 984b4261-10b2-40b6-a5bd-bbb354279d32
+
+	measure 'Margin Variance vs Prior Year (pp)' =
+			VAR _Current = [Reporting Gross Margin %]
+			VAR _Prior = [Prior Year Gross Margin %]
+			RETURN
+			    IF ( ISBLANK ( _Current ) || ISBLANK ( _Prior ), BLANK (), ( _Current - _Prior ) * 100 )
+		formatString: +0.00 pp;-0.00 pp;0.00 pp
+		displayFolder: Time
+		lineageTag: d5cd3c89-04f2-4825-b14e-942ad7620158
+
+	measure 'Discount Rate Change (pp)' =
+			VAR _Current = DIVIDE ( [Reporting Discounts], [Reporting Gross Sales] )
+			VAR _Prior = [Prior Year Discount Rate %]
+			RETURN
+			    IF ( ISBLANK ( _Current ) || ISBLANK ( _Prior ), BLANK (), ( _Current - _Prior ) * 100 )
+		formatString: +0.00 pp;-0.00 pp;0.00 pp
+		displayFolder: Time
+		lineageTag: 51f3d521-98ac-48d9-a6db-0a89afdb05b7
+
+	/// 1 January through the earlier of the visible period end and the as-of date.
+	measure 'YTD Net Revenue' =
+			VAR _Last = MAX ( 'DimDate'[Date] )
+			VAR _Anchor = IF ( ISBLANK ( _Last ), BLANK (), MIN ( _Last, [As Of Date] ) )
+			VAR _Start = DATE ( YEAR ( _Anchor ), 1, 1 )
+			RETURN
+			    IF (
+			        ISBLANK ( _Anchor ),
+			        BLANK (),
+			        CALCULATE (
+			            [Net Revenue],
+			            REMOVEFILTERS ( 'DimDate' ),
+			            'DimDate'[Date] >= _Start,
+			            'DimDate'[Date] <= _Anchor
+			        )
+			    )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Time
+		lineageTag: dfd964df-d52b-4086-99ca-da08230a3a79
+
+	measure 'YTD Gross Profit' =
+			VAR _Last = MAX ( 'DimDate'[Date] )
+			VAR _Anchor = IF ( ISBLANK ( _Last ), BLANK (), MIN ( _Last, [As Of Date] ) )
+			VAR _Start = DATE ( YEAR ( _Anchor ), 1, 1 )
+			RETURN
+			    IF (
+			        ISBLANK ( _Anchor ),
+			        BLANK (),
+			        CALCULATE (
+			            [Gross Profit],
+			            REMOVEFILTERS ( 'DimDate' ),
+			            'DimDate'[Date] >= _Start,
+			            'DimDate'[Date] <= _Anchor
+			        )
+			    )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Time
+		lineageTag: 82d75add-0961-41e5-a24d-f35378913759
+
+	measure 'YTD Gross Margin %' = DIVIDE ( [YTD Gross Profit], [YTD Net Revenue] )
+		formatString: 0.00%
+		displayFolder: Time
+		lineageTag: f12ec25c-7b3c-49b6-916d-60242ebf09cd
+
+	measure 'YTD Order Count' =
+			VAR _Last = MAX ( 'DimDate'[Date] )
+			VAR _Anchor = IF ( ISBLANK ( _Last ), BLANK (), MIN ( _Last, [As Of Date] ) )
+			VAR _Start = DATE ( YEAR ( _Anchor ), 1, 1 )
+			RETURN
+			    IF (
+			        ISBLANK ( _Anchor ),
+			        BLANK (),
+			        CALCULATE (
+			            [Order Count],
+			            REMOVEFILTERS ( 'DimDate' ),
+			            'DimDate'[Date] >= _Start,
+			            'DimDate'[Date] <= _Anchor
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Time
+		lineageTag: 9d5fd519-0e17-40a5-bcc6-35aa9acbb312
+
+	measure 'YTD Sales Quantity' =
+			VAR _Last = MAX ( 'DimDate'[Date] )
+			VAR _Anchor = IF ( ISBLANK ( _Last ), BLANK (), MIN ( _Last, [As Of Date] ) )
+			VAR _Start = DATE ( YEAR ( _Anchor ), 1, 1 )
+			RETURN
+			    IF (
+			        ISBLANK ( _Anchor ),
+			        BLANK (),
+			        CALCULATE (
+			            [Sales Quantity],
+			            REMOVEFILTERS ( 'DimDate' ),
+			            'DimDate'[Date] >= _Start,
+			            'DimDate'[Date] <= _Anchor
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Time
+		lineageTag: aaab3c65-22e1-4d00-846d-06f82ef7a0d0
+
+	measure 'YTD Budget Net Revenue' =
+			VAR _Last = MAX ( 'DimDate'[Date] )
+			VAR _Anchor = IF ( ISBLANK ( _Last ), BLANK (), MIN ( _Last, [As Of Date] ) )
+			VAR _Start = DATE ( YEAR ( _Anchor ), 1, 1 )
+			RETURN
+			    IF (
+			        ISBLANK ( _Anchor ),
+			        BLANK (),
+			        CALCULATE (
+			            [Budget Net Revenue],
+			            REMOVEFILTERS ( 'DimDate' ),
+			            'DimDate'[Date] >= _Start,
+			            'DimDate'[Date] <= _Anchor
+			        )
+			    )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Time
+		lineageTag: a3cee52e-7966-4284-bd38-522f4778eb8b
+
+	measure 'YTD Budget Gross Profit' =
+			VAR _Last = MAX ( 'DimDate'[Date] )
+			VAR _Anchor = IF ( ISBLANK ( _Last ), BLANK (), MIN ( _Last, [As Of Date] ) )
+			VAR _Start = DATE ( YEAR ( _Anchor ), 1, 1 )
+			RETURN
+			    IF (
+			        ISBLANK ( _Anchor ),
+			        BLANK (),
+			        CALCULATE (
+			            [Budget Gross Profit],
+			            REMOVEFILTERS ( 'DimDate' ),
+			            'DimDate'[Date] >= _Start,
+			            'DimDate'[Date] <= _Anchor
+			        )
+			    )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Time
+		lineageTag: 1b128e6b-f144-47bb-9ca2-2a70b5351dd6
+
+	measure 'YTD Revenue Variance' =
+			VAR _Actual = [YTD Net Revenue]
+			VAR _Budget = [YTD Budget Net Revenue]
+			RETURN
+			    IF ( ISBLANK ( _Actual ) || ISBLANK ( _Budget ), BLANK (), _Actual - _Budget )
+		formatString: +$#,0.00;-$#,0.00;$0.00
+		displayFolder: Time
+		lineageTag: d9e98d9d-dad6-4ace-87e9-942799f39912
+
+	measure 'YTD Revenue Attainment %' = DIVIDE ( [YTD Net Revenue], [YTD Budget Net Revenue] )
+		formatString: 0.00%
+		displayFolder: Time
+		lineageTag: 27dd4047-e892-4cf4-a5eb-1e1ebb732dca
+
+	measure 'YTD Gross Profit Variance' =
+			VAR _Actual = [YTD Gross Profit]
+			VAR _Budget = [YTD Budget Gross Profit]
+			RETURN
+			    IF ( ISBLANK ( _Actual ) || ISBLANK ( _Budget ), BLANK (), _Actual - _Budget )
+		formatString: +$#,0.00;-$#,0.00;$0.00
+		displayFolder: Time
+		lineageTag: af7f04cb-3f0f-4020-8e84-dc1c05738789
+
+	measure 'Prior Year to Date Net Revenue' =
+			VAR _Last = MAX ( 'DimDate'[Date] )
+			VAR _Anchor = IF ( ISBLANK ( _Last ), BLANK (), MIN ( _Last, [As Of Date] ) )
+			VAR _PriorAnchor = EDATE ( _Anchor, -12 )
+			VAR _PriorStart = DATE ( YEAR ( _PriorAnchor ), 1, 1 )
+			RETURN
+			    IF (
+			        ISBLANK ( _Anchor ),
+			        BLANK (),
+			        CALCULATE (
+			            [Net Revenue],
+			            REMOVEFILTERS ( 'DimDate' ),
+			            'DimDate'[Date] >= _PriorStart,
+			            'DimDate'[Date] <= _PriorAnchor
+			        )
+			    )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Time
+		lineageTag: 408c645b-9d05-4927-935e-d159b0251a78
+
+	measure 'Prior Year to Date Gross Profit' =
+			VAR _Last = MAX ( 'DimDate'[Date] )
+			VAR _Anchor = IF ( ISBLANK ( _Last ), BLANK (), MIN ( _Last, [As Of Date] ) )
+			VAR _PriorAnchor = EDATE ( _Anchor, -12 )
+			VAR _PriorStart = DATE ( YEAR ( _PriorAnchor ), 1, 1 )
+			RETURN
+			    IF (
+			        ISBLANK ( _Anchor ),
+			        BLANK (),
+			        CALCULATE (
+			            [Gross Profit],
+			            REMOVEFILTERS ( 'DimDate' ),
+			            'DimDate'[Date] >= _PriorStart,
+			            'DimDate'[Date] <= _PriorAnchor
+			        )
+			    )
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Time
+		lineageTag: b0969deb-6b92-4830-96d5-70f128af005d
+
+	measure 'Prior Year to Date Order Count' =
+			VAR _Last = MAX ( 'DimDate'[Date] )
+			VAR _Anchor = IF ( ISBLANK ( _Last ), BLANK (), MIN ( _Last, [As Of Date] ) )
+			VAR _PriorAnchor = EDATE ( _Anchor, -12 )
+			VAR _PriorStart = DATE ( YEAR ( _PriorAnchor ), 1, 1 )
+			RETURN
+			    IF (
+			        ISBLANK ( _Anchor ),
+			        BLANK (),
+			        CALCULATE (
+			            [Order Count],
+			            REMOVEFILTERS ( 'DimDate' ),
+			            'DimDate'[Date] >= _PriorStart,
+			            'DimDate'[Date] <= _PriorAnchor
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Time
+		lineageTag: c3f39f1d-274d-40ad-8a29-1bb7e438cbf8
+
+	measure 'YTD Revenue Change' =
+			VAR _Current = [YTD Net Revenue]
+			VAR _Prior = [Prior Year to Date Net Revenue]
+			RETURN
+			    IF ( ISBLANK ( _Current ) || ISBLANK ( _Prior ), BLANK (), _Current - _Prior )
+		formatString: +$#,0.00;-$#,0.00;$0.00
+		displayFolder: Time
+		lineageTag: 29f09ea0-6cd9-4061-986d-110be618de3b
+
+	measure 'YTD Revenue Change %' = DIVIDE ( [YTD Revenue Change], [Prior Year to Date Net Revenue] )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Time
+		lineageTag: c4f5a994-71fe-4e5f-928d-25685c64116e
+
+	measure 'YTD Gross Profit Change' =
+			VAR _Current = [YTD Gross Profit]
+			VAR _Prior = [Prior Year to Date Gross Profit]
+			RETURN
+			    IF ( ISBLANK ( _Current ) || ISBLANK ( _Prior ), BLANK (), _Current - _Prior )
+		formatString: +$#,0.00;-$#,0.00;$0.00
+		displayFolder: Time
+		lineageTag: ff414342-8813-4fbb-9796-752fd9ed6c5a
+
+	measure 'YTD Gross Profit Change %' = DIVIDE ( [YTD Gross Profit Change], [Prior Year to Date Gross Profit] )
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: Time
+		lineageTag: 7de2fe49-c42d-4c6c-8178-d949f70965c1
+
+	measure 'Bridge Prior Gross Profit' = [Prior Year Gross Profit]
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Bridge
+		lineageTag: fc44400e-7a4e-482a-97bc-401b4c45fc4d
+
+	/// Increase in gross sales raises profit.
+	measure 'Bridge Gross Sales Change' =
+			VAR _Current = [Reporting Gross Sales]
+			VAR _Prior = [Prior Year Gross Sales]
+			RETURN
+			    IF ( ISBLANK ( _Current ) || ISBLANK ( _Prior ), BLANK (), _Current - _Prior )
+		formatString: +$#,0.00;-$#,0.00;$0.00
+		displayFolder: Bridge
+		lineageTag: 0c04c2ac-5e8c-4f1d-bcd5-b7a57e3c3056
+
+	/// Increase in discounts lowers profit.
+	measure 'Bridge Discount Effect' =
+			VAR _Current = [Reporting Discounts]
+			VAR _Prior = [Prior Year Discounts]
+			RETURN
+			    IF ( ISBLANK ( _Current ) || ISBLANK ( _Prior ), BLANK (), _Prior - _Current )
+		formatString: +$#,0.00;-$#,0.00;$0.00
+		displayFolder: Bridge
+		lineageTag: 53dbe134-4927-436a-b39c-50bf45194723
+
+	/// Increase in cost lowers profit.
+	measure 'Bridge Cost Effect' =
+			VAR _Current = [Reporting Cost of Goods Sold]
+			VAR _Prior = [Prior Year Cost of Goods Sold]
+			RETURN
+			    IF ( ISBLANK ( _Current ) || ISBLANK ( _Prior ), BLANK (), _Prior - _Current )
+		formatString: +$#,0.00;-$#,0.00;$0.00
+		displayFolder: Bridge
+		lineageTag: 15d190ff-640b-411d-8fb1-c14d9c8733e9
+
+	measure 'Bridge Current Gross Profit' = [Reporting Gross Profit]
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Bridge
+		lineageTag: 2980c998-3296-4eab-87fa-b5dce347a809
+
+	/// Amount for the selected bridge step. Levels and signed effects use different formats.
+	measure 'Bridge Amount' =
+			SWITCH (
+			    SELECTEDVALUE ( 'Bridge Step'[Bridge Step] ),
+			    "1. Prior-Year Gross Profit", [Bridge Prior Gross Profit],
+			    "2. Gross Sales Change", [Bridge Gross Sales Change],
+			    "3. Discount Effect", [Bridge Discount Effect],
+			    "4. Cost Effect", [Bridge Cost Effect],
+			    "5. Current-Year Gross Profit", [Bridge Current Gross Profit]
+			)
+		displayFolder: Bridge
+		lineageTag: 0e14e558-2e81-456f-b2ee-0951387367eb
+
+		formatStringDefinition =
+				IF (
+				    SELECTEDVALUE ( 'Bridge Step'[Bridge Step] )
+				        IN { "2. Gross Sales Change", "3. Discount Effect", "4. Cost Effect" },
+				    "+$#,0.00;-$#,0.00;$0.00",
+				    "$#,0.00;($#,0.00)"
+				)
+
+	/// Prior level plus the three effects, minus current gross profit. Zero means the bridge reconciles.
+	measure 'Bridge Reconciliation' =
+			VAR _Parts =
+			    [Bridge Prior Gross Profit]
+			        + [Bridge Gross Sales Change]
+			        + [Bridge Discount Effect]
+			        + [Bridge Cost Effect]
+			VAR _Current = [Bridge Current Gross Profit]
+			RETURN
+			    IF (
+			        ISBLANK ( _Current )
+			            || ISBLANK ( [Bridge Prior Gross Profit] )
+			            || ISBLANK ( [Bridge Gross Sales Change] )
+			            || ISBLANK ( [Bridge Discount Effect] )
+			            || ISBLANK ( [Bridge Cost Effect] ),
+			        BLANK (),
+			        _Parts - _Current
+			    )
+		formatString: +$#,0.00;-$#,0.00;$0.00
+		isHidden
+		displayFolder: Technical
+		lineageTag: e02c1bd8-e657-40ae-90e5-8bea83821897
+
+	/// Two-sentence reading of the current filter. Uses the same measures as the headlines.
+	measure 'Executive Insight' =
+			VAR _AsOf = [As Of Date]
+			VAR _Status =
+			    CALCULATE ( [Budget Status], KEEPFILTERS ( 'DimDate'[Date] <= _AsOf ) )
+			VAR _Net = [Reporting Net Revenue]
+			VAR _Profit = [Reporting Gross Profit]
+			VAR _Budget = [Reporting Budget Net Revenue]
+			VAR _Margin = [Reporting Gross Margin %]
+			VAR _BudgetMargin =
+			    DIVIDE ( [Reporting Budget Gross Profit], [Reporting Budget Net Revenue] )
+			VAR _RevenueChangePct = [Revenue Change %]
+			VAR _ProfitChangePct = [Gross Profit Change %]
+			VAR _Money = FORMAT ( _Net, "$#,0" )
+			VAR _Regions =
+			    ADDCOLUMNS (
+			        VALUES ( 'DimRegion'[Region] ),
+			        "@Change",
+			            VAR _Now = CALCULATE ( [Reporting Net Revenue] )
+			            VAR _Then = CALCULATE ( [Prior Year Net Revenue] )
+			            RETURN
+			                IF ( ISBLANK ( _Now ) || ISBLANK ( _Then ), BLANK (), _Now - _Then )
+			    )
+			VAR _RegionTotal = SUMX ( _Regions, [@Change] )
+			VAR _TopRegion =
+			    TOPN ( 1, FILTER ( _Regions, NOT ISBLANK ( [@Change] ) ), ABS ( [@Change] ), DESC )
+			VAR _TopName = MAXX ( _TopRegion, 'DimRegion'[Region] )
+			VAR _TopChange = MAXX ( _TopRegion, [@Change] )
+			VAR _RegionShare = DIVIDE ( ABS ( _TopChange ), ABS ( _RegionTotal ) )
+			VAR _DiscountPp = [Discount Rate Change (pp)]
+			VAR _MarginPp = [Margin Variance vs Prior Year (pp)]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _Net ), "There are no actual sales in this selection.",
+			        _Status = "Unsupported grain",
+			            "Budget is not defined for this selection. Net revenue is " & _Money & ".",
+			        _Status = "Incomplete coverage",
+			            "Budget coverage is incomplete, so variance is not shown. Net revenue is "
+			                & _Money
+			                & ".",
+			        _Status = "No applicable budget",
+			            "There is no budget for this selection. Net revenue is " & _Money & ".",
+			        _Status = "Zero budget",
+			            "Budget for this selection is zero, so attainment is not shown. Net revenue is "
+			                & _Money
+			                & ".",
+			        NOT ISBLANK ( _Budget )
+			            && NOT ISBLANK ( _Margin )
+			            && NOT ISBLANK ( _BudgetMargin )
+			            && _Net > _Budget
+			            && _Margin < _BudgetMargin,
+			            "Revenue is "
+			                & FORMAT ( DIVIDE ( _Net - _Budget, _Budget ), "0.0%" )
+			                & " above budget, but gross margin is "
+			                & FORMAT ( ( _BudgetMargin - _Margin ) * 100, "0.0" )
+			                & " pp below plan. "
+			                & IF (
+			                    ISBLANK ( _ProfitChangePct ),
+			                    "Gross profit is " & FORMAT ( _Profit, "$#,0" ) & ".",
+			                    IF (
+			                        _ProfitChangePct < 0,
+			                        "Gross profit declined "
+			                            & FORMAT ( ABS ( _ProfitChangePct ), "0.0%" )
+			                            & " year over year.",
+			                        "Gross profit increased "
+			                            & FORMAT ( _ProfitChangePct, "0.0%" )
+			                            & " year over year."
+			                    )
+			                ),
+			        NOT ISBLANK ( _RevenueChangePct )
+			            && NOT ISBLANK ( _ProfitChangePct )
+			            && _RevenueChangePct > _ProfitChangePct + 0.02,
+			            "Revenue changed by "
+			                & FORMAT ( _RevenueChangePct, "+0.0%;-0.0%" )
+			                & " while gross profit changed by "
+			                & FORMAT ( _ProfitChangePct, "+0.0%;-0.0%" )
+			                & ". Gross margin is "
+			                & FORMAT ( _Margin, "0.0%" )
+			                & ".",
+			        COUNTROWS ( VALUES ( 'DimRegion'[Region] ) ) > 1
+			            && NOT ISBLANK ( _RegionShare )
+			            && _RegionShare >= 0.3
+			            && ABS ( _RegionTotal ) >= 1000
+			            && _TopChange * _RegionTotal > 0,
+			            "Net revenue is "
+			                & _Money
+			                & ". "
+			                & _TopName
+			                & " represents "
+			                & FORMAT ( _RegionShare, "0%" )
+			                & " of the net revenue change versus the prior year.",
+			        NOT ISBLANK ( _DiscountPp )
+			            && NOT ISBLANK ( _MarginPp )
+			            && ABS ( _DiscountPp ) >= 1
+			            && ABS ( _MarginPp ) >= 1
+			            && _DiscountPp * _MarginPp < 0,
+			            "The discount rate is "
+			                & FORMAT ( DIVIDE ( [Reporting Discounts], [Reporting Gross Sales] ), "0.0%" )
+			                & ", "
+			                & FORMAT ( ABS ( _DiscountPp ), "0.0" )
+			                & " pp "
+			                & IF ( _DiscountPp > 0, "above", "below" )
+			                & " the prior year. Gross margin is "
+			                & FORMAT ( _Margin, "0.0%" )
+			                & ", "
+			                & FORMAT ( ABS ( _MarginPp ), "0.0" )
+			                & " pp "
+			                & IF ( _MarginPp > 0, "above", "below" )
+			                & " the prior year.",
+			        "Net revenue is "
+			            & _Money
+			            & " and gross profit is "
+			            & FORMAT ( _Profit, "$#,0" )
+			            & ". Gross margin is "
+			            & FORMAT ( _Margin, "0.0%" )
+			            & "."
+			    )
+		displayFolder: Insight
+		lineageTag: c09199a4-0768-493b-8c92-c4575d5bb84c
+
+	measure 'Audit Gross Sales' = SUMX ( 'FactSales', 'FactSales'[Quantity] * 'FactSales'[List Unit Price] )
+		formatString: $#,0.00;($#,0.00)
+		isHidden
+		displayFolder: Technical
+		lineageTag: 3b354ebd-dd5a-4b5c-be91-128b61f2e484
+
+	measure 'Audit Discount Amount' =
+			SUMX (
+			    'FactSales',
+			    VAR _Gross = 'FactSales'[Quantity] * 'FactSales'[List Unit Price]
+			    RETURN
+			        ROUND ( CONVERT ( _Gross, DOUBLE ) * 'FactSales'[Discount Rate], 2 )
+			)
+		formatString: $#,0.00;($#,0.00)
+		isHidden
+		displayFolder: Technical
+		lineageTag: 246cb6de-ed64-4168-a179-971e0b205908
+
+	measure 'Audit Net Revenue' =
+			SUMX (
+			    'FactSales',
+			    VAR _Gross = 'FactSales'[Quantity] * 'FactSales'[List Unit Price]
+			    VAR _Discount =
+			        ROUND ( CONVERT ( _Gross, DOUBLE ) * 'FactSales'[Discount Rate], 2 )
+			    RETURN
+			        _Gross - _Discount
+			)
+		formatString: $#,0.00;($#,0.00)
+		isHidden
+		displayFolder: Technical
+		lineageTag: 73cc58f3-c57d-4b26-8c16-ec0d347619d9
+
+	measure 'Audit COGS' = SUMX ( 'FactSales', 'FactSales'[Quantity] * 'FactSales'[Unit Cost] )
+		formatString: $#,0.00;($#,0.00)
+		isHidden
+		displayFolder: Technical
+		lineageTag: 5e105820-48c6-4a12-8f0e-471aed2b88fe
+
+	measure 'Audit Gross Sales Gap' = ROUND ( [Gross Sales] - [Audit Gross Sales], 2 )
+		formatString: +$#,0.00;-$#,0.00;$0.00
+		isHidden
+		displayFolder: Technical
+		lineageTag: 165f773b-edce-478e-9d56-65bb83ba2079
+
+	measure 'Audit Discount Gap' = ROUND ( [Discounts] - [Audit Discount Amount], 2 )
+		formatString: +$#,0.00;-$#,0.00;$0.00
+		isHidden
+		displayFolder: Technical
+		lineageTag: 00c957ed-d1dd-4a0a-8529-2eef1b0c7051
+
+	measure 'Audit Net Revenue Gap' = ROUND ( [Net Revenue] - [Audit Net Revenue], 2 )
+		formatString: +$#,0.00;-$#,0.00;$0.00
+		isHidden
+		displayFolder: Technical
+		lineageTag: 04b50a27-34c5-4d03-9fa6-8c537488e94e
+
+	measure 'Audit COGS Gap' = ROUND ( [Cost of Goods Sold] - [Audit COGS], 2 )
+		formatString: +$#,0.00;-$#,0.00;$0.00
+		isHidden
+		displayFolder: Technical
+		lineageTag: 92b2146e-5a14-49b5-8760-f6e4ed40f370
+
+	/// Capped revenue variance as a percent of capped budget. December budget stays out of the headline.
+	measure 'Reporting Revenue Variance %' = DIVIDE ( [Reporting Revenue Variance], [Reporting Budget Net Revenue] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time
+		lineageTag: c1c63990-5ba1-4bf6-a5b7-22ce590b7c70
+
+	/// Capped gross profit variance as a percent of capped budget.
+	measure 'Reporting Gross Profit Variance %' = DIVIDE ( [Reporting Gross Profit Variance], [Reporting Budget Gross Profit] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time
+		lineageTag: fae0e050-5ee3-4bce-bbaf-85df7180d473
+
+	/// Short status for the revenue attainment card. Blank budget produces no target claim.
+	measure 'Reporting Revenue Status' =
+			VAR _Attainment = [Reporting Revenue Attainment %]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _Attainment ), "Budget comparison is not available",
+			        _Attainment > 1, "Revenue target exceeded",
+			        _Attainment = 1, "Revenue target met",
+			        "Revenue below target"
+			    )
+		formatString: @
+		displayFolder: Insight
+		lineageTag: 1392cb08-5876-4746-9df6-8d0dd740311d
+
+	/// Presentation labels for the report. Each measure returns an existing measure and does not recalculate it.
+	measure Revenue = [Reporting Net Revenue]
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Presentation
+		lineageTag: 6c4a8e11-2b70-4d55-9a18-0f6e3c91b701
+
+	/// Capped gross profit for the category matrix. The validated Gross Profit measure keeps its name.
+	measure 'Capped Gross Profit' = [Reporting Gross Profit]
+		formatString: $#,0.00;($#,0.00)
+		displayFolder: Presentation
+		lineageTag: 6c4a8e11-2b70-4d55-9a18-0f6e3c91b706
+
+	measure Margin = [Reporting Gross Margin %]
+		formatString: 0.00%
+		displayFolder: Presentation
+		lineageTag: 6c4a8e11-2b70-4d55-9a18-0f6e3c91b702
+
+	/// Discount rate on the capped reporting window.
+	measure Discount = DIVIDE ( [Reporting Discounts], [Reporting Gross Sales] )
+		formatString: 0.00%
+		displayFolder: Presentation
+		lineageTag: 6c4a8e11-2b70-4d55-9a18-0f6e3c91b703
+
+	measure 'vs. Budget' = [Reporting Revenue Variance]
+		formatString: +$#,0.00;-$#,0.00;$0.00
+		displayFolder: Presentation
+		lineageTag: 6c4a8e11-2b70-4d55-9a18-0f6e3c91b704
+
+	measure 'YoY Margin' = [Margin Variance vs Prior Year (pp)]
+		formatString: +0.00 pp;-0.00 pp;0.00 pp
+		displayFolder: Presentation
+		lineageTag: 6c4a8e11-2b70-4d55-9a18-0f6e3c91b705
+
+	measure 'Revenue vs Budget Text' =
+			VAR _Value = [Reporting Revenue Variance %]
+			RETURN
+			    IF ( ISBLANK ( _Value ), BLANK (), FORMAT ( _Value, "+0.0%;-0.0%;0.0%" ) & " vs. budget" )
+		formatString: @
+		displayFolder: Presentation
+		lineageTag: 6c4a8e11-2b70-4d55-9a18-0f6e3c91b721
+
+	measure 'Revenue YoY Text' =
+			VAR _Value = [Revenue Change %]
+			RETURN
+			    IF ( ISBLANK ( _Value ), BLANK (), FORMAT ( _Value, "+0.0%;-0.0%;0.0%" ) & " YoY" )
+		formatString: @
+		displayFolder: Presentation
+		lineageTag: 6c4a8e11-2b70-4d55-9a18-0f6e3c91b722
+
+	measure 'Profit vs Budget Text' =
+			VAR _Value = [Reporting Gross Profit Variance %]
+			RETURN
+			    IF ( ISBLANK ( _Value ), BLANK (), FORMAT ( _Value, "+0.0%;-0.0%;0.0%" ) & " vs. budget" )
+		formatString: @
+		displayFolder: Presentation
+		lineageTag: 6c4a8e11-2b70-4d55-9a18-0f6e3c91b723
+
+	measure 'Profit YoY Text' =
+			VAR _Value = [Gross Profit Change %]
+			RETURN
+			    IF ( ISBLANK ( _Value ), BLANK (), FORMAT ( _Value, "+0.0%;-0.0%;0.0%" ) & " YoY" )
+		formatString: @
+		displayFolder: Presentation
+		lineageTag: 6c4a8e11-2b70-4d55-9a18-0f6e3c91b724
+
+	measure 'Margin vs Budget Text' =
+			VAR _Value = [Reporting Margin Variance (pp)]
+			RETURN
+			    IF ( ISBLANK ( _Value ), BLANK (), FORMAT ( _Value, "+0.0;-0.0;0.0" ) & " pp vs. budget" )
+		formatString: @
+		displayFolder: Presentation
+		lineageTag: 6c4a8e11-2b70-4d55-9a18-0f6e3c91b725
+
+	measure 'Budget Margin Text' =
+			VAR _Value = [Reporting Budget Gross Margin %]
+			RETURN
+			    IF ( ISBLANK ( _Value ), BLANK (), FORMAT ( _Value, "0.0%" ) & " budget margin" )
+		formatString: @
+		displayFolder: Presentation
+		lineageTag: 6c4a8e11-2b70-4d55-9a18-0f6e3c91b726
+
+	measure 'Profit Attainment Text' =
+			VAR _Value = [Reporting Gross Profit Attainment %]
+			RETURN
+			    IF ( ISBLANK ( _Value ), BLANK (), FORMAT ( _Value, "0.0%" ) & " profit attainment" )
+		formatString: @
+		displayFolder: Presentation
+		lineageTag: 6c4a8e11-2b70-4d55-9a18-0f6e3c91b727
+
+	column Metrics
+		lineageTag: 78501189-f9e9-403a-8063-f558cffc73c2
+		isNameInferred
+		sourceColumn: [Metrics]
+
+	partition Metrics = calculated
+		mode: import
+		source = ROW ( "Metrics", "Harborline Supply" )
+

@@ -1,0 +1,361 @@
+/// Reusable time intelligence. Comparison items return blank for variance, coverage, bridge, insight, audit, and measures that are already shifted. They do not repeat the current value under another label.
+table 'Time Comparison'
+	lineageTag: 93076128-25d6-47de-838b-5224a66be389
+
+	calculationGroup
+		precedence: 10
+
+		calculationItem Current = SELECTEDMEASURE ()
+
+			formatStringDefinition = SELECTEDMEASUREFORMATSTRING ()
+
+		calculationItem 'Prior Year' =
+				VAR _Shift =
+				    SELECTEDMEASURENAME ()
+				        IN {
+				            "Gross Sales",
+				            "Discounts",
+				            "Net Revenue",
+				            "Cost of Goods Sold",
+				            "Gross Profit",
+				            "Sales Quantity",
+				            "Order Count",
+				            "Gross Margin %",
+				            "Discount Rate %",
+				            "Average Order Value",
+				            "Budget Net Revenue",
+				            "Budget Gross Profit",
+				            "Budget Gross Margin %"
+				        }
+				VAR _Dates =
+				    CALCULATETABLE (
+				        VALUES ( 'DimDate'[Date] ),
+				        KEEPFILTERS ( 'DimDate'[Date] <= DATE ( 2026, 11, 30 ) )
+				    )
+				RETURN
+				    IF (
+				        NOT _Shift,
+				        BLANK (),
+				        CALCULATE ( SELECTEDMEASURE (), REMOVEFILTERS ( 'DimDate' ), SAMEPERIODLASTYEAR ( _Dates ) )
+				    )
+
+			formatStringDefinition = SELECTEDMEASUREFORMATSTRING ()
+
+		calculationItem 'YoY Change' =
+				VAR _Change =
+				    SELECTEDMEASURENAME ()
+				        IN {
+				            "Gross Sales",
+				            "Discounts",
+				            "Net Revenue",
+				            "Cost of Goods Sold",
+				            "Gross Profit",
+				            "Sales Quantity",
+				            "Order Count",
+				            "Budget Net Revenue",
+				            "Budget Gross Profit"
+				        }
+				VAR _Dates =
+				    CALCULATETABLE (
+				        VALUES ( 'DimDate'[Date] ),
+				        KEEPFILTERS ( 'DimDate'[Date] <= DATE ( 2026, 11, 30 ) )
+				    )
+				VAR _Current =
+				    CALCULATE (
+				        SELECTEDMEASURE (),
+				        KEEPFILTERS ( 'DimDate'[Date] <= DATE ( 2026, 11, 30 ) )
+				    )
+				VAR _Prior =
+				    CALCULATE ( SELECTEDMEASURE (), REMOVEFILTERS ( 'DimDate' ), SAMEPERIODLASTYEAR ( _Dates ) )
+				RETURN
+				    IF (
+				        NOT _Change || ISBLANK ( _Current ) || ISBLANK ( _Prior ),
+				        BLANK (),
+				        _Current - _Prior
+				    )
+
+			formatStringDefinition =
+					IF (
+					    NOT (
+					        SELECTEDMEASURENAME ()
+					            IN {
+					                "Gross Sales",
+					                "Discounts",
+					                "Net Revenue",
+					                "Cost of Goods Sold",
+					                "Gross Profit",
+					                "Sales Quantity",
+					                "Order Count",
+					                "Budget Net Revenue",
+					                "Budget Gross Profit"
+					            }
+					    ),
+					    SELECTEDMEASUREFORMATSTRING (),
+					    IF (
+					        SELECTEDMEASURENAME () IN { "Sales Quantity", "Order Count" },
+					        "+#,0;-#,0;0",
+					        "+$#,0.00;-$#,0.00;$0.00"
+					    )
+					)
+
+		calculationItem 'YoY %' =
+				VAR _Change =
+				    SELECTEDMEASURENAME ()
+				        IN {
+				            "Gross Sales",
+				            "Discounts",
+				            "Net Revenue",
+				            "Cost of Goods Sold",
+				            "Gross Profit",
+				            "Sales Quantity",
+				            "Order Count",
+				            "Budget Net Revenue",
+				            "Budget Gross Profit"
+				        }
+				VAR _Dates =
+				    CALCULATETABLE (
+				        VALUES ( 'DimDate'[Date] ),
+				        KEEPFILTERS ( 'DimDate'[Date] <= DATE ( 2026, 11, 30 ) )
+				    )
+				VAR _Current =
+				    CALCULATE (
+				        SELECTEDMEASURE (),
+				        KEEPFILTERS ( 'DimDate'[Date] <= DATE ( 2026, 11, 30 ) )
+				    )
+				VAR _Prior =
+				    CALCULATE ( SELECTEDMEASURE (), REMOVEFILTERS ( 'DimDate' ), SAMEPERIODLASTYEAR ( _Dates ) )
+				RETURN
+				    IF (
+				        NOT _Change || ISBLANK ( _Current ) || ISBLANK ( _Prior ),
+				        BLANK (),
+				        DIVIDE ( _Current - _Prior, _Prior )
+				    )
+
+			formatStringDefinition =
+					IF (
+					    SELECTEDMEASURENAME ()
+					        IN {
+					            "Gross Sales",
+					            "Discounts",
+					            "Net Revenue",
+					            "Cost of Goods Sold",
+					            "Gross Profit",
+					            "Sales Quantity",
+					            "Order Count",
+					            "Budget Net Revenue",
+					            "Budget Gross Profit"
+					        },
+					    "+0.00%;-0.00%;0.00%",
+					    SELECTEDMEASUREFORMATSTRING ()
+					)
+
+		calculationItem 'Year to Date' =
+				VAR _Shift =
+				    SELECTEDMEASURENAME ()
+				        IN {
+				            "Gross Sales",
+				            "Discounts",
+				            "Net Revenue",
+				            "Cost of Goods Sold",
+				            "Gross Profit",
+				            "Sales Quantity",
+				            "Order Count",
+				            "Gross Margin %",
+				            "Discount Rate %",
+				            "Average Order Value",
+				            "Budget Net Revenue",
+				            "Budget Gross Profit",
+				            "Budget Gross Margin %"
+				        }
+				VAR _Last = MAX ( 'DimDate'[Date] )
+				VAR _Anchor = IF ( ISBLANK ( _Last ), BLANK (), MIN ( _Last, DATE ( 2026, 11, 30 ) ) )
+				VAR _Start = DATE ( YEAR ( _Anchor ), 1, 1 )
+				RETURN
+				    IF (
+				        NOT _Shift || ISBLANK ( _Anchor ),
+				        BLANK (),
+				        CALCULATE (
+				            SELECTEDMEASURE (),
+				            REMOVEFILTERS ( 'DimDate' ),
+				            'DimDate'[Date] >= _Start,
+				            'DimDate'[Date] <= _Anchor
+				        )
+				    )
+
+			formatStringDefinition = SELECTEDMEASUREFORMATSTRING ()
+
+		calculationItem 'Prior Year to Date' =
+				VAR _Shift =
+				    SELECTEDMEASURENAME ()
+				        IN {
+				            "Gross Sales",
+				            "Discounts",
+				            "Net Revenue",
+				            "Cost of Goods Sold",
+				            "Gross Profit",
+				            "Sales Quantity",
+				            "Order Count",
+				            "Gross Margin %",
+				            "Discount Rate %",
+				            "Average Order Value",
+				            "Budget Net Revenue",
+				            "Budget Gross Profit",
+				            "Budget Gross Margin %"
+				        }
+				VAR _Last = MAX ( 'DimDate'[Date] )
+				VAR _Anchor = IF ( ISBLANK ( _Last ), BLANK (), MIN ( _Last, DATE ( 2026, 11, 30 ) ) )
+				VAR _PriorAnchor = EDATE ( _Anchor, -12 )
+				VAR _PriorStart = DATE ( YEAR ( _PriorAnchor ), 1, 1 )
+				RETURN
+				    IF (
+				        NOT _Shift || ISBLANK ( _Anchor ),
+				        BLANK (),
+				        CALCULATE (
+				            SELECTEDMEASURE (),
+				            REMOVEFILTERS ( 'DimDate' ),
+				            'DimDate'[Date] >= _PriorStart,
+				            'DimDate'[Date] <= _PriorAnchor
+				        )
+				    )
+
+			formatStringDefinition = SELECTEDMEASUREFORMATSTRING ()
+
+		calculationItem 'YTD Change' =
+				VAR _Change =
+				    SELECTEDMEASURENAME ()
+				        IN {
+				            "Gross Sales",
+				            "Discounts",
+				            "Net Revenue",
+				            "Cost of Goods Sold",
+				            "Gross Profit",
+				            "Sales Quantity",
+				            "Order Count",
+				            "Budget Net Revenue",
+				            "Budget Gross Profit"
+				        }
+				VAR _Last = MAX ( 'DimDate'[Date] )
+				VAR _Anchor = IF ( ISBLANK ( _Last ), BLANK (), MIN ( _Last, DATE ( 2026, 11, 30 ) ) )
+				VAR _Start = DATE ( YEAR ( _Anchor ), 1, 1 )
+				VAR _PriorAnchor = EDATE ( _Anchor, -12 )
+				VAR _PriorStart = DATE ( YEAR ( _PriorAnchor ), 1, 1 )
+				VAR _Current =
+				    CALCULATE (
+				        SELECTEDMEASURE (),
+				        REMOVEFILTERS ( 'DimDate' ),
+				        'DimDate'[Date] >= _Start,
+				        'DimDate'[Date] <= _Anchor
+				    )
+				VAR _Prior =
+				    CALCULATE (
+				        SELECTEDMEASURE (),
+				        REMOVEFILTERS ( 'DimDate' ),
+				        'DimDate'[Date] >= _PriorStart,
+				        'DimDate'[Date] <= _PriorAnchor
+				    )
+				RETURN
+				    IF (
+				        NOT _Change || ISBLANK ( _Anchor ) || ISBLANK ( _Current ) || ISBLANK ( _Prior ),
+				        BLANK (),
+				        _Current - _Prior
+				    )
+
+			formatStringDefinition =
+					IF (
+					    NOT (
+					        SELECTEDMEASURENAME ()
+					            IN {
+					                "Gross Sales",
+					                "Discounts",
+					                "Net Revenue",
+					                "Cost of Goods Sold",
+					                "Gross Profit",
+					                "Sales Quantity",
+					                "Order Count",
+					                "Budget Net Revenue",
+					                "Budget Gross Profit"
+					            }
+					    ),
+					    SELECTEDMEASUREFORMATSTRING (),
+					    IF (
+					        SELECTEDMEASURENAME () IN { "Sales Quantity", "Order Count" },
+					        "+#,0;-#,0;0",
+					        "+$#,0.00;-$#,0.00;$0.00"
+					    )
+					)
+
+		calculationItem 'YTD Change %' =
+				VAR _Change =
+				    SELECTEDMEASURENAME ()
+				        IN {
+				            "Gross Sales",
+				            "Discounts",
+				            "Net Revenue",
+				            "Cost of Goods Sold",
+				            "Gross Profit",
+				            "Sales Quantity",
+				            "Order Count",
+				            "Budget Net Revenue",
+				            "Budget Gross Profit"
+				        }
+				VAR _Last = MAX ( 'DimDate'[Date] )
+				VAR _Anchor = IF ( ISBLANK ( _Last ), BLANK (), MIN ( _Last, DATE ( 2026, 11, 30 ) ) )
+				VAR _Start = DATE ( YEAR ( _Anchor ), 1, 1 )
+				VAR _PriorAnchor = EDATE ( _Anchor, -12 )
+				VAR _PriorStart = DATE ( YEAR ( _PriorAnchor ), 1, 1 )
+				VAR _Current =
+				    CALCULATE (
+				        SELECTEDMEASURE (),
+				        REMOVEFILTERS ( 'DimDate' ),
+				        'DimDate'[Date] >= _Start,
+				        'DimDate'[Date] <= _Anchor
+				    )
+				VAR _Prior =
+				    CALCULATE (
+				        SELECTEDMEASURE (),
+				        REMOVEFILTERS ( 'DimDate' ),
+				        'DimDate'[Date] >= _PriorStart,
+				        'DimDate'[Date] <= _PriorAnchor
+				    )
+				RETURN
+				    IF (
+				        NOT _Change || ISBLANK ( _Anchor ) || ISBLANK ( _Current ) || ISBLANK ( _Prior ),
+				        BLANK (),
+				        DIVIDE ( _Current - _Prior, _Prior )
+				    )
+
+			formatStringDefinition =
+					IF (
+					    SELECTEDMEASURENAME ()
+					        IN {
+					            "Gross Sales",
+					            "Discounts",
+					            "Net Revenue",
+					            "Cost of Goods Sold",
+					            "Gross Profit",
+					            "Sales Quantity",
+					            "Order Count",
+					            "Budget Net Revenue",
+					            "Budget Gross Profit"
+					        },
+					    "+0.00%;-0.00%;0.00%",
+					    SELECTEDMEASUREFORMATSTRING ()
+					)
+
+	column 'Time Comparison'
+		dataType: string
+		lineageTag: 5b09cf82-ef79-4bf8-a700-2d06b4633059
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+	column Ordinal
+		dataType: int64
+		isHidden
+		lineageTag: 6c321ecb-a078-48c8-b331-4e7c1b3efa23
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+	partition 'Time Comparison' = calculationGroup
+		mode: import
+

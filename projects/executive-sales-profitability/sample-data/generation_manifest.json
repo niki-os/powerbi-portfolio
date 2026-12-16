@@ -1,0 +1,47 @@
+{
+  "generator": "data/generate_sales.py",
+  "generator_version": "1.0.0",
+  "seed": 20251215,
+  "budget_seed": 20251312,
+  "as_of_date": "2026-11-30",
+  "actuals_start": "2024-01-01",
+  "actuals_end": "2026-11-30",
+  "budget_start": "2024-01-01",
+  "budget_end": "2026-12-01",
+  "rounding": "ROUND_HALF_UP to the cent for money, and to 4 decimal places for discount rates",
+  "row_counts": {
+    "DimCategory.csv": 4,
+    "DimChannel.csv": 3,
+    "DimCustomer.csv": 80,
+    "DimProduct.csv": 24,
+    "DimRegion.csv": 4,
+    "FactBudget.csv": 575,
+    "FactSales.csv": 12000
+  },
+  "checksums_sha256": {
+    "DimCategory.csv": "65a5ef6cceab3807085bf0f02b04a74b6b32596784bb280242279962679dad6c",
+    "DimChannel.csv": "a6e1c76aea5b79c924372ddbd699c9027f87196ffd9600234c96585db8fc55c7",
+    "DimCustomer.csv": "0e00ed7690af24f504f473c51e59abc721de6a730a1bc4932234ee99bc255178",
+    "DimProduct.csv": "5f5b83407c047dfbdf2fa09d9766e2e8a913bdccdb6ebc3cc0a64b98f0e27c42",
+    "DimRegion.csv": "7ad8a4a64619271f74d18d6981e3215420832247c0124a1dae12c8d8f142e61b",
+    "FactBudget.csv": "cab48ce33152464fd6fb1b615c38ba9cd1f4d495c5de2ea67c45ac9e87b2273d",
+    "FactSales.csv": "dadf1300f095cda0ef25689142ccdaf6f75fda3f9ae5079cba54221e3dee62b7"
+  },
+  "intentional_edge_cases": [
+    "Budget omits West x Technology Accessories x 2024-01-01 and no other month-category-region cell.",
+    "No budget amount is zero.",
+    "No sales have an order date after 2026-11-30. December 2026 still has budget.",
+    "PRD-06 Disinfectant Wipes has no sales after 2025-09-30.",
+    "PRD-23 Wireless Keyboard and PRD-24 Portable Monitor have no sales before 2026-01-01."
+  ],
+  "assumptions": [
+    "Harborline Supply is a fictional US distributor. Account labels are ACCT-001 through ACCT-080.",
+    "Sales randomness uses Random(20251215). Budget cell noise uses Random(20251312).",
+    "Each order has one date, one account, one region, and one channel. The region is the account region.",
+    "2026 furniture discounts include an added 9 percentage points.",
+    "2026 technology unit costs increase on the four continuing products. The two new products launch in January 2026.",
+    "The 2026 technology budget uses the four continuing products at their pre-increase unit costs.",
+    "Budget noise is plus or minus 1 percent and preserves a positive planned margin.",
+    "Gross profit is not stored. It is net revenue minus cost of goods sold."
+  ]
+}

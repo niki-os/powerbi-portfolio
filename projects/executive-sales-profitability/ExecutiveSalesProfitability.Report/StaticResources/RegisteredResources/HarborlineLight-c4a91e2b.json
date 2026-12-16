@@ -1,0 +1,50 @@
+{
+  "name": "HarborlineLight-c4a91e2b.json",
+  "dataColors": [
+    "#0F766E",
+    "#64748B",
+    "#1C2830",
+    "#B45309",
+    "#0E7490",
+    "#94A3B8",
+    "#7C8A91",
+    "#115E59"
+  ],
+  "foreground": "#1C2830",
+  "background": "#F4F6F6",
+  "tableAccent": "#0F766E",
+  "good": "#0F766E",
+  "neutral": "#64748B",
+  "bad": "#B42318",
+  "maximum": "#0F766E",
+  "center": "#64748B",
+  "minimum": "#B42318",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI",
+      "fontSize": 12,
+      "color": "#1C2830"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#5E6A71"
+    },
+    "callout": {
+      "fontFace": "Segoe UI",
+      "fontSize": 20,
+      "color": "#1C2830"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "*": [
+          {
+            "wordWrap": true
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,91 @@
+/// Calendar from 1 January 2024 through 31 December 2026, including 29 February 2024. Marked as the date table. The as-of date is a measure, not TODAY().
+table DimDate
+	lineageTag: 1a482654-440f-4c4c-9d04-dcc28e3badf5
+	dataCategory: Time
+
+	/// YYYYMMDD key used by the fact relationships.
+	column 'Date Key' = YEAR ( 'DimDate'[Date] ) * 10000 + MONTH ( 'DimDate'[Date] ) * 100 + DAY ( 'DimDate'[Date] )
+		dataType: int64
+		isHidden
+		isUnique
+		displayFolder: Technical
+		lineageTag: f0804e6c-2e48-4a82-8d70-b8f27b980341
+		summarizeBy: none
+
+	column Year = YEAR ( 'DimDate'[Date] )
+		dataType: int64
+		lineageTag: a60d41f9-036f-4394-9b2f-64d6d79ea1ff
+		summarizeBy: none
+
+	column 'Quarter Number' = QUARTER ( 'DimDate'[Date] )
+		dataType: int64
+		isHidden
+		displayFolder: Technical
+		lineageTag: 9b0fff3e-6604-4f9d-8dbe-da6fd600ce99
+		summarizeBy: none
+
+	/// Quarter label within a year, such as Q1. Sorted by Quarter Number.
+	column Quarter = "Q" & FORMAT ( 'DimDate'[Date], "Q" )
+		dataType: string
+		lineageTag: 89ab1ec4-082f-4565-9f7c-c12c30b123ae
+		summarizeBy: none
+		sortByColumn: 'Quarter Number'
+
+	column 'Year Quarter Sort' = YEAR ( 'DimDate'[Date] ) * 10 + QUARTER ( 'DimDate'[Date] )
+		dataType: int64
+		isHidden
+		displayFolder: Technical
+		lineageTag: 76296139-6dd5-438b-8704-29afd45c925a
+		summarizeBy: none
+
+	/// Year and quarter, such as 2026 Q1. Use this when a chart spans more than one year.
+	column 'Year Quarter' = FORMAT ( 'DimDate'[Date], "yyyy" ) & " Q" & FORMAT ( 'DimDate'[Date], "Q" )
+		dataType: string
+		lineageTag: c0acc7e0-0813-4539-abfe-9f234dc17842
+		summarizeBy: none
+		sortByColumn: 'Year Quarter Sort'
+
+	column 'Month Number' = MONTH ( 'DimDate'[Date] )
+		dataType: int64
+		lineageTag: 8851beb3-d19d-4cdb-bc4f-7ffc7a7c268a
+		summarizeBy: none
+
+	/// English month name. Sorted by Month Number.
+	column 'Month Name' = FORMAT ( 'DimDate'[Date], "MMMM" )
+		dataType: string
+		lineageTag: e8bc3e66-3775-446d-a225-b0d6a4d2562f
+		summarizeBy: none
+		sortByColumn: 'Month Number'
+
+	/// First day of the month. Budget rows relate to this date.
+	column 'Month Start' = DATE ( YEAR ( 'DimDate'[Date] ), MONTH ( 'DimDate'[Date] ), 1 )
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: d4dfaeeb-d3b8-4f74-93c9-b60034256aa1
+		summarizeBy: none
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Year Month Sort' = YEAR ( 'DimDate'[Date] ) * 100 + MONTH ( 'DimDate'[Date] )
+		dataType: int64
+		isHidden
+		displayFolder: Technical
+		lineageTag: a9dd837e-10bb-487e-9b6b-49cbea756647
+		summarizeBy: none
+
+	/// Year-month label such as Jan 2026. Sorted chronologically, including when more than one year is visible.
+	column 'Year Month' = FORMAT ( 'DimDate'[Date], "mmm yyyy" )
+		dataType: string
+		lineageTag: 02713481-ab49-4cd8-a7c4-f7cde78d5a04
+		summarizeBy: none
+		sortByColumn: 'Year Month Sort'
+
+	column Date
+		lineageTag: 45fc340f-4284-422e-b65b-bd19eb5ed84b
+		isNameInferred
+		sourceColumn: [Date]
+
+	partition DimDate = calculated
+		mode: import
+		source = CALENDAR ( DATE ( 2024, 1, 1 ), DATE ( 2026, 12, 31 ) )
+

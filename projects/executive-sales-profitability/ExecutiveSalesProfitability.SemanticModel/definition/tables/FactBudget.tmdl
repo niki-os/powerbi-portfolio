@@ -1,0 +1,102 @@
+/// One row is one month, category, and region. Stored amounts are hidden so report authors use the budget measures, which apply the grain guard and the coverage check.
+table FactBudget
+	lineageTag: b3085661-7b9b-48e2-aedd-2a6d68f6640c
+
+	column 'Budget Id'
+		dataType: string
+		isHidden
+		displayFolder: Technical
+		lineageTag: d56b1055-2fc6-4d33-9020-94fcc4c4801a
+		summarizeBy: none
+		sourceColumn: Budget Id
+
+	column 'Month Start'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		displayFolder: Technical
+		lineageTag: 4b692e2c-d5fe-449b-8b18-03acb1f56008
+		summarizeBy: none
+		sourceColumn: Month Start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Month Start Key'
+		dataType: int64
+		isHidden
+		displayFolder: Technical
+		lineageTag: c4bb8423-bf19-4fc8-a82a-73aa926e3860
+		summarizeBy: none
+		sourceColumn: Month Start Key
+
+	column 'Category Key'
+		dataType: string
+		isHidden
+		displayFolder: Technical
+		lineageTag: a3c815bc-9f0b-41b8-914d-75131e63ea18
+		summarizeBy: none
+		sourceColumn: Category Key
+
+	column 'Region Key'
+		dataType: string
+		isHidden
+		displayFolder: Technical
+		lineageTag: 89226488-0aac-4415-9f0f-7dd8d1220ac8
+		summarizeBy: none
+		sourceColumn: Region Key
+
+	column 'Budget Net Revenue Amount'
+		dataType: decimal
+		isHidden
+		formatString: $#,0.00
+		displayFolder: Technical
+		lineageTag: 7c35d9df-9f8d-484b-ac0f-2ca249d33325
+		summarizeBy: sum
+		sourceColumn: Budget Net Revenue Amount
+
+	column 'Budget Gross Profit Amount'
+		dataType: decimal
+		isHidden
+		formatString: $#,0.00
+		displayFolder: Technical
+		lineageTag: 6d09d824-e7c8-438d-9441-2ac636f4fe25
+		summarizeBy: sum
+		sourceColumn: Budget Gross Profit Amount
+
+	partition FactBudget = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "FactBudget.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Renamed = Table.RenameColumns(
+				        Promoted,
+				        {
+				            {"BudgetId", "Budget Id"},
+				            {"MonthStart", "Month Start"},
+				            {"MonthStartKey", "Month Start Key"},
+				            {"CategoryKey", "Category Key"},
+				            {"RegionKey", "Region Key"},
+				            {"BudgetNetRevenue", "Budget Net Revenue Amount"},
+				            {"BudgetGrossProfit", "Budget Gross Profit Amount"}
+				        }
+				    ),
+				    TypedDates = Table.TransformColumns(
+				        Renamed,
+				        {{"Month Start", each Date.FromText(_, [Format = "yyyy-MM-dd", Culture = "en-US"]), type date}}
+				    ),
+				    Typed = Table.TransformColumnTypes(
+				        TypedDates,
+				        {
+				            {"Budget Id", type text},
+				            {"Month Start Key", Int64.Type},
+				            {"Category Key", type text},
+				            {"Region Key", type text},
+				            {"Budget Net Revenue Amount", Currency.Type},
+				            {"Budget Gross Profit Amount", Currency.Type}
+				        },
+				        "en-US"
+				    )
+				in
+				    Typed
+

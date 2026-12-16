@@ -1,0 +1,4 @@
+/// Folder that contains the seven Harborline CSV tables. Include a trailing slash. The committed value is a public placeholder. Replace it with the local sample-data folder before refresh. Table queries concatenate this folder with the file name.
+expression DataFolder = "C:/path/to/powerbi-portfolio/projects/executive-sales-profitability/sample-data/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 06758e09-1d0e-4b20-aab5-9b66018ca5d9
+

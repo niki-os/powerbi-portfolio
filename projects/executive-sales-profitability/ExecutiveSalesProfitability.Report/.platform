@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Executive Sales Profitability"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2c9e7b14-5a83-4f06-b1d8-6e4a90c3f271"
+  }
+}

@@ -117,6 +117,6 @@ window.addEventListener("resize", equalizeCategories);
 renderPortfolio().then(equalizeCategories).catch(() => {
   const mount = document.querySelector("[data-categories]");
   if (mount) {
-    mount.innerHTML = '<p>The project list could not be loaded. Case studies remain available at <a href="trading-intelligence.html">trading-intelligence.html</a> and <a href="chief-of-staff.html">chief-of-staff.html</a>.</p>';
+    mount.innerHTML = '<p>The project list could not be loaded. Case studies remain available at <a href="trading-intelligence.html">trading-intelligence.html</a>, <a href="executive-sales-profitability.html">executive-sales-profitability.html</a>, and <a href="chief-of-staff.html">chief-of-staff.html</a>.</p>';
   }
 });

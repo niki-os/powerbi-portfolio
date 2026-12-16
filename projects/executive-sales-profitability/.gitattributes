@@ -1,0 +1,4 @@
+sample-data/*.csv text eol=lf
+sample-data/*.json text eol=lf
+validation/*.json text eol=lf
+validation/*.md text eol=lf

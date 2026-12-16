@@ -21,9 +21,12 @@
         },
         {
           "id": "financial-intelligence",
-          "name": "Financial Intelligence",
-          "status": "Coming soon!",
-          "summary": "Budget-versus-actual reporting, variance analysis, and executive financial review."
+          "name": "Executive Sales & Profitability Intelligence",
+          "summary": "A two-page Power BI report connecting revenue growth with gross profit, margin, and the regional, product, and channel drivers.",
+          "links": {
+            "caseStudy": "executive-sales-profitability.html",
+            "source": "https://github.com/niki-os/powerbi-portfolio/tree/main/projects/executive-sales-profitability"
+          }
         },
         {
           "id": "fabric-analytics-platform",
