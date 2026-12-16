@@ -55,7 +55,7 @@ Audit gross sales and cost match the stored columns. Discount audit matches afte
 
 ## Not executed
 
-A stored zero budget was not added to the sample, so the zero-budget status and a zero-budget attainment blank were not executed against data. A positive percentage-point value and a formatted zero were not produced by a live slice. The format strings for positive, negative, and zero are on the measures, and the live margin variance for the default period is -13.76 pp. Calculation-item format strings were not read back from a rendered visual. No visual interaction test was run. The report page is blank.
+At this stage a stored zero budget and an exact zero percentage-point slice had not been executed. The finished report, the later live checks, and which of those cases remain unexecuted are in [validation/final-qa.md](../validation/final-qa.md).
 
 ## Counts
 

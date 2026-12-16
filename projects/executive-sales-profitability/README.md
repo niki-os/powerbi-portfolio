@@ -1,8 +1,8 @@
 # Executive Sales & Profitability Intelligence
 
-Dataset and semantic model for a two-page executive sales and profitability report. Harborline Supply and these business records were created for demonstration.
+Two-page executive sales and profitability report for Harborline Supply. The company and these business records were created for demonstration.
 
-The semantic model is built and validated. The report project is only a blank page. Report pages are not authored yet. Trading Performance Intelligence remains the featured portfolio project. The Financial Intelligence roadmap entry stays in place until this project is ready to replace it.
+The report has an Executive Overview and a Performance Drivers page. Overview shows the January–November 2026 headlines, budget and prior-year comparisons, the executive insight, monthly actual and budget, and regional actual and budget. Drivers shows category and channel matrices, a calculation-group comparison, customer-segment revenue, and the gross-profit bridge. Year, Region, and Product Category slicers are on both pages.
 
 ## Reproduce
 
@@ -33,6 +33,7 @@ The default executive window is 1 January 2026 through 30 November 2026. Decembe
 | [docs/dax-measure-catalog.md](docs/dax-measure-catalog.md) | Measure names, folders, and blank rules |
 | [docs/modeling-decisions.md](docs/modeling-decisions.md) | Why the budget, time, and format rules are shaped this way |
 | [docs/semantic-model-validation.md](docs/semantic-model-validation.md) | Live DAX results against the expected values |
+| [validation/final-qa.md](validation/final-qa.md) | Final dataset, DAX, interaction, and publication checks |
 
 ## Open and refresh
 
