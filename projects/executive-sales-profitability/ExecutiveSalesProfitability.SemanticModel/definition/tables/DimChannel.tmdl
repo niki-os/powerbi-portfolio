@@ -1,0 +1,36 @@
+/// Sales channel. Channel filters sales only. Budget is not allocated to a channel.
+table DimChannel
+
+	column 'Channel Key'
+		dataType: string
+		isHidden
+		isUnique
+		displayFolder: Technical
+		summarizeBy: none
+		sourceColumn: Channel Key
+
+	/// Channel name. A channel filter makes budget measures blank.
+	column Channel
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: Channel
+		sortByColumn: 'Channel Sort'
+
+	column 'Channel Sort'
+		dataType: int64
+		isHidden
+		displayFolder: Technical
+		summarizeBy: none
+		sourceColumn: Channel Sort
+
+	partition DimChannel = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimChannel.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Renamed = Table.RenameColumns(Promoted, {{"ChannelName", "Channel"}, {"ChannelKey", "Channel Key"}, {"ChannelSort", "Channel Sort"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"Channel Key", type text}, {"Channel", type text}, {"Channel Sort", Int64.Type}}, "en-US")
+				in
+				    Typed

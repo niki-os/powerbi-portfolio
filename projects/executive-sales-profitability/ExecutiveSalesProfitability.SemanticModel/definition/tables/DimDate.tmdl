@@ -1,0 +1,97 @@
+/// Calendar from 1 January 2024 through 31 December 2026, including 29 February 2024. Marked as the date table. The as-of date is a measure, not TODAY().
+table DimDate
+	dataCategory: Time
+
+	/// Calendar date. This is the marked date column.
+	column Date
+		dataType: dateTime
+		isUnique
+		isKey
+		formatString: yyyy-MM-dd
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// YYYYMMDD key used by the fact relationships.
+	column 'Date Key' =
+			YEAR ( 'DimDate'[Date] ) * 10000 + MONTH ( 'DimDate'[Date] ) * 100 + DAY ( 'DimDate'[Date] )
+		dataType: int64
+		isHidden
+		isUnique
+		displayFolder: Technical
+		summarizeBy: none
+
+	column Year =
+			YEAR ( 'DimDate'[Date] )
+		dataType: int64
+		summarizeBy: none
+
+	column 'Quarter Number' =
+			QUARTER ( 'DimDate'[Date] )
+		dataType: int64
+		isHidden
+		displayFolder: Technical
+		summarizeBy: none
+
+	/// Quarter label within a year, such as Q1. Sorted by Quarter Number.
+	column Quarter =
+			"Q" & FORMAT ( 'DimDate'[Date], "Q" )
+		dataType: string
+		summarizeBy: none
+		sortByColumn: 'Quarter Number'
+
+	column 'Year Quarter Sort' =
+			YEAR ( 'DimDate'[Date] ) * 10 + QUARTER ( 'DimDate'[Date] )
+		dataType: int64
+		isHidden
+		displayFolder: Technical
+		summarizeBy: none
+
+	/// Year and quarter, such as 2026 Q1. Use this when a chart spans more than one year.
+	column 'Year Quarter' =
+			FORMAT ( 'DimDate'[Date], "yyyy" ) & " Q" & FORMAT ( 'DimDate'[Date], "Q" )
+		dataType: string
+		summarizeBy: none
+		sortByColumn: 'Year Quarter Sort'
+
+	column 'Month Number' =
+			MONTH ( 'DimDate'[Date] )
+		dataType: int64
+		summarizeBy: none
+
+	/// English month name. Sorted by Month Number.
+	column 'Month Name' =
+			FORMAT ( 'DimDate'[Date], "MMMM" )
+		dataType: string
+		summarizeBy: none
+		sortByColumn: 'Month Number'
+
+	/// First day of the month. Budget rows relate to this date.
+	column 'Month Start' =
+			DATE ( YEAR ( 'DimDate'[Date] ), MONTH ( 'DimDate'[Date] ), 1 )
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		summarizeBy: none
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Year Month Sort' =
+			YEAR ( 'DimDate'[Date] ) * 100 + MONTH ( 'DimDate'[Date] )
+		dataType: int64
+		isHidden
+		displayFolder: Technical
+		summarizeBy: none
+
+	/// Year-month label such as 2026-11. Use this on the monthly chart.
+	column 'Year Month' =
+			FORMAT ( 'DimDate'[Date], "yyyy-MM" )
+		dataType: string
+		summarizeBy: none
+		sortByColumn: 'Year Month Sort'
+
+	partition DimDate = calculated
+		mode: import
+		source =
+				CALENDAR ( DATE ( 2024, 1, 1 ), DATE ( 2026, 12, 31 ) )

@@ -1,0 +1,950 @@
+/// Report measures. Base amounts follow the current filter. Reporting and year-to-date measures stop on 30 November 2026. Budget measures stay blank when the grain is unsupported or coverage is incomplete.
+table Metrics
+
+	column Metrics
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Metrics
+
+	/// Fixed actuals cutoff. This does not use TODAY().
+	measure 'As Of Date' = DATE ( 2026, 11, 30 )
+		formatString: yyyy-MM-dd
+		isHidden
+		displayFolder: Technical
+
+	/// True when the filter is whole months, categories, and regions only.
+	measure 'Budget Grain Supported' =
+			VAR _Product =
+			    ISFILTERED ( 'DimProduct'[Product Key] )
+			        || ISFILTERED ( 'DimProduct'[Product Name] )
+			        || ISFILTERED ( 'DimProduct'[Product Sort] )
+			        || ISFILTERED ( 'DimProduct'[Launch Date] )
+			        || ISFILTERED ( 'DimProduct'[Discontinue Date] )
+			        || ISFILTERED ( 'DimProduct'[List Unit Price] )
+			        || ISFILTERED ( 'FactSales'[Product Key] )
+			VAR _Customer =
+			    ISFILTERED ( 'DimCustomer'[Customer Key] )
+			        || ISFILTERED ( 'DimCustomer'[Account] )
+			        || ISFILTERED ( 'DimCustomer'[Segment] )
+			        || ISFILTERED ( 'FactSales'[Customer Key] )
+			VAR _Channel =
+			    ISFILTERED ( 'DimChannel'[Channel Key] )
+			        || ISFILTERED ( 'DimChannel'[Channel] )
+			        || ISFILTERED ( 'FactSales'[Channel Key] )
+			VAR _FactDate =
+			    ISFILTERED ( 'FactSales'[Order Date] )
+			        || ISFILTERED ( 'FactSales'[Order Date Key] )
+			VAR _VisibleDays = COUNTROWS ( 'DimDate' )
+			VAR _DaysInMonths =
+			    CALCULATE (
+			        COUNTROWS ( 'DimDate' ),
+			        REMOVEFILTERS ( 'DimDate' ),
+			        TREATAS ( VALUES ( 'DimDate'[Month Start] ), 'DimDate'[Month Start] )
+			    )
+			VAR _PartialMonth =
+			    NOT ISBLANK ( _VisibleDays ) && _VisibleDays <> _DaysInMonths
+			RETURN
+			    NOT ( _Product || _Customer || _Channel || _FactDate || _PartialMonth )
+		isHidden
+		displayFolder: Technical
+
+	/// Month, category, and region cells the filter should contain. This is not a count of stored budget rows.
+	measure 'Budget Cells Expected' =
+			IF (
+			    NOT [Budget Grain Supported],
+			    BLANK (),
+			    COUNTROWS (
+			        CROSSJOIN (
+			            VALUES ( 'DimDate'[Month Start] ),
+			            VALUES ( 'DimCategory'[Category Key] ),
+			            VALUES ( 'DimRegion'[Region Key] )
+			        )
+			    )
+			)
+		formatString: #,0
+		displayFolder: Coverage
+
+	/// Stored budget rows in a supported filter.
+	measure 'Budget Cells Available' =
+			IF (
+			    NOT [Budget Grain Supported],
+			    BLANK (),
+			    COALESCE ( COUNTROWS ( 'FactBudget' ), 0 )
+			)
+		formatString: #,0
+		displayFolder: Coverage
+
+	/// Available cells divided by expected cells. Blank when the grain is unsupported.
+	measure 'Budget Coverage %' =
+			IF (
+			    NOT [Budget Grain Supported],
+			    BLANK (),
+			    DIVIDE ( COALESCE ( [Budget Cells Available], 0 ), [Budget Cells Expected] )
+			)
+		formatString: 0.00%
+		displayFolder: Coverage
+
+	/// True only when every expected cell is present. Blank when budget does not apply.
+	measure 'Budget Is Complete' =
+			IF (
+			    NOT [Budget Grain Supported],
+			    BLANK (),
+			    VAR _Expected = [Budget Cells Expected]
+			    VAR _Available = COALESCE ( [Budget Cells Available], 0 )
+			    RETURN
+			        IF ( ISBLANK ( _Expected ) || _Expected = 0, BLANK (), _Available = _Expected )
+			)
+		isHidden
+		displayFolder: Technical
+
+	/// Complete, incomplete coverage, unsupported grain, no applicable budget, or zero budget.
+	measure 'Budget Status' =
+			VAR _AvailableNet = [Available Budget Net Revenue]
+			VAR _AvailableProfit = [Available Budget Gross Profit]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        NOT [Budget Grain Supported], "Unsupported grain",
+			        ISBLANK ( [Budget Cells Expected] ) || [Budget Cells Expected] = 0, "No applicable budget",
+			        NOT [Budget Is Complete], "Incomplete coverage",
+			        _AvailableNet = 0 && _AvailableProfit = 0, "Zero budget",
+			        "Complete"
+			    )
+		displayFolder: Coverage
+
+	measure 'Gross Sales' = SUM ( 'FactSales'[Gross Sales] )
+		formatString: "$#,0.00;($#,0.00)"
+		displayFolder: Actuals
+
+	measure Discounts = SUM ( 'FactSales'[Discount Amount] )
+		formatString: "$#,0.00;($#,0.00)"
+		displayFolder: Actuals
+
+	/// Stored net revenue. Blank when the filter has no sales lines.
+	measure 'Net Revenue' = SUM ( 'FactSales'[Net Revenue] )
+		formatString: "$#,0.00;($#,0.00)"
+		displayFolder: Actuals
+
+	measure 'Cost of Goods Sold' = SUM ( 'FactSales'[Cost of Goods Sold] )
+		formatString: "$#,0.00;($#,0.00)"
+		displayFolder: Actuals
+
+	/// Net revenue minus cost of goods sold.
+	measure 'Gross Profit' = [Net Revenue] - [Cost of Goods Sold]
+		formatString: "$#,0.00;($#,0.00)"
+		displayFolder: Actuals
+
+	measure 'Sales Quantity' = SUM ( 'FactSales'[Quantity] )
+		formatString: #,0
+		displayFolder: Actuals
+
+	/// Distinct orders in the current filter. A time calculation recalculates this count.
+	measure 'Order Count' = DISTINCTCOUNT ( 'FactSales'[Order Id] )
+		formatString: #,0
+		displayFolder: Actuals
+
+	/// Gross profit divided by net revenue. Blank when revenue is blank or zero.
+	measure 'Gross Margin %' = DIVIDE ( [Gross Profit], [Net Revenue] )
+		formatString: 0.00%
+		displayFolder: Rates
+
+	/// Discounts divided by gross sales.
+	measure 'Discount Rate %' = DIVIDE ( [Discounts], [Gross Sales] )
+		formatString: 0.00%
+		displayFolder: Rates
+
+	/// Net revenue divided by distinct orders.
+	measure 'Average Order Value' = DIVIDE ( [Net Revenue], [Order Count] )
+		formatString: "$#,0.00;($#,0.00)"
+		displayFolder: Rates
+
+	/// Sum of stored budget net revenue when the grain is supported, including a partial grid.
+	measure 'Available Budget Net Revenue' =
+			IF ( NOT [Budget Grain Supported], BLANK (), SUM ( 'FactBudget'[Budget Net Revenue Amount] ) )
+		formatString: "$#,0.00;($#,0.00)"
+		displayFolder: Budget
+
+	measure 'Available Budget Gross Profit' =
+			IF ( NOT [Budget Grain Supported], BLANK (), SUM ( 'FactBudget'[Budget Gross Profit Amount] ) )
+		formatString: "$#,0.00;($#,0.00)"
+		displayFolder: Budget
+
+	/// Official budget net revenue. Blank unless every expected cell exists.
+	measure 'Budget Net Revenue' =
+			IF ( [Budget Is Complete] <> TRUE (), BLANK (), [Available Budget Net Revenue] )
+		formatString: "$#,0.00;($#,0.00)"
+		displayFolder: Budget
+
+	measure 'Budget Gross Profit' =
+			IF ( [Budget Is Complete] <> TRUE (), BLANK (), [Available Budget Gross Profit] )
+		formatString: "$#,0.00;($#,0.00)"
+		displayFolder: Budget
+
+	measure 'Budget Gross Margin %' = DIVIDE ( [Budget Gross Profit], [Budget Net Revenue] )
+		formatString: 0.00%
+		displayFolder: Budget
+
+	/// Actual net revenue minus official budget. Blank when either amount is blank.
+	measure 'Revenue Variance' =
+			VAR _Actual = [Net Revenue]
+			VAR _Budget = [Budget Net Revenue]
+			RETURN
+			    IF ( ISBLANK ( _Actual ) || ISBLANK ( _Budget ), BLANK (), _Actual - _Budget )
+		formatString: "+$#,0.00;-$#,0.00;$0.00"
+		displayFolder: Variance
+
+	measure 'Revenue Variance %' = DIVIDE ( [Revenue Variance], [Budget Net Revenue] )
+		formatString: "+0.00%;-0.00%;0.00%"
+		displayFolder: Variance
+
+	measure 'Gross Profit Variance' =
+			VAR _Actual = [Gross Profit]
+			VAR _Budget = [Budget Gross Profit]
+			RETURN
+			    IF ( ISBLANK ( _Actual ) || ISBLANK ( _Budget ), BLANK (), _Actual - _Budget )
+		formatString: "+$#,0.00;-$#,0.00;$0.00"
+		displayFolder: Variance
+
+	measure 'Gross Profit Variance %' = DIVIDE ( [Gross Profit Variance], [Budget Gross Profit] )
+		formatString: "+0.00%;-0.00%;0.00%"
+		displayFolder: Variance
+
+	/// Difference between actual and budget margin, multiplied by 100. Displayed in percentage points, not as a percent.
+	measure 'Margin Variance (pp)' =
+			VAR _Actual = [Gross Margin %]
+			VAR _Budget = [Budget Gross Margin %]
+			RETURN
+			    IF ( ISBLANK ( _Actual ) || ISBLANK ( _Budget ), BLANK (), ( _Actual - _Budget ) * 100 )
+		formatString: "+0.00 pp;-0.00 pp;0.00 pp"
+		displayFolder: Variance
+
+	measure 'Revenue Attainment %' = DIVIDE ( [Net Revenue], [Budget Net Revenue] )
+		formatString: 0.00%
+		displayFolder: Variance
+
+	measure 'Gross Profit Attainment %' = DIVIDE ( [Gross Profit], [Budget Gross Profit] )
+		formatString: 0.00%
+		displayFolder: Variance
+
+	/// Current filter cut off at the as-of date. Use this on headline cards when the year includes December 2026.
+	measure 'Reporting Gross Sales' =
+			CALCULATE ( [Gross Sales], KEEPFILTERS ( 'DimDate'[Date] <= DATE ( 2026, 11, 30 ) ) )
+		formatString: "$#,0.00;($#,0.00)"
+		displayFolder: Time
+
+	measure 'Reporting Discounts' =
+			CALCULATE ( [Discounts], KEEPFILTERS ( 'DimDate'[Date] <= DATE ( 2026, 11, 30 ) ) )
+		formatString: "$#,0.00;($#,0.00)"
+		displayFolder: Time
+
+	measure 'Reporting Net Revenue' =
+			CALCULATE ( [Net Revenue], KEEPFILTERS ( 'DimDate'[Date] <= DATE ( 2026, 11, 30 ) ) )
+		formatString: "$#,0.00;($#,0.00)"
+		displayFolder: Time
+
+	measure 'Reporting Cost of Goods Sold' =
+			CALCULATE ( [Cost of Goods Sold], KEEPFILTERS ( 'DimDate'[Date] <= DATE ( 2026, 11, 30 ) ) )
+		formatString: "$#,0.00;($#,0.00)"
+		displayFolder: Time
+
+	measure 'Reporting Gross Profit' =
+			CALCULATE ( [Gross Profit], KEEPFILTERS ( 'DimDate'[Date] <= DATE ( 2026, 11, 30 ) ) )
+		formatString: "$#,0.00;($#,0.00)"
+		displayFolder: Time
+
+	measure 'Reporting Gross Margin %' = DIVIDE ( [Reporting Gross Profit], [Reporting Net Revenue] )
+		formatString: 0.00%
+		displayFolder: Time
+
+	measure 'Reporting Budget Net Revenue' =
+			CALCULATE ( [Budget Net Revenue], KEEPFILTERS ( 'DimDate'[Date] <= DATE ( 2026, 11, 30 ) ) )
+		formatString: "$#,0.00;($#,0.00)"
+		displayFolder: Time
+
+	measure 'Reporting Budget Gross Profit' =
+			CALCULATE ( [Budget Gross Profit], KEEPFILTERS ( 'DimDate'[Date] <= DATE ( 2026, 11, 30 ) ) )
+		formatString: "$#,0.00;($#,0.00)"
+		displayFolder: Time
+
+	measure 'Reporting Revenue Variance' =
+			VAR _Actual = [Reporting Net Revenue]
+			VAR _Budget = [Reporting Budget Net Revenue]
+			RETURN
+			    IF ( ISBLANK ( _Actual ) || ISBLANK ( _Budget ), BLANK (), _Actual - _Budget )
+		formatString: "+$#,0.00;-$#,0.00;$0.00"
+		displayFolder: Time
+
+	measure 'Reporting Revenue Attainment %' =
+			DIVIDE ( [Reporting Net Revenue], [Reporting Budget Net Revenue] )
+		formatString: 0.00%
+		displayFolder: Time
+
+	measure 'Reporting Gross Profit Variance' =
+			VAR _Actual = [Reporting Gross Profit]
+			VAR _Budget = [Reporting Budget Gross Profit]
+			RETURN
+			    IF ( ISBLANK ( _Actual ) || ISBLANK ( _Budget ), BLANK (), _Actual - _Budget )
+		formatString: "+$#,0.00;-$#,0.00;$0.00"
+		displayFolder: Time
+
+	measure 'Reporting Margin Variance (pp)' =
+			VAR _Actual = [Reporting Gross Margin %]
+			VAR _Budget =
+			    DIVIDE ( [Reporting Budget Gross Profit], [Reporting Budget Net Revenue] )
+			RETURN
+			    IF ( ISBLANK ( _Actual ) || ISBLANK ( _Budget ), BLANK (), ( _Actual - _Budget ) * 100 )
+		formatString: "+0.00 pp;-0.00 pp;0.00 pp"
+		displayFolder: Time
+
+	/// Dates on or before the as-of date, shifted one year. December 2026 does not pull December 2025 into a headline.
+	measure 'Prior Year Gross Sales' =
+			VAR _Dates =
+			    CALCULATETABLE (
+			        VALUES ( 'DimDate'[Date] ),
+			        KEEPFILTERS ( 'DimDate'[Date] <= DATE ( 2026, 11, 30 ) )
+			    )
+			RETURN
+			    CALCULATE (
+			        [Gross Sales],
+			        REMOVEFILTERS ( 'DimDate' ),
+			        SAMEPERIODLASTYEAR ( _Dates )
+			    )
+		formatString: "$#,0.00;($#,0.00)"
+		displayFolder: Time
+
+	measure 'Prior Year Discounts' =
+			VAR _Dates =
+			    CALCULATETABLE (
+			        VALUES ( 'DimDate'[Date] ),
+			        KEEPFILTERS ( 'DimDate'[Date] <= DATE ( 2026, 11, 30 ) )
+			    )
+			RETURN
+			    CALCULATE (
+			        [Discounts],
+			        REMOVEFILTERS ( 'DimDate' ),
+			        SAMEPERIODLASTYEAR ( _Dates )
+			    )
+		formatString: "$#,0.00;($#,0.00)"
+		displayFolder: Time
+
+	measure 'Prior Year Net Revenue' =
+			VAR _Dates =
+			    CALCULATETABLE (
+			        VALUES ( 'DimDate'[Date] ),
+			        KEEPFILTERS ( 'DimDate'[Date] <= DATE ( 2026, 11, 30 ) )
+			    )
+			RETURN
+			    CALCULATE (
+			        [Net Revenue],
+			        REMOVEFILTERS ( 'DimDate' ),
+			        SAMEPERIODLASTYEAR ( _Dates )
+			    )
+		formatString: "$#,0.00;($#,0.00)"
+		displayFolder: Time
+
+	measure 'Prior Year Cost of Goods Sold' =
+			VAR _Dates =
+			    CALCULATETABLE (
+			        VALUES ( 'DimDate'[Date] ),
+			        KEEPFILTERS ( 'DimDate'[Date] <= DATE ( 2026, 11, 30 ) )
+			    )
+			RETURN
+			    CALCULATE (
+			        [Cost of Goods Sold],
+			        REMOVEFILTERS ( 'DimDate' ),
+			        SAMEPERIODLASTYEAR ( _Dates )
+			    )
+		formatString: "$#,0.00;($#,0.00)"
+		displayFolder: Time
+
+	measure 'Prior Year Gross Profit' =
+			VAR _Dates =
+			    CALCULATETABLE (
+			        VALUES ( 'DimDate'[Date] ),
+			        KEEPFILTERS ( 'DimDate'[Date] <= DATE ( 2026, 11, 30 ) )
+			    )
+			RETURN
+			    CALCULATE (
+			        [Gross Profit],
+			        REMOVEFILTERS ( 'DimDate' ),
+			        SAMEPERIODLASTYEAR ( _Dates )
+			    )
+		formatString: "$#,0.00;($#,0.00)"
+		displayFolder: Time
+
+	measure 'Prior Year Sales Quantity' =
+			VAR _Dates =
+			    CALCULATETABLE (
+			        VALUES ( 'DimDate'[Date] ),
+			        KEEPFILTERS ( 'DimDate'[Date] <= DATE ( 2026, 11, 30 ) )
+			    )
+			RETURN
+			    CALCULATE (
+			        [Sales Quantity],
+			        REMOVEFILTERS ( 'DimDate' ),
+			        SAMEPERIODLASTYEAR ( _Dates )
+			    )
+		formatString: #,0
+		displayFolder: Time
+
+	measure 'Prior Year Order Count' =
+			VAR _Dates =
+			    CALCULATETABLE (
+			        VALUES ( 'DimDate'[Date] ),
+			        KEEPFILTERS ( 'DimDate'[Date] <= DATE ( 2026, 11, 30 ) )
+			    )
+			RETURN
+			    CALCULATE (
+			        [Order Count],
+			        REMOVEFILTERS ( 'DimDate' ),
+			        SAMEPERIODLASTYEAR ( _Dates )
+			    )
+		formatString: #,0
+		displayFolder: Time
+
+	measure 'Prior Year Gross Margin %' = DIVIDE ( [Prior Year Gross Profit], [Prior Year Net Revenue] )
+		formatString: 0.00%
+		displayFolder: Time
+
+	measure 'Prior Year Discount Rate %' = DIVIDE ( [Prior Year Discounts], [Prior Year Gross Sales] )
+		formatString: 0.00%
+		displayFolder: Time
+
+	measure 'Revenue Change' =
+			VAR _Current = [Reporting Net Revenue]
+			VAR _Prior = [Prior Year Net Revenue]
+			RETURN
+			    IF ( ISBLANK ( _Current ) || ISBLANK ( _Prior ), BLANK (), _Current - _Prior )
+		formatString: "+$#,0.00;-$#,0.00;$0.00"
+		displayFolder: Time
+
+	measure 'Revenue Change %' = DIVIDE ( [Revenue Change], [Prior Year Net Revenue] )
+		formatString: "+0.00%;-0.00%;0.00%"
+		displayFolder: Time
+
+	measure 'Gross Profit Change' =
+			VAR _Current = [Reporting Gross Profit]
+			VAR _Prior = [Prior Year Gross Profit]
+			RETURN
+			    IF ( ISBLANK ( _Current ) || ISBLANK ( _Prior ), BLANK (), _Current - _Prior )
+		formatString: "+$#,0.00;-$#,0.00;$0.00"
+		displayFolder: Time
+
+	measure 'Gross Profit Change %' = DIVIDE ( [Gross Profit Change], [Prior Year Gross Profit] )
+		formatString: "+0.00%;-0.00%;0.00%"
+		displayFolder: Time
+
+	measure 'Margin Variance vs Prior Year (pp)' =
+			VAR _Current = [Reporting Gross Margin %]
+			VAR _Prior = [Prior Year Gross Margin %]
+			RETURN
+			    IF ( ISBLANK ( _Current ) || ISBLANK ( _Prior ), BLANK (), ( _Current - _Prior ) * 100 )
+		formatString: "+0.00 pp;-0.00 pp;0.00 pp"
+		displayFolder: Time
+
+	measure 'Discount Rate Change (pp)' =
+			VAR _Current = DIVIDE ( [Reporting Discounts], [Reporting Gross Sales] )
+			VAR _Prior = [Prior Year Discount Rate %]
+			RETURN
+			    IF ( ISBLANK ( _Current ) || ISBLANK ( _Prior ), BLANK (), ( _Current - _Prior ) * 100 )
+		formatString: "+0.00 pp;-0.00 pp;0.00 pp"
+		displayFolder: Time
+
+	/// 1 January through the earlier of the visible period end and the as-of date.
+	measure 'YTD Net Revenue' =
+			VAR _Last = MAX ( 'DimDate'[Date] )
+			VAR _Anchor = IF ( ISBLANK ( _Last ), BLANK (), MIN ( _Last, [As Of Date] ) )
+			VAR _Start = DATE ( YEAR ( _Anchor ), 1, 1 )
+			RETURN
+			    IF (
+			        ISBLANK ( _Anchor ),
+			        BLANK (),
+			        CALCULATE (
+			            [Net Revenue],
+			            REMOVEFILTERS ( 'DimDate' ),
+			            'DimDate'[Date] >= _Start,
+			            'DimDate'[Date] <= _Anchor
+			        )
+			    )
+		formatString: "$#,0.00;($#,0.00)"
+		displayFolder: Time
+
+	measure 'YTD Gross Profit' =
+			VAR _Last = MAX ( 'DimDate'[Date] )
+			VAR _Anchor = IF ( ISBLANK ( _Last ), BLANK (), MIN ( _Last, [As Of Date] ) )
+			VAR _Start = DATE ( YEAR ( _Anchor ), 1, 1 )
+			RETURN
+			    IF (
+			        ISBLANK ( _Anchor ),
+			        BLANK (),
+			        CALCULATE (
+			            [Gross Profit],
+			            REMOVEFILTERS ( 'DimDate' ),
+			            'DimDate'[Date] >= _Start,
+			            'DimDate'[Date] <= _Anchor
+			        )
+			    )
+		formatString: "$#,0.00;($#,0.00)"
+		displayFolder: Time
+
+	measure 'YTD Gross Margin %' = DIVIDE ( [YTD Gross Profit], [YTD Net Revenue] )
+		formatString: 0.00%
+		displayFolder: Time
+
+	measure 'YTD Order Count' =
+			VAR _Last = MAX ( 'DimDate'[Date] )
+			VAR _Anchor = IF ( ISBLANK ( _Last ), BLANK (), MIN ( _Last, [As Of Date] ) )
+			VAR _Start = DATE ( YEAR ( _Anchor ), 1, 1 )
+			RETURN
+			    IF (
+			        ISBLANK ( _Anchor ),
+			        BLANK (),
+			        CALCULATE (
+			            [Order Count],
+			            REMOVEFILTERS ( 'DimDate' ),
+			            'DimDate'[Date] >= _Start,
+			            'DimDate'[Date] <= _Anchor
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Time
+
+	measure 'YTD Sales Quantity' =
+			VAR _Last = MAX ( 'DimDate'[Date] )
+			VAR _Anchor = IF ( ISBLANK ( _Last ), BLANK (), MIN ( _Last, [As Of Date] ) )
+			VAR _Start = DATE ( YEAR ( _Anchor ), 1, 1 )
+			RETURN
+			    IF (
+			        ISBLANK ( _Anchor ),
+			        BLANK (),
+			        CALCULATE (
+			            [Sales Quantity],
+			            REMOVEFILTERS ( 'DimDate' ),
+			            'DimDate'[Date] >= _Start,
+			            'DimDate'[Date] <= _Anchor
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Time
+
+	measure 'YTD Budget Net Revenue' =
+			VAR _Last = MAX ( 'DimDate'[Date] )
+			VAR _Anchor = IF ( ISBLANK ( _Last ), BLANK (), MIN ( _Last, [As Of Date] ) )
+			VAR _Start = DATE ( YEAR ( _Anchor ), 1, 1 )
+			RETURN
+			    IF (
+			        ISBLANK ( _Anchor ),
+			        BLANK (),
+			        CALCULATE (
+			            [Budget Net Revenue],
+			            REMOVEFILTERS ( 'DimDate' ),
+			            'DimDate'[Date] >= _Start,
+			            'DimDate'[Date] <= _Anchor
+			        )
+			    )
+		formatString: "$#,0.00;($#,0.00)"
+		displayFolder: Time
+
+	measure 'YTD Budget Gross Profit' =
+			VAR _Last = MAX ( 'DimDate'[Date] )
+			VAR _Anchor = IF ( ISBLANK ( _Last ), BLANK (), MIN ( _Last, [As Of Date] ) )
+			VAR _Start = DATE ( YEAR ( _Anchor ), 1, 1 )
+			RETURN
+			    IF (
+			        ISBLANK ( _Anchor ),
+			        BLANK (),
+			        CALCULATE (
+			            [Budget Gross Profit],
+			            REMOVEFILTERS ( 'DimDate' ),
+			            'DimDate'[Date] >= _Start,
+			            'DimDate'[Date] <= _Anchor
+			        )
+			    )
+		formatString: "$#,0.00;($#,0.00)"
+		displayFolder: Time
+
+	measure 'YTD Revenue Variance' =
+			VAR _Actual = [YTD Net Revenue]
+			VAR _Budget = [YTD Budget Net Revenue]
+			RETURN
+			    IF ( ISBLANK ( _Actual ) || ISBLANK ( _Budget ), BLANK (), _Actual - _Budget )
+		formatString: "+$#,0.00;-$#,0.00;$0.00"
+		displayFolder: Time
+
+	measure 'YTD Revenue Attainment %' = DIVIDE ( [YTD Net Revenue], [YTD Budget Net Revenue] )
+		formatString: 0.00%
+		displayFolder: Time
+
+	measure 'YTD Gross Profit Variance' =
+			VAR _Actual = [YTD Gross Profit]
+			VAR _Budget = [YTD Budget Gross Profit]
+			RETURN
+			    IF ( ISBLANK ( _Actual ) || ISBLANK ( _Budget ), BLANK (), _Actual - _Budget )
+		formatString: "+$#,0.00;-$#,0.00;$0.00"
+		displayFolder: Time
+
+	measure 'Prior Year to Date Net Revenue' =
+			VAR _Last = MAX ( 'DimDate'[Date] )
+			VAR _Anchor = IF ( ISBLANK ( _Last ), BLANK (), MIN ( _Last, [As Of Date] ) )
+			VAR _PriorAnchor = EDATE ( _Anchor, -12 )
+			VAR _PriorStart = DATE ( YEAR ( _PriorAnchor ), 1, 1 )
+			RETURN
+			    IF (
+			        ISBLANK ( _Anchor ),
+			        BLANK (),
+			        CALCULATE (
+			            [Net Revenue],
+			            REMOVEFILTERS ( 'DimDate' ),
+			            'DimDate'[Date] >= _PriorStart,
+			            'DimDate'[Date] <= _PriorAnchor
+			        )
+			    )
+		formatString: "$#,0.00;($#,0.00)"
+		displayFolder: Time
+
+	measure 'Prior Year to Date Gross Profit' =
+			VAR _Last = MAX ( 'DimDate'[Date] )
+			VAR _Anchor = IF ( ISBLANK ( _Last ), BLANK (), MIN ( _Last, [As Of Date] ) )
+			VAR _PriorAnchor = EDATE ( _Anchor, -12 )
+			VAR _PriorStart = DATE ( YEAR ( _PriorAnchor ), 1, 1 )
+			RETURN
+			    IF (
+			        ISBLANK ( _Anchor ),
+			        BLANK (),
+			        CALCULATE (
+			            [Gross Profit],
+			            REMOVEFILTERS ( 'DimDate' ),
+			            'DimDate'[Date] >= _PriorStart,
+			            'DimDate'[Date] <= _PriorAnchor
+			        )
+			    )
+		formatString: "$#,0.00;($#,0.00)"
+		displayFolder: Time
+
+	measure 'Prior Year to Date Order Count' =
+			VAR _Last = MAX ( 'DimDate'[Date] )
+			VAR _Anchor = IF ( ISBLANK ( _Last ), BLANK (), MIN ( _Last, [As Of Date] ) )
+			VAR _PriorAnchor = EDATE ( _Anchor, -12 )
+			VAR _PriorStart = DATE ( YEAR ( _PriorAnchor ), 1, 1 )
+			RETURN
+			    IF (
+			        ISBLANK ( _Anchor ),
+			        BLANK (),
+			        CALCULATE (
+			            [Order Count],
+			            REMOVEFILTERS ( 'DimDate' ),
+			            'DimDate'[Date] >= _PriorStart,
+			            'DimDate'[Date] <= _PriorAnchor
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Time
+
+	measure 'YTD Revenue Change' =
+			VAR _Current = [YTD Net Revenue]
+			VAR _Prior = [Prior Year to Date Net Revenue]
+			RETURN
+			    IF ( ISBLANK ( _Current ) || ISBLANK ( _Prior ), BLANK (), _Current - _Prior )
+		formatString: "+$#,0.00;-$#,0.00;$0.00"
+		displayFolder: Time
+
+	measure 'YTD Revenue Change %' = DIVIDE ( [YTD Revenue Change], [Prior Year to Date Net Revenue] )
+		formatString: "+0.00%;-0.00%;0.00%"
+		displayFolder: Time
+
+	measure 'YTD Gross Profit Change' =
+			VAR _Current = [YTD Gross Profit]
+			VAR _Prior = [Prior Year to Date Gross Profit]
+			RETURN
+			    IF ( ISBLANK ( _Current ) || ISBLANK ( _Prior ), BLANK (), _Current - _Prior )
+		formatString: "+$#,0.00;-$#,0.00;$0.00"
+		displayFolder: Time
+
+	measure 'YTD Gross Profit Change %' =
+			DIVIDE ( [YTD Gross Profit Change], [Prior Year to Date Gross Profit] )
+		formatString: "+0.00%;-0.00%;0.00%"
+		displayFolder: Time
+
+	measure 'Bridge Prior Gross Profit' = [Prior Year Gross Profit]
+		formatString: "$#,0.00;($#,0.00)"
+		displayFolder: Bridge
+
+	/// Increase in gross sales raises profit.
+	measure 'Bridge Gross Sales Change' =
+			VAR _Current = [Reporting Gross Sales]
+			VAR _Prior = [Prior Year Gross Sales]
+			RETURN
+			    IF ( ISBLANK ( _Current ) || ISBLANK ( _Prior ), BLANK (), _Current - _Prior )
+		formatString: "+$#,0.00;-$#,0.00;$0.00"
+		displayFolder: Bridge
+
+	/// Increase in discounts lowers profit.
+	measure 'Bridge Discount Effect' =
+			VAR _Current = [Reporting Discounts]
+			VAR _Prior = [Prior Year Discounts]
+			RETURN
+			    IF ( ISBLANK ( _Current ) || ISBLANK ( _Prior ), BLANK (), _Prior - _Current )
+		formatString: "+$#,0.00;-$#,0.00;$0.00"
+		displayFolder: Bridge
+
+	/// Increase in cost lowers profit.
+	measure 'Bridge Cost Effect' =
+			VAR _Current = [Reporting Cost of Goods Sold]
+			VAR _Prior = [Prior Year Cost of Goods Sold]
+			RETURN
+			    IF ( ISBLANK ( _Current ) || ISBLANK ( _Prior ), BLANK (), _Prior - _Current )
+		formatString: "+$#,0.00;-$#,0.00;$0.00"
+		displayFolder: Bridge
+
+	measure 'Bridge Current Gross Profit' = [Reporting Gross Profit]
+		formatString: "$#,0.00;($#,0.00)"
+		displayFolder: Bridge
+
+	/// Amount for the selected bridge step. Levels and signed effects use different formats.
+	measure 'Bridge Amount' =
+			SWITCH (
+			    SELECTEDVALUE ( 'Bridge Step'[Bridge Step] ),
+			    "Prior Year Gross Profit", [Bridge Prior Gross Profit],
+			    "Gross Sales Change", [Bridge Gross Sales Change],
+			    "Discount Effect", [Bridge Discount Effect],
+			    "Cost Effect", [Bridge Cost Effect],
+			    "Current Gross Profit", [Bridge Current Gross Profit]
+			)
+		displayFolder: Bridge
+		formatStringDefinition =
+				IF (
+				    SELECTEDVALUE ( 'Bridge Step'[Bridge Step] )
+				        IN { "Gross Sales Change", "Discount Effect", "Cost Effect" },
+				    "+$#,0.00;-$#,0.00;$0.00",
+				    "$#,0.00;($#,0.00)"
+				)
+
+	/// Prior level plus the three effects, minus current gross profit. Zero means the bridge reconciles.
+	measure 'Bridge Reconciliation' =
+			VAR _Parts =
+			    [Bridge Prior Gross Profit]
+			        + [Bridge Gross Sales Change]
+			        + [Bridge Discount Effect]
+			        + [Bridge Cost Effect]
+			VAR _Current = [Bridge Current Gross Profit]
+			RETURN
+			    IF (
+			        ISBLANK ( _Current )
+			            || ISBLANK ( [Bridge Prior Gross Profit] )
+			            || ISBLANK ( [Bridge Gross Sales Change] )
+			            || ISBLANK ( [Bridge Discount Effect] )
+			            || ISBLANK ( [Bridge Cost Effect] ),
+			        BLANK (),
+			        _Parts - _Current
+			    )
+		formatString: "+$#,0.00;-$#,0.00;$0.00"
+		isHidden
+		displayFolder: Technical
+
+	/// Two-sentence reading of the current filter. Uses the same measures as the headlines.
+	measure 'Executive Insight' =
+			VAR _AsOf = [As Of Date]
+			VAR _RawStart = MIN ( 'DimDate'[Date] )
+			VAR _RawEnd = MAX ( 'DimDate'[Date] )
+			VAR _ReportEnd = IF ( ISBLANK ( _RawEnd ), BLANK (), MIN ( _RawEnd, _AsOf ) )
+			VAR _Period =
+			    IF (
+			        ISBLANK ( _RawStart ) || ISBLANK ( _ReportEnd ) || _RawStart > _ReportEnd,
+			        "this selection",
+			        IF (
+			            YEAR ( _RawStart ) = YEAR ( _ReportEnd ) && MONTH ( _RawStart ) = MONTH ( _ReportEnd ),
+			            FORMAT ( _RawStart, "MMMM yyyy" ),
+			            FORMAT ( _RawStart, "MMMM yyyy" ) & " through " & FORMAT ( _ReportEnd, "MMMM yyyy" )
+			        )
+			    )
+			VAR _Status =
+			    CALCULATE ( [Budget Status], KEEPFILTERS ( 'DimDate'[Date] <= _AsOf ) )
+			VAR _Net = [Reporting Net Revenue]
+			VAR _Profit = [Reporting Gross Profit]
+			VAR _Budget = [Reporting Budget Net Revenue]
+			VAR _Margin = [Reporting Gross Margin %]
+			VAR _BudgetMargin =
+			    DIVIDE ( [Reporting Budget Gross Profit], [Reporting Budget Net Revenue] )
+			VAR _RevenueChangePct = [Revenue Change %]
+			VAR _ProfitChangePct = [Gross Profit Change %]
+			VAR _Money = FORMAT ( _Net, "$#,0" )
+			VAR _Regions =
+			    ADDCOLUMNS (
+			        VALUES ( 'DimRegion'[Region] ),
+			        "@Change",
+			            VAR _Now = CALCULATE ( [Reporting Net Revenue] )
+			            VAR _Then = CALCULATE ( [Prior Year Net Revenue] )
+			            RETURN
+			                IF ( ISBLANK ( _Now ) || ISBLANK ( _Then ), BLANK (), _Now - _Then )
+			    )
+			VAR _RegionTotal = SUMX ( _Regions, [@Change] )
+			VAR _TopRegion =
+			    TOPN ( 1, FILTER ( _Regions, NOT ISBLANK ( [@Change] ) ), ABS ( [@Change] ), DESC )
+			VAR _TopName = MAXX ( _TopRegion, 'DimRegion'[Region] )
+			VAR _TopChange = MAXX ( _TopRegion, [@Change] )
+			VAR _RegionShare = DIVIDE ( ABS ( _TopChange ), ABS ( _RegionTotal ) )
+			VAR _DiscountPp = [Discount Rate Change (pp)]
+			VAR _MarginPp = [Margin Variance vs Prior Year (pp)]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _Net ), "There are no actual sales in this selection.",
+			        _Status = "Unsupported grain",
+			            "Budget is not defined for this selection. Net revenue is " & _Money & ".",
+			        _Status = "Incomplete coverage",
+			            "Budget coverage is incomplete for "
+			                & _Period
+			                & ", so variance is not shown. Net revenue is "
+			                & _Money
+			                & ".",
+			        _Status = "No applicable budget",
+			            "There is no budget for this selection. Net revenue is " & _Money & ".",
+			        _Status = "Zero budget",
+			            "Budget for this selection is zero, so attainment is not shown. Net revenue is "
+			                & _Money
+			                & ".",
+			        NOT ISBLANK ( _Budget )
+			            && NOT ISBLANK ( _Margin )
+			            && NOT ISBLANK ( _BudgetMargin )
+			            && _Net > _Budget
+			            && _Margin < _BudgetMargin,
+			            "From "
+			                & _Period
+			                & ", net revenue is "
+			                & _Money
+			                & ", "
+			                & FORMAT ( DIVIDE ( _Net - _Budget, _Budget ), "0.0%" )
+			                & " above budget, while gross margin is "
+			                & FORMAT ( _Margin, "0.0%" )
+			                & " versus a "
+			                & FORMAT ( _BudgetMargin, "0.0%" )
+			                & " plan. "
+			                & IF (
+			                    ISBLANK ( _ProfitChangePct ),
+			                    "Gross profit is " & FORMAT ( _Profit, "$#,0" ) & ".",
+			                    "Gross profit is "
+			                        & FORMAT ( _Profit, "$#,0" )
+			                        & ", "
+			                        & FORMAT ( ABS ( _ProfitChangePct ), "0.0%" )
+			                        & IF ( _ProfitChangePct < 0, " below ", " above " )
+			                        & "the prior-year period."
+			                ),
+			        NOT ISBLANK ( _RevenueChangePct )
+			            && NOT ISBLANK ( _ProfitChangePct )
+			            && _RevenueChangePct > _ProfitChangePct + 0.02,
+			            "From "
+			                & _Period
+			                & ", net revenue changed by "
+			                & FORMAT ( _RevenueChangePct, "+0.0%;-0.0%" )
+			                & " while gross profit changed by "
+			                & FORMAT ( _ProfitChangePct, "+0.0%;-0.0%" )
+			                & ". Gross margin is "
+			                & FORMAT ( _Margin, "0.0%" )
+			                & ".",
+			        COUNTROWS ( VALUES ( 'DimRegion'[Region] ) ) > 1
+			            && NOT ISBLANK ( _RegionShare )
+			            && _RegionShare >= 0.3
+			            && ABS ( _RegionTotal ) >= 1000
+			            && _TopChange * _RegionTotal > 0,
+			            "From "
+			                & _Period
+			                & ", net revenue is "
+			                & _Money
+			                & ". "
+			                & _TopName
+			                & " represents "
+			                & FORMAT ( _RegionShare, "0%" )
+			                & " of the net revenue change versus the prior year.",
+			        NOT ISBLANK ( _DiscountPp )
+			            && NOT ISBLANK ( _MarginPp )
+			            && ABS ( _DiscountPp ) >= 1
+			            && ABS ( _MarginPp ) >= 1
+			            && _DiscountPp * _MarginPp < 0,
+			            "From "
+			                & _Period
+			                & ", the discount rate is "
+			                & FORMAT ( DIVIDE ( [Reporting Discounts], [Reporting Gross Sales] ), "0.0%" )
+			                & ", "
+			                & FORMAT ( ABS ( _DiscountPp ), "0.0" )
+			                & " pp "
+			                & IF ( _DiscountPp > 0, "above", "below" )
+			                & " the prior year. Gross margin is "
+			                & FORMAT ( _Margin, "0.0%" )
+			                & ", "
+			                & FORMAT ( ABS ( _MarginPp ), "0.0" )
+			                & " pp "
+			                & IF ( _MarginPp > 0, "above", "below" )
+			                & " the prior year.",
+			        "From "
+			            & _Period
+			            & ", net revenue is "
+			            & _Money
+			            & " and gross profit is "
+			            & FORMAT ( _Profit, "$#,0" )
+			            & ". Gross margin is "
+			            & FORMAT ( _Margin, "0.0%" )
+			            & "."
+			    )
+		displayFolder: Insight
+
+	measure 'Audit Gross Sales' =
+			SUMX ( 'FactSales', 'FactSales'[Quantity] * 'FactSales'[List Unit Price] )
+		formatString: "$#,0.00;($#,0.00)"
+		isHidden
+		displayFolder: Technical
+
+	measure 'Audit Discount Amount' =
+			SUMX (
+			    'FactSales',
+			    VAR _Gross = 'FactSales'[Quantity] * 'FactSales'[List Unit Price]
+			    RETURN
+			        ROUND ( CONVERT ( _Gross, DOUBLE ) * 'FactSales'[Discount Rate], 2 )
+			)
+		formatString: "$#,0.00;($#,0.00)"
+		isHidden
+		displayFolder: Technical
+
+	measure 'Audit Net Revenue' =
+			SUMX (
+			    'FactSales',
+			    VAR _Gross = 'FactSales'[Quantity] * 'FactSales'[List Unit Price]
+			    VAR _Discount =
+			        ROUND ( CONVERT ( _Gross, DOUBLE ) * 'FactSales'[Discount Rate], 2 )
+			    RETURN
+			        _Gross - _Discount
+			)
+		formatString: "$#,0.00;($#,0.00)"
+		isHidden
+		displayFolder: Technical
+
+	measure 'Audit COGS' =
+			SUMX ( 'FactSales', 'FactSales'[Quantity] * 'FactSales'[Unit Cost] )
+		formatString: "$#,0.00;($#,0.00)"
+		isHidden
+		displayFolder: Technical
+
+	measure 'Audit Gross Sales Gap' = ROUND ( [Gross Sales] - [Audit Gross Sales], 2 )
+		formatString: "+$#,0.00;-$#,0.00;$0.00"
+		isHidden
+		displayFolder: Technical
+
+	measure 'Audit Discount Gap' = ROUND ( [Discounts] - [Audit Discount Amount], 2 )
+		formatString: "+$#,0.00;-$#,0.00;$0.00"
+		isHidden
+		displayFolder: Technical
+
+	measure 'Audit Net Revenue Gap' = ROUND ( [Net Revenue] - [Audit Net Revenue], 2 )
+		formatString: "+$#,0.00;-$#,0.00;$0.00"
+		isHidden
+		displayFolder: Technical
+
+	measure 'Audit COGS Gap' = ROUND ( [Cost of Goods Sold] - [Audit COGS], 2 )
+		formatString: "+$#,0.00;-$#,0.00;$0.00"
+		isHidden
+		displayFolder: Technical
+
+	partition Metrics = calculated
+		mode: import
+		source =
+				ROW ( "Metrics", "Harborline Supply" )

@@ -1,6 +1,6 @@
 # Modeling decisions
 
-These choices refine the approved design. The model itself is not built yet.
+These choices refine the approved design. The import model is built. Live results are in [semantic-model-validation.md](semantic-model-validation.md).
 
 ## Dataset
 
@@ -34,6 +34,16 @@ Order count is recalculated as a distinct count. In this sample each order has o
 ## Percentage points
 
 Gross margin stays a true ratio: 0.38 formats as 38.0% under a percent format. The percentage-point measure multiplies the ratio difference by 100, so 0.38 minus 0.40 is -2.0, displayed as -2.0 pp. Positive, negative, zero, and blank cases are in `validation/expected_values.json` under `percentage_point_examples`. Real slices add negative and blank results. The hand-worked tests cover all four.
+
+## Implementation notes
+
+A measure cannot sit inside a boolean filter, so the reporting and prior-year filters use the date literal 30 November 2026. `As Of Date` returns that same date for labels. Year-to-date measures read the measure in a scalar expression.
+
+Prior-year calculations clear filters on `DimDate` before applying the shifted dates. A year or year-month slicer would otherwise keep the current year and blank the prior year.
+
+`Budget Cells Available` is zero, not blank, when the grain is supported and the cell is missing. The official budget amount stays blank.
+
+Discount audit converts the line gross to a decimal before half-up rounding. Multiplying two currency values first rounds to four decimals and moves nine lines by one cent.
 
 ## Disclosure
 

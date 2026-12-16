@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Executive Sales Profitability"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8f3c1a2e-6b47-4d19-9c55-1a7e4b0d92f6"
+  }
+}

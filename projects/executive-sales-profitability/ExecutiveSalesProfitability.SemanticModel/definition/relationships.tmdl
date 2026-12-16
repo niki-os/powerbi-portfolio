@@ -1,0 +1,62 @@
+relationship 'FactSales Order Date'
+	fromColumn: 'FactSales'.'Order Date Key'
+	toColumn: DimDate.'Date Key'
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship 'FactBudget Month'
+	fromColumn: 'FactBudget'.'Month Start Key'
+	toColumn: DimDate.'Date Key'
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship 'DimProduct Category'
+	fromColumn: 'DimProduct'.'Category Key'
+	toColumn: 'DimCategory'.'Category Key'
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship 'FactSales Product'
+	fromColumn: 'FactSales'.'Product Key'
+	toColumn: 'DimProduct'.'Product Key'
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship 'FactBudget Category'
+	fromColumn: 'FactBudget'.'Category Key'
+	toColumn: 'DimCategory'.'Category Key'
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship 'FactSales Customer'
+	fromColumn: 'FactSales'.'Customer Key'
+	toColumn: 'DimCustomer'.'Customer Key'
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship 'FactSales Region'
+	fromColumn: 'FactSales'.'Region Key'
+	toColumn: 'DimRegion'.'Region Key'
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship 'FactBudget Region'
+	fromColumn: 'FactBudget'.'Region Key'
+	toColumn: 'DimRegion'.'Region Key'
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship 'FactSales Channel'
+	fromColumn: 'FactSales'.'Channel Key'
+	toColumn: 'DimChannel'.'Channel Key'
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection

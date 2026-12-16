@@ -1,0 +1,31 @@
+/// Disconnected steps for the gross profit bridge. The bridge explains the change in gross profit versus the prior-year period. It is not a price, volume, or mix analysis.
+table 'Bridge Step'
+
+	column 'Bridge Step'
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: Bridge Step
+		sortByColumn: 'Bridge Step Sort'
+
+	column 'Bridge Step Sort'
+		dataType: int64
+		isHidden
+		displayFolder: Technical
+		summarizeBy: none
+		sourceColumn: Bridge Step Sort
+
+	partition 'Bridge Step' = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "Bridge Step", STRING,
+				    "Bridge Step Sort", INTEGER,
+				    {
+				        { "Prior Year Gross Profit", 1 },
+				        { "Gross Sales Change", 2 },
+				        { "Discount Effect", 3 },
+				        { "Cost Effect", 4 },
+				        { "Current Gross Profit", 5 }
+				    }
+				)

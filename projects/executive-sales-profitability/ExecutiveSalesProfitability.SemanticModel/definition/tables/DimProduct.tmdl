@@ -1,0 +1,94 @@
+/// Product. A product filter reaches sales and does not pull the category budget. Filter DimCategory for a category.
+table DimProduct
+
+	column 'Product Key'
+		dataType: string
+		isHidden
+		isUnique
+		displayFolder: Technical
+		summarizeBy: none
+		sourceColumn: Product Key
+
+	/// Product name. Filtering this column makes budget measures blank.
+	column 'Product Name'
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: Product Name
+		sortByColumn: 'Product Sort'
+
+	column 'Category Key'
+		dataType: string
+		isHidden
+		displayFolder: Technical
+		summarizeBy: none
+		sourceColumn: Category Key
+
+	/// Current list price on the product record. Sales lines store the price used on the order.
+	column 'List Unit Price'
+		dataType: decimal
+		formatString: $#,0.00
+		summarizeBy: none
+		sourceColumn: List Unit Price
+
+	column 'Launch Date'
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		summarizeBy: none
+		sourceColumn: Launch Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Discontinue Date'
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		summarizeBy: none
+		sourceColumn: Discontinue Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Product Sort'
+		dataType: int64
+		isHidden
+		displayFolder: Technical
+		summarizeBy: none
+		sourceColumn: Product Sort
+
+	partition DimProduct = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimProduct.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Renamed = Table.RenameColumns(
+				        Promoted,
+				        {
+				            {"ProductKey", "Product Key"},
+				            {"ProductName", "Product Name"},
+				            {"CategoryKey", "Category Key"},
+				            {"ListUnitPrice", "List Unit Price"},
+				            {"LaunchDate", "Launch Date"},
+				            {"DiscontinueDate", "Discontinue Date"},
+				            {"ProductSort", "Product Sort"}
+				        }
+				    ),
+				    TypedDates = Table.TransformColumns(
+				        Renamed,
+				        {
+				            {"Launch Date", each if _ = null or _ = "" then null else Date.FromText(_, [Format = "yyyy-MM-dd", Culture = "en-US"]), type date},
+				            {"Discontinue Date", each if _ = null or _ = "" then null else Date.FromText(_, [Format = "yyyy-MM-dd", Culture = "en-US"]), type date}
+				        }
+				    ),
+				    Typed = Table.TransformColumnTypes(
+				        TypedDates,
+				        {
+				            {"Product Key", type text},
+				            {"Product Name", type text},
+				            {"Category Key", type text},
+				            {"List Unit Price", Currency.Type},
+				            {"Product Sort", Int64.Type}
+				        },
+				        "en-US"
+				    )
+				in
+				    Typed

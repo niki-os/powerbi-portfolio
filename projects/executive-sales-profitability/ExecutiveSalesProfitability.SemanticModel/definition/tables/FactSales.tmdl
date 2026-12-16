@@ -1,0 +1,164 @@
+/// One row is one order line. Monetary amounts are stored to the cent. Filter dates through DimDate.
+table FactSales
+
+	column 'Sales Line Id'
+		dataType: string
+		isHidden
+		displayFolder: Technical
+		summarizeBy: none
+		sourceColumn: Sales Line Id
+
+	column 'Order Id'
+		dataType: string
+		isHidden
+		displayFolder: Technical
+		summarizeBy: none
+		sourceColumn: Order Id
+
+	column 'Order Date'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		displayFolder: Technical
+		summarizeBy: none
+		sourceColumn: Order Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Order Date Key'
+		dataType: int64
+		isHidden
+		displayFolder: Technical
+		summarizeBy: none
+		sourceColumn: Order Date Key
+
+	column 'Product Key'
+		dataType: string
+		isHidden
+		displayFolder: Technical
+		summarizeBy: none
+		sourceColumn: Product Key
+
+	column 'Customer Key'
+		dataType: string
+		isHidden
+		displayFolder: Technical
+		summarizeBy: none
+		sourceColumn: Customer Key
+
+	column 'Region Key'
+		dataType: string
+		isHidden
+		displayFolder: Technical
+		summarizeBy: none
+		sourceColumn: Region Key
+
+	column 'Channel Key'
+		dataType: string
+		isHidden
+		displayFolder: Technical
+		summarizeBy: none
+		sourceColumn: Channel Key
+
+	column Quantity
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+	column 'List Unit Price'
+		dataType: decimal
+		formatString: $#,0.00
+		summarizeBy: none
+		sourceColumn: List Unit Price
+
+	column 'Unit Cost'
+		dataType: decimal
+		formatString: $#,0.00
+		summarizeBy: none
+		sourceColumn: Unit Cost
+
+	/// Line discount rate stored to four decimal places. Use the Discount Rate % measure for a total.
+	column 'Discount Rate'
+		dataType: double
+		formatString: 0.00%
+		summarizeBy: none
+		sourceColumn: Discount Rate
+
+	column 'Gross Sales'
+		dataType: decimal
+		formatString: $#,0.00
+		summarizeBy: sum
+		sourceColumn: Gross Sales
+
+	column 'Discount Amount'
+		dataType: decimal
+		formatString: $#,0.00
+		summarizeBy: sum
+		sourceColumn: Discount Amount
+
+	column 'Net Revenue'
+		dataType: decimal
+		formatString: $#,0.00
+		summarizeBy: sum
+		sourceColumn: Net Revenue
+
+	column 'Cost of Goods Sold'
+		dataType: decimal
+		formatString: $#,0.00
+		summarizeBy: sum
+		sourceColumn: Cost of Goods Sold
+
+	partition FactSales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "FactSales.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Renamed = Table.RenameColumns(
+				        Promoted,
+				        {
+				            {"SalesLineId", "Sales Line Id"},
+				            {"OrderId", "Order Id"},
+				            {"OrderDate", "Order Date"},
+				            {"OrderDateKey", "Order Date Key"},
+				            {"ProductKey", "Product Key"},
+				            {"CustomerKey", "Customer Key"},
+				            {"RegionKey", "Region Key"},
+				            {"ChannelKey", "Channel Key"},
+				            {"ListUnitPrice", "List Unit Price"},
+				            {"UnitCost", "Unit Cost"},
+				            {"DiscountRate", "Discount Rate"},
+				            {"GrossSales", "Gross Sales"},
+				            {"DiscountAmount", "Discount Amount"},
+				            {"NetRevenue", "Net Revenue"},
+				            {"COGS", "Cost of Goods Sold"}
+				        }
+				    ),
+				    TypedDates = Table.TransformColumns(
+				        Renamed,
+				        {{"Order Date", each Date.FromText(_, [Format = "yyyy-MM-dd", Culture = "en-US"]), type date}}
+				    ),
+				    Typed = Table.TransformColumnTypes(
+				        TypedDates,
+				        {
+				            {"Sales Line Id", type text},
+				            {"Order Id", type text},
+				            {"Order Date Key", Int64.Type},
+				            {"Product Key", type text},
+				            {"Customer Key", type text},
+				            {"Region Key", type text},
+				            {"Channel Key", type text},
+				            {"Quantity", Int64.Type},
+				            {"List Unit Price", Currency.Type},
+				            {"Unit Cost", Currency.Type},
+				            {"Discount Rate", type number},
+				            {"Gross Sales", Currency.Type},
+				            {"Discount Amount", Currency.Type},
+				            {"Net Revenue", Currency.Type},
+				            {"Cost of Goods Sold", Currency.Type}
+				        },
+				        "en-US"
+				    )
+				in
+				    Typed

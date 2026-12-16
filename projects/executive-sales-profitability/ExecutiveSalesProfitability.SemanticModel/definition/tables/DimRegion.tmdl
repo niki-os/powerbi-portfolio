@@ -1,0 +1,36 @@
+/// Sales and budget region. One region filter reaches both facts.
+table DimRegion
+
+	column 'Region Key'
+		dataType: string
+		isHidden
+		isUnique
+		displayFolder: Technical
+		summarizeBy: none
+		sourceColumn: Region Key
+
+	/// Region name used on slicers and charts.
+	column Region
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: Region
+		sortByColumn: 'Region Sort'
+
+	column 'Region Sort'
+		dataType: int64
+		isHidden
+		displayFolder: Technical
+		summarizeBy: none
+		sourceColumn: Region Sort
+
+	partition DimRegion = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimRegion.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Renamed = Table.RenameColumns(Promoted, {{"RegionName", "Region"}, {"RegionKey", "Region Key"}, {"RegionSort", "Region Sort"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"Region Key", type text}, {"Region", type text}, {"Region Sort", Int64.Type}}, "en-US")
+				in
+				    Typed
