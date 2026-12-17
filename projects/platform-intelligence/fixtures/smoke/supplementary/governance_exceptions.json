@@ -1,0 +1,11 @@
+{
+  "source_id": "supplementary.governance_exceptions",
+  "classification": "configuration",
+  "contract": "original_demonstration",
+  "records": [
+    {
+      "workspace_id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+      "exception_type": "direct_user_limit"
+    }
+  ]
+}

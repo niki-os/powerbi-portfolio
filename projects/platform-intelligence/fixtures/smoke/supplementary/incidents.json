@@ -1,0 +1,14 @@
+{
+  "source_id": "supplementary.incidents",
+  "classification": "supplementary_operational",
+  "contract": "original_demonstration",
+  "records": [
+    {
+      "incident_id": "INC-SMOKE-1",
+      "opened_time": "2026-04-02T12:00:00Z",
+      "severity": 3,
+      "category": "refresh",
+      "status": "closed"
+    }
+  ]
+}

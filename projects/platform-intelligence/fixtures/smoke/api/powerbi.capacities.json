@@ -1,0 +1,14 @@
+{
+  "value": [
+    {
+      "id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+      "displayName": "kf-smoke",
+      "sku": "F2",
+      "state": "Active",
+      "region": "eastus",
+      "admins": [
+        "owner@kinfield.example"
+      ]
+    }
+  ]
+}

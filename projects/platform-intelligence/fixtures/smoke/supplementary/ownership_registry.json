@@ -1,0 +1,15 @@
+{
+  "source_id": "supplementary.ownership_registry",
+  "classification": "supplementary_operational",
+  "contract": "original_demonstration",
+  "records": [
+    {
+      "item_id": "22222222-2222-2222-2222-222222222222",
+      "item_type": "report",
+      "owner_principal_id": "55555555-5555-5555-5555-555555555555",
+      "owner_kind": "user",
+      "owner_status": "active",
+      "effective_from": "2026-04-01"
+    }
+  ]
+}

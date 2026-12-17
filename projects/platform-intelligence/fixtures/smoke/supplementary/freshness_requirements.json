@@ -1,0 +1,14 @@
+{
+  "source_id": "supplementary.freshness_requirements",
+  "classification": "configuration",
+  "contract": "original_demonstration",
+  "records": [
+    {
+      "model_id": "33333333-3333-3333-3333-333333333333",
+      "refresh_dependent": true,
+      "freshness_class": "daily",
+      "max_age_hours": 24,
+      "duration_threshold_minutes": 30
+    }
+  ]
+}

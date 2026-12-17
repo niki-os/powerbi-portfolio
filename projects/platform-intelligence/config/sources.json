@@ -1,0 +1,332 @@
+{
+  "groups": {
+    "smoke": [
+      "powerbi.modified_workspaces",
+      "powerbi.workspace_scanner",
+      "powerbi.activity_events",
+      "powerbi.refresh_history",
+      "powerbi.capacities",
+      "powerbi.workspace_access",
+      "powerbi.gateways",
+      "fabric.admin_workspaces",
+      "fabric.items",
+      "graph.users",
+      "graph.license_details",
+      "graph.subscribed_skus",
+      "supplementary.ownership_registry",
+      "supplementary.item_permissions",
+      "supplementary.freshness_requirements",
+      "supplementary.gateway_architecture",
+      "supplementary.gateway_availability",
+      "supplementary.incidents",
+      "supplementary.capacity_performance",
+      "supplementary.license_expenditure",
+      "supplementary.capacity_expenditure",
+      "supplementary.workload_requirements",
+      "supplementary.governance_policy",
+      "supplementary.governance_exceptions",
+      "supplementary.approved_external_admins",
+      "supplementary.adoption_targets"
+    ]
+  },
+  "sources": [
+    {
+      "id": "powerbi.modified_workspaces",
+      "family": "powerbi",
+      "classification": "api_shaped_fixture",
+      "strategy": "snapshot_paginated",
+      "method": "GET",
+      "service": "https://api.powerbi.com",
+      "path": "/v1.0/myorg/admin/workspaces/modified",
+      "pagination": "none",
+      "envelope": "array of {id}",
+      "documentation": "https://learn.microsoft.com/en-us/rest/api/power-bi/admin/workspace-info-get-modified-workspaces",
+      "limitations": "Returns workspace ids. modifiedSince, when used, must be 30 minutes to 30 days ago. 30 requests per hour."
+    },
+    {
+      "id": "powerbi.workspace_scanner",
+      "family": "powerbi",
+      "classification": "api_shaped_fixture",
+      "strategy": "async_scan",
+      "method": "POST",
+      "service": "https://api.powerbi.com",
+      "path": "/v1.0/myorg/admin/workspaces/getInfo",
+      "pagination": "none",
+      "scan_query": {
+        "lineage": "false",
+        "datasourceDetails": "true",
+        "datasetSchema": "false",
+        "datasetExpressions": "false",
+        "getArtifactUsers": "true"
+      },
+      "envelope": "202 scan request, then status, then workspace info result",
+      "documentation": "https://learn.microsoft.com/en-us/rest/api/power-bi/admin/workspace-info-post-workspace-info",
+      "limitations": "1 to 100 workspace ids per submission. Poll until status Succeeded before reading the result. The result is kept 24 hours in the live API. Samples document NotStarted and Succeeded. This simulator also emits Running and Failed, which the run guide describes only as succeed or failed."
+    },
+    {
+      "id": "powerbi.activity_events",
+      "family": "powerbi",
+      "classification": "api_shaped_fixture",
+      "strategy": "incremental_daily",
+      "method": "GET",
+      "service": "https://api.powerbi.com",
+      "path": "/v1.0/myorg/admin/activityevents",
+      "pagination": "activity_continuation",
+      "envelope": "activityEventEntities plus continuationUri and continuationToken",
+      "documentation": "https://learn.microsoft.com/en-us/rest/api/power-bi/admin/get-activity-events",
+      "limitations": "Start and end must be the same UTC day. The live API accepts only the last 28 days. The simulator can serve the smoke dates outside that retention window and labels the run as simulated."
+    },
+    {
+      "id": "powerbi.refresh_history",
+      "family": "powerbi",
+      "classification": "api_shaped_fixture",
+      "strategy": "snapshot_paginated",
+      "method": "GET",
+      "service": "https://api.powerbi.com",
+      "path": "/v1.0/myorg/groups/{group_id}/datasets/{dataset_id}/refreshes",
+      "pagination": "none",
+      "parameters": {
+        "group_id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+        "dataset_id": "33333333-3333-3333-3333-333333333333"
+      },
+      "query": {"$top": "60"},
+      "envelope": "value array of refresh requests",
+      "documentation": "https://learn.microsoft.com/en-us/rest/api/power-bi/datasets/get-refresh-history-in-group",
+      "limitations": "Default response is the last 60 entries. No continuation token is documented. OneDrive refresh history is excluded."
+    },
+    {
+      "id": "powerbi.capacities",
+      "family": "powerbi",
+      "classification": "api_shaped_fixture",
+      "strategy": "snapshot_paginated",
+      "method": "GET",
+      "service": "https://api.powerbi.com",
+      "path": "/v1.0/myorg/admin/capacities",
+      "pagination": "none",
+      "envelope": "value array of capacity inventory",
+      "documentation": "https://learn.microsoft.com/en-us/rest/api/power-bi/admin/get-capacities-as-admin",
+      "limitations": "Inventory only: id, displayName, sku, state, region, admins. No utilization, throttling, or cost."
+    },
+    {
+      "id": "powerbi.workspace_access",
+      "family": "powerbi",
+      "classification": "api_shaped_fixture",
+      "strategy": "snapshot_paginated",
+      "method": "GET",
+      "service": "https://api.powerbi.com",
+      "path": "/v1.0/myorg/admin/groups/{group_id}/users",
+      "pagination": "none",
+      "parameters": {"group_id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"},
+      "envelope": "value array of group users",
+      "documentation": "https://learn.microsoft.com/en-us/rest/api/power-bi/admin/groups-get-group-users-as-admin",
+      "limitations": "No continuation parameter is documented. Rights include Admin, Member, Contributor, Viewer, and None."
+    },
+    {
+      "id": "powerbi.gateways",
+      "family": "powerbi",
+      "classification": "api_shaped_fixture",
+      "strategy": "snapshot_paginated",
+      "method": "GET",
+      "service": "https://api.powerbi.com",
+      "path": "/v1.0/myorg/gateways",
+      "pagination": "none",
+      "envelope": "value array with id, name, type, and gatewayStatus",
+      "documentation": "https://learn.microsoft.com/en-us/rest/api/power-bi/gateways/get-gateways",
+      "limitations": "Current gateway list for an admin. gatewayStatus has no published enum in the reference sample. This is not historical availability."
+    },
+    {
+      "id": "fabric.admin_workspaces",
+      "family": "fabric",
+      "classification": "api_shaped_fixture",
+      "strategy": "snapshot_paginated",
+      "method": "GET",
+      "service": "https://api.fabric.microsoft.com",
+      "path": "/v1/admin/workspaces",
+      "pagination": "continuation_token",
+      "envelope": "workspaces array plus continuationToken and continuationUri",
+      "documentation": "https://learn.microsoft.com/en-us/rest/api/fabric/admin/workspaces/list-workspaces",
+      "limitations": "Up to 10000 records per page. 200 requests per hour. 429 responses document Retry-After."
+    },
+    {
+      "id": "fabric.items",
+      "family": "fabric",
+      "classification": "api_shaped_fixture",
+      "strategy": "snapshot_paginated",
+      "method": "GET",
+      "service": "https://api.fabric.microsoft.com",
+      "path": "/v1/workspaces/{workspace_id}/items",
+      "pagination": "continuation_token",
+      "parameters": {"workspace_id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"},
+      "envelope": "value array of items plus continuationToken",
+      "documentation": "https://learn.microsoft.com/en-us/rest/api/fabric/core/items/list-items",
+      "limitations": "Caller-scoped in the live API. The simulator returns the smoke workspace. Item types in the fixture use documented type names."
+    },
+    {
+      "id": "graph.users",
+      "family": "graph",
+      "classification": "api_shaped_fixture",
+      "strategy": "snapshot_paginated",
+      "method": "GET",
+      "service": "https://graph.microsoft.com",
+      "path": "/v1.0/users",
+      "pagination": "odata_next_link",
+      "query": {"$select": "id,displayName,userPrincipalName,userType,accountEnabled"},
+      "envelope": "value array and @odata.nextLink",
+      "documentation": "https://learn.microsoft.com/en-us/graph/api/user-list",
+      "limitations": "userType and accountEnabled require $select. Paging uses @odata.nextLink."
+    },
+    {
+      "id": "graph.license_details",
+      "family": "graph",
+      "classification": "api_shaped_fixture",
+      "strategy": "snapshot_paginated",
+      "method": "GET",
+      "service": "https://graph.microsoft.com",
+      "path": "/v1.0/users/{user_id}/licenseDetails",
+      "pagination": "none",
+      "parameters": {"user_id": "55555555-5555-5555-5555-555555555555"},
+      "envelope": "value array of skuId and skuPartNumber",
+      "documentation": "https://learn.microsoft.com/en-us/graph/api/user-list-licensedetails",
+      "limitations": "License inventory for one user. Not an invoice."
+    },
+    {
+      "id": "graph.subscribed_skus",
+      "family": "graph",
+      "classification": "api_shaped_fixture",
+      "strategy": "snapshot_paginated",
+      "method": "GET",
+      "service": "https://graph.microsoft.com",
+      "path": "/v1.0/subscribedSkus",
+      "pagination": "none",
+      "envelope": "value array including consumedUnits and prepaidUnits",
+      "documentation": "https://learn.microsoft.com/en-us/graph/api/subscribedsku-list",
+      "limitations": "Tenant subscription inventory. Not Azure cost."
+    },
+    {
+      "id": "supplementary.ownership_registry",
+      "family": "supplementary",
+      "classification": "supplementary_operational",
+      "strategy": "supplementary_records",
+      "file": "fixtures/smoke/supplementary/ownership_registry.json",
+      "fields": {"item_id": "string", "item_type": "string", "owner_principal_id": "string", "owner_kind": "string", "owner_status": "string", "effective_from": "string"},
+      "documentation": "Original demonstration contract. Authoritative item ownership for a later phase."
+    },
+    {
+      "id": "supplementary.item_permissions",
+      "family": "supplementary",
+      "classification": "supplementary_operational",
+      "strategy": "supplementary_records",
+      "file": "fixtures/smoke/supplementary/item_permissions.json",
+      "fields": {"workspace_id": "string", "item_id": "string", "principal_id": "string", "permission": "string", "effective_from": "string"},
+      "documentation": "Original demonstration contract for item-level sharing when a scan user collection is absent."
+    },
+    {
+      "id": "supplementary.freshness_requirements",
+      "family": "supplementary",
+      "classification": "configuration",
+      "strategy": "supplementary_records",
+      "file": "fixtures/smoke/supplementary/freshness_requirements.json",
+      "fields": {"model_id": "string", "refresh_dependent": "bool", "freshness_class": "string", "max_age_hours": "int", "duration_threshold_minutes": "int"},
+      "documentation": "Original demonstration contract. Not a Power BI refresh-schedule response."
+    },
+    {
+      "id": "supplementary.gateway_architecture",
+      "family": "supplementary",
+      "classification": "configuration",
+      "strategy": "supplementary_records",
+      "file": "fixtures/smoke/supplementary/gateway_architecture.json",
+      "fields": {"model_id": "string", "architecture_class": "string"},
+      "documentation": "Original demonstration contract for cloud-preferred and gateway-required models."
+    },
+    {
+      "id": "supplementary.gateway_availability",
+      "family": "supplementary",
+      "classification": "supplementary_operational",
+      "strategy": "supplementary_records",
+      "file": "fixtures/smoke/supplementary/gateway_availability.json",
+      "fields": {"gateway_id": "string", "interval_start": "string", "interval_end": "string", "state": "string"},
+      "documentation": "Original demonstration intervals. Not the current gatewayStatus snapshot."
+    },
+    {
+      "id": "supplementary.incidents",
+      "family": "supplementary",
+      "classification": "supplementary_operational",
+      "strategy": "supplementary_records",
+      "file": "fixtures/smoke/supplementary/incidents.json",
+      "fields": {"incident_id": "string", "opened_time": "string", "severity": "int", "category": "string", "status": "string"},
+      "documentation": "Original demonstration incident records. No Microsoft incident API is used."
+    },
+    {
+      "id": "supplementary.capacity_performance",
+      "family": "supplementary",
+      "classification": "supplementary_operational",
+      "strategy": "supplementary_records",
+      "file": "fixtures/smoke/supplementary/capacity_performance.json",
+      "fields": {"capacity_id": "string", "hour_start": "string", "provisioned_minutes": "int", "observed_minutes": "int", "utilization_pct": "number", "normal_operations": "int", "delayed_operations": "int", "rejected_operations": "int", "telemetry_observed": "bool"},
+      "documentation": "Original hourly demonstration summary. Not a Fabric capacity event payload."
+    },
+    {
+      "id": "supplementary.license_expenditure",
+      "family": "supplementary",
+      "classification": "supplementary_financial",
+      "strategy": "supplementary_records",
+      "file": "fixtures/smoke/supplementary/license_expenditure.json",
+      "fields": {"period_start": "string", "period_end": "string", "amount_demonstration_dollars": "number"},
+      "documentation": "Original demonstration dollars. Not an Azure invoice or a current Microsoft price."
+    },
+    {
+      "id": "supplementary.capacity_expenditure",
+      "family": "supplementary",
+      "classification": "supplementary_financial",
+      "strategy": "supplementary_records",
+      "file": "fixtures/smoke/supplementary/capacity_expenditure.json",
+      "fields": {"capacity_id": "string", "period_start": "string", "period_end": "string", "amount_demonstration_dollars": "number"},
+      "documentation": "Original demonstration dollars for one capacity period."
+    },
+    {
+      "id": "supplementary.workload_requirements",
+      "family": "supplementary",
+      "classification": "configuration",
+      "strategy": "supplementary_records",
+      "file": "fixtures/smoke/supplementary/workload_requirements.json",
+      "fields": {"workspace_id": "string", "license_requirement": "string", "capacity_placement": "string"},
+      "documentation": "Original demonstration rules. License requirement and capacity placement are separate fields."
+    },
+    {
+      "id": "supplementary.governance_policy",
+      "family": "supplementary",
+      "classification": "configuration",
+      "strategy": "supplementary_document",
+      "file": "fixtures/smoke/supplementary/governance_policy.json",
+      "fields": {"version": "string", "max_direct_users": "int", "unused_observation_days": "int"},
+      "documentation": "Original Kinfield policy document for later scoring. Not used to score in this phase."
+    },
+    {
+      "id": "supplementary.governance_exceptions",
+      "family": "supplementary",
+      "classification": "configuration",
+      "strategy": "supplementary_records",
+      "file": "fixtures/smoke/supplementary/governance_exceptions.json",
+      "fields": {"workspace_id": "string", "exception_type": "string"},
+      "documentation": "Original exception list."
+    },
+    {
+      "id": "supplementary.approved_external_admins",
+      "family": "supplementary",
+      "classification": "configuration",
+      "strategy": "supplementary_records",
+      "file": "fixtures/smoke/supplementary/approved_external_admins.json",
+      "fields": {"workspace_id": "string", "principal_id": "string"},
+      "documentation": "Original allow list. Approved external administrators are not unauthorized access."
+    },
+    {
+      "id": "supplementary.adoption_targets",
+      "family": "supplementary",
+      "classification": "configuration",
+      "strategy": "supplementary_document",
+      "file": "fixtures/smoke/supplementary/adoption_targets.json",
+      "fields": {"version": "string", "full_month_active_users": "int"},
+      "documentation": "Original monthly target. Not a Microsoft benchmark."
+    }
+  ]
+}

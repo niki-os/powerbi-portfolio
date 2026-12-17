@@ -1,0 +1,14 @@
+{
+  "source_id": "supplementary.item_permissions",
+  "classification": "supplementary_operational",
+  "contract": "original_demonstration",
+  "records": [
+    {
+      "workspace_id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+      "item_id": "22222222-2222-2222-2222-222222222222",
+      "principal_id": "66666666-6666-6666-6666-666666666666",
+      "permission": "Read",
+      "effective_from": "2026-04-02"
+    }
+  ]
+}

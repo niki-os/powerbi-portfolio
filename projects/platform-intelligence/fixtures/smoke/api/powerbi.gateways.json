@@ -1,0 +1,10 @@
+{
+  "value": [
+    {
+      "id": "dddddddd-dddd-dddd-dddd-dddddddddddd",
+      "name": "kf-smoke-gateway",
+      "type": "Resource",
+      "gatewayStatus": "Live"
+    }
+  ]
+}

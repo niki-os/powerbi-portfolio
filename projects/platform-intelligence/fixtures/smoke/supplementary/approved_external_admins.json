@@ -1,0 +1,11 @@
+{
+  "source_id": "supplementary.approved_external_admins",
+  "classification": "configuration",
+  "contract": "original_demonstration",
+  "records": [
+    {
+      "workspace_id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+      "principal_id": "66666666-6666-6666-6666-666666666666"
+    }
+  ]
+}

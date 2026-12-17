@@ -1,0 +1,18 @@
+{
+  "source_id": "supplementary.capacity_performance",
+  "classification": "supplementary_operational",
+  "contract": "original_demonstration",
+  "records": [
+    {
+      "capacity_id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+      "hour_start": "2026-04-02T00:00:00Z",
+      "provisioned_minutes": 60,
+      "observed_minutes": 12,
+      "utilization_pct": 20,
+      "normal_operations": 10,
+      "delayed_operations": 1,
+      "rejected_operations": 0,
+      "telemetry_observed": true
+    }
+  ]
+}

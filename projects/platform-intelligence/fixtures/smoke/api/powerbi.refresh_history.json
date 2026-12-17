@@ -1,0 +1,11 @@
+{
+  "value": [
+    {
+      "requestId": "req-smoke-1",
+      "status": "Completed",
+      "refreshType": "Scheduled",
+      "startTime": "2026-04-02T01:00:00Z",
+      "endTime": "2026-04-02T01:05:00Z"
+    }
+  ]
+}

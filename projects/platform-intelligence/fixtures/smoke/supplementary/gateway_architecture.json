@@ -1,0 +1,11 @@
+{
+  "source_id": "supplementary.gateway_architecture",
+  "classification": "configuration",
+  "contract": "original_demonstration",
+  "records": [
+    {
+      "model_id": "33333333-3333-3333-3333-333333333333",
+      "architecture_class": "cloud_preferred"
+    }
+  ]
+}

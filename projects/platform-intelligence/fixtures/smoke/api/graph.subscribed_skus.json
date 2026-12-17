@@ -1,0 +1,14 @@
+{
+  "value": [
+    {
+      "skuId": "11111111-1111-1111-1111-111111111111",
+      "skuPartNumber": "POWER_BI_PRO",
+      "consumedUnits": 1,
+      "prepaidUnits": {
+        "enabled": 5,
+        "suspended": 0,
+        "warning": 0
+      }
+    }
+  ]
+}

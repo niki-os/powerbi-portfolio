@@ -1,0 +1,30 @@
+{
+  "pages": [
+    {
+      "value": [
+        {
+          "id": "22222222-2222-2222-2222-222222222222",
+          "displayName": "Smoke Report",
+          "type": "Report",
+          "description": "Smoke report",
+          "folderId": "00000000-0000-0000-0000-000000000001"
+        }
+      ],
+      "continuationToken": "page-2",
+      "continuationUri": "https://api.fabric.microsoft.com/v1/workspaces/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa/items?continuationToken=page-2"
+    },
+    {
+      "value": [
+        {
+          "id": "33333333-3333-3333-3333-333333333333",
+          "displayName": "Smoke Model",
+          "type": "SemanticModel",
+          "description": "Smoke model",
+          "folderId": "00000000-0000-0000-0000-000000000001"
+        }
+      ],
+      "continuationToken": null,
+      "continuationUri": null
+    }
+  ]
+}
