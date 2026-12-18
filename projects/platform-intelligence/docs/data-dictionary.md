@@ -1,0 +1,47 @@
+# Data dictionary
+
+Analytical outputs are written under the runtime analytics directory. They are not committed.
+
+## Silver
+
+| Table | Grain |
+| --- | --- |
+| workspace_snapshot | Workspace and snapshot date |
+| report_snapshot | Report and snapshot date |
+| model_snapshot | Semantic model and snapshot date |
+| fabric_workspace_snapshot | Fabric workspace and snapshot date |
+| fabric_item_snapshot | Fabric item and snapshot date |
+| capacity_snapshot | Capacity and snapshot date |
+| gateway_snapshot | Gateway and snapshot date |
+| user_snapshot | User and snapshot date |
+| license_detail | User, snapshot date, and SKU |
+| access_assignment | Workspace or item principal and snapshot date |
+| activity_event | Activity event id |
+| refresh_attempt | Model and refresh request id |
+| ownership | Ownership row |
+| item_permission | Item permission row |
+| capacity_hour | Capacity and hour |
+| gateway_interval | Gateway and interval |
+| incident | Incident id |
+| ingestion_execution | Bronze run |
+
+Timestamps are stored as source UTC strings. Snapshot dates are the observation date.
+
+## Gold
+
+| Table | Grain |
+| --- | --- |
+| DimAssessment | Assessment date and version |
+| DimDate | Calendar date from 1 Apr 2026 through 15 Dec 2026 |
+| DimKPI | KPI id |
+| DimSubject | Subject id |
+| DimOrganization | Demonstration organization |
+| DimWorkspace, DimContent, DimSemanticModel, DimCapacity, DimGateway, DimUser | Entity identity on 15 Dec 2026 |
+| BridgeReportModel | Report-to-model binding and snapshot date |
+| BridgeWorkspaceCapacity | Workspace capacity assignment and snapshot date |
+| FactAssessmentKPI | Assessment date, version, and KPI |
+| FactKPIContribution | Assessment date, KPI, and contributing entity |
+| FactEvidenceCoverage | Assessment date and KPI |
+| FactActivity, FactRefresh, FactCapacityPerformance, FactGatewayAvailability, FactIncident | Source event or observation |
+
+`FactAssessmentKPI` stores actual, unit, numerator, denominator, populations, coverage, evidence status, official eligibility, policy version, and explanation. It does not store a score.

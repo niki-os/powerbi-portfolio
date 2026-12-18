@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -73,6 +74,25 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("validate-evidence", help="Check generated Kinfield evidence without calculating KPIs.")
     replay = sub.add_parser("replay", help="Ingest Kinfield history through the simulator.")
     replay.add_argument("--profile", default="kinfield", choices=["kinfield"], help="Evidence profile.")
+    analytics = sub.add_parser("build-analytics", help="Build Silver and Gold KPI actuals from a Bronze runtime.")
+    analytics.add_argument("--bronze", required=True, help="Bronze runtime directory containing bronze/, logs/, and checkpoints/.")
+    analytics.add_argument("--output", help="Analytical output directory. Defaults to <runtime>/analytics.")
+    silver = sub.add_parser("build-silver", help="Normalize trusted Bronze extracts into Silver tables.")
+    silver.add_argument("--bronze", required=True, help="Bronze runtime directory.")
+    silver.add_argument("--output", help="Analytical output directory. Defaults to <runtime>/analytics.")
+    validate_silver = sub.add_parser("validate-silver", help="Check Silver tables and the recorded coverage gaps.")
+    validate_silver.add_argument("--output", help="Analytical output directory. Defaults to <runtime>/analytics.")
+    gold = sub.add_parser("build-gold", help="Build Gold tables and KPI actuals from existing Silver tables.")
+    gold.add_argument("--output", help="Analytical output directory. Defaults to <runtime>/analytics.")
+    kpis = sub.add_parser("calculate-kpis", help="Calculate the 22 KPI actuals from existing Silver tables.")
+    kpis.add_argument("--output", help="Analytical output directory. Defaults to <runtime>/analytics.")
+    coverage = sub.add_parser("inspect-coverage", help="Print KPI evidence status for each assessment date.")
+    coverage.add_argument("--output", help="Analytical output directory. Defaults to <runtime>/analytics.")
+    export = sub.add_parser("export-analytics", help="Copy Power BI-ready Gold CSV tables to an export directory.")
+    export.add_argument("--output", help="Analytical output directory. Defaults to <runtime>/analytics.")
+    export.add_argument("--export", required=True, help="Directory that receives the Gold CSV files.")
+    validate_analytics = sub.add_parser("validate-analytics", help="Independently check Gold KPI actuals. Does not calculate scores.")
+    validate_analytics.add_argument("--output", help="Analytical output directory. Defaults to <runtime>/analytics.")
 
     args = parser.parse_args(_hoist_globals(list(argv) if argv is not None else sys.argv[1:]))
     if args.version:
@@ -107,6 +127,77 @@ def main(argv: list[str] | None = None) -> int:
 
         return validate_main(["validate-evidence", str(root)])
     runtime = Path(args.runtime).resolve() if args.runtime else root / config.runtime_dir_name
+    output = Path(args.output).resolve() if getattr(args, "output", None) else runtime / "analytics"
+    if args.command == "validate-analytics":
+        sys.path.insert(0, str(root))
+        from validation.validate_analytics import main as validate_analytics_main
+
+        return validate_analytics_main([str(output)])
+    if args.command == "build-analytics":
+        from platform_intelligence.analytics.pipeline import build_analytics
+
+        summary = build_analytics(root, Path(args.bronze).resolve(), output)
+        print(
+            f"Analytics tables written. silver_activity={summary['silver']['activity_rows_after']} "
+            f"kpi_rows={summary['gold']['kpi_rows']} elapsed_seconds={summary['elapsed_seconds']}"
+        )
+        return 0
+    if args.command == "build-silver":
+        from platform_intelligence.silver.build import build_silver
+
+        summary = build_silver(Path(args.bronze).resolve(), output)
+        print(f"Silver tables written. activity={summary['activity_rows_after']} missing_days={len(summary['missing_activity_days'])}")
+        return 0
+    if args.command == "validate-silver":
+        summary_path = output / "silver" / "silver-summary.json"
+        if not summary_path.is_file():
+            print(f"Missing {summary_path.name}", file=sys.stderr)
+            return 2
+        summary = json.loads(summary_path.read_text(encoding="utf-8"))
+        if summary.get("checksum_failures"):
+            print("Silver input has checksum failures.", file=sys.stderr)
+            return 1
+        print(
+            f"Silver valid. activity={summary['activity_rows_after']} "
+            f"missing_days={','.join(summary.get('missing_activity_days') or []) or 'none'}"
+        )
+        return 0
+    if args.command in {"build-gold", "calculate-kpis"}:
+        from platform_intelligence.analytics.pipeline import load_analytics_config
+        from platform_intelligence.gold.build import build_gold
+
+        silver_dir = output / "silver"
+        if not (silver_dir / "silver-summary.json").is_file():
+            print("Silver tables are missing. Run build-silver first.", file=sys.stderr)
+            return 2
+        summary = build_gold(silver_dir, output, load_analytics_config(root))
+        print(f"Gold tables written. kpi_rows={summary['kpi_rows']} contribution_rows={summary['contribution_rows']}")
+        return 0
+    if args.command == "inspect-coverage":
+        matrix_path = output / "gold" / "kpi-actual-matrix.json"
+        if not matrix_path.is_file():
+            print("KPI matrix is missing. Run build-analytics first.", file=sys.stderr)
+            return 2
+        matrix = json.loads(matrix_path.read_text(encoding="utf-8"))
+        for day, kpis in matrix.items():
+            blocked = [kpi_id for kpi_id, row in kpis.items() if not row.get("official_eligible")]
+            print(f"{day}\tofficial={len(kpis) - len(blocked)}\twithheld={len(blocked)}\t{','.join(blocked)}")
+        return 0
+    if args.command == "export-analytics":
+        import shutil
+
+        gold_dir = output / "gold"
+        export_dir = Path(args.export).resolve()
+        if not gold_dir.is_dir():
+            print("Gold tables are missing. Run build-analytics first.", file=sys.stderr)
+            return 2
+        export_dir.mkdir(parents=True, exist_ok=True)
+        copied = 0
+        for path in sorted(gold_dir.glob("*.csv")):
+            shutil.copy2(path, export_dir / path.name)
+            copied += 1
+        print(f"Exported {copied} Gold CSV tables.")
+        return 0 if copied else 1
     if args.command == "replay":
         from platform_intelligence.replay import replay_kinfield
 

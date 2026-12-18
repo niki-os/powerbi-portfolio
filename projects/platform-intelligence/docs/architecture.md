@@ -92,3 +92,7 @@ An incremental rerun does not walk the historical dates again. It uses the commi
 ## Failure recovery
 
 Run the source again after a failed attempt. The new attempt writes a new run directory. If it completes, the checkpoint advances. The failed directory remains for audit. Re-running the same successful payload does not add a second logical commit.
+
+## Analytical rebuild
+
+Silver and Gold are rebuilt from Bronze. The reader verifies artifact checksums and keeps complete extractions. Request identity comes from the execution log because some payloads omit the workspace, model, or user id. Silver writes normalized Parquet tables. Gold writes dimensions, facts, bridges, and the 22 KPI actuals. Scoring is not part of this rebuild. See `docs/analytical-model.md`.

@@ -1,0 +1,1248 @@
+{
+  "2026-06-30": {
+    "active_monthly_users": {
+      "actual_value": 16.0,
+      "denominator": null,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 16.0,
+      "official_eligible": true
+    },
+    "capacity_throttling_rate": {
+      "actual_value": 0.0,
+      "denominator": 57100.0,
+      "evidence_coverage": 0.9996498599439776,
+      "evidence_status": "available",
+      "numerator": 0.0,
+      "official_eligible": true
+    },
+    "capacity_utilization_efficiency": {
+      "actual_value": 0.5040280210157618,
+      "denominator": 171300.0,
+      "evidence_coverage": 0.9996498599439776,
+      "evidence_status": "available",
+      "numerator": 86340.0,
+      "official_eligible": true
+    },
+    "concentration_of_attention": {
+      "actual_value": 0.5760348583877996,
+      "denominator": 2295.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 1322.0,
+      "official_eligible": true
+    },
+    "consumption_to_creation_ratio": {
+      "actual_value": 573.75,
+      "denominator": 4.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 2295.0,
+      "official_eligible": true
+    },
+    "cost_per_active_user": {
+      "actual_value": 278.125,
+      "denominator": 16.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 4450.0,
+      "official_eligible": true
+    },
+    "elevated_access_sprawl": {
+      "actual_value": 0.0,
+      "denominator": 18.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 0.0,
+      "official_eligible": true
+    },
+    "endorsed_content_consumption": {
+      "actual_value": 0.03224400871459695,
+      "denominator": 2295.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 74.0,
+      "official_eligible": true
+    },
+    "gateway_availability": {
+      "actual_value": 1.0,
+      "denominator": 86398.0,
+      "evidence_coverage": 0.9999768518518518,
+      "evidence_status": "available",
+      "numerator": 86398.0,
+      "official_eligible": true
+    },
+    "gateway_dependency_rate": {
+      "actual_value": 0.09090909090909091,
+      "denominator": 11.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 1.0,
+      "official_eligible": true
+    },
+    "incident_frequency": {
+      "actual_value": 1.0,
+      "denominator": null,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 1.0,
+      "official_eligible": true
+    },
+    "individual_access_policy_violation_rate": {
+      "actual_value": 0.0,
+      "denominator": 17.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 0.0,
+      "official_eligible": true
+    },
+    "long_running_refresh_rate": {
+      "actual_value": 0.0821917808219178,
+      "denominator": 365.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 30.0,
+      "official_eligible": true
+    },
+    "model_reuse_rate": {
+      "actual_value": 0.7368421052631579,
+      "denominator": 19.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 14.0,
+      "official_eligible": true
+    },
+    "non_compliant_workspace_rate": {
+      "actual_value": 0.17647058823529413,
+      "denominator": 17.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 3.0,
+      "official_eligible": true
+    },
+    "orphaned_content_rate": {
+      "actual_value": 0.07462686567164178,
+      "denominator": 67.0,
+      "evidence_coverage": 0.9852941176470589,
+      "evidence_status": "insufficient",
+      "numerator": 5.0,
+      "official_eligible": false
+    },
+    "personal_workspace_sharing_rate": {
+      "actual_value": 0.75,
+      "denominator": 4.0,
+      "evidence_coverage": 0.8,
+      "evidence_status": "insufficient",
+      "numerator": 3.0,
+      "official_eligible": false
+    },
+    "refresh_failure_rate": {
+      "actual_value": 0.0,
+      "denominator": 365.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 0.0,
+      "official_eligible": true
+    },
+    "stale_content_rate": {
+      "actual_value": 0.18518518518518517,
+      "denominator": 27.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 5.0,
+      "official_eligible": true
+    },
+    "unused_capacity_cost": {
+      "actual_value": 0.27282029716848893,
+      "denominator": 2050.0,
+      "evidence_coverage": 0.9996498599439776,
+      "evidence_status": "available",
+      "numerator": 559.2816091954023,
+      "official_eligible": true
+    },
+    "unused_content_rate": {
+      "actual_value": 0.1791044776119403,
+      "denominator": 67.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 12.0,
+      "official_eligible": true
+    },
+    "workload_to_license_alignment": {
+      "actual_value": 0.9166666666666666,
+      "denominator": 12.0,
+      "evidence_coverage": 0.75,
+      "evidence_status": "insufficient",
+      "numerator": 11.0,
+      "official_eligible": false
+    }
+  },
+  "2026-07-31": {
+    "active_monthly_users": {
+      "actual_value": 15.0,
+      "denominator": null,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 15.0,
+      "official_eligible": true
+    },
+    "capacity_throttling_rate": {
+      "actual_value": 0.0,
+      "denominator": 59520.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 0.0,
+      "official_eligible": true
+    },
+    "capacity_utilization_efficiency": {
+      "actual_value": 0.5,
+      "denominator": 178560.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 89280.0,
+      "official_eligible": true
+    },
+    "concentration_of_attention": {
+      "actual_value": 0.6143157894736843,
+      "denominator": 2375.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 1459.0,
+      "official_eligible": true
+    },
+    "consumption_to_creation_ratio": {
+      "actual_value": 95.0,
+      "denominator": 25.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 2375.0,
+      "official_eligible": true
+    },
+    "cost_per_active_user": {
+      "actual_value": 296.6666666666667,
+      "denominator": 15.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 4450.0,
+      "official_eligible": true
+    },
+    "elevated_access_sprawl": {
+      "actual_value": 0.05555555555555555,
+      "denominator": 18.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 1.0,
+      "official_eligible": true
+    },
+    "endorsed_content_consumption": {
+      "actual_value": 0.026105263157894736,
+      "denominator": 2375.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 62.0,
+      "official_eligible": true
+    },
+    "gateway_availability": {
+      "actual_value": 1.0,
+      "denominator": 89278.0,
+      "evidence_coverage": 0.9999775985663082,
+      "evidence_status": "available",
+      "numerator": 89278.0,
+      "official_eligible": true
+    },
+    "gateway_dependency_rate": {
+      "actual_value": 0.09090909090909091,
+      "denominator": 11.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 1.0,
+      "official_eligible": true
+    },
+    "incident_frequency": {
+      "actual_value": 1.0,
+      "denominator": null,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 1.0,
+      "official_eligible": true
+    },
+    "individual_access_policy_violation_rate": {
+      "actual_value": 0.0,
+      "denominator": 17.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 0.0,
+      "official_eligible": true
+    },
+    "long_running_refresh_rate": {
+      "actual_value": 0.09171597633136094,
+      "denominator": 338.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 31.0,
+      "official_eligible": true
+    },
+    "model_reuse_rate": {
+      "actual_value": 0.7368421052631579,
+      "denominator": 19.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 14.0,
+      "official_eligible": true
+    },
+    "non_compliant_workspace_rate": {
+      "actual_value": 0.17647058823529413,
+      "denominator": 17.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 3.0,
+      "official_eligible": true
+    },
+    "orphaned_content_rate": {
+      "actual_value": 0.07462686567164178,
+      "denominator": 67.0,
+      "evidence_coverage": 0.9852941176470589,
+      "evidence_status": "insufficient",
+      "numerator": 5.0,
+      "official_eligible": false
+    },
+    "personal_workspace_sharing_rate": {
+      "actual_value": 0.75,
+      "denominator": 4.0,
+      "evidence_coverage": 0.8,
+      "evidence_status": "insufficient",
+      "numerator": 3.0,
+      "official_eligible": false
+    },
+    "refresh_failure_rate": {
+      "actual_value": 0.0,
+      "denominator": 338.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 0.0,
+      "official_eligible": true
+    },
+    "stale_content_rate": {
+      "actual_value": 0.2222222222222222,
+      "denominator": 27.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 6.0,
+      "official_eligible": true
+    },
+    "unused_capacity_cost": {
+      "actual_value": 0.2731707317073171,
+      "denominator": 2050.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 560.0,
+      "official_eligible": true
+    },
+    "unused_content_rate": {
+      "actual_value": 0.19117647058823528,
+      "denominator": 68.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 13.0,
+      "official_eligible": true
+    },
+    "workload_to_license_alignment": {
+      "actual_value": 0.9090909090909091,
+      "denominator": 11.0,
+      "evidence_coverage": 0.6875,
+      "evidence_status": "insufficient",
+      "numerator": 10.0,
+      "official_eligible": false
+    }
+  },
+  "2026-08-31": {
+    "active_monthly_users": {
+      "actual_value": null,
+      "denominator": null,
+      "evidence_coverage": 0.0,
+      "evidence_status": "insufficient",
+      "numerator": 15.0,
+      "official_eligible": false
+    },
+    "capacity_throttling_rate": {
+      "actual_value": 0.0,
+      "denominator": 59520.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 0.0,
+      "official_eligible": true
+    },
+    "capacity_utilization_efficiency": {
+      "actual_value": 0.5,
+      "denominator": 178560.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 89280.0,
+      "official_eligible": true
+    },
+    "concentration_of_attention": {
+      "actual_value": null,
+      "denominator": null,
+      "evidence_coverage": 0.0,
+      "evidence_status": "insufficient",
+      "numerator": null,
+      "official_eligible": false
+    },
+    "consumption_to_creation_ratio": {
+      "actual_value": null,
+      "denominator": null,
+      "evidence_coverage": 0.0,
+      "evidence_status": "insufficient",
+      "numerator": null,
+      "official_eligible": false
+    },
+    "cost_per_active_user": {
+      "actual_value": null,
+      "denominator": null,
+      "evidence_coverage": 0.0,
+      "evidence_status": "insufficient",
+      "numerator": 4450.0,
+      "official_eligible": false
+    },
+    "elevated_access_sprawl": {
+      "actual_value": 0.0625,
+      "denominator": 16.0,
+      "evidence_coverage": 0.9411764705882353,
+      "evidence_status": "available",
+      "numerator": 1.0,
+      "official_eligible": false
+    },
+    "endorsed_content_consumption": {
+      "actual_value": null,
+      "denominator": null,
+      "evidence_coverage": 0.0,
+      "evidence_status": "insufficient",
+      "numerator": null,
+      "official_eligible": false
+    },
+    "gateway_availability": {
+      "actual_value": 0.9892470709469298,
+      "denominator": 89278.0,
+      "evidence_coverage": 0.9999775985663082,
+      "evidence_status": "available",
+      "numerator": 88318.0,
+      "official_eligible": true
+    },
+    "gateway_dependency_rate": {
+      "actual_value": 0.09090909090909091,
+      "denominator": 11.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 1.0,
+      "official_eligible": true
+    },
+    "incident_frequency": {
+      "actual_value": 2.0,
+      "denominator": null,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 2.0,
+      "official_eligible": true
+    },
+    "individual_access_policy_violation_rate": {
+      "actual_value": 0.0,
+      "denominator": 15.0,
+      "evidence_coverage": 0.9375,
+      "evidence_status": "available",
+      "numerator": 0.0,
+      "official_eligible": true
+    },
+    "long_running_refresh_rate": {
+      "actual_value": 0.09037900874635568,
+      "denominator": 343.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 31.0,
+      "official_eligible": true
+    },
+    "model_reuse_rate": {
+      "actual_value": 0.7368421052631579,
+      "denominator": 19.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 14.0,
+      "official_eligible": true
+    },
+    "non_compliant_workspace_rate": {
+      "actual_value": 0.2,
+      "denominator": 15.0,
+      "evidence_coverage": 0.9375,
+      "evidence_status": "insufficient",
+      "numerator": 3.0,
+      "official_eligible": false
+    },
+    "orphaned_content_rate": {
+      "actual_value": 0.07575757575757576,
+      "denominator": 66.0,
+      "evidence_coverage": 0.9850746268656716,
+      "evidence_status": "insufficient",
+      "numerator": 5.0,
+      "official_eligible": false
+    },
+    "personal_workspace_sharing_rate": {
+      "actual_value": 0.75,
+      "denominator": 4.0,
+      "evidence_coverage": 0.8,
+      "evidence_status": "insufficient",
+      "numerator": 3.0,
+      "official_eligible": false
+    },
+    "refresh_failure_rate": {
+      "actual_value": 0.0029069767441860465,
+      "denominator": 344.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 1.0,
+      "official_eligible": true
+    },
+    "stale_content_rate": {
+      "actual_value": 0.037037037037037035,
+      "denominator": 27.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 1.0,
+      "official_eligible": true
+    },
+    "unused_capacity_cost": {
+      "actual_value": 0.2731707317073171,
+      "denominator": 2050.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 560.0,
+      "official_eligible": true
+    },
+    "unused_content_rate": {
+      "actual_value": null,
+      "denominator": 0.0,
+      "evidence_coverage": 0.0,
+      "evidence_status": "insufficient",
+      "numerator": 0.0,
+      "official_eligible": false
+    },
+    "workload_to_license_alignment": {
+      "actual_value": 0.8888888888888888,
+      "denominator": 9.0,
+      "evidence_coverage": 0.6,
+      "evidence_status": "insufficient",
+      "numerator": 8.0,
+      "official_eligible": false
+    }
+  },
+  "2026-09-30": {
+    "active_monthly_users": {
+      "actual_value": 15.0,
+      "denominator": null,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 15.0,
+      "official_eligible": true
+    },
+    "capacity_throttling_rate": {
+      "actual_value": 0.0,
+      "denominator": 57600.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 0.0,
+      "official_eligible": true
+    },
+    "capacity_utilization_efficiency": {
+      "actual_value": 0.5,
+      "denominator": 172800.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 86400.0,
+      "official_eligible": true
+    },
+    "concentration_of_attention": {
+      "actual_value": 0.6182608695652174,
+      "denominator": 2300.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 1422.0,
+      "official_eligible": true
+    },
+    "consumption_to_creation_ratio": {
+      "actual_value": null,
+      "denominator": 0.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 2300.0,
+      "official_eligible": true
+    },
+    "cost_per_active_user": {
+      "actual_value": 296.6666666666667,
+      "denominator": 15.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 4450.0,
+      "official_eligible": true
+    },
+    "elevated_access_sprawl": {
+      "actual_value": 0.0,
+      "denominator": 17.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 0.0,
+      "official_eligible": true
+    },
+    "endorsed_content_consumption": {
+      "actual_value": 0.06739130434782609,
+      "denominator": 2300.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 155.0,
+      "official_eligible": true
+    },
+    "gateway_availability": {
+      "actual_value": 1.0,
+      "denominator": 86158.0,
+      "evidence_coverage": 0.9999767873723305,
+      "evidence_status": "available",
+      "numerator": 86158.0,
+      "official_eligible": true
+    },
+    "gateway_dependency_rate": {
+      "actual_value": 0.09090909090909091,
+      "denominator": 11.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 1.0,
+      "official_eligible": true
+    },
+    "incident_frequency": {
+      "actual_value": 1.0,
+      "denominator": null,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 1.0,
+      "official_eligible": true
+    },
+    "individual_access_policy_violation_rate": {
+      "actual_value": 0.0,
+      "denominator": 16.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 0.0,
+      "official_eligible": true
+    },
+    "long_running_refresh_rate": {
+      "actual_value": 0.06944444444444445,
+      "denominator": 432.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 30.0,
+      "official_eligible": true
+    },
+    "model_reuse_rate": {
+      "actual_value": 0.7368421052631579,
+      "denominator": 19.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 14.0,
+      "official_eligible": true
+    },
+    "non_compliant_workspace_rate": {
+      "actual_value": 0.1875,
+      "denominator": 16.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 3.0,
+      "official_eligible": true
+    },
+    "orphaned_content_rate": {
+      "actual_value": 0.07575757575757576,
+      "denominator": 66.0,
+      "evidence_coverage": 0.9850746268656716,
+      "evidence_status": "insufficient",
+      "numerator": 5.0,
+      "official_eligible": false
+    },
+    "personal_workspace_sharing_rate": {
+      "actual_value": 0.75,
+      "denominator": 4.0,
+      "evidence_coverage": 0.8,
+      "evidence_status": "insufficient",
+      "numerator": 3.0,
+      "official_eligible": false
+    },
+    "refresh_failure_rate": {
+      "actual_value": 0.0,
+      "denominator": 432.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 0.0,
+      "official_eligible": true
+    },
+    "stale_content_rate": {
+      "actual_value": 0.14814814814814814,
+      "denominator": 27.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 4.0,
+      "official_eligible": true
+    },
+    "unused_capacity_cost": {
+      "actual_value": 0.2731707317073171,
+      "denominator": 2050.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 560.0,
+      "official_eligible": true
+    },
+    "unused_content_rate": {
+      "actual_value": null,
+      "denominator": 0.0,
+      "evidence_coverage": 0.0,
+      "evidence_status": "insufficient",
+      "numerator": 0.0,
+      "official_eligible": false
+    },
+    "workload_to_license_alignment": {
+      "actual_value": 0.9090909090909091,
+      "denominator": 11.0,
+      "evidence_coverage": 0.7333333333333333,
+      "evidence_status": "insufficient",
+      "numerator": 10.0,
+      "official_eligible": false
+    }
+  },
+  "2026-10-31": {
+    "active_monthly_users": {
+      "actual_value": 15.0,
+      "denominator": null,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 15.0,
+      "official_eligible": true
+    },
+    "capacity_throttling_rate": {
+      "actual_value": 0.0015625,
+      "denominator": 59520.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 93.0,
+      "official_eligible": true
+    },
+    "capacity_utilization_efficiency": {
+      "actual_value": 0.5,
+      "denominator": 178560.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 89280.0,
+      "official_eligible": true
+    },
+    "concentration_of_attention": {
+      "actual_value": 0.6048480184686418,
+      "denominator": 2599.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 1572.0,
+      "official_eligible": true
+    },
+    "consumption_to_creation_ratio": {
+      "actual_value": 2599.0,
+      "denominator": 1.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 2599.0,
+      "official_eligible": true
+    },
+    "cost_per_active_user": {
+      "actual_value": 296.6666666666667,
+      "denominator": 15.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 4450.0,
+      "official_eligible": true
+    },
+    "elevated_access_sprawl": {
+      "actual_value": 0.0,
+      "denominator": 17.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 0.0,
+      "official_eligible": true
+    },
+    "endorsed_content_consumption": {
+      "actual_value": 0.08695652173913043,
+      "denominator": 2599.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 226.0,
+      "official_eligible": true
+    },
+    "gateway_availability": {
+      "actual_value": 1.0,
+      "denominator": 89278.0,
+      "evidence_coverage": 0.9999775985663082,
+      "evidence_status": "available",
+      "numerator": 89278.0,
+      "official_eligible": true
+    },
+    "gateway_dependency_rate": {
+      "actual_value": 0.09090909090909091,
+      "denominator": 11.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 1.0,
+      "official_eligible": true
+    },
+    "incident_frequency": {
+      "actual_value": 1.0,
+      "denominator": null,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 1.0,
+      "official_eligible": true
+    },
+    "individual_access_policy_violation_rate": {
+      "actual_value": 0.0,
+      "denominator": 16.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 0.0,
+      "official_eligible": true
+    },
+    "long_running_refresh_rate": {
+      "actual_value": 0.08732394366197183,
+      "denominator": 355.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 31.0,
+      "official_eligible": true
+    },
+    "model_reuse_rate": {
+      "actual_value": 0.7368421052631579,
+      "denominator": 19.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 14.0,
+      "official_eligible": true
+    },
+    "non_compliant_workspace_rate": {
+      "actual_value": 0.1875,
+      "denominator": 16.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 3.0,
+      "official_eligible": true
+    },
+    "orphaned_content_rate": {
+      "actual_value": 0.06060606060606061,
+      "denominator": 66.0,
+      "evidence_coverage": 0.9850746268656716,
+      "evidence_status": "insufficient",
+      "numerator": 4.0,
+      "official_eligible": false
+    },
+    "personal_workspace_sharing_rate": {
+      "actual_value": 0.75,
+      "denominator": 4.0,
+      "evidence_coverage": 0.8,
+      "evidence_status": "insufficient",
+      "numerator": 3.0,
+      "official_eligible": false
+    },
+    "refresh_failure_rate": {
+      "actual_value": 0.0,
+      "denominator": 355.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 0.0,
+      "official_eligible": true
+    },
+    "stale_content_rate": {
+      "actual_value": 0.18518518518518517,
+      "denominator": 27.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 5.0,
+      "official_eligible": true
+    },
+    "unused_capacity_cost": {
+      "actual_value": 0.2731707317073171,
+      "denominator": 2050.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 560.0,
+      "official_eligible": true
+    },
+    "unused_content_rate": {
+      "actual_value": null,
+      "denominator": 0.0,
+      "evidence_coverage": 0.0,
+      "evidence_status": "insufficient",
+      "numerator": 0.0,
+      "official_eligible": false
+    },
+    "workload_to_license_alignment": {
+      "actual_value": 0.9090909090909091,
+      "denominator": 11.0,
+      "evidence_coverage": 0.7333333333333333,
+      "evidence_status": "insufficient",
+      "numerator": 10.0,
+      "official_eligible": false
+    }
+  },
+  "2026-11-30": {
+    "active_monthly_users": {
+      "actual_value": 15.0,
+      "denominator": null,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 15.0,
+      "official_eligible": true
+    },
+    "capacity_throttling_rate": {
+      "actual_value": 0.003125,
+      "denominator": 57600.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 180.0,
+      "official_eligible": true
+    },
+    "capacity_utilization_efficiency": {
+      "actual_value": 0.46875,
+      "denominator": 172800.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 81000.0,
+      "official_eligible": true
+    },
+    "concentration_of_attention": {
+      "actual_value": 0.6059306895319757,
+      "denominator": 2799.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 1696.0,
+      "official_eligible": true
+    },
+    "consumption_to_creation_ratio": {
+      "actual_value": null,
+      "denominator": 0.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 2799.0,
+      "official_eligible": true
+    },
+    "cost_per_active_user": {
+      "actual_value": 296.6666666666667,
+      "denominator": 15.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 4450.0,
+      "official_eligible": true
+    },
+    "elevated_access_sprawl": {
+      "actual_value": 0.0,
+      "denominator": 17.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 0.0,
+      "official_eligible": true
+    },
+    "endorsed_content_consumption": {
+      "actual_value": 0.08610217934976777,
+      "denominator": 2799.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 241.0,
+      "official_eligible": true
+    },
+    "gateway_availability": {
+      "actual_value": null,
+      "denominator": 76318.0,
+      "evidence_coverage": 0.8833101851851852,
+      "evidence_status": "insufficient",
+      "numerator": 76318.0,
+      "official_eligible": false
+    },
+    "gateway_dependency_rate": {
+      "actual_value": 0.09090909090909091,
+      "denominator": 11.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 1.0,
+      "official_eligible": true
+    },
+    "incident_frequency": {
+      "actual_value": 2.0,
+      "denominator": null,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 2.0,
+      "official_eligible": true
+    },
+    "individual_access_policy_violation_rate": {
+      "actual_value": 0.0,
+      "denominator": 16.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 0.0,
+      "official_eligible": true
+    },
+    "long_running_refresh_rate": {
+      "actual_value": 0.0821917808219178,
+      "denominator": 365.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 30.0,
+      "official_eligible": true
+    },
+    "model_reuse_rate": {
+      "actual_value": 0.7368421052631579,
+      "denominator": 19.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 14.0,
+      "official_eligible": true
+    },
+    "non_compliant_workspace_rate": {
+      "actual_value": 0.1875,
+      "denominator": 16.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 3.0,
+      "official_eligible": true
+    },
+    "orphaned_content_rate": {
+      "actual_value": 0.06060606060606061,
+      "denominator": 66.0,
+      "evidence_coverage": 0.9850746268656716,
+      "evidence_status": "insufficient",
+      "numerator": 4.0,
+      "official_eligible": false
+    },
+    "personal_workspace_sharing_rate": {
+      "actual_value": 0.75,
+      "denominator": 4.0,
+      "evidence_coverage": 0.8,
+      "evidence_status": "insufficient",
+      "numerator": 3.0,
+      "official_eligible": false
+    },
+    "refresh_failure_rate": {
+      "actual_value": 0.0,
+      "denominator": 365.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 0.0,
+      "official_eligible": true
+    },
+    "stale_content_rate": {
+      "actual_value": 0.0,
+      "denominator": 27.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 0.0,
+      "official_eligible": true
+    },
+    "unused_capacity_cost": {
+      "actual_value": 0.2731707317073171,
+      "denominator": 2050.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 560.0,
+      "official_eligible": true
+    },
+    "unused_content_rate": {
+      "actual_value": 0.208955223880597,
+      "denominator": 67.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 14.0,
+      "official_eligible": true
+    },
+    "workload_to_license_alignment": {
+      "actual_value": 0.9090909090909091,
+      "denominator": 11.0,
+      "evidence_coverage": 0.7333333333333333,
+      "evidence_status": "insufficient",
+      "numerator": 10.0,
+      "official_eligible": false
+    }
+  },
+  "2026-12-15": {
+    "active_monthly_users": {
+      "actual_value": 15.0,
+      "denominator": null,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 15.0,
+      "official_eligible": true
+    },
+    "capacity_throttling_rate": {
+      "actual_value": 0.0,
+      "denominator": 21600.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 0.0,
+      "official_eligible": true
+    },
+    "capacity_utilization_efficiency": {
+      "actual_value": 0.6666666666666666,
+      "denominator": 64800.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 43200.0,
+      "official_eligible": true
+    },
+    "concentration_of_attention": {
+      "actual_value": 0.6075427224513847,
+      "denominator": 1697.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 1031.0,
+      "official_eligible": true
+    },
+    "consumption_to_creation_ratio": {
+      "actual_value": 848.5,
+      "denominator": 2.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 1697.0,
+      "official_eligible": true
+    },
+    "cost_per_active_user": {
+      "actual_value": 133.73333333333332,
+      "denominator": 15.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 2006.0,
+      "official_eligible": true
+    },
+    "elevated_access_sprawl": {
+      "actual_value": 0.0,
+      "denominator": 17.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 0.0,
+      "official_eligible": true
+    },
+    "endorsed_content_consumption": {
+      "actual_value": 0.09316037735849056,
+      "denominator": 1696.0,
+      "evidence_coverage": 0.9994107248084856,
+      "evidence_status": "insufficient",
+      "numerator": 158.0,
+      "official_eligible": false
+    },
+    "gateway_availability": {
+      "actual_value": 1.0,
+      "denominator": 43198.0,
+      "evidence_coverage": 0.9999537037037037,
+      "evidence_status": "available",
+      "numerator": 43198.0,
+      "official_eligible": true
+    },
+    "gateway_dependency_rate": {
+      "actual_value": 0.09090909090909091,
+      "denominator": 11.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 1.0,
+      "official_eligible": true
+    },
+    "incident_frequency": {
+      "actual_value": 1.0,
+      "denominator": null,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 1.0,
+      "official_eligible": true
+    },
+    "individual_access_policy_violation_rate": {
+      "actual_value": 0.0,
+      "denominator": 16.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 0.0,
+      "official_eligible": true
+    },
+    "long_running_refresh_rate": {
+      "actual_value": 0.08670520231213873,
+      "denominator": 173.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 15.0,
+      "official_eligible": true
+    },
+    "model_reuse_rate": {
+      "actual_value": 0.7368421052631579,
+      "denominator": 19.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 14.0,
+      "official_eligible": true
+    },
+    "non_compliant_workspace_rate": {
+      "actual_value": 0.1875,
+      "denominator": 16.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 3.0,
+      "official_eligible": true
+    },
+    "orphaned_content_rate": {
+      "actual_value": 0.058823529411764705,
+      "denominator": 68.0,
+      "evidence_coverage": 0.9855072463768116,
+      "evidence_status": "insufficient",
+      "numerator": 4.0,
+      "official_eligible": false
+    },
+    "personal_workspace_sharing_rate": {
+      "actual_value": 0.75,
+      "denominator": 4.0,
+      "evidence_coverage": 0.8,
+      "evidence_status": "insufficient",
+      "numerator": 3.0,
+      "official_eligible": false
+    },
+    "refresh_failure_rate": {
+      "actual_value": 0.0,
+      "denominator": 173.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 0.0,
+      "official_eligible": true
+    },
+    "stale_content_rate": {
+      "actual_value": 0.18518518518518517,
+      "denominator": 27.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 5.0,
+      "official_eligible": true
+    },
+    "unused_capacity_cost": {
+      "actual_value": 0.19964497041420118,
+      "denominator": 845.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 168.7,
+      "official_eligible": true
+    },
+    "unused_content_rate": {
+      "actual_value": 0.19402985074626866,
+      "denominator": 67.0,
+      "evidence_coverage": 1.0,
+      "evidence_status": "available",
+      "numerator": 13.0,
+      "official_eligible": true
+    },
+    "workload_to_license_alignment": {
+      "actual_value": 0.5454545454545454,
+      "denominator": 11.0,
+      "evidence_coverage": 0.7333333333333333,
+      "evidence_status": "insufficient",
+      "numerator": 6.0,
+      "official_eligible": false
+    }
+  }
+}

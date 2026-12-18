@@ -62,10 +62,20 @@ Capacity hours, gateway intervals, incidents, ownership, expenditure, and policy
 
 No scoring routine is implemented. Policy numbers stored in the governance document are evidence for a later phase.
 
+## Analytical dependencies
+
+| Package | Version used | License | Reason |
+| --- | --- | --- | --- |
+| DuckDB | 2.0.1 | MIT | Query Parquet analytical tables during independent validation. |
+| PyArrow | 26.0.1 | Apache-2.0 | Write and read Parquet analytical tables. |
+
+The ingestion framework still runs without these packages. KPI actuals follow the approved contracts and the targeted corrections. They are not employer formulas.
+
 ## Original design choices
 
 - JSON configuration instead of YAML, so the project does not add a parser dependency.
 - One transport method, `send(request) -> response`. Ingestion does not import fixture internals.
 - Local files for Bronze. No database and no lakehouse in this phase.
+- Analytical tables are Parquet written by Python. DuckDB checks those tables. The ingestion package does not import DuckDB or PyArrow.
 - A logical checkpoint commit happens only after the manifest file is written and only when the extraction is complete.
 - Identical observation window and payload hash is one logical extraction. A different payload for the same window is another historical snapshot.
