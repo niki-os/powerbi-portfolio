@@ -51,11 +51,17 @@ Each run directory contains `manifest.json` with the run id, source, classificat
 
 Scenarios apply only where the test selects them. A gateway inventory is not treated as paginated or asynchronous just because another source is.
 
+## Kinfield profile
+
+`KinfieldTransport` reads `fixtures/kinfield/` by request URL and `observation_at`. It does not import the generator. Refresh responses are the latest 60 rows whose `startTime` is at or before `observation_at`. A missing activity file returns HTTP 404 with `EvidenceGap` rather than an empty collection.
+
+Validation-only files under `fixtures/validation/` are not part of that profile. Simulator fault scenarios such as HTTP 429 remain separate from both.
+
 ## Known limitations
 
 - The simulator serves the smoke dates even though a live Activity Events call would reject dates outside the documented retention window.
 - `Running` and `Failed` scan statuses are test states. Official status samples show `NotStarted` and `Succeeded`.
-- Refresh history is a single snapshot of at most the requested top 60. Truncation is not interpreted in this phase.
+- Refresh history returns at most the latest 60 attempts as of the observation time. When more existed, the manifest records `source_coverage: truncated`. This phase does not calculate a KPI from that truncation.
 - There is no live authentication, retry against Microsoft, or cloud storage.
 - Scoring, semantic models, and reports are out of scope.
 - Expected test outcomes are the fixture identifiers and counts written in the tests. The tests do not ask the extractor to produce their own expected values.

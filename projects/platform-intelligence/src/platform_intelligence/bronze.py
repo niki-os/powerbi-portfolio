@@ -55,6 +55,7 @@ class BronzeStore:
             sha256=sha256_bytes(body),
             record_count=record_count,
             status_code=status_code,
+            byte_size=len(body),
         )
 
     def write_bytes(self, relative_parts: tuple[str, ...], payload: bytes) -> str:

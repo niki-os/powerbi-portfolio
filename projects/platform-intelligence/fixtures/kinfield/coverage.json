@@ -1,0 +1,409 @@
+{
+  "activity_events": 20000,
+  "activity_gap_dates": [
+    "2026-08-15"
+  ],
+  "activity_windows": [
+    [
+      "2026-04-01",
+      "2026-04-30"
+    ],
+    [
+      "2026-05-01",
+      "2026-05-31"
+    ],
+    [
+      "2026-06-01",
+      "2026-06-30"
+    ],
+    [
+      "2026-07-01",
+      "2026-07-31"
+    ],
+    [
+      "2026-08-01",
+      "2026-08-14"
+    ],
+    [
+      "2026-08-16",
+      "2026-08-31"
+    ],
+    [
+      "2026-09-01",
+      "2026-09-30"
+    ],
+    [
+      "2026-10-01",
+      "2026-10-31"
+    ],
+    [
+      "2026-11-01",
+      "2026-11-30"
+    ],
+    [
+      "2026-12-01",
+      "2026-12-15"
+    ]
+  ],
+  "assessment_dates": [
+    "2026-06-30",
+    "2026-07-31",
+    "2026-08-31",
+    "2026-09-30",
+    "2026-10-31",
+    "2026-11-30",
+    "2026-12-15"
+  ],
+  "capacity_observations": 24480,
+  "evidence_end": "2026-12-15",
+  "evidence_start": "2026-04-01",
+  "gateway_observations": 12264,
+  "incidents": 20,
+  "license_skipped_user_ids": [
+    "0191d24b-e74e-5521-85ea-ad62956674d4"
+  ],
+  "models": [
+    {
+      "id": "6f520326-39be-5bac-ba27-d2bd84dc276f",
+      "key": "model-fresh",
+      "mode": "import",
+      "workspace_id": "106ff32d-b2a9-54a9-aee3-aa86da05d57a"
+    },
+    {
+      "id": "ad28d999-e967-56ca-9362-8e299ffae219",
+      "key": "model-stale",
+      "mode": "import",
+      "workspace_id": "106ff32d-b2a9-54a9-aee3-aa86da05d57a"
+    },
+    {
+      "id": "05c8c788-7299-5429-a051-255ccfc0fdda",
+      "key": "model-reused",
+      "mode": "import",
+      "workspace_id": "106ff32d-b2a9-54a9-aee3-aa86da05d57a"
+    },
+    {
+      "id": "25f8697c-097e-5729-9e58-0a12e8e83d95",
+      "key": "model-downstream",
+      "mode": "import",
+      "workspace_id": "106ff32d-b2a9-54a9-aee3-aa86da05d57a"
+    },
+    {
+      "id": "16d1fca6-6ec8-5778-9739-61b250cb1863",
+      "key": "model-long",
+      "mode": "import",
+      "workspace_id": "106ff32d-b2a9-54a9-aee3-aa86da05d57a"
+    },
+    {
+      "id": "a118e99c-cf4d-5817-a886-8209275d2426",
+      "key": "model-short",
+      "mode": "import",
+      "workspace_id": "106ff32d-b2a9-54a9-aee3-aa86da05d57a"
+    },
+    {
+      "id": "2f7572c9-b872-5c2b-b3fe-3e3d4cb91f3e",
+      "key": "model-truncated",
+      "mode": "import",
+      "workspace_id": "714b0400-da05-5d22-8d23-9192cbf28e25"
+    },
+    {
+      "id": "8028b0ad-0988-594e-99d9-ea915b4664e5",
+      "key": "model-unknown",
+      "mode": "import",
+      "workspace_id": "714b0400-da05-5d22-8d23-9192cbf28e25"
+    },
+    {
+      "id": "c9ef07e8-0ebe-52ac-a2f7-3cfa41f4125d",
+      "key": "model-failed-long",
+      "mode": "import",
+      "workspace_id": "714b0400-da05-5d22-8d23-9192cbf28e25"
+    },
+    {
+      "id": "1907aaf7-12b6-5854-8593-c0a143b7fb71",
+      "key": "model-gateway-required",
+      "mode": "import",
+      "workspace_id": "714b0400-da05-5d22-8d23-9192cbf28e25"
+    },
+    {
+      "id": "5ccb6b27-c3bb-55eb-ab72-f86b57432dca",
+      "key": "model-single",
+      "mode": "import",
+      "workspace_id": "e269a061-9662-5bca-b7ed-0b0b31ce7aa2"
+    },
+    {
+      "id": "85ba30bc-66b7-5079-b53f-03a56b38c7e3",
+      "key": "model-single-exception",
+      "mode": "import",
+      "workspace_id": "e269a061-9662-5bca-b7ed-0b0b31ce7aa2"
+    },
+    {
+      "id": "920ad749-9415-5ea4-be6b-74a3a1a76634",
+      "key": "model-cloud-clean",
+      "mode": "import",
+      "workspace_id": "e269a061-9662-5bca-b7ed-0b0b31ce7aa2"
+    },
+    {
+      "id": "9db993ea-8412-54e9-b37c-400acbde441b",
+      "key": "model-cloud-gateway",
+      "mode": "import",
+      "workspace_id": "bfa6e158-2f7f-52fa-b4c7-fdd8c4e458ee"
+    },
+    {
+      "id": "ac1cfb6e-8acd-529a-bbdf-edc10f1b1811",
+      "key": "model-missing-source",
+      "mode": "import",
+      "workspace_id": "bfa6e158-2f7f-52fa-b4c7-fdd8c4e458ee"
+    },
+    {
+      "id": "cfd898c8-fafd-5911-bc0d-5dbdc4d55760",
+      "key": "model-unbound",
+      "mode": "import",
+      "workspace_id": "bfa6e158-2f7f-52fa-b4c7-fdd8c4e458ee"
+    },
+    {
+      "id": "c3915887-bc7a-52ab-9e20-e95c6bc8a3fe",
+      "key": "model-direct",
+      "mode": "directquery",
+      "workspace_id": "bfa6e158-2f7f-52fa-b4c7-fdd8c4e458ee"
+    },
+    {
+      "id": "75f02222-514a-596a-b33d-7f2520551d35",
+      "key": "model-bg-01",
+      "mode": "import",
+      "workspace_id": "f35854a5-84c9-5152-9365-75b293b5d9ce"
+    },
+    {
+      "id": "b34297b8-ff93-534a-a942-05edd09f479e",
+      "key": "model-bg-02",
+      "mode": "import",
+      "workspace_id": "f35854a5-84c9-5152-9365-75b293b5d9ce"
+    },
+    {
+      "id": "c41ac4f1-376d-5099-9bb9-80eacf4f4163",
+      "key": "model-bg-03",
+      "mode": "import",
+      "workspace_id": "f35854a5-84c9-5152-9365-75b293b5d9ce"
+    },
+    {
+      "id": "4fd73311-9536-560d-99a8-ed99fddc6d75",
+      "key": "model-bg-04",
+      "mode": "import",
+      "workspace_id": "f35854a5-84c9-5152-9365-75b293b5d9ce"
+    },
+    {
+      "id": "92d1e5da-e4f2-5c87-9aee-508cf448baa2",
+      "key": "model-bg-05",
+      "mode": "import",
+      "workspace_id": "f35854a5-84c9-5152-9365-75b293b5d9ce"
+    },
+    {
+      "id": "e54eff32-33e7-514d-9e60-dfebac5f5b7d",
+      "key": "model-bg-06",
+      "mode": "import",
+      "workspace_id": "f35854a5-84c9-5152-9365-75b293b5d9ce"
+    },
+    {
+      "id": "3eca38a6-16e3-5d7d-9fc8-0b541b05a157",
+      "key": "model-bg-07",
+      "mode": "import",
+      "workspace_id": "f35854a5-84c9-5152-9365-75b293b5d9ce"
+    },
+    {
+      "id": "2cfecd7b-7a4c-559a-8133-b4d62a4d9d51",
+      "key": "model-bg-08",
+      "mode": "import",
+      "workspace_id": "f35854a5-84c9-5152-9365-75b293b5d9ce"
+    },
+    {
+      "id": "e1455282-60ac-5135-8eeb-dbdb4f089355",
+      "key": "model-bg-09",
+      "mode": "import",
+      "workspace_id": "f35854a5-84c9-5152-9365-75b293b5d9ce"
+    },
+    {
+      "id": "b373e518-3eaa-574a-a14d-07f14cf38546",
+      "key": "model-bg-10",
+      "mode": "import",
+      "workspace_id": "f35854a5-84c9-5152-9365-75b293b5d9ce"
+    },
+    {
+      "id": "a7cbc9e8-fa62-52ca-8889-e3187c328a29",
+      "key": "model-bg-11",
+      "mode": "import",
+      "workspace_id": "f35854a5-84c9-5152-9365-75b293b5d9ce"
+    }
+  ],
+  "refresh_attempts": 3080,
+  "skipped_access": [
+    {
+      "date": "2026-08-31",
+      "reason": "intentional missing access extract",
+      "workspace_id": "7ba399b7-ccbf-5108-93eb-a564095418b9"
+    }
+  ],
+  "snapshot_dates": [
+    "2026-04-06",
+    "2026-04-13",
+    "2026-04-20",
+    "2026-04-27",
+    "2026-05-04",
+    "2026-05-11",
+    "2026-05-18",
+    "2026-05-25",
+    "2026-06-01",
+    "2026-06-08",
+    "2026-06-15",
+    "2026-06-22",
+    "2026-06-29",
+    "2026-06-30",
+    "2026-07-06",
+    "2026-07-13",
+    "2026-07-20",
+    "2026-07-27",
+    "2026-07-31",
+    "2026-08-03",
+    "2026-08-10",
+    "2026-08-17",
+    "2026-08-24",
+    "2026-08-31",
+    "2026-09-07",
+    "2026-09-14",
+    "2026-09-21",
+    "2026-09-28",
+    "2026-09-30",
+    "2026-10-05",
+    "2026-10-12",
+    "2026-10-19",
+    "2026-10-26",
+    "2026-10-31",
+    "2026-11-02",
+    "2026-11-09",
+    "2026-11-16",
+    "2026-11-23",
+    "2026-11-30",
+    "2026-12-07",
+    "2026-12-14",
+    "2026-12-15"
+  ],
+  "workspaces": [
+    {
+      "id": "106ff32d-b2a9-54a9-aee3-aa86da05d57a",
+      "key": "ws-finance-prod",
+      "type": "Workspace"
+    },
+    {
+      "id": "3def3263-22bc-5a09-9d96-20f9cb11691e",
+      "key": "ws-finance-dev",
+      "type": "Workspace"
+    },
+    {
+      "id": "714b0400-da05-5d22-8d23-9192cbf28e25",
+      "key": "ws-operations-prod",
+      "type": "Workspace"
+    },
+    {
+      "id": "1b54a346-69ae-5750-95ea-0b0cf1d51844",
+      "key": "ws-operations-sandbox",
+      "type": "Workspace"
+    },
+    {
+      "id": "e269a061-9662-5bca-b7ed-0b0b31ce7aa2",
+      "key": "ws-people-prod",
+      "type": "Workspace"
+    },
+    {
+      "id": "bfa6e158-2f7f-52fa-b4c7-fdd8c4e458ee",
+      "key": "ws-commercial-prod",
+      "type": "Workspace"
+    },
+    {
+      "id": "3d530e04-706f-54e2-94e8-fd9bdae8ab4c",
+      "key": "ws-commercial-dev",
+      "type": "Workspace"
+    },
+    {
+      "id": "f35854a5-84c9-5152-9365-75b293b5d9ce",
+      "key": "ws-platform-prod",
+      "type": "Workspace"
+    },
+    {
+      "id": "0b0509e0-54eb-5955-80e6-690d4a6fd0a2",
+      "key": "ws-platform-admin",
+      "type": "Workspace"
+    },
+    {
+      "id": "7ba399b7-ccbf-5108-93eb-a564095418b9",
+      "key": "ws-excess-access",
+      "type": "Workspace"
+    },
+    {
+      "id": "28e7025a-4762-55c0-a533-37a85ea86e36",
+      "key": "ws-group-access",
+      "type": "Workspace"
+    },
+    {
+      "id": "ddc69fa9-69f5-5208-9c79-912ac6e5a3f6",
+      "key": "ws-exception-access",
+      "type": "Workspace"
+    },
+    {
+      "id": "4556ae8c-d510-5859-be0c-8518dea8a488",
+      "key": "ws-missing-admin",
+      "type": "Workspace"
+    },
+    {
+      "id": "2cfebf5f-db1f-56d1-a8ef-fcadfe71f1da",
+      "key": "ws-missing-tag",
+      "type": "Workspace"
+    },
+    {
+      "id": "65648db8-e346-5917-8846-9824d544794f",
+      "key": "ws-multi-violation",
+      "type": "Workspace"
+    },
+    {
+      "id": "42dec3dc-4278-5875-a608-561e450da361",
+      "key": "ws-exception-structure",
+      "type": "Workspace"
+    },
+    {
+      "id": "f3fb58af-e05a-5722-99ae-22a4108e2f35",
+      "key": "ws-personal-owner",
+      "type": "Personal"
+    },
+    {
+      "id": "3fedd500-18d5-5f85-817a-b892007ce48b",
+      "key": "ws-personal-ws",
+      "type": "Personal"
+    },
+    {
+      "id": "ef8578f8-a3b6-5e97-8c91-6adbb73feb50",
+      "key": "ws-personal-item",
+      "type": "Personal"
+    },
+    {
+      "id": "2d7f7314-c2f2-57ac-b036-49f2abe01dc6",
+      "key": "ws-personal-both",
+      "type": "Personal"
+    },
+    {
+      "id": "6e875467-6c6d-5587-bd88-4a48c94567c9",
+      "key": "ws-personal-exception",
+      "type": "Personal"
+    },
+    {
+      "id": "bdd8d4dc-76bd-5a98-94ac-1ef70db155b4",
+      "key": "ws-personal-incomplete",
+      "type": "Personal"
+    },
+    {
+      "id": "d28d4c56-296b-5697-ac7b-768cfbc8c603",
+      "key": "ws-deleted",
+      "type": "Workspace"
+    },
+    {
+      "id": "0d173a62-121b-51c5-95d5-4bd9dcd73ed9",
+      "key": "ws-either",
+      "type": "Workspace"
+    }
+  ]
+}

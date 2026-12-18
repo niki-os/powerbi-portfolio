@@ -1,0 +1,17 @@
+{
+  "activityEventEntities": [
+    {
+      "Activity": "ViewReport",
+      "CreationTime": "2026-06-01T09:00:00",
+      "Id": "evt-validation-blank-user",
+      "Operation": "ViewReport",
+      "ReportId": "validation-only",
+      "UserId": "",
+      "Workload": "PowerBI"
+    }
+  ],
+  "continuationToken": null,
+  "continuationUri": null,
+  "lastResultSet": true,
+  "validation_only": true
+}

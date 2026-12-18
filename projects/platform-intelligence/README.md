@@ -2,7 +2,7 @@
 
 Demonstration ingestion framework for a fictional platform-operations case study. This phase reads API-shaped fixtures through a simulator and original supplementary files. It does not connect to a Microsoft tenant, Fabric, Azure, or Databricks.
 
-The framework persists original payloads in local Bronze storage, writes execution manifests, and keeps logical checkpoints. Later phases can add the Kinfield evidence set, transformations, and reporting. Those phases are not implemented here.
+The framework persists original payloads in local Bronze storage, writes execution manifests, and keeps logical checkpoints. A deterministic generator produces the fictional Kinfield evidence set, and `replay` ingests that history through the same simulator. Silver transformations, scoring, and reporting are not implemented here.
 
 ## Install
 
@@ -14,9 +14,7 @@ python -m venv .venv
 python -m pip install -e ".[dev]"
 ```
 
-On this machine the Store `python` alias is not the interpreter. The verified interpreter used for development is Python 3.12.10.
-
-No Microsoft credentials, tenant, or cloud resource is required. If `python` on Windows opens the Store alias, invoke the installed Python 3.11+ interpreter directly.
+No Microsoft credentials, tenant, or cloud resource is required. If `python` on Windows opens the Store alias, invoke an installed Python 3.11+ interpreter directly. Development of this phase used Python 3.12.10.
 
 ## Commands
 
@@ -29,7 +27,18 @@ python -m platform_intelligence run --source powerbi.activity_events --window 20
 python -m platform_intelligence run --group smoke
 python -m platform_intelligence run --all-smoke
 python -m platform_intelligence run --source powerbi.activity_events --scenario throttle_then_success
+python -m generation.generate_evidence
+python -m platform_intelligence validate-evidence
+python -m platform_intelligence replay --runtime %TEMP%\kinfield-bronze
+python -m platform_intelligence run --source powerbi.activity_events --window 2026-04-02:2026-04-02 --scenario throttle_then_success
+python -m pytest -q
 ```
+
+`generate` writes `fixtures/kinfield/`. The large fixture files are gitignored and are reproduced from `generation/` plus `config/demonstration.json`. `replay` sends those fixtures through the simulator. It is a full-history walk: every snapshot date is requested on its own, and activity is requested in monthly windows with 15 Aug left as a gap. An incremental rerun is different. It continues from the committed watermark and re-reads the overlap day.
+
+Smoke commands continue to use `fixtures/smoke/` and do not require the Kinfield fixtures.
+
+On this project, generation took about 20 seconds and wrote 25.7 MB of fixtures. The full historical replay wrote 4,180 manifests in about 4.6 minutes and about 42 MB of Bronze. Those outputs stay in the runtime directory you pass. They are not committed.
 
 `--project` selects the project directory when the current directory is somewhere else. `--runtime` selects where Bronze, checkpoints, and logs are written. Either flag may be placed before or after the subcommand. The default runtime directory is `runtime/`, and it is gitignored.
 
@@ -46,12 +55,16 @@ A failure in one source does not stop the rest of a group.
 ## Layout
 
 ```text
-config/          source registry and runtime settings
-src/             ingestion, simulator, storage, and CLI
-fixtures/smoke/  small deterministic fixtures
-tests/           unit and integration tests
-docs/            architecture, catalog, and contracts
-runtime/         generated Bronze, checkpoints, and logs
+config/             source registry, runtime settings, demonstration seeds
+generation/         deterministic Kinfield evidence generator
+fixtures/smoke/     small deterministic fixtures
+fixtures/kinfield/  generated evidence (large files are gitignored)
+fixtures/validation/ isolated boundary fixtures, not canonical history
+validation/         independent evidence checks
+src/                ingestion, simulator, storage, and CLI
+tests/              unit and integration tests
+docs/               architecture, catalog, contracts, and scenario coverage
+runtime/            generated Bronze, checkpoints, and logs
 ```
 
 ## Scope of this phase

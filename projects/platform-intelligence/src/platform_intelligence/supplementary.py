@@ -12,6 +12,17 @@ from platform_intelligence.logbook import ExecutionLog
 from platform_intelligence.models import ExtractionResult, StoredArtifact
 
 
+def _field_ok(record: dict, name: str, expected: str) -> bool:
+    optional = expected.endswith("_optional")
+    if optional:
+        expected = expected[: -len("_optional")]
+        if name not in record or record[name] in (None, ""):
+            return True
+    elif name not in record:
+        return False
+    return _check_type(record[name], expected)
+
+
 def _check_type(value, expected: str) -> bool:
     if expected == "string":
         return isinstance(value, str) and bool(value)
@@ -50,7 +61,7 @@ def _validate(source: SourceSpec, payload: dict) -> tuple[str, str, int, int]:
         document = payload.get("document")
         if not isinstance(document, dict):
             return "quarantined", "A document object is required.", 0, 0
-        missing = [name for name in fields if name not in document or not _check_type(document[name], fields[name])]
+        missing = [name for name in fields if not _field_ok(document, name, fields[name])]
         if missing:
             return "quarantined", "Document fields failed validation: " + ", ".join(missing), 0, 0
         return "succeeded", "", 1, 0
@@ -62,7 +73,7 @@ def _validate(source: SourceSpec, payload: dict) -> tuple[str, str, int, int]:
         if not isinstance(record, dict):
             invalid += 1
             continue
-        if any(name not in record or not _check_type(record[name], fields[name]) for name in fields):
+        if any(not _field_ok(record, name, fields[name]) for name in fields):
             invalid += 1
     if invalid and invalid == len(records):
         return "quarantined", "Every record failed validation.", 0, invalid
@@ -93,7 +104,7 @@ def intake_file(source: SourceSpec, project_root: Path, store: BronzeStore, log:
         payload = None
     period = _period(payload) if isinstance(payload, dict) else "invalid"
     copied = store.write_bytes((source.id, period, run_id, "original.json"), original)
-    artifact = StoredArtifact(copied, checksum, None, 200)
+    artifact = StoredArtifact(copied, checksum, None, 200, len(original))
     if not isinstance(payload, dict):
         quarantine = {"reason": "The file is not a JSON object.", "source_id": source.id}
         store.write_bytes((source.id, period, run_id, "quarantine.json"), json.dumps(quarantine).encode("utf-8"))
@@ -132,5 +143,12 @@ def intake_file(source: SourceSpec, project_root: Path, store: BronzeStore, log:
         payload_sha256=checksum,
         observation_start=period if "_" in period else None,
         observation_end=period.split("_", 1)[1] if "_" in period else None,
-        extra={"invalid_records": invalid_count, "intake": status, "classification": source.classification, "period": period},
+        extra={
+            "invalid_records": invalid_count,
+            "intake": status,
+            "classification": source.classification,
+            "period": period,
+            "source_file_bytes": len(original),
+            "source_file_sha256": checksum,
+        },
     )

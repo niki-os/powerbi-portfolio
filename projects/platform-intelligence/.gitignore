@@ -5,3 +5,8 @@ __pycache__/
 *.pyc
 *.tmp
 *.egg-info/
+fixtures/kinfield/**
+!fixtures/kinfield/README.md
+!fixtures/kinfield/generation-manifest.json
+!fixtures/kinfield/coverage.json
+!fixtures/kinfield/scenario-index.json

@@ -69,6 +69,10 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--all-smoke", action="store_true", help="Run the smoke group.")
     run.add_argument("--window", help="Inclusive observation window, for example 2026-04-02:2026-04-03.")
     run.add_argument("--scenario", default="success", help="Deterministic simulator scenario.")
+    sub.add_parser("generate", help="Generate the deterministic Kinfield evidence fixtures.")
+    sub.add_parser("validate-evidence", help="Check generated Kinfield evidence without calculating KPIs.")
+    replay = sub.add_parser("replay", help="Ingest Kinfield history through the simulator.")
+    replay.add_argument("--profile", default="kinfield", choices=["kinfield"], help="Evidence profile.")
 
     args = parser.parse_args(_hoist_globals(list(argv) if argv is not None else sys.argv[1:]))
     if args.version:
@@ -90,7 +94,31 @@ def main(argv: list[str] | None = None) -> int:
         for source in config.sources.values():
             print(f"{source.id}\t{source.family}\t{source.classification}\t{source.strategy}")
         return 0
+    if args.command == "generate":
+        sys.path.insert(0, str(root))
+        from generation.generate_evidence import generate
+
+        result = generate(root)
+        print(f"Generated Kinfield evidence. activity={result['activity_events']} refreshes={result['refresh_attempts']} snapshots={result['snapshot_count']}")
+        return 0
+    if args.command == "validate-evidence":
+        sys.path.insert(0, str(root))
+        from validation.validate_evidence import main as validate_main
+
+        return validate_main(["validate-evidence", str(root)])
     runtime = Path(args.runtime).resolve() if args.runtime else root / config.runtime_dir_name
+    if args.command == "replay":
+        from platform_intelligence.replay import replay_kinfield
+
+        summary = replay_kinfield(config, runtime, root / "fixtures" / "kinfield")
+        print(
+            f"Replay manifests={summary['manifest_count']} incomplete={len(summary['incomplete'])} "
+            f"snapshots={len(summary['snapshot_dates'])} extracted_at={summary['extracted_at']}"
+        )
+        if summary["incomplete"]:
+            print(f"{len(summary['incomplete'])} source extraction(s) incomplete.", file=sys.stderr)
+            return 1
+        return 0
     try:
         window = parse_window(args.window) if args.window else default_window(config)
     except ConfigError as exc:

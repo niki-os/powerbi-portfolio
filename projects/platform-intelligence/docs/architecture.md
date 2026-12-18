@@ -81,6 +81,14 @@ This phase does not deduplicate business records inside a payload. A duplicate a
 
 Every JSONL record has `origin: simulator` and a note that the event is not a Microsoft tenant observation. Simulated 429 responses are faults, not tenant throttling history.
 
+## Full-history replay
+
+`replay` asks the same framework to extract every weekly and assessment snapshot, then each activity month. The extraction clock is 16 Dec 2026. `observation_at` is the source snapshot or window end. Those timestamps are different fields. `extracted_at` is the clock time.
+
+The August activity gap is not requested, so it is not stored as an empty day. Refresh extracts keep the latest 60 attempts as of `observation_at`. When more existed, `source_coverage` is `truncated` while `completeness_status` can still be `complete`. Ingestion success and source coverage are separate fields.
+
+An incremental rerun does not walk the historical dates again. It uses the committed watermark and the configured overlap.
+
 ## Failure recovery
 
 Run the source again after a failed attempt. The new attempt writes a new run directory. If it completes, the checkpoint advances. The failed directory remains for audit. Re-running the same successful payload does not add a second logical commit.

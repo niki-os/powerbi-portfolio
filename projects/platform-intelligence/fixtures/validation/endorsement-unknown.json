@@ -1,0 +1,12 @@
+{
+  "reports": [
+    {
+      "endorsementDetails": {
+        "endorsement": "MysteryBadge"
+      },
+      "id": "validation-report",
+      "name": "Unknown endorsement validation report"
+    }
+  ],
+  "validation_only": true
+}

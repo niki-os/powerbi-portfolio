@@ -208,7 +208,7 @@
       "classification": "supplementary_operational",
       "strategy": "supplementary_records",
       "file": "fixtures/smoke/supplementary/ownership_registry.json",
-      "fields": {"item_id": "string", "item_type": "string", "owner_principal_id": "string", "owner_kind": "string", "owner_status": "string", "effective_from": "string"},
+      "fields": {"item_id": "string", "item_type": "string", "owner_principal_id": "string", "owner_kind": "string", "owner_status": "string", "effective_from": "string", "effective_to": "string_optional"},
       "documentation": "Original demonstration contract. Authoritative item ownership for a later phase."
     },
     {
@@ -253,7 +253,7 @@
       "classification": "supplementary_operational",
       "strategy": "supplementary_records",
       "file": "fixtures/smoke/supplementary/incidents.json",
-      "fields": {"incident_id": "string", "opened_time": "string", "severity": "int", "category": "string", "status": "string"},
+      "fields": {"incident_id": "string", "opened_time": "string", "severity": "int", "category": "string", "status": "string", "resolved_time": "string_optional", "duplicate_of": "string_optional"},
       "documentation": "Original demonstration incident records. No Microsoft incident API is used."
     },
     {
@@ -262,7 +262,7 @@
       "classification": "supplementary_operational",
       "strategy": "supplementary_records",
       "file": "fixtures/smoke/supplementary/capacity_performance.json",
-      "fields": {"capacity_id": "string", "hour_start": "string", "provisioned_minutes": "int", "observed_minutes": "int", "utilization_pct": "number", "normal_operations": "int", "delayed_operations": "int", "rejected_operations": "int", "telemetry_observed": "bool"},
+      "fields": {"capacity_id": "string", "hour_start": "string", "provisioned_minutes": "int", "observed_minutes": "int", "utilization_pct": "number", "eligible_operations": "int", "normal_operations": "int", "delayed_operations": "int", "rejected_operations": "int", "interactive_operations": "int", "background_operations": "int", "telemetry_observed": "bool"},
       "documentation": "Original hourly demonstration summary. Not a Fabric capacity event payload."
     },
     {

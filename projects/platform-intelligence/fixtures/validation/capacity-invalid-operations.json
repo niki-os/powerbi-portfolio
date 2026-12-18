@@ -1,0 +1,22 @@
+{
+  "classification": "supplementary_operational",
+  "contract": "validation_only",
+  "records": [
+    {
+      "background_operations": 1,
+      "capacity_id": "validation-capacity",
+      "delayed_operations": 1,
+      "eligible_operations": 1,
+      "hour_start": "2026-06-01T00:00:00Z",
+      "interactive_operations": 1,
+      "normal_operations": 1,
+      "observed_minutes": 10,
+      "provisioned_minutes": 60,
+      "rejected_operations": 1,
+      "telemetry_observed": true,
+      "utilization_pct": 10
+    }
+  ],
+  "source_id": "supplementary.capacity_performance",
+  "validation_only": true
+}

@@ -39,6 +39,7 @@ class StoredArtifact:
     sha256: str
     record_count: int | None
     status_code: int
+    byte_size: int | None = None
 
 
 @dataclass

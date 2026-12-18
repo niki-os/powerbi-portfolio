@@ -9,9 +9,12 @@
       "provisioned_minutes": 60,
       "observed_minutes": 12,
       "utilization_pct": 20,
+      "eligible_operations": 11,
       "normal_operations": 10,
       "delayed_operations": 1,
       "rejected_operations": 0,
+      "interactive_operations": 7,
+      "background_operations": 4,
       "telemetry_observed": true
     }
   ]

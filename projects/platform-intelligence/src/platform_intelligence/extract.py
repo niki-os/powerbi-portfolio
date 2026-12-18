@@ -76,6 +76,7 @@ class ExtractionContext:
         self.sleeper = sleeper
         self.scenario = scenario
         self.run_id = run_id
+        self.observation_at = getattr(transport, "observation_at", None)
         self.policy = RetryPolicy(
             max_attempts=config.retry.max_attempts,
             base_delay_seconds=config.retry.base_delay_seconds,
@@ -197,14 +198,23 @@ def _parameters(source: SourceSpec) -> dict:
     return dict(raw) if isinstance(raw, dict) else {}
 
 
+def _window_period(window: tuple[date, date] | None, default: str = "snapshot") -> str:
+    if not window:
+        return default
+    return f"{window[0].isoformat()}_{window[1].isoformat()}"
+
+
 def run_snapshot(ctx: ExtractionContext, source: SourceSpec, window: tuple[date, date] | None) -> ExtractionResult:
     params = _parameters(source)
     url = _service_url(source, **params)
     query = tuple((key, str(value)) for key, value in source.raw.get("query", {}).items())
-    result = paginate(ctx, source, "snapshot", _request(source, url, query))
+    period = _window_period(window)
+    result = paginate(ctx, source, period, _request(source, url, query))
     if window:
         result.observation_start = window[0].isoformat()
         result.observation_end = window[1].isoformat()
+    result.extra["period"] = period
+    result.extra["observation_at"] = ctx.observation_at
     if result.complete:
         result.proposed_watermark = ctx.clock.now().isoformat()
     return result
@@ -290,7 +300,7 @@ def _ids_from_modified(body: bytes) -> list[str]:
 
 def run_scanner(ctx: ExtractionContext, source: SourceSpec, window: tuple[date, date] | None) -> ExtractionResult:
     """Modified-workspace discovery, scan submit, status poll, then result."""
-    period = "snapshot"
+    period = _window_period(window)
     discovery = SourceSpec(
         id=source.id,
         family=source.family,

@@ -77,6 +77,8 @@ def _manifest(
         "config_version": config.config_version,
         "started_at": started.isoformat(),
         "completed_at": finished.isoformat(),
+        "extracted_at": finished.isoformat(),
+        "observation_at": result.extra.get("observation_at"),
         "observation_start": result.observation_start,
         "observation_end": result.observation_end,
         "period": period,
@@ -90,9 +92,17 @@ def _manifest(
         "error_class": result.error_class,
         "error_detail": result.error_detail,
         "artifacts": [
-            {"path": item.relative_path, "sha256": item.sha256, "status_code": item.status_code, "record_count": item.record_count}
+            {
+                "path": item.relative_path,
+                "sha256": item.sha256,
+                "status_code": item.status_code,
+                "record_count": item.record_count,
+                "byte_size": item.byte_size,
+            }
             for item in result.artifacts
         ],
+        "source_file_bytes": result.extra.get("source_file_bytes"),
+        "source_coverage": result.extra.get("source_coverage", "not_assessed"),
         "previous_watermark": previous_watermark,
         "proposed_watermark": result.proposed_watermark,
         "committed_watermark": committed_watermark,
@@ -101,6 +111,19 @@ def _manifest(
         "simulated": True,
         "extra": result.extra,
     }
+
+
+def bind_source(source: SourceSpec, parameters: dict | None = None, file_path: str | None = None) -> SourceSpec:
+    if not parameters and not file_path:
+        return source
+    raw = dict(source.raw)
+    if parameters:
+        current = dict(raw.get("parameters") or {})
+        current.update(parameters)
+        raw["parameters"] = current
+    if file_path:
+        raw["file"] = file_path
+    return SourceSpec(source.id, source.family, source.classification, source.strategy, raw)
 
 
 def execute_source(
@@ -113,15 +136,28 @@ def execute_source(
     sleeper: Sleeper | None = None,
     transport=None,
     run_id: str | None = None,
+    profile: str = "smoke",
+    observation_at: str | None = None,
+    parameters: dict | None = None,
+    fixture_dir: Path | None = None,
+    file_path: str | None = None,
 ) -> dict:
     clock = clock or Clock()
     sleeper = sleeper or Sleeper()
     run_id = run_id or new_run_id(clock)
+    source = bind_source(source, parameters, file_path)
     store = BronzeStore(runtime_root)
     checkpoints = CheckpointStore(runtime_root)
     log = ExecutionLog(runtime_root, run_id, clock)
     if transport is None:
-        transport = SimulatedTransport(config.root / "fixtures" / "smoke" / "api", scenario)
+        if profile == "kinfield":
+            from platform_intelligence.kinfield_transport import KinfieldTransport
+
+            transport = KinfieldTransport(fixture_dir or (config.root / "fixtures" / "kinfield"), scenario, observation_at)
+        else:
+            transport = SimulatedTransport(fixture_dir or (config.root / "fixtures" / "smoke" / "api"), scenario)
+    if observation_at and hasattr(transport, "observation_at"):
+        transport.observation_at = observation_at
     started = clock.now()
     checkpoint = checkpoints.load(source.id)
     previous = checkpoint.committed_watermark
@@ -138,6 +174,19 @@ def execute_source(
         result = intake_file(source, config.root, store, log, clock, run_id)
     else:
         result = ExtractionResult(status="failed", error_class="invalid_configuration", error_detail=f"Unknown strategy {source.strategy}")
+    if window and source.strategy in {"snapshot_paginated", "async_scan", "incremental_daily"}:
+        result.extra.setdefault("period", f"{window[0].isoformat()}_{window[1].isoformat()}")
+        result.observation_start = result.observation_start or window[0].isoformat()
+        result.observation_end = result.observation_end or window[1].isoformat()
+    if observation_at:
+        result.extra["observation_at"] = observation_at
+    elif result.observation_end:
+        result.extra.setdefault("observation_at", f"{result.observation_end}T23:59:59Z")
+    reported_coverage = getattr(transport, "last_source_coverage", None)
+    if reported_coverage:
+        result.extra["source_coverage"] = reported_coverage
+    else:
+        result.extra.setdefault("source_coverage", "complete" if result.complete else "incomplete")
     logical = "not_committed"
     committed = previous
     if result.complete:
