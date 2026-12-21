@@ -54,6 +54,29 @@ def _hoist_globals(argv: list[str]) -> list[str]:
     return hoisted + rest
 
 
+def _inspect_scoring(args, output: Path) -> int:
+    import pyarrow.parquet as pq
+
+    gold = output / "gold"
+    mapping = {
+        "inspect-assessment": "FactAssessmentPlatform",
+        "inspect-subjects": "FactAssessmentSubject",
+        "inspect-kpi-scores": "FactAssessmentKPIScore",
+        "inspect-critical": "FactCriticalCondition",
+        "inspect-opportunities": "FactImprovementOpportunity",
+    }
+    path = gold / f"{mapping[args.command]}.parquet"
+    if not path.is_file():
+        print("Scoring tables are missing. Run run-assessments first.", file=sys.stderr)
+        return 2
+    rows = pq.read_table(path).to_pylist()
+    if args.command == "inspect-opportunities" and getattr(args, "assessment_date", None):
+        rows = [row for row in rows if row.get("assessment_date") == args.assessment_date]
+    for row in rows:
+        print(json.dumps(row, sort_keys=True, default=str))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="platform-intelligence", description="Run the demonstration platform ingestion framework.")
     parser.add_argument("--project", help="Project directory. Defaults to the current directory when config/sources.json is present.")
@@ -95,6 +118,37 @@ def main(argv: list[str] | None = None) -> int:
     export.add_argument("--export", required=True, help="Directory that receives the Gold CSV files.")
     validate_analytics = sub.add_parser("validate-analytics", help="Independently check Gold KPI actuals. Does not calculate scores.")
     validate_analytics.add_argument("--output", help="Analytical output directory. Defaults to <runtime>/analytics.")
+    validate_score_config = sub.add_parser("validate-scoring-config", help="Validate a versioned scoring configuration.")
+    validate_score_config.add_argument("--config", help="Scoring configuration path. Defaults to config/scoring/kinfield-score-1.json.")
+    run_scores = sub.add_parser("run-assessments", help="Score historical assessments from Gold KPI actuals.")
+    run_scores.add_argument("--output", help="Analytical output directory. Defaults to <runtime>/analytics.")
+    run_scores.add_argument("--config", help="Scoring configuration path.")
+    run_scores.add_argument("--assessment-date", help="Optional assessment date.")
+    run_scores.add_argument("--assessment-version", help="Optional assessment version.")
+    run_one = sub.add_parser("run-assessment", help="Score one assessment version.")
+    run_one.add_argument("--output", help="Analytical output directory. Defaults to <runtime>/analytics.")
+    run_one.add_argument("--config", help="Scoring configuration path.")
+    run_one.add_argument("--assessment-date", required=True, help="Assessment date.")
+    run_one.add_argument("--assessment-version", default="kinfield-assessment-1", help="Assessment version.")
+    inspect_assessment = sub.add_parser("inspect-assessment", help="Print platform assessment results.")
+    inspect_assessment.add_argument("--output", help="Analytical output directory. Defaults to <runtime>/analytics.")
+    inspect_subjects = sub.add_parser("inspect-subjects", help="Print subject scores.")
+    inspect_subjects.add_argument("--output", help="Analytical output directory. Defaults to <runtime>/analytics.")
+    inspect_kpis = sub.add_parser("inspect-kpi-scores", help="Print KPI scores.")
+    inspect_kpis.add_argument("--output", help="Analytical output directory. Defaults to <runtime>/analytics.")
+    inspect_critical = sub.add_parser("inspect-critical", help="Print critical-condition results.")
+    inspect_critical.add_argument("--output", help="Analytical output directory. Defaults to <runtime>/analytics.")
+    inspect_opportunities = sub.add_parser("inspect-opportunities", help="Print improvement opportunities.")
+    inspect_opportunities.add_argument("--output", help="Analytical output directory. Defaults to <runtime>/analytics.")
+    inspect_opportunities.add_argument("--assessment-date", help="Optional assessment date.")
+    validate_scoring = sub.add_parser("validate-scoring", help="Independently check scoring outputs.")
+    validate_scoring.add_argument("--output", help="Analytical output directory. Defaults to <runtime>/analytics.")
+    reproduce = sub.add_parser("reproduce-assessment", help="Score assessments under a specified configuration without replacing official kinfield-score-1 results.")
+    reproduce.add_argument("--output", help="Analytical output directory. Defaults to <runtime>/analytics.")
+    reproduce.add_argument("--config", required=True, help="Alternative scoring configuration path.")
+    export_scoring = sub.add_parser("export-scoring", help="Copy Power BI-ready scoring tables to an export directory.")
+    export_scoring.add_argument("--output", help="Analytical output directory. Defaults to <runtime>/analytics.")
+    export_scoring.add_argument("--export", required=True, help="Directory that receives the scoring CSV files.")
 
     args = parser.parse_args(_hoist_globals(list(argv) if argv is not None else sys.argv[1:]))
     if args.version:
@@ -135,6 +189,82 @@ def main(argv: list[str] | None = None) -> int:
         from validation.validate_analytics import main as validate_analytics_main
 
         return validate_analytics_main([str(output)])
+    if args.command == "validate-scoring-config":
+        from platform_intelligence.scoring.config import ScoringConfigError, load_scoring_config
+
+        path = Path(args.config).resolve() if args.config else root / "config" / "scoring" / "kinfield-score-1.json"
+        try:
+            config = load_scoring_config(path)
+        except (ScoringConfigError, OSError, json.JSONDecodeError) as exc:
+            print(f"Scoring configuration error: {exc}", file=sys.stderr)
+            return 2
+        print(f"Scoring configuration {config['configuration_id']} is valid. {len(config['kpis'])} KPIs.")
+        return 0
+    if args.command in {"run-assessments", "run-assessment", "reproduce-assessment"}:
+        from platform_intelligence.scoring.config import ScoringConfigError
+        from platform_intelligence.scoring.pipeline import run_assessments
+
+        config_path = Path(args.config).resolve() if getattr(args, "config", None) else None
+        official = args.command != "reproduce-assessment"
+        if args.command == "reproduce-assessment" and config_path is None:
+            print("reproduce-assessment requires --config.", file=sys.stderr)
+            return 2
+        try:
+            summary = run_assessments(
+                root,
+                output,
+                config_path=config_path,
+                assessment_date=getattr(args, "assessment_date", None),
+                assessment_version=getattr(args, "assessment_version", None) if args.command == "run-assessment" else None,
+                official=official,
+            )
+        except (ScoringConfigError, FileNotFoundError, OSError) as exc:
+            print(f"Scoring error: {exc}", file=sys.stderr)
+            return 2
+        print(
+            f"Scoring written. kpi_scores={summary['kpi_score_rows']} subjects={summary['subject_rows']} "
+            f"platforms={summary['platform_rows']} critical={summary['critical_rows']} "
+            f"opportunities={summary['opportunity_rows']} elapsed_seconds={summary['elapsed_seconds']}"
+        )
+        return 0
+    if args.command in {"inspect-assessment", "inspect-subjects", "inspect-kpi-scores", "inspect-critical", "inspect-opportunities"}:
+        return _inspect_scoring(args, output)
+    if args.command == "validate-scoring":
+        sys.path.insert(0, str(root))
+        from validation.validate_scoring import main as validate_scoring_main
+
+        return validate_scoring_main([str(output)])
+    if args.command == "export-scoring":
+        import shutil
+
+        gold_dir = output / "gold"
+        export_dir = Path(args.export).resolve()
+        names = [
+            "FactAssessmentKPIScore",
+            "FactAssessmentSubject",
+            "FactAssessmentPlatform",
+            "FactCriticalCondition",
+            "FactImprovementOpportunity",
+            "DimScoringConfiguration",
+            "DimScoringCurve",
+            "FactScoringCurvePoint",
+            "DimSubjectWeight",
+            "DimKPIWeight",
+            "DimGradeBoundary",
+            "DimCriticalCondition",
+        ]
+        if not (gold_dir / "FactAssessmentPlatform.parquet").is_file():
+            print("Scoring tables are missing. Run run-assessments first.", file=sys.stderr)
+            return 2
+        export_dir.mkdir(parents=True, exist_ok=True)
+        copied = 0
+        for name in names:
+            source = gold_dir / f"{name}.csv"
+            if source.is_file():
+                shutil.copy2(source, export_dir / source.name)
+                copied += 1
+        print(f"Exported {copied} scoring CSV tables.")
+        return 0 if copied else 1
     if args.command == "build-analytics":
         from platform_intelligence.analytics.pipeline import build_analytics
 

@@ -62,7 +62,9 @@ Capacity hours, gateway intervals, incidents, ownership, item permissions, conte
 
 `kinfield-evidence-2` keeps the evidence-1 seeds and entity identifiers. It adds a lifecycle contract because scan results do not provide a reliable model created date. Governance exceptions and approved external administrators are effective-dated. Empty Graph license-details responses are generated only for users whose fictional population record is unlicensed. Recovered 15 Aug activity is generated from the same activity method and stored separately from the original missing extract. The evidence-1 manifests remain under `fixtures/kinfield/history/`.
 
-No scoring routine is implemented. Policy numbers stored in the governance document are evidence for a later phase.
+Prompt 26B received implementation authorization for the independently designed Platform Scoring Engine. That authorization is not an independent legal determination and is not legal clearance.
+
+`kinfield-score-1` is original illustrative demonstration policy. Curves, weights, grade boundaries, and critical caps were taken from the approved Prompts 23B and 23C. They were not copied from an employer scoring implementation. Scoring reads Gold actuals and does not change `kinfield-evidence-2`.
 
 ## Analytical dependencies
 

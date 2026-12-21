@@ -1,0 +1,3131 @@
+{
+  "august_reconciliation": {
+    "finding": "reporting_omission",
+    "original": {
+      "available_not_official": 1,
+      "insufficient": 8,
+      "kpi": "elevated_access_sprawl",
+      "official_eligible": 13
+    },
+    "restated": {
+      "available_not_official": 1,
+      "insufficient": 2,
+      "kpi": "elevated_access_sprawl",
+      "official_eligible": 19
+    }
+  },
+  "boundary_cases": [
+    {
+      "curve_id": "unused_content_rate",
+      "expected_score": 100.0,
+      "input": 0.09000000000000001
+    },
+    {
+      "curve_id": "unused_content_rate",
+      "expected_score": 100.0,
+      "input": 0.1
+    },
+    {
+      "curve_id": "unused_content_rate",
+      "expected_score": 60.0,
+      "input": 0.3
+    },
+    {
+      "curve_id": "unused_content_rate",
+      "expected_score": 0.0,
+      "input": 0.5
+    },
+    {
+      "curve_id": "unused_content_rate",
+      "expected_score": 80.0,
+      "input": 0.2
+    },
+    {
+      "curve_id": "unused_content_rate",
+      "expected_score": 0.0,
+      "input": 0.51
+    },
+    {
+      "curve_id": "stale_content_rate",
+      "expected_score": 100.0,
+      "input": 0.04
+    },
+    {
+      "curve_id": "stale_content_rate",
+      "expected_score": 100.0,
+      "input": 0.05
+    },
+    {
+      "curve_id": "stale_content_rate",
+      "expected_score": 60.0,
+      "input": 0.15
+    },
+    {
+      "curve_id": "stale_content_rate",
+      "expected_score": 0.0,
+      "input": 0.3
+    },
+    {
+      "curve_id": "stale_content_rate",
+      "expected_score": 80.0,
+      "input": 0.1
+    },
+    {
+      "curve_id": "stale_content_rate",
+      "expected_score": 0.0,
+      "input": 0.31
+    },
+    {
+      "curve_id": "orphaned_content_rate",
+      "expected_score": 100.0,
+      "input": 0.0
+    },
+    {
+      "curve_id": "orphaned_content_rate",
+      "expected_score": 100.0,
+      "input": 0.0
+    },
+    {
+      "curve_id": "orphaned_content_rate",
+      "expected_score": 50.0,
+      "input": 0.05
+    },
+    {
+      "curve_id": "orphaned_content_rate",
+      "expected_score": 0.0,
+      "input": 0.15
+    },
+    {
+      "curve_id": "orphaned_content_rate",
+      "expected_score": 75.0,
+      "input": 0.025
+    },
+    {
+      "curve_id": "orphaned_content_rate",
+      "expected_score": 0.0,
+      "input": 0.16
+    },
+    {
+      "curve_id": "individual_access_policy_violation_rate",
+      "expected_score": 100.0,
+      "input": 0.0
+    },
+    {
+      "curve_id": "individual_access_policy_violation_rate",
+      "expected_score": 100.0,
+      "input": 0.0
+    },
+    {
+      "curve_id": "individual_access_policy_violation_rate",
+      "expected_score": 60.0,
+      "input": 0.1
+    },
+    {
+      "curve_id": "individual_access_policy_violation_rate",
+      "expected_score": 0.0,
+      "input": 0.25
+    },
+    {
+      "curve_id": "individual_access_policy_violation_rate",
+      "expected_score": 80.0,
+      "input": 0.05
+    },
+    {
+      "curve_id": "individual_access_policy_violation_rate",
+      "expected_score": 0.0,
+      "input": 0.26
+    },
+    {
+      "curve_id": "personal_workspace_sharing_rate",
+      "expected_score": 100.0,
+      "input": 0.0
+    },
+    {
+      "curve_id": "personal_workspace_sharing_rate",
+      "expected_score": 100.0,
+      "input": 0.0
+    },
+    {
+      "curve_id": "personal_workspace_sharing_rate",
+      "expected_score": 50.0,
+      "input": 0.1
+    },
+    {
+      "curve_id": "personal_workspace_sharing_rate",
+      "expected_score": 0.0,
+      "input": 0.25
+    },
+    {
+      "curve_id": "personal_workspace_sharing_rate",
+      "expected_score": 75.0,
+      "input": 0.05
+    },
+    {
+      "curve_id": "personal_workspace_sharing_rate",
+      "expected_score": 0.0,
+      "input": 0.26
+    },
+    {
+      "curve_id": "non_compliant_workspace_rate",
+      "expected_score": 100.0,
+      "input": 0.0
+    },
+    {
+      "curve_id": "non_compliant_workspace_rate",
+      "expected_score": 100.0,
+      "input": 0.0
+    },
+    {
+      "curve_id": "non_compliant_workspace_rate",
+      "expected_score": 50.0,
+      "input": 0.1
+    },
+    {
+      "curve_id": "non_compliant_workspace_rate",
+      "expected_score": 0.0,
+      "input": 0.2
+    },
+    {
+      "curve_id": "non_compliant_workspace_rate",
+      "expected_score": 75.0,
+      "input": 0.05
+    },
+    {
+      "curve_id": "non_compliant_workspace_rate",
+      "expected_score": 0.0,
+      "input": 0.21000000000000002
+    },
+    {
+      "curve_id": "elevated_access_sprawl",
+      "expected_score": 100.0,
+      "input": 0.0
+    },
+    {
+      "curve_id": "elevated_access_sprawl",
+      "expected_score": 100.0,
+      "input": 0.0
+    },
+    {
+      "curve_id": "elevated_access_sprawl",
+      "expected_score": 50.0,
+      "input": 0.1
+    },
+    {
+      "curve_id": "elevated_access_sprawl",
+      "expected_score": 0.0,
+      "input": 0.2
+    },
+    {
+      "curve_id": "elevated_access_sprawl",
+      "expected_score": 75.0,
+      "input": 0.05
+    },
+    {
+      "curve_id": "elevated_access_sprawl",
+      "expected_score": 0.0,
+      "input": 0.21000000000000002
+    },
+    {
+      "curve_id": "refresh_failure_rate",
+      "expected_score": 100.0,
+      "input": 0.01
+    },
+    {
+      "curve_id": "refresh_failure_rate",
+      "expected_score": 100.0,
+      "input": 0.02
+    },
+    {
+      "curve_id": "refresh_failure_rate",
+      "expected_score": 60.0,
+      "input": 0.1
+    },
+    {
+      "curve_id": "refresh_failure_rate",
+      "expected_score": 0.0,
+      "input": 0.25
+    },
+    {
+      "curve_id": "refresh_failure_rate",
+      "expected_score": 80.0,
+      "input": 0.060000000000000005
+    },
+    {
+      "curve_id": "refresh_failure_rate",
+      "expected_score": 0.0,
+      "input": 0.26
+    },
+    {
+      "curve_id": "long_running_refresh_rate",
+      "expected_score": 100.0,
+      "input": 0.04
+    },
+    {
+      "curve_id": "long_running_refresh_rate",
+      "expected_score": 100.0,
+      "input": 0.05
+    },
+    {
+      "curve_id": "long_running_refresh_rate",
+      "expected_score": 60.0,
+      "input": 0.2
+    },
+    {
+      "curve_id": "long_running_refresh_rate",
+      "expected_score": 0.0,
+      "input": 0.4
+    },
+    {
+      "curve_id": "long_running_refresh_rate",
+      "expected_score": 80.0,
+      "input": 0.125
+    },
+    {
+      "curve_id": "long_running_refresh_rate",
+      "expected_score": 0.0,
+      "input": 0.41000000000000003
+    },
+    {
+      "curve_id": "model_reuse_rate",
+      "expected_score": 0.0,
+      "input": 0.0
+    },
+    {
+      "curve_id": "model_reuse_rate",
+      "expected_score": 0.0,
+      "input": 0.0
+    },
+    {
+      "curve_id": "model_reuse_rate",
+      "expected_score": 60.0,
+      "input": 0.25
+    },
+    {
+      "curve_id": "model_reuse_rate",
+      "expected_score": 100.0,
+      "input": 0.5
+    },
+    {
+      "curve_id": "model_reuse_rate",
+      "expected_score": 30.0,
+      "input": 0.125
+    },
+    {
+      "curve_id": "model_reuse_rate",
+      "expected_score": 100.0,
+      "input": 0.51
+    },
+    {
+      "curve_id": "gateway_dependency_rate",
+      "expected_score": 100.0,
+      "input": 0.04
+    },
+    {
+      "curve_id": "gateway_dependency_rate",
+      "expected_score": 100.0,
+      "input": 0.05
+    },
+    {
+      "curve_id": "gateway_dependency_rate",
+      "expected_score": 60.0,
+      "input": 0.2
+    },
+    {
+      "curve_id": "gateway_dependency_rate",
+      "expected_score": 0.0,
+      "input": 0.4
+    },
+    {
+      "curve_id": "gateway_dependency_rate",
+      "expected_score": 80.0,
+      "input": 0.125
+    },
+    {
+      "curve_id": "gateway_dependency_rate",
+      "expected_score": 0.0,
+      "input": 0.41000000000000003
+    },
+    {
+      "curve_id": "incident_frequency",
+      "expected_score": 100.0,
+      "input": -1
+    },
+    {
+      "curve_id": "incident_frequency",
+      "expected_score": 100.0,
+      "input": 0
+    },
+    {
+      "curve_id": "incident_frequency",
+      "expected_score": 60.0,
+      "input": 2
+    },
+    {
+      "curve_id": "incident_frequency",
+      "expected_score": 0.0,
+      "input": 5
+    },
+    {
+      "curve_id": "incident_frequency",
+      "expected_score": 80.0,
+      "input": 1.0
+    },
+    {
+      "curve_id": "incident_frequency",
+      "expected_score": 0.0,
+      "input": 6
+    },
+    {
+      "curve_id": "gateway_availability",
+      "expected_score": 0.0,
+      "input": 0.96
+    },
+    {
+      "curve_id": "gateway_availability",
+      "expected_score": 0.0,
+      "input": 0.97
+    },
+    {
+      "curve_id": "gateway_availability",
+      "expected_score": 80.0,
+      "input": 0.99
+    },
+    {
+      "curve_id": "gateway_availability",
+      "expected_score": 100.0,
+      "input": 0.995
+    },
+    {
+      "curve_id": "gateway_availability",
+      "expected_score": 40.0,
+      "input": 0.98
+    },
+    {
+      "curve_id": "gateway_availability",
+      "expected_score": 100.0,
+      "input": 1.005
+    },
+    {
+      "curve_id": "capacity_throttling_rate",
+      "expected_score": 100.0,
+      "input": 0.0
+    },
+    {
+      "curve_id": "capacity_throttling_rate",
+      "expected_score": 100.0,
+      "input": 0.01
+    },
+    {
+      "curve_id": "capacity_throttling_rate",
+      "expected_score": 60.0,
+      "input": 0.05
+    },
+    {
+      "curve_id": "capacity_throttling_rate",
+      "expected_score": 0.0,
+      "input": 0.15
+    },
+    {
+      "curve_id": "capacity_throttling_rate",
+      "expected_score": 80.0,
+      "input": 0.030000000000000002
+    },
+    {
+      "curve_id": "capacity_throttling_rate",
+      "expected_score": 0.0,
+      "input": 0.16
+    },
+    {
+      "curve_id": "active_monthly_users",
+      "expected_score": 0.0,
+      "input": -1.0
+    },
+    {
+      "curve_id": "active_monthly_users",
+      "expected_score": 0.0,
+      "input": 0.0
+    },
+    {
+      "curve_id": "active_monthly_users",
+      "expected_score": 60.0,
+      "input": 0.7
+    },
+    {
+      "curve_id": "active_monthly_users",
+      "expected_score": 100.0,
+      "input": 1.0
+    },
+    {
+      "curve_id": "active_monthly_users",
+      "expected_score": 30.0,
+      "input": 0.35
+    },
+    {
+      "curve_id": "active_monthly_users",
+      "expected_score": 100.0,
+      "input": 2.0
+    },
+    {
+      "curve_id": "endorsed_content_consumption",
+      "expected_score": 0.0,
+      "input": 0.0
+    },
+    {
+      "curve_id": "endorsed_content_consumption",
+      "expected_score": 0.0,
+      "input": 0.0
+    },
+    {
+      "curve_id": "endorsed_content_consumption",
+      "expected_score": 60.0,
+      "input": 0.25
+    },
+    {
+      "curve_id": "endorsed_content_consumption",
+      "expected_score": 100.0,
+      "input": 0.5
+    },
+    {
+      "curve_id": "endorsed_content_consumption",
+      "expected_score": 30.0,
+      "input": 0.125
+    },
+    {
+      "curve_id": "endorsed_content_consumption",
+      "expected_score": 100.0,
+      "input": 0.51
+    },
+    {
+      "curve_id": "consumption_to_creation_ratio",
+      "expected_score": 0.0,
+      "input": 4
+    },
+    {
+      "curve_id": "consumption_to_creation_ratio",
+      "expected_score": 0.0,
+      "input": 5
+    },
+    {
+      "curve_id": "consumption_to_creation_ratio",
+      "expected_score": 100.0,
+      "input": 15
+    },
+    {
+      "curve_id": "consumption_to_creation_ratio",
+      "expected_score": 50.0,
+      "input": 10.0
+    },
+    {
+      "curve_id": "consumption_to_creation_ratio",
+      "expected_score": 100.0,
+      "input": 16
+    },
+    {
+      "curve_id": "consumption_without_creation",
+      "expected_score": 0.0,
+      "input": -1.0
+    },
+    {
+      "curve_id": "consumption_without_creation",
+      "expected_score": 0.0,
+      "input": 0.0
+    },
+    {
+      "curve_id": "consumption_without_creation",
+      "expected_score": 100.0,
+      "input": 1.0
+    },
+    {
+      "curve_id": "consumption_without_creation",
+      "expected_score": 50.0,
+      "input": 0.5
+    },
+    {
+      "curve_id": "consumption_without_creation",
+      "expected_score": 100.0,
+      "input": 2.0
+    },
+    {
+      "curve_id": "concentration_of_attention",
+      "expected_score": 0.0,
+      "input": 0.19
+    },
+    {
+      "curve_id": "concentration_of_attention",
+      "expected_score": 0.0,
+      "input": 0.2
+    },
+    {
+      "curve_id": "concentration_of_attention",
+      "expected_score": 100.0,
+      "input": 0.4
+    },
+    {
+      "curve_id": "concentration_of_attention",
+      "expected_score": 100.0,
+      "input": 0.75
+    },
+    {
+      "curve_id": "concentration_of_attention",
+      "expected_score": 0.0,
+      "input": 0.95
+    },
+    {
+      "curve_id": "concentration_of_attention",
+      "expected_score": 50.000000000000014,
+      "input": 0.30000000000000004
+    },
+    {
+      "curve_id": "concentration_of_attention",
+      "expected_score": 0.0,
+      "input": 0.96
+    },
+    {
+      "curve_id": "cost_per_active_user",
+      "expected_score": 100.0,
+      "input": 39
+    },
+    {
+      "curve_id": "cost_per_active_user",
+      "expected_score": 100.0,
+      "input": 40
+    },
+    {
+      "curve_id": "cost_per_active_user",
+      "expected_score": 60.0,
+      "input": 80
+    },
+    {
+      "curve_id": "cost_per_active_user",
+      "expected_score": 0.0,
+      "input": 120
+    },
+    {
+      "curve_id": "cost_per_active_user",
+      "expected_score": 80.0,
+      "input": 60.0
+    },
+    {
+      "curve_id": "cost_per_active_user",
+      "expected_score": 0.0,
+      "input": 121
+    },
+    {
+      "curve_id": "unused_capacity_cost",
+      "expected_score": 100.0,
+      "input": 0.09000000000000001
+    },
+    {
+      "curve_id": "unused_capacity_cost",
+      "expected_score": 100.0,
+      "input": 0.1
+    },
+    {
+      "curve_id": "unused_capacity_cost",
+      "expected_score": 60.0,
+      "input": 0.25
+    },
+    {
+      "curve_id": "unused_capacity_cost",
+      "expected_score": 0.0,
+      "input": 0.5
+    },
+    {
+      "curve_id": "unused_capacity_cost",
+      "expected_score": 80.0,
+      "input": 0.175
+    },
+    {
+      "curve_id": "unused_capacity_cost",
+      "expected_score": 0.0,
+      "input": 0.51
+    },
+    {
+      "curve_id": "capacity_utilization_efficiency",
+      "expected_score": 0.0,
+      "input": 0.19
+    },
+    {
+      "curve_id": "capacity_utilization_efficiency",
+      "expected_score": 0.0,
+      "input": 0.2
+    },
+    {
+      "curve_id": "capacity_utilization_efficiency",
+      "expected_score": 60.0,
+      "input": 0.5
+    },
+    {
+      "curve_id": "capacity_utilization_efficiency",
+      "expected_score": 100.0,
+      "input": 0.8
+    },
+    {
+      "curve_id": "capacity_utilization_efficiency",
+      "expected_score": 29.999999999999993,
+      "input": 0.35
+    },
+    {
+      "curve_id": "capacity_utilization_efficiency",
+      "expected_score": 100.0,
+      "input": 0.81
+    },
+    {
+      "curve_id": "workload_to_license_alignment",
+      "expected_score": 0.0,
+      "input": 0.69
+    },
+    {
+      "curve_id": "workload_to_license_alignment",
+      "expected_score": 40.0,
+      "input": 0.7
+    },
+    {
+      "curve_id": "workload_to_license_alignment",
+      "expected_score": 80.0,
+      "input": 0.9
+    },
+    {
+      "curve_id": "workload_to_license_alignment",
+      "expected_score": 100.0,
+      "input": 1.0
+    },
+    {
+      "curve_id": "workload_to_license_alignment",
+      "expected_score": 60.00000000000001,
+      "input": 0.8
+    },
+    {
+      "curve_id": "workload_to_license_alignment",
+      "expected_score": 100.0,
+      "input": 1.01
+    }
+  ],
+  "configuration_id": "kinfield-score-1",
+  "critical_conditions": [
+    {
+      "applicable_cap": 79,
+      "assessment_date": "2026-06-30",
+      "assessment_version": "kinfield-assessment-1",
+      "condition_id": "open_severity_1_incident",
+      "observed_value": 0,
+      "scoring_configuration_version": "kinfield-score-1",
+      "trigger_status": "not_triggered"
+    },
+    {
+      "applicable_cap": 79,
+      "assessment_date": "2026-06-30",
+      "assessment_version": "kinfield-assessment-1",
+      "condition_id": "excessive_rejected_capacity_operations",
+      "observed_value": 0.0,
+      "scoring_configuration_version": "kinfield-score-1",
+      "trigger_status": "not_triggered"
+    },
+    {
+      "applicable_cap": 79,
+      "assessment_date": "2026-06-30",
+      "assessment_version": "kinfield-assessment-1",
+      "condition_id": "significant_production_gateway_outage",
+      "observed_value": 0.0,
+      "scoring_configuration_version": "kinfield-score-1",
+      "trigger_status": "not_triggered"
+    },
+    {
+      "applicable_cap": 79,
+      "assessment_date": "2026-06-30",
+      "assessment_version": "kinfield-assessment-1",
+      "condition_id": "unauthorized_guest_administrator",
+      "observed_value": 0,
+      "scoring_configuration_version": "kinfield-score-1",
+      "trigger_status": "not_triggered"
+    },
+    {
+      "applicable_cap": 79,
+      "assessment_date": "2026-07-31",
+      "assessment_version": "kinfield-assessment-1",
+      "condition_id": "open_severity_1_incident",
+      "observed_value": 0,
+      "scoring_configuration_version": "kinfield-score-1",
+      "trigger_status": "not_triggered"
+    },
+    {
+      "applicable_cap": 79,
+      "assessment_date": "2026-07-31",
+      "assessment_version": "kinfield-assessment-1",
+      "condition_id": "excessive_rejected_capacity_operations",
+      "observed_value": 0.0,
+      "scoring_configuration_version": "kinfield-score-1",
+      "trigger_status": "not_triggered"
+    },
+    {
+      "applicable_cap": 79,
+      "assessment_date": "2026-07-31",
+      "assessment_version": "kinfield-assessment-1",
+      "condition_id": "significant_production_gateway_outage",
+      "observed_value": 0.0,
+      "scoring_configuration_version": "kinfield-score-1",
+      "trigger_status": "not_triggered"
+    },
+    {
+      "applicable_cap": 79,
+      "assessment_date": "2026-07-31",
+      "assessment_version": "kinfield-assessment-1",
+      "condition_id": "unauthorized_guest_administrator",
+      "observed_value": 1,
+      "scoring_configuration_version": "kinfield-score-1",
+      "trigger_status": "triggered"
+    },
+    {
+      "applicable_cap": 79,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1",
+      "condition_id": "open_severity_1_incident",
+      "observed_value": 0,
+      "scoring_configuration_version": "kinfield-score-1",
+      "trigger_status": "not_triggered"
+    },
+    {
+      "applicable_cap": 79,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1",
+      "condition_id": "excessive_rejected_capacity_operations",
+      "observed_value": 0.0,
+      "scoring_configuration_version": "kinfield-score-1",
+      "trigger_status": "not_triggered"
+    },
+    {
+      "applicable_cap": 79,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1",
+      "condition_id": "significant_production_gateway_outage",
+      "observed_value": 16.0,
+      "scoring_configuration_version": "kinfield-score-1",
+      "trigger_status": "triggered"
+    },
+    {
+      "applicable_cap": 79,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1",
+      "condition_id": "unauthorized_guest_administrator",
+      "observed_value": 1,
+      "scoring_configuration_version": "kinfield-score-1",
+      "trigger_status": "triggered"
+    },
+    {
+      "applicable_cap": 79,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1-restated",
+      "condition_id": "open_severity_1_incident",
+      "observed_value": 0,
+      "scoring_configuration_version": "kinfield-score-1",
+      "trigger_status": "not_triggered"
+    },
+    {
+      "applicable_cap": 79,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1-restated",
+      "condition_id": "excessive_rejected_capacity_operations",
+      "observed_value": 0.0,
+      "scoring_configuration_version": "kinfield-score-1",
+      "trigger_status": "not_triggered"
+    },
+    {
+      "applicable_cap": 79,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1-restated",
+      "condition_id": "significant_production_gateway_outage",
+      "observed_value": 16.0,
+      "scoring_configuration_version": "kinfield-score-1",
+      "trigger_status": "triggered"
+    },
+    {
+      "applicable_cap": 79,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1-restated",
+      "condition_id": "unauthorized_guest_administrator",
+      "observed_value": 1,
+      "scoring_configuration_version": "kinfield-score-1",
+      "trigger_status": "triggered"
+    },
+    {
+      "applicable_cap": 79,
+      "assessment_date": "2026-09-30",
+      "assessment_version": "kinfield-assessment-1",
+      "condition_id": "open_severity_1_incident",
+      "observed_value": 0,
+      "scoring_configuration_version": "kinfield-score-1",
+      "trigger_status": "not_triggered"
+    },
+    {
+      "applicable_cap": 79,
+      "assessment_date": "2026-09-30",
+      "assessment_version": "kinfield-assessment-1",
+      "condition_id": "excessive_rejected_capacity_operations",
+      "observed_value": 0.0,
+      "scoring_configuration_version": "kinfield-score-1",
+      "trigger_status": "not_triggered"
+    },
+    {
+      "applicable_cap": 79,
+      "assessment_date": "2026-09-30",
+      "assessment_version": "kinfield-assessment-1",
+      "condition_id": "significant_production_gateway_outage",
+      "observed_value": 0.0,
+      "scoring_configuration_version": "kinfield-score-1",
+      "trigger_status": "not_triggered"
+    },
+    {
+      "applicable_cap": 79,
+      "assessment_date": "2026-09-30",
+      "assessment_version": "kinfield-assessment-1",
+      "condition_id": "unauthorized_guest_administrator",
+      "observed_value": 0,
+      "scoring_configuration_version": "kinfield-score-1",
+      "trigger_status": "not_triggered"
+    },
+    {
+      "applicable_cap": 79,
+      "assessment_date": "2026-10-31",
+      "assessment_version": "kinfield-assessment-1",
+      "condition_id": "open_severity_1_incident",
+      "observed_value": 0,
+      "scoring_configuration_version": "kinfield-score-1",
+      "trigger_status": "not_triggered"
+    },
+    {
+      "applicable_cap": 79,
+      "assessment_date": "2026-10-31",
+      "assessment_version": "kinfield-assessment-1",
+      "condition_id": "excessive_rejected_capacity_operations",
+      "observed_value": 0.0,
+      "scoring_configuration_version": "kinfield-score-1",
+      "trigger_status": "not_triggered"
+    },
+    {
+      "applicable_cap": 79,
+      "assessment_date": "2026-10-31",
+      "assessment_version": "kinfield-assessment-1",
+      "condition_id": "significant_production_gateway_outage",
+      "observed_value": 0.0,
+      "scoring_configuration_version": "kinfield-score-1",
+      "trigger_status": "not_triggered"
+    },
+    {
+      "applicable_cap": 79,
+      "assessment_date": "2026-10-31",
+      "assessment_version": "kinfield-assessment-1",
+      "condition_id": "unauthorized_guest_administrator",
+      "observed_value": 0,
+      "scoring_configuration_version": "kinfield-score-1",
+      "trigger_status": "not_triggered"
+    },
+    {
+      "applicable_cap": 79,
+      "assessment_date": "2026-11-30",
+      "assessment_version": "kinfield-assessment-1",
+      "condition_id": "open_severity_1_incident",
+      "observed_value": 1,
+      "scoring_configuration_version": "kinfield-score-1",
+      "trigger_status": "triggered"
+    },
+    {
+      "applicable_cap": 79,
+      "assessment_date": "2026-11-30",
+      "assessment_version": "kinfield-assessment-1",
+      "condition_id": "excessive_rejected_capacity_operations",
+      "observed_value": 180.0,
+      "scoring_configuration_version": "kinfield-score-1",
+      "trigger_status": "triggered"
+    },
+    {
+      "applicable_cap": 79,
+      "assessment_date": "2026-11-30",
+      "assessment_version": "kinfield-assessment-1",
+      "condition_id": "significant_production_gateway_outage",
+      "observed_value": 6.0,
+      "scoring_configuration_version": "kinfield-score-1",
+      "trigger_status": "not_triggered"
+    },
+    {
+      "applicable_cap": 79,
+      "assessment_date": "2026-11-30",
+      "assessment_version": "kinfield-assessment-1",
+      "condition_id": "unauthorized_guest_administrator",
+      "observed_value": 0,
+      "scoring_configuration_version": "kinfield-score-1",
+      "trigger_status": "not_triggered"
+    },
+    {
+      "applicable_cap": 79,
+      "assessment_date": "2026-12-15",
+      "assessment_version": "kinfield-assessment-1",
+      "condition_id": "open_severity_1_incident",
+      "observed_value": 0,
+      "scoring_configuration_version": "kinfield-score-1",
+      "trigger_status": "not_triggered"
+    },
+    {
+      "applicable_cap": 79,
+      "assessment_date": "2026-12-15",
+      "assessment_version": "kinfield-assessment-1",
+      "condition_id": "excessive_rejected_capacity_operations",
+      "observed_value": 0.0,
+      "scoring_configuration_version": "kinfield-score-1",
+      "trigger_status": "not_triggered"
+    },
+    {
+      "applicable_cap": 79,
+      "assessment_date": "2026-12-15",
+      "assessment_version": "kinfield-assessment-1",
+      "condition_id": "significant_production_gateway_outage",
+      "observed_value": 0.0,
+      "scoring_configuration_version": "kinfield-score-1",
+      "trigger_status": "not_triggered"
+    },
+    {
+      "applicable_cap": 79,
+      "assessment_date": "2026-12-15",
+      "assessment_version": "kinfield-assessment-1",
+      "condition_id": "unauthorized_guest_administrator",
+      "observed_value": 0,
+      "scoring_configuration_version": "kinfield-score-1",
+      "trigger_status": "not_triggered"
+    }
+  ],
+  "grade_boundaries": [
+    {
+      "grade": "A",
+      "score": 90
+    },
+    {
+      "grade": "B",
+      "score": 89.999
+    },
+    {
+      "grade": "B",
+      "score": 80
+    },
+    {
+      "grade": "C",
+      "score": 79.999
+    },
+    {
+      "grade": "C",
+      "score": 70
+    },
+    {
+      "grade": "D",
+      "score": 69.999
+    },
+    {
+      "grade": "D",
+      "score": 60
+    },
+    {
+      "grade": "F",
+      "score": 59.999
+    }
+  ],
+  "kpi_scores": [
+    {
+      "actual_value": 0.1791044776119403,
+      "assessment_date": "2026-06-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 84.17910447761194,
+      "kpi_id": "unused_content_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.1791044776119403
+    },
+    {
+      "actual_value": 0.18518518518518517,
+      "assessment_date": "2026-06-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 45.925925925925924,
+      "kpi_id": "stale_content_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.18518518518518517
+    },
+    {
+      "actual_value": 0.07352941176470588,
+      "assessment_date": "2026-06-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 38.23529411764706,
+      "kpi_id": "orphaned_content_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.07352941176470588
+    },
+    {
+      "actual_value": 0.0,
+      "assessment_date": "2026-06-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "individual_access_policy_violation_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.0
+    },
+    {
+      "actual_value": 0.6,
+      "assessment_date": "2026-06-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 0.0,
+      "kpi_id": "personal_workspace_sharing_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.6
+    },
+    {
+      "actual_value": 0.17647058823529413,
+      "assessment_date": "2026-06-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 11.764705882352935,
+      "kpi_id": "non_compliant_workspace_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.17647058823529413
+    },
+    {
+      "actual_value": 0.0,
+      "assessment_date": "2026-06-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "elevated_access_sprawl",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.0
+    },
+    {
+      "actual_value": 0.0,
+      "assessment_date": "2026-06-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "refresh_failure_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.0
+    },
+    {
+      "actual_value": 0.0821917808219178,
+      "assessment_date": "2026-06-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 91.41552511415526,
+      "kpi_id": "long_running_refresh_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.0821917808219178
+    },
+    {
+      "actual_value": 0.7368421052631579,
+      "assessment_date": "2026-06-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "model_reuse_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.7368421052631579
+    },
+    {
+      "actual_value": 0.09090909090909091,
+      "assessment_date": "2026-06-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 89.0909090909091,
+      "kpi_id": "gateway_dependency_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.09090909090909091
+    },
+    {
+      "actual_value": 1.0,
+      "assessment_date": "2026-06-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 80.0,
+      "kpi_id": "incident_frequency",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 1.0
+    },
+    {
+      "actual_value": 1.0,
+      "assessment_date": "2026-06-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "gateway_availability",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 1.0
+    },
+    {
+      "actual_value": 0.0,
+      "assessment_date": "2026-06-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "capacity_throttling_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.0
+    },
+    {
+      "actual_value": 13.0,
+      "assessment_date": "2026-06-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "active_monthly_users",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 1.0833333333333333
+    },
+    {
+      "actual_value": 0.030065359477124184,
+      "assessment_date": "2026-06-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 7.215686274509804,
+      "kpi_id": "endorsed_content_consumption",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.030065359477124184
+    },
+    {
+      "actual_value": 573.75,
+      "assessment_date": "2026-06-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "consumption_to_creation_ratio",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 573.75
+    },
+    {
+      "actual_value": 0.5965141612200435,
+      "assessment_date": "2026-06-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "concentration_of_attention",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.5965141612200435
+    },
+    {
+      "actual_value": 342.3076923076923,
+      "assessment_date": "2026-06-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 0.0,
+      "kpi_id": "cost_per_active_user",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 342.3076923076923
+    },
+    {
+      "actual_value": 0.27282029716848893,
+      "assessment_date": "2026-06-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 54.52312867956265,
+      "kpi_id": "unused_capacity_cost",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.27282029716848893
+    },
+    {
+      "actual_value": 0.5040280210157618,
+      "assessment_date": "2026-06-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 60.537069468768244,
+      "kpi_id": "capacity_utilization_efficiency",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.5040280210157618
+    },
+    {
+      "actual_value": 0.6875,
+      "assessment_date": "2026-06-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 0.0,
+      "kpi_id": "workload_to_license_alignment",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.6875
+    },
+    {
+      "actual_value": 0.19117647058823528,
+      "assessment_date": "2026-07-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 81.76470588235294,
+      "kpi_id": "unused_content_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.19117647058823528
+    },
+    {
+      "actual_value": 0.2222222222222222,
+      "assessment_date": "2026-07-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 31.111111111111114,
+      "kpi_id": "stale_content_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.2222222222222222
+    },
+    {
+      "actual_value": 0.07352941176470588,
+      "assessment_date": "2026-07-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 38.23529411764706,
+      "kpi_id": "orphaned_content_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.07352941176470588
+    },
+    {
+      "actual_value": 0.058823529411764705,
+      "assessment_date": "2026-07-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 76.47058823529412,
+      "kpi_id": "individual_access_policy_violation_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.058823529411764705
+    },
+    {
+      "actual_value": 0.6,
+      "assessment_date": "2026-07-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 0.0,
+      "kpi_id": "personal_workspace_sharing_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.6
+    },
+    {
+      "actual_value": 0.17647058823529413,
+      "assessment_date": "2026-07-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 11.764705882352935,
+      "kpi_id": "non_compliant_workspace_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.17647058823529413
+    },
+    {
+      "actual_value": 0.05555555555555555,
+      "assessment_date": "2026-07-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 72.22222222222223,
+      "kpi_id": "elevated_access_sprawl",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.05555555555555555
+    },
+    {
+      "actual_value": 0.0,
+      "assessment_date": "2026-07-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "refresh_failure_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.0
+    },
+    {
+      "actual_value": 0.09171597633136094,
+      "assessment_date": "2026-07-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 88.87573964497042,
+      "kpi_id": "long_running_refresh_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.09171597633136094
+    },
+    {
+      "actual_value": 0.7368421052631579,
+      "assessment_date": "2026-07-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "model_reuse_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.7368421052631579
+    },
+    {
+      "actual_value": 0.09090909090909091,
+      "assessment_date": "2026-07-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 89.0909090909091,
+      "kpi_id": "gateway_dependency_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.09090909090909091
+    },
+    {
+      "actual_value": 1.0,
+      "assessment_date": "2026-07-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 80.0,
+      "kpi_id": "incident_frequency",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 1.0
+    },
+    {
+      "actual_value": 1.0,
+      "assessment_date": "2026-07-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "gateway_availability",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 1.0
+    },
+    {
+      "actual_value": 0.0,
+      "assessment_date": "2026-07-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "capacity_throttling_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.0
+    },
+    {
+      "actual_value": 15.0,
+      "assessment_date": "2026-07-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "active_monthly_users",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 1.25
+    },
+    {
+      "actual_value": 0.026105263157894736,
+      "assessment_date": "2026-07-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 6.265263157894736,
+      "kpi_id": "endorsed_content_consumption",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.026105263157894736
+    },
+    {
+      "actual_value": 95.0,
+      "assessment_date": "2026-07-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "consumption_to_creation_ratio",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 95.0
+    },
+    {
+      "actual_value": 0.6021052631578947,
+      "assessment_date": "2026-07-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "concentration_of_attention",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.6021052631578947
+    },
+    {
+      "actual_value": 296.6666666666667,
+      "assessment_date": "2026-07-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 0.0,
+      "kpi_id": "cost_per_active_user",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 296.6666666666667
+    },
+    {
+      "actual_value": 0.2731707317073171,
+      "assessment_date": "2026-07-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 54.4390243902439,
+      "kpi_id": "unused_capacity_cost",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.2731707317073171
+    },
+    {
+      "actual_value": 0.5,
+      "assessment_date": "2026-07-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 60.0,
+      "kpi_id": "capacity_utilization_efficiency",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.5
+    },
+    {
+      "actual_value": 0.625,
+      "assessment_date": "2026-07-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 0.0,
+      "kpi_id": "workload_to_license_alignment",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.625
+    },
+    {
+      "actual_value": null,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": null,
+      "kpi_id": "unused_content_rate",
+      "scoring_eligibility": "insufficient_evidence",
+      "scoring_input_value": null
+    },
+    {
+      "actual_value": 0.037037037037037035,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "stale_content_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.037037037037037035
+    },
+    {
+      "actual_value": 0.07462686567164178,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 37.68656716417911,
+      "kpi_id": "orphaned_content_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.07462686567164178
+    },
+    {
+      "actual_value": 0.0,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "individual_access_policy_violation_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.0
+    },
+    {
+      "actual_value": 0.6,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 0.0,
+      "kpi_id": "personal_workspace_sharing_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.6
+    },
+    {
+      "actual_value": 0.2,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": null,
+      "kpi_id": "non_compliant_workspace_rate",
+      "scoring_eligibility": "insufficient_evidence",
+      "scoring_input_value": null
+    },
+    {
+      "actual_value": 0.0625,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": null,
+      "kpi_id": "elevated_access_sprawl",
+      "scoring_eligibility": "insufficient_evidence",
+      "scoring_input_value": null
+    },
+    {
+      "actual_value": 0.011527377521613832,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "refresh_failure_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.011527377521613832
+    },
+    {
+      "actual_value": 0.09037900874635568,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 89.23226433430516,
+      "kpi_id": "long_running_refresh_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.09037900874635568
+    },
+    {
+      "actual_value": 0.7368421052631579,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "model_reuse_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.7368421052631579
+    },
+    {
+      "actual_value": 0.09090909090909091,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 89.0909090909091,
+      "kpi_id": "gateway_dependency_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.09090909090909091
+    },
+    {
+      "actual_value": 2.0,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 60.0,
+      "kpi_id": "incident_frequency",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 2.0
+    },
+    {
+      "actual_value": 0.9892470709469298,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 76.98828378771908,
+      "kpi_id": "gateway_availability",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.9892470709469298
+    },
+    {
+      "actual_value": 0.0,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "capacity_throttling_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.0
+    },
+    {
+      "actual_value": null,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": null,
+      "kpi_id": "active_monthly_users",
+      "scoring_eligibility": "insufficient_evidence",
+      "scoring_input_value": null
+    },
+    {
+      "actual_value": null,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": null,
+      "kpi_id": "endorsed_content_consumption",
+      "scoring_eligibility": "insufficient_evidence",
+      "scoring_input_value": null
+    },
+    {
+      "actual_value": null,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": null,
+      "kpi_id": "consumption_to_creation_ratio",
+      "scoring_eligibility": "insufficient_evidence",
+      "scoring_input_value": null
+    },
+    {
+      "actual_value": null,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": null,
+      "kpi_id": "concentration_of_attention",
+      "scoring_eligibility": "insufficient_evidence",
+      "scoring_input_value": null
+    },
+    {
+      "actual_value": null,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": null,
+      "kpi_id": "cost_per_active_user",
+      "scoring_eligibility": "insufficient_evidence",
+      "scoring_input_value": null
+    },
+    {
+      "actual_value": 0.2731707317073171,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 54.4390243902439,
+      "kpi_id": "unused_capacity_cost",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.2731707317073171
+    },
+    {
+      "actual_value": 0.5,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 60.0,
+      "kpi_id": "capacity_utilization_efficiency",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.5
+    },
+    {
+      "actual_value": 0.5714285714285714,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": null,
+      "kpi_id": "workload_to_license_alignment",
+      "scoring_eligibility": "insufficient_evidence",
+      "scoring_input_value": null
+    },
+    {
+      "actual_value": 0.22388059701492538,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1-restated",
+      "expected_score": 75.22388059701493,
+      "kpi_id": "unused_content_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.22388059701492538
+    },
+    {
+      "actual_value": 0.037037037037037035,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1-restated",
+      "expected_score": 100.0,
+      "kpi_id": "stale_content_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.037037037037037035
+    },
+    {
+      "actual_value": 0.07462686567164178,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1-restated",
+      "expected_score": 37.68656716417911,
+      "kpi_id": "orphaned_content_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.07462686567164178
+    },
+    {
+      "actual_value": 0.0,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1-restated",
+      "expected_score": 100.0,
+      "kpi_id": "individual_access_policy_violation_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.0
+    },
+    {
+      "actual_value": 0.6,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1-restated",
+      "expected_score": 0.0,
+      "kpi_id": "personal_workspace_sharing_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.6
+    },
+    {
+      "actual_value": 0.2,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1-restated",
+      "expected_score": null,
+      "kpi_id": "non_compliant_workspace_rate",
+      "scoring_eligibility": "insufficient_evidence",
+      "scoring_input_value": null
+    },
+    {
+      "actual_value": 0.0625,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1-restated",
+      "expected_score": null,
+      "kpi_id": "elevated_access_sprawl",
+      "scoring_eligibility": "insufficient_evidence",
+      "scoring_input_value": null
+    },
+    {
+      "actual_value": 0.011527377521613832,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1-restated",
+      "expected_score": 100.0,
+      "kpi_id": "refresh_failure_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.011527377521613832
+    },
+    {
+      "actual_value": 0.09037900874635568,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1-restated",
+      "expected_score": 89.23226433430516,
+      "kpi_id": "long_running_refresh_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.09037900874635568
+    },
+    {
+      "actual_value": 0.7368421052631579,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1-restated",
+      "expected_score": 100.0,
+      "kpi_id": "model_reuse_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.7368421052631579
+    },
+    {
+      "actual_value": 0.09090909090909091,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1-restated",
+      "expected_score": 89.0909090909091,
+      "kpi_id": "gateway_dependency_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.09090909090909091
+    },
+    {
+      "actual_value": 2.0,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1-restated",
+      "expected_score": 60.0,
+      "kpi_id": "incident_frequency",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 2.0
+    },
+    {
+      "actual_value": 0.9892470709469298,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1-restated",
+      "expected_score": 76.98828378771908,
+      "kpi_id": "gateway_availability",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.9892470709469298
+    },
+    {
+      "actual_value": 0.0,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1-restated",
+      "expected_score": 100.0,
+      "kpi_id": "capacity_throttling_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.0
+    },
+    {
+      "actual_value": 12.0,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1-restated",
+      "expected_score": 100.0,
+      "kpi_id": "active_monthly_users",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 1.0
+    },
+    {
+      "actual_value": 0.07047619047619047,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1-restated",
+      "expected_score": 16.91428571428571,
+      "kpi_id": "endorsed_content_consumption",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.07047619047619047
+    },
+    {
+      "actual_value": null,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1-restated",
+      "expected_score": 100.0,
+      "kpi_id": "consumption_to_creation_ratio",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 42.0
+    },
+    {
+      "actual_value": 0.5719047619047619,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1-restated",
+      "expected_score": 100.0,
+      "kpi_id": "concentration_of_attention",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.5719047619047619
+    },
+    {
+      "actual_value": 370.8333333333333,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1-restated",
+      "expected_score": 0.0,
+      "kpi_id": "cost_per_active_user",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 370.8333333333333
+    },
+    {
+      "actual_value": 0.2731707317073171,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1-restated",
+      "expected_score": 54.4390243902439,
+      "kpi_id": "unused_capacity_cost",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.2731707317073171
+    },
+    {
+      "actual_value": 0.5,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1-restated",
+      "expected_score": 60.0,
+      "kpi_id": "capacity_utilization_efficiency",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.5
+    },
+    {
+      "actual_value": 0.5714285714285714,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1-restated",
+      "expected_score": null,
+      "kpi_id": "workload_to_license_alignment",
+      "scoring_eligibility": "insufficient_evidence",
+      "scoring_input_value": null
+    },
+    {
+      "actual_value": 0.22388059701492538,
+      "assessment_date": "2026-09-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 75.22388059701493,
+      "kpi_id": "unused_content_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.22388059701492538
+    },
+    {
+      "actual_value": 0.14814814814814814,
+      "assessment_date": "2026-09-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 60.74074074074075,
+      "kpi_id": "stale_content_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.14814814814814814
+    },
+    {
+      "actual_value": 0.07462686567164178,
+      "assessment_date": "2026-09-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 37.68656716417911,
+      "kpi_id": "orphaned_content_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.07462686567164178
+    },
+    {
+      "actual_value": 0.0,
+      "assessment_date": "2026-09-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "individual_access_policy_violation_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.0
+    },
+    {
+      "actual_value": 0.6,
+      "assessment_date": "2026-09-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 0.0,
+      "kpi_id": "personal_workspace_sharing_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.6
+    },
+    {
+      "actual_value": 0.1875,
+      "assessment_date": "2026-09-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 6.250000000000007,
+      "kpi_id": "non_compliant_workspace_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.1875
+    },
+    {
+      "actual_value": 0.0,
+      "assessment_date": "2026-09-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "elevated_access_sprawl",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.0
+    },
+    {
+      "actual_value": 0.0,
+      "assessment_date": "2026-09-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "refresh_failure_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.0
+    },
+    {
+      "actual_value": 0.06944444444444445,
+      "assessment_date": "2026-09-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 94.81481481481481,
+      "kpi_id": "long_running_refresh_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.06944444444444445
+    },
+    {
+      "actual_value": 0.7368421052631579,
+      "assessment_date": "2026-09-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "model_reuse_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.7368421052631579
+    },
+    {
+      "actual_value": 0.09090909090909091,
+      "assessment_date": "2026-09-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 89.0909090909091,
+      "kpi_id": "gateway_dependency_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.09090909090909091
+    },
+    {
+      "actual_value": 1.0,
+      "assessment_date": "2026-09-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 80.0,
+      "kpi_id": "incident_frequency",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 1.0
+    },
+    {
+      "actual_value": 1.0,
+      "assessment_date": "2026-09-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "gateway_availability",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 1.0
+    },
+    {
+      "actual_value": 0.0,
+      "assessment_date": "2026-09-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "capacity_throttling_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.0
+    },
+    {
+      "actual_value": 14.0,
+      "assessment_date": "2026-09-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "active_monthly_users",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 1.1666666666666667
+    },
+    {
+      "actual_value": 0.07043478260869565,
+      "assessment_date": "2026-09-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 16.904347826086955,
+      "kpi_id": "endorsed_content_consumption",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.07043478260869565
+    },
+    {
+      "actual_value": null,
+      "assessment_date": "2026-09-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "consumption_to_creation_ratio",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 46.0
+    },
+    {
+      "actual_value": 0.6021739130434782,
+      "assessment_date": "2026-09-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "concentration_of_attention",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.6021739130434782
+    },
+    {
+      "actual_value": 317.85714285714283,
+      "assessment_date": "2026-09-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 0.0,
+      "kpi_id": "cost_per_active_user",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 317.85714285714283
+    },
+    {
+      "actual_value": 0.2731707317073171,
+      "assessment_date": "2026-09-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 54.4390243902439,
+      "kpi_id": "unused_capacity_cost",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.2731707317073171
+    },
+    {
+      "actual_value": 0.5,
+      "assessment_date": "2026-09-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 60.0,
+      "kpi_id": "capacity_utilization_efficiency",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.5
+    },
+    {
+      "actual_value": 0.6666666666666666,
+      "assessment_date": "2026-09-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 0.0,
+      "kpi_id": "workload_to_license_alignment",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.6666666666666666
+    },
+    {
+      "actual_value": 0.208955223880597,
+      "assessment_date": "2026-10-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 78.2089552238806,
+      "kpi_id": "unused_content_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.208955223880597
+    },
+    {
+      "actual_value": 0.18518518518518517,
+      "assessment_date": "2026-10-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 45.925925925925924,
+      "kpi_id": "stale_content_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.18518518518518517
+    },
+    {
+      "actual_value": 0.05970149253731343,
+      "assessment_date": "2026-10-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 45.149253731343286,
+      "kpi_id": "orphaned_content_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.05970149253731343
+    },
+    {
+      "actual_value": 0.0,
+      "assessment_date": "2026-10-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "individual_access_policy_violation_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.0
+    },
+    {
+      "actual_value": 0.6,
+      "assessment_date": "2026-10-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 0.0,
+      "kpi_id": "personal_workspace_sharing_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.6
+    },
+    {
+      "actual_value": 0.1875,
+      "assessment_date": "2026-10-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 6.250000000000007,
+      "kpi_id": "non_compliant_workspace_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.1875
+    },
+    {
+      "actual_value": 0.0,
+      "assessment_date": "2026-10-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "elevated_access_sprawl",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.0
+    },
+    {
+      "actual_value": 0.0,
+      "assessment_date": "2026-10-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "refresh_failure_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.0
+    },
+    {
+      "actual_value": 0.08732394366197183,
+      "assessment_date": "2026-10-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 90.04694835680752,
+      "kpi_id": "long_running_refresh_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.08732394366197183
+    },
+    {
+      "actual_value": 0.7368421052631579,
+      "assessment_date": "2026-10-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "model_reuse_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.7368421052631579
+    },
+    {
+      "actual_value": 0.09090909090909091,
+      "assessment_date": "2026-10-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 89.0909090909091,
+      "kpi_id": "gateway_dependency_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.09090909090909091
+    },
+    {
+      "actual_value": 1.0,
+      "assessment_date": "2026-10-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 80.0,
+      "kpi_id": "incident_frequency",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 1.0
+    },
+    {
+      "actual_value": 1.0,
+      "assessment_date": "2026-10-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "gateway_availability",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 1.0
+    },
+    {
+      "actual_value": 0.0015625,
+      "assessment_date": "2026-10-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "capacity_throttling_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.0015625
+    },
+    {
+      "actual_value": 15.0,
+      "assessment_date": "2026-10-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "active_monthly_users",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 1.25
+    },
+    {
+      "actual_value": 0.08926510196229319,
+      "assessment_date": "2026-10-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 21.423624470950365,
+      "kpi_id": "endorsed_content_consumption",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.08926510196229319
+    },
+    {
+      "actual_value": 2599.0,
+      "assessment_date": "2026-10-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "consumption_to_creation_ratio",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 2599.0
+    },
+    {
+      "actual_value": 0.6136975759907657,
+      "assessment_date": "2026-10-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "concentration_of_attention",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.6136975759907657
+    },
+    {
+      "actual_value": 296.6666666666667,
+      "assessment_date": "2026-10-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 0.0,
+      "kpi_id": "cost_per_active_user",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 296.6666666666667
+    },
+    {
+      "actual_value": 0.2731707317073171,
+      "assessment_date": "2026-10-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 54.4390243902439,
+      "kpi_id": "unused_capacity_cost",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.2731707317073171
+    },
+    {
+      "actual_value": 0.5,
+      "assessment_date": "2026-10-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 60.0,
+      "kpi_id": "capacity_utilization_efficiency",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.5
+    },
+    {
+      "actual_value": 0.6666666666666666,
+      "assessment_date": "2026-10-31",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 0.0,
+      "kpi_id": "workload_to_license_alignment",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.6666666666666666
+    },
+    {
+      "actual_value": 0.208955223880597,
+      "assessment_date": "2026-11-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 78.2089552238806,
+      "kpi_id": "unused_content_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.208955223880597
+    },
+    {
+      "actual_value": 0.0,
+      "assessment_date": "2026-11-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "stale_content_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.0
+    },
+    {
+      "actual_value": 0.07462686567164178,
+      "assessment_date": "2026-11-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 37.68656716417911,
+      "kpi_id": "orphaned_content_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.07462686567164178
+    },
+    {
+      "actual_value": 0.0,
+      "assessment_date": "2026-11-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "individual_access_policy_violation_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.0
+    },
+    {
+      "actual_value": 0.6,
+      "assessment_date": "2026-11-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 0.0,
+      "kpi_id": "personal_workspace_sharing_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.6
+    },
+    {
+      "actual_value": 0.1875,
+      "assessment_date": "2026-11-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 6.250000000000007,
+      "kpi_id": "non_compliant_workspace_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.1875
+    },
+    {
+      "actual_value": 0.0,
+      "assessment_date": "2026-11-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "elevated_access_sprawl",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.0
+    },
+    {
+      "actual_value": 0.005449591280653951,
+      "assessment_date": "2026-11-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "refresh_failure_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.005449591280653951
+    },
+    {
+      "actual_value": 0.0821917808219178,
+      "assessment_date": "2026-11-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 91.41552511415526,
+      "kpi_id": "long_running_refresh_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.0821917808219178
+    },
+    {
+      "actual_value": 0.7368421052631579,
+      "assessment_date": "2026-11-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "model_reuse_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.7368421052631579
+    },
+    {
+      "actual_value": 0.09090909090909091,
+      "assessment_date": "2026-11-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 89.0909090909091,
+      "kpi_id": "gateway_dependency_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.09090909090909091
+    },
+    {
+      "actual_value": 2.0,
+      "assessment_date": "2026-11-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 60.0,
+      "kpi_id": "incident_frequency",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 2.0
+    },
+    {
+      "actual_value": 0.9958274415262292,
+      "assessment_date": "2026-11-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "gateway_availability",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.9958274415262292
+    },
+    {
+      "actual_value": 0.003125,
+      "assessment_date": "2026-11-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "capacity_throttling_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.003125
+    },
+    {
+      "actual_value": 15.0,
+      "assessment_date": "2026-11-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "active_monthly_users",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 1.25
+    },
+    {
+      "actual_value": 0.08288674526616649,
+      "assessment_date": "2026-11-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 19.892818863879956,
+      "kpi_id": "endorsed_content_consumption",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.08288674526616649
+    },
+    {
+      "actual_value": null,
+      "assessment_date": "2026-11-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "consumption_to_creation_ratio",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 55.98
+    },
+    {
+      "actual_value": 0.5987852804573062,
+      "assessment_date": "2026-11-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "concentration_of_attention",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.5987852804573062
+    },
+    {
+      "actual_value": 296.6666666666667,
+      "assessment_date": "2026-11-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 0.0,
+      "kpi_id": "cost_per_active_user",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 296.6666666666667
+    },
+    {
+      "actual_value": 0.2731707317073171,
+      "assessment_date": "2026-11-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 54.4390243902439,
+      "kpi_id": "unused_capacity_cost",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.2731707317073171
+    },
+    {
+      "actual_value": 0.46875,
+      "assessment_date": "2026-11-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 53.75,
+      "kpi_id": "capacity_utilization_efficiency",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.46875
+    },
+    {
+      "actual_value": 0.6666666666666666,
+      "assessment_date": "2026-11-30",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 0.0,
+      "kpi_id": "workload_to_license_alignment",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.6666666666666666
+    },
+    {
+      "actual_value": 0.19402985074626866,
+      "assessment_date": "2026-12-15",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 81.19402985074626,
+      "kpi_id": "unused_content_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.19402985074626866
+    },
+    {
+      "actual_value": 0.18518518518518517,
+      "assessment_date": "2026-12-15",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 45.925925925925924,
+      "kpi_id": "stale_content_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.18518518518518517
+    },
+    {
+      "actual_value": 0.07246376811594203,
+      "assessment_date": "2026-12-15",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 38.768115942028984,
+      "kpi_id": "orphaned_content_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.07246376811594203
+    },
+    {
+      "actual_value": 0.0,
+      "assessment_date": "2026-12-15",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "individual_access_policy_violation_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.0
+    },
+    {
+      "actual_value": 0.0,
+      "assessment_date": "2026-12-15",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "personal_workspace_sharing_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.0
+    },
+    {
+      "actual_value": 0.1875,
+      "assessment_date": "2026-12-15",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 6.250000000000007,
+      "kpi_id": "non_compliant_workspace_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.1875
+    },
+    {
+      "actual_value": 0.0,
+      "assessment_date": "2026-12-15",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "elevated_access_sprawl",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.0
+    },
+    {
+      "actual_value": 0.0,
+      "assessment_date": "2026-12-15",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "refresh_failure_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.0
+    },
+    {
+      "actual_value": 0.08670520231213873,
+      "assessment_date": "2026-12-15",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 90.21194605009634,
+      "kpi_id": "long_running_refresh_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.08670520231213873
+    },
+    {
+      "actual_value": 0.7368421052631579,
+      "assessment_date": "2026-12-15",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "model_reuse_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.7368421052631579
+    },
+    {
+      "actual_value": 0.09090909090909091,
+      "assessment_date": "2026-12-15",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 89.0909090909091,
+      "kpi_id": "gateway_dependency_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.09090909090909091
+    },
+    {
+      "actual_value": 1.0,
+      "assessment_date": "2026-12-15",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 58.66666666666667,
+      "kpi_id": "incident_frequency",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 1.0
+    },
+    {
+      "actual_value": 1.0,
+      "assessment_date": "2026-12-15",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "gateway_availability",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 1.0
+    },
+    {
+      "actual_value": 0.0,
+      "assessment_date": "2026-12-15",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "capacity_throttling_rate",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.0
+    },
+    {
+      "actual_value": 15.0,
+      "assessment_date": "2026-12-15",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "active_monthly_users",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 2.583333333333333
+    },
+    {
+      "actual_value": 0.09369475545079552,
+      "assessment_date": "2026-12-15",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 22.486741308190926,
+      "kpi_id": "endorsed_content_consumption",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.09369475545079552
+    },
+    {
+      "actual_value": 848.5,
+      "assessment_date": "2026-12-15",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "consumption_to_creation_ratio",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 848.5
+    },
+    {
+      "actual_value": 0.6181496758986447,
+      "assessment_date": "2026-12-15",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 100.0,
+      "kpi_id": "concentration_of_attention",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.6181496758986447
+    },
+    {
+      "actual_value": 133.73333333333332,
+      "assessment_date": "2026-12-15",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 0.0,
+      "kpi_id": "cost_per_active_user",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 133.73333333333332
+    },
+    {
+      "actual_value": 0.19964497041420118,
+      "assessment_date": "2026-12-15",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 73.42800788954635,
+      "kpi_id": "unused_capacity_cost",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.19964497041420118
+    },
+    {
+      "actual_value": 0.6666666666666666,
+      "assessment_date": "2026-12-15",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 82.22222222222221,
+      "kpi_id": "capacity_utilization_efficiency",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.6666666666666666
+    },
+    {
+      "actual_value": 0.4,
+      "assessment_date": "2026-12-15",
+      "assessment_version": "kinfield-assessment-1",
+      "expected_score": 0.0,
+      "kpi_id": "workload_to_license_alignment",
+      "scoring_eligibility": "scored",
+      "scoring_input_value": 0.4
+    }
+  ],
+  "platform_scores": [
+    {
+      "applicable_critical_cap": null,
+      "assessment_date": "2026-06-30",
+      "assessment_version": "kinfield-assessment-1",
+      "official_grade": "D",
+      "official_platform_score": 67.1805884946599,
+      "possible_lower_bound": null,
+      "possible_upper_bound": null,
+      "uncapped_platform_score": 67.1805884946599
+    },
+    {
+      "applicable_critical_cap": 79,
+      "assessment_date": "2026-07-31",
+      "assessment_version": "kinfield-assessment-1",
+      "official_grade": "D",
+      "official_platform_score": 63.914302809945916,
+      "possible_lower_bound": null,
+      "possible_upper_bound": null,
+      "uncapped_platform_score": 63.914302809945916
+    },
+    {
+      "applicable_critical_cap": 79,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1",
+      "official_grade": null,
+      "official_platform_score": null,
+      "possible_lower_bound": 45.51369440630509,
+      "possible_upper_bound": 79,
+      "uncapped_platform_score": null
+    },
+    {
+      "applicable_critical_cap": 79,
+      "assessment_date": "2026-08-31",
+      "assessment_version": "kinfield-assessment-1-restated",
+      "official_grade": null,
+      "official_platform_score": null,
+      "possible_lower_bound": 62.89756078867894,
+      "possible_upper_bound": 75.39756078867894,
+      "uncapped_platform_score": null
+    },
+    {
+      "applicable_critical_cap": null,
+      "assessment_date": "2026-09-30",
+      "assessment_version": "kinfield-assessment-1",
+      "official_grade": "D",
+      "official_platform_score": 67.76530614408198,
+      "possible_lower_bound": null,
+      "possible_upper_bound": null,
+      "uncapped_platform_score": 67.76530614408198
+    },
+    {
+      "applicable_critical_cap": null,
+      "assessment_date": "2026-10-31",
+      "assessment_version": "kinfield-assessment-1",
+      "official_grade": "D",
+      "official_platform_score": 67.51233414515738,
+      "possible_lower_bound": null,
+      "possible_upper_bound": null,
+      "uncapped_platform_score": 67.51233414515738
+    },
+    {
+      "applicable_critical_cap": 79,
+      "assessment_date": "2026-11-30",
+      "assessment_version": "kinfield-assessment-1",
+      "official_grade": "D",
+      "official_platform_score": 68.72356836013617,
+      "possible_lower_bound": null,
+      "possible_upper_bound": null,
+      "uncapped_platform_score": 68.72356836013617
+    },
+    {
+      "applicable_critical_cap": null,
+      "assessment_date": "2026-12-15",
+      "assessment_version": "kinfield-assessment-1",
+      "official_grade": "C",
+      "official_platform_score": 72.07345046144953,
+      "possible_lower_bound": null,
+      "possible_upper_bound": null,
+      "uncapped_platform_score": 72.07345046144953
+    }
+  ],
+  "subject_scores": [
+    {
+      "assessment_date": "2026-06-30",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 56.11344150706164,
+      "possible_lower_bound": 56.11344150706164,
+      "possible_upper_bound": 56.11344150706164,
+      "subject_id": "inventory_content_hygiene"
+    },
+    {
+      "assessment_date": "2026-06-30",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 52.94117647058823,
+      "possible_lower_bound": 52.94117647058823,
+      "possible_upper_bound": 52.94117647058823,
+      "subject_id": "governance_security"
+    },
+    {
+      "assessment_date": "2026-06-30",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 95.12660855126609,
+      "possible_lower_bound": 95.12660855126609,
+      "possible_upper_bound": 95.12660855126609,
+      "subject_id": "semantic_model_data_health"
+    },
+    {
+      "assessment_date": "2026-06-30",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 93.33333333333331,
+      "possible_lower_bound": 93.33333333333331,
+      "possible_upper_bound": 93.33333333333331,
+      "subject_id": "reliability_operations"
+    },
+    {
+      "assessment_date": "2026-06-30",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 76.80392156862746,
+      "possible_lower_bound": 76.80392156862746,
+      "possible_upper_bound": 76.80392156862746,
+      "subject_id": "usage_adoption"
+    },
+    {
+      "assessment_date": "2026-06-30",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 28.765049537082724,
+      "possible_lower_bound": 28.765049537082724,
+      "possible_upper_bound": 28.765049537082724,
+      "subject_id": "finops_capacity"
+    },
+    {
+      "assessment_date": "2026-07-31",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 50.37037037037037,
+      "possible_lower_bound": 50.37037037037037,
+      "possible_upper_bound": 50.37037037037037,
+      "subject_id": "inventory_content_hygiene"
+    },
+    {
+      "assessment_date": "2026-07-31",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 40.11437908496732,
+      "possible_lower_bound": 40.11437908496732,
+      "possible_upper_bound": 40.11437908496732,
+      "subject_id": "governance_security"
+    },
+    {
+      "assessment_date": "2026-07-31",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 94.49166218396988,
+      "possible_lower_bound": 94.49166218396988,
+      "possible_upper_bound": 94.49166218396988,
+      "subject_id": "semantic_model_data_health"
+    },
+    {
+      "assessment_date": "2026-07-31",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 93.33333333333331,
+      "possible_lower_bound": 93.33333333333331,
+      "possible_upper_bound": 93.33333333333331,
+      "subject_id": "reliability_operations"
+    },
+    {
+      "assessment_date": "2026-07-31",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 76.56631578947369,
+      "possible_lower_bound": 76.56631578947369,
+      "possible_upper_bound": 76.56631578947369,
+      "subject_id": "usage_adoption"
+    },
+    {
+      "assessment_date": "2026-07-31",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 28.609756097560975,
+      "possible_lower_bound": 28.609756097560975,
+      "possible_upper_bound": 28.609756097560975,
+      "subject_id": "finops_capacity"
+    },
+    {
+      "assessment_date": "2026-08-31",
+      "assessment_status": "incomplete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": null,
+      "possible_lower_bound": 45.895522388059696,
+      "possible_upper_bound": 79.22885572139303,
+      "subject_id": "inventory_content_hygiene"
+    },
+    {
+      "assessment_date": "2026-08-31",
+      "assessment_status": "incomplete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": null,
+      "possible_lower_bound": 25.0,
+      "possible_upper_bound": 75.0,
+      "subject_id": "governance_security"
+    },
+    {
+      "assessment_date": "2026-08-31",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 94.58079335630356,
+      "possible_lower_bound": 94.58079335630356,
+      "possible_upper_bound": 94.58079335630356,
+      "subject_id": "semantic_model_data_health"
+    },
+    {
+      "assessment_date": "2026-08-31",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 78.99609459590636,
+      "possible_lower_bound": 78.99609459590636,
+      "possible_upper_bound": 78.99609459590636,
+      "subject_id": "reliability_operations"
+    },
+    {
+      "assessment_date": "2026-08-31",
+      "assessment_status": "incomplete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": null,
+      "possible_lower_bound": 0.0,
+      "possible_upper_bound": 100.0,
+      "subject_id": "usage_adoption"
+    },
+    {
+      "assessment_date": "2026-08-31",
+      "assessment_status": "incomplete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": null,
+      "possible_lower_bound": 28.609756097560975,
+      "possible_upper_bound": 78.60975609756098,
+      "subject_id": "finops_capacity"
+    },
+    {
+      "assessment_date": "2026-08-31",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1-restated",
+      "official_subject_score": 70.97014925373134,
+      "possible_lower_bound": 70.97014925373134,
+      "possible_upper_bound": 70.97014925373134,
+      "subject_id": "inventory_content_hygiene"
+    },
+    {
+      "assessment_date": "2026-08-31",
+      "assessment_status": "incomplete",
+      "assessment_version": "kinfield-assessment-1-restated",
+      "official_subject_score": null,
+      "possible_lower_bound": 25.0,
+      "possible_upper_bound": 75.0,
+      "subject_id": "governance_security"
+    },
+    {
+      "assessment_date": "2026-08-31",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1-restated",
+      "official_subject_score": 94.58079335630356,
+      "possible_lower_bound": 94.58079335630356,
+      "possible_upper_bound": 94.58079335630356,
+      "subject_id": "semantic_model_data_health"
+    },
+    {
+      "assessment_date": "2026-08-31",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1-restated",
+      "official_subject_score": 78.99609459590636,
+      "possible_lower_bound": 78.99609459590636,
+      "possible_upper_bound": 78.99609459590636,
+      "subject_id": "reliability_operations"
+    },
+    {
+      "assessment_date": "2026-08-31",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1-restated",
+      "official_subject_score": 79.22857142857143,
+      "possible_lower_bound": 79.22857142857143,
+      "possible_upper_bound": 79.22857142857143,
+      "subject_id": "usage_adoption"
+    },
+    {
+      "assessment_date": "2026-08-31",
+      "assessment_status": "incomplete",
+      "assessment_version": "kinfield-assessment-1-restated",
+      "official_subject_score": null,
+      "possible_lower_bound": 28.609756097560975,
+      "possible_upper_bound": 53.609756097560975,
+      "subject_id": "finops_capacity"
+    },
+    {
+      "assessment_date": "2026-09-30",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 57.883729500644925,
+      "possible_lower_bound": 57.883729500644925,
+      "possible_upper_bound": 57.883729500644925,
+      "subject_id": "inventory_content_hygiene"
+    },
+    {
+      "assessment_date": "2026-09-30",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 51.5625,
+      "possible_lower_bound": 51.5625,
+      "possible_upper_bound": 51.5625,
+      "subject_id": "governance_security"
+    },
+    {
+      "assessment_date": "2026-09-30",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 95.97643097643098,
+      "possible_lower_bound": 95.97643097643098,
+      "possible_upper_bound": 95.97643097643098,
+      "subject_id": "semantic_model_data_health"
+    },
+    {
+      "assessment_date": "2026-09-30",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 93.33333333333331,
+      "possible_lower_bound": 93.33333333333331,
+      "possible_upper_bound": 93.33333333333331,
+      "subject_id": "reliability_operations"
+    },
+    {
+      "assessment_date": "2026-09-30",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 79.22608695652174,
+      "possible_lower_bound": 79.22608695652174,
+      "possible_upper_bound": 79.22608695652174,
+      "subject_id": "usage_adoption"
+    },
+    {
+      "assessment_date": "2026-09-30",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 28.609756097560975,
+      "possible_lower_bound": 28.609756097560975,
+      "possible_upper_bound": 28.609756097560975,
+      "subject_id": "finops_capacity"
+    },
+    {
+      "assessment_date": "2026-10-31",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 56.42804496038327,
+      "possible_lower_bound": 56.42804496038327,
+      "possible_upper_bound": 56.42804496038327,
+      "subject_id": "inventory_content_hygiene"
+    },
+    {
+      "assessment_date": "2026-10-31",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 51.5625,
+      "possible_lower_bound": 51.5625,
+      "possible_upper_bound": 51.5625,
+      "subject_id": "governance_security"
+    },
+    {
+      "assessment_date": "2026-10-31",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 94.78446436192917,
+      "possible_lower_bound": 94.78446436192917,
+      "possible_upper_bound": 94.78446436192917,
+      "subject_id": "semantic_model_data_health"
+    },
+    {
+      "assessment_date": "2026-10-31",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 93.33333333333331,
+      "possible_lower_bound": 93.33333333333331,
+      "possible_upper_bound": 93.33333333333331,
+      "subject_id": "reliability_operations"
+    },
+    {
+      "assessment_date": "2026-10-31",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 80.35590611773759,
+      "possible_lower_bound": 80.35590611773759,
+      "possible_upper_bound": 80.35590611773759,
+      "subject_id": "usage_adoption"
+    },
+    {
+      "assessment_date": "2026-10-31",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 28.609756097560975,
+      "possible_lower_bound": 28.609756097560975,
+      "possible_upper_bound": 28.609756097560975,
+      "subject_id": "finops_capacity"
+    },
+    {
+      "assessment_date": "2026-11-30",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 71.96517412935323,
+      "possible_lower_bound": 71.96517412935323,
+      "possible_upper_bound": 71.96517412935323,
+      "subject_id": "inventory_content_hygiene"
+    },
+    {
+      "assessment_date": "2026-11-30",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 51.5625,
+      "possible_lower_bound": 51.5625,
+      "possible_upper_bound": 51.5625,
+      "subject_id": "governance_security"
+    },
+    {
+      "assessment_date": "2026-11-30",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 95.12660855126609,
+      "possible_lower_bound": 95.12660855126609,
+      "possible_upper_bound": 95.12660855126609,
+      "subject_id": "semantic_model_data_health"
+    },
+    {
+      "assessment_date": "2026-11-30",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 86.66666666666666,
+      "possible_lower_bound": 86.66666666666666,
+      "possible_upper_bound": 86.66666666666666,
+      "subject_id": "reliability_operations"
+    },
+    {
+      "assessment_date": "2026-11-30",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 79.97320471596998,
+      "possible_lower_bound": 79.97320471596998,
+      "possible_upper_bound": 79.97320471596998,
+      "subject_id": "usage_adoption"
+    },
+    {
+      "assessment_date": "2026-11-30",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 27.047256097560975,
+      "possible_lower_bound": 27.047256097560975,
+      "possible_upper_bound": 27.047256097560975,
+      "subject_id": "finops_capacity"
+    },
+    {
+      "assessment_date": "2026-12-15",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 55.29602390623372,
+      "possible_lower_bound": 55.29602390623372,
+      "possible_upper_bound": 55.29602390623372,
+      "subject_id": "inventory_content_hygiene"
+    },
+    {
+      "assessment_date": "2026-12-15",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 76.5625,
+      "possible_lower_bound": 76.5625,
+      "possible_upper_bound": 76.5625,
+      "subject_id": "governance_security"
+    },
+    {
+      "assessment_date": "2026-12-15",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 94.82571378525137,
+      "possible_lower_bound": 94.82571378525137,
+      "possible_upper_bound": 94.82571378525137,
+      "subject_id": "semantic_model_data_health"
+    },
+    {
+      "assessment_date": "2026-12-15",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 86.22222222222221,
+      "possible_lower_bound": 86.22222222222221,
+      "possible_upper_bound": 86.22222222222221,
+      "subject_id": "reliability_operations"
+    },
+    {
+      "assessment_date": "2026-12-15",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 80.62168532704773,
+      "possible_lower_bound": 80.62168532704773,
+      "possible_upper_bound": 80.62168532704773,
+      "subject_id": "usage_adoption"
+    },
+    {
+      "assessment_date": "2026-12-15",
+      "assessment_status": "complete",
+      "assessment_version": "kinfield-assessment-1",
+      "official_subject_score": 38.91255752794214,
+      "possible_lower_bound": 38.91255752794214,
+      "possible_upper_bound": 38.91255752794214,
+      "subject_id": "finops_capacity"
+    }
+  ]
+}

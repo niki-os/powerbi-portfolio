@@ -14,14 +14,16 @@ A complete assessment has an official actual, or a genuine not-applicable result
 | --- | --- | --- | --- | --- | --- | --- |
 | 30 Jun | `kinfield-assessment-1` | 22 | 0 | 0 | Complete | None |
 | 31 Jul | `kinfield-assessment-1` | 22 | 0 | 0 | Complete | None |
-| 31 Aug | `kinfield-assessment-1` | 13 | 8 | 0 | Incomplete | 15 Aug activity was not yet available. The 31 Aug excess-access extract is missing. |
-| 31 Aug | `kinfield-assessment-1-restated` | 19 | 2 | 0 | Incomplete | Recovered activity is available. The access gap is still unresolved. |
+| 31 Aug | `kinfield-assessment-1` | 13 | 8 | 0 | Incomplete | 15 Aug activity was not yet available. The 31 Aug excess-access extract is missing. Elevated access is observed but not officially eligible. |
+| 31 Aug | `kinfield-assessment-1-restated` | 19 | 2 | 0 | Incomplete | Recovered activity is available. The access gap is still unresolved. Elevated access remains observed but not officially eligible. |
 | 30 Sep | `kinfield-assessment-1` | 22 | 0 | 0 | Complete | None |
 | 31 Oct | `kinfield-assessment-1` | 22 | 0 | 0 | Complete | None |
 | 30 Nov | `kinfield-assessment-1` | 22 | 0 | 0 | Complete | None |
 | 15 Dec | `kinfield-assessment-1` | 22 | 0 | 0 | Complete | None |
 
 No KPI was not applicable on these dates.
+
+The earlier 26A.1 coverage counts of 13 official plus 8 insufficient, and 19 official plus 2 insufficient, omitted the remaining KPI. Gold contains exactly 22 records for every assessment version. On both August versions, `elevated_access_sprawl` is `available` with an observed actual, and `official_eligible` is false because one workspace lacks access evidence. That is a reporting omission, not an analytical defect. Scoring withholds that observed actual.
 
 ## Original August assessment
 

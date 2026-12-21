@@ -1,0 +1,114 @@
+{
+  "configuration_id": "kinfield-score-1",
+  "version": "1",
+  "effective_date": "2026-06-30",
+  "label": "Illustrative Kinfield demonstration scoring policy",
+  "input_units": {
+    "ratio": "fraction",
+    "percentage_note": "Gold ratio actuals are fractions. A stored actual of 0.10 means 10 percent. Curve points for ratio KPIs use the same fractions."
+  },
+  "partial_month": {
+    "assessment_date": "2026-12-15",
+    "observed_days": 15,
+    "full_month_days": 31
+  },
+  "subjects": [
+    {"subject_id": "inventory_content_hygiene", "subject_name": "Inventory & Content Hygiene", "relative_weight": 1},
+    {"subject_id": "governance_security", "subject_name": "Governance & Security", "relative_weight": 1},
+    {"subject_id": "semantic_model_data_health", "subject_name": "Semantic Model & Data Health", "relative_weight": 1},
+    {"subject_id": "reliability_operations", "subject_name": "Reliability & Operations", "relative_weight": 1},
+    {"subject_id": "usage_adoption", "subject_name": "Usage & Adoption Effectiveness", "relative_weight": 1},
+    {"subject_id": "finops_capacity", "subject_name": "FinOps & Capacity Management", "relative_weight": 1}
+  ],
+  "kpis": [
+    {"kpi_id": "unused_content_rate", "subject_id": "inventory_content_hygiene", "relative_weight": 1, "direction": "lower_is_better", "curve_id": "unused_content_rate", "unit": "ratio", "target_actual": 0.10, "target_score": 100, "action_category": "Review unused content", "reason_code": "unused_content"},
+    {"kpi_id": "stale_content_rate", "subject_id": "inventory_content_hygiene", "relative_weight": 1, "direction": "lower_is_better", "curve_id": "stale_content_rate", "unit": "ratio", "target_actual": 0.05, "target_score": 100, "action_category": "Repair stale refreshes", "reason_code": "stale_content"},
+    {"kpi_id": "orphaned_content_rate", "subject_id": "inventory_content_hygiene", "relative_weight": 1, "direction": "lower_is_better", "curve_id": "orphaned_content_rate", "unit": "ratio", "target_actual": 0.0, "target_score": 100, "action_category": "Resolve ownership gaps", "reason_code": "orphaned_content"},
+    {"kpi_id": "individual_access_policy_violation_rate", "subject_id": "governance_security", "relative_weight": 1, "direction": "lower_is_better", "curve_id": "individual_access_policy_violation_rate", "unit": "ratio", "target_actual": 0.0, "target_score": 100, "action_category": "Review unnecessary individual access", "reason_code": "individual_access"},
+    {"kpi_id": "personal_workspace_sharing_rate", "subject_id": "governance_security", "relative_weight": 1, "direction": "lower_is_better", "curve_id": "personal_workspace_sharing_rate", "unit": "ratio", "target_actual": 0.0, "target_score": 100, "action_category": "Review personal workspace sharing", "reason_code": "personal_sharing"},
+    {"kpi_id": "non_compliant_workspace_rate", "subject_id": "governance_security", "relative_weight": 1, "direction": "lower_is_better", "curve_id": "non_compliant_workspace_rate", "unit": "ratio", "target_actual": 0.0, "target_score": 100, "action_category": "Restore workspace administration or tags", "reason_code": "non_compliant_workspace"},
+    {"kpi_id": "elevated_access_sprawl", "subject_id": "governance_security", "relative_weight": 1, "direction": "lower_is_better", "curve_id": "elevated_access_sprawl", "unit": "ratio", "target_actual": 0.0, "target_score": 100, "action_category": "Remove unauthorized elevated access", "reason_code": "elevated_access"},
+    {"kpi_id": "refresh_failure_rate", "subject_id": "semantic_model_data_health", "relative_weight": 1, "direction": "lower_is_better", "curve_id": "refresh_failure_rate", "unit": "ratio", "target_actual": 0.02, "target_score": 100, "action_category": "Investigate recurring refresh failures", "reason_code": "refresh_failure"},
+    {"kpi_id": "long_running_refresh_rate", "subject_id": "semantic_model_data_health", "relative_weight": 1, "direction": "lower_is_better", "curve_id": "long_running_refresh_rate", "unit": "ratio", "target_actual": 0.05, "target_score": 100, "action_category": "Investigate long-running refreshes", "reason_code": "long_running_refresh"},
+    {"kpi_id": "model_reuse_rate", "subject_id": "semantic_model_data_health", "relative_weight": 1, "direction": "higher_is_better", "curve_id": "model_reuse_rate", "unit": "ratio", "target_actual": 0.50, "target_score": 100, "action_category": "Review single-report model bindings", "reason_code": "model_reuse"},
+    {"kpi_id": "gateway_dependency_rate", "subject_id": "semantic_model_data_health", "relative_weight": 1, "direction": "lower_is_better", "curve_id": "gateway_dependency_rate", "unit": "ratio", "target_actual": 0.05, "target_score": 100, "action_category": "Review unnecessary gateway dependency", "reason_code": "gateway_dependency"},
+    {"kpi_id": "incident_frequency", "subject_id": "reliability_operations", "relative_weight": 1, "direction": "lower_is_better", "curve_id": "incident_frequency", "unit": "count", "target_actual": 0, "target_score": 100, "partial_month_prorate_points": true, "action_category": "Close or correctly classify incidents", "reason_code": "incident_frequency"},
+    {"kpi_id": "gateway_availability", "subject_id": "reliability_operations", "relative_weight": 1, "direction": "higher_is_better", "curve_id": "gateway_availability", "unit": "ratio", "target_actual": 0.995, "target_score": 100, "action_category": "Investigate gateway unavailability", "reason_code": "gateway_availability"},
+    {"kpi_id": "capacity_throttling_rate", "subject_id": "reliability_operations", "relative_weight": 1, "direction": "lower_is_better", "curve_id": "capacity_throttling_rate", "unit": "ratio", "target_actual": 0.01, "target_score": 100, "action_category": "Investigate capacity pressure", "reason_code": "capacity_throttling"},
+    {"kpi_id": "active_monthly_users", "subject_id": "usage_adoption", "relative_weight": 1, "direction": "higher_is_better", "curve_id": "active_monthly_users", "unit": "users", "special_case": "active_monthly_users", "full_month_target": 12, "target_score": 100, "action_category": "Review units with no viewers", "reason_code": "active_users"},
+    {"kpi_id": "endorsed_content_consumption", "subject_id": "usage_adoption", "relative_weight": 1, "direction": "higher_is_better", "curve_id": "endorsed_content_consumption", "unit": "ratio", "target_actual": 0.50, "target_score": 100, "action_category": "Improve endorsed content adoption", "reason_code": "endorsed_consumption"},
+    {"kpi_id": "consumption_to_creation_ratio", "subject_id": "usage_adoption", "relative_weight": 1, "direction": "higher_is_better", "curve_id": "consumption_to_creation_ratio", "unit": "views_per_create", "special_case": "consumption_to_creation_ratio", "target_actual": 15, "minimum_consumption_target": 50, "no_creation_curve_id": "consumption_without_creation", "target_score": 100, "action_category": "Review consumption relative to creation", "reason_code": "consumption_creation"},
+    {"kpi_id": "concentration_of_attention", "subject_id": "usage_adoption", "relative_weight": 1, "direction": "target_range", "curve_id": "concentration_of_attention", "unit": "ratio", "target_range": [0.40, 0.75], "target_actual": 0.575, "target_score": 100, "action_category": "Review attention concentration", "reason_code": "concentration"},
+    {"kpi_id": "cost_per_active_user", "subject_id": "finops_capacity", "relative_weight": 1, "direction": "lower_is_better", "curve_id": "cost_per_active_user", "unit": "demonstration_dollars_per_user", "target_actual": 40, "target_score": 100, "action_category": "Review demonstration expenditure against active users", "reason_code": "cost_per_user"},
+    {"kpi_id": "unused_capacity_cost", "subject_id": "finops_capacity", "relative_weight": 1, "direction": "lower_is_better", "curve_id": "unused_capacity_cost", "unit": "ratio", "target_actual": 0.10, "target_score": 100, "action_category": "Review idle capacity placement", "reason_code": "unused_capacity"},
+    {"kpi_id": "capacity_utilization_efficiency", "subject_id": "finops_capacity", "relative_weight": 1, "direction": "higher_is_better", "curve_id": "capacity_utilization_efficiency", "unit": "ratio", "target_actual": 0.80, "target_score": 100, "action_category": "Review capacity utilization band", "reason_code": "utilization_efficiency"},
+    {"kpi_id": "workload_to_license_alignment", "subject_id": "finops_capacity", "relative_weight": 1, "direction": "higher_is_better", "curve_id": "workload_to_license_alignment", "unit": "ratio", "target_actual": 1.0, "target_score": 100, "action_category": "Review workload placement", "reason_code": "workload_alignment"}
+  ],
+  "curves": [
+    {"curve_id": "unused_content_rate", "direction": "lower_is_better", "input_unit": "ratio", "points": [[0.10, 100], [0.30, 60], [0.50, 0]]},
+    {"curve_id": "stale_content_rate", "direction": "lower_is_better", "input_unit": "ratio", "points": [[0.05, 100], [0.15, 60], [0.30, 0]]},
+    {"curve_id": "orphaned_content_rate", "direction": "lower_is_better", "input_unit": "ratio", "points": [[0.00, 100], [0.05, 50], [0.15, 0]]},
+    {"curve_id": "individual_access_policy_violation_rate", "direction": "lower_is_better", "input_unit": "ratio", "points": [[0.00, 100], [0.10, 60], [0.25, 0]]},
+    {"curve_id": "personal_workspace_sharing_rate", "direction": "lower_is_better", "input_unit": "ratio", "points": [[0.00, 100], [0.10, 50], [0.25, 0]]},
+    {"curve_id": "non_compliant_workspace_rate", "direction": "lower_is_better", "input_unit": "ratio", "points": [[0.00, 100], [0.10, 50], [0.20, 0]]},
+    {"curve_id": "elevated_access_sprawl", "direction": "lower_is_better", "input_unit": "ratio", "points": [[0.00, 100], [0.10, 50], [0.20, 0]]},
+    {"curve_id": "refresh_failure_rate", "direction": "lower_is_better", "input_unit": "ratio", "points": [[0.02, 100], [0.10, 60], [0.25, 0]]},
+    {"curve_id": "long_running_refresh_rate", "direction": "lower_is_better", "input_unit": "ratio", "points": [[0.05, 100], [0.20, 60], [0.40, 0]]},
+    {"curve_id": "model_reuse_rate", "direction": "higher_is_better", "input_unit": "ratio", "points": [[0.00, 0], [0.25, 60], [0.50, 100]]},
+    {"curve_id": "gateway_dependency_rate", "direction": "lower_is_better", "input_unit": "ratio", "points": [[0.05, 100], [0.20, 60], [0.40, 0]]},
+    {"curve_id": "incident_frequency", "direction": "lower_is_better", "input_unit": "count", "points": [[0, 100], [2, 60], [5, 0]]},
+    {"curve_id": "gateway_availability", "direction": "higher_is_better", "input_unit": "ratio", "points": [[0.97, 0], [0.99, 80], [0.995, 100]]},
+    {"curve_id": "capacity_throttling_rate", "direction": "lower_is_better", "input_unit": "ratio", "points": [[0.01, 100], [0.05, 60], [0.15, 0]]},
+    {"curve_id": "active_monthly_users", "direction": "higher_is_better", "input_unit": "attainment_ratio", "points": [[0.00, 0], [0.70, 60], [1.00, 100]]},
+    {"curve_id": "endorsed_content_consumption", "direction": "higher_is_better", "input_unit": "ratio", "points": [[0.00, 0], [0.25, 60], [0.50, 100]]},
+    {"curve_id": "consumption_to_creation_ratio", "direction": "higher_is_better", "input_unit": "views_per_create", "points": [[5, 0], [15, 100]]},
+    {"curve_id": "consumption_without_creation", "direction": "higher_is_better", "input_unit": "attainment_ratio", "points": [[0.00, 0], [1.00, 100]]},
+    {"curve_id": "concentration_of_attention", "direction": "target_range", "input_unit": "ratio", "points": [[0.20, 0], [0.40, 100], [0.75, 100], [0.95, 0]]},
+    {"curve_id": "cost_per_active_user", "direction": "lower_is_better", "input_unit": "demonstration_dollars_per_user", "points": [[40, 100], [80, 60], [120, 0]]},
+    {"curve_id": "unused_capacity_cost", "direction": "lower_is_better", "input_unit": "ratio", "points": [[0.10, 100], [0.25, 60], [0.50, 0]]},
+    {"curve_id": "capacity_utilization_efficiency", "direction": "higher_is_better", "input_unit": "ratio", "points": [[0.20, 0], [0.50, 60], [0.80, 100]]},
+    {"curve_id": "workload_to_license_alignment", "direction": "higher_is_better", "input_unit": "ratio", "points": [[0.70, 40], [0.90, 80], [1.00, 100]], "below_first_point_score": 0}
+  ],
+  "grades": [
+    {"grade": "A", "minimum": 90, "maximum": 100, "maximum_inclusive": true},
+    {"grade": "B", "minimum": 80, "maximum": 90, "maximum_inclusive": false},
+    {"grade": "C", "minimum": 70, "maximum": 80, "maximum_inclusive": false},
+    {"grade": "D", "minimum": 60, "maximum": 70, "maximum_inclusive": false},
+    {"grade": "F", "minimum": 0, "maximum": 60, "maximum_inclusive": false}
+  ],
+  "critical_conditions": [
+    {
+      "condition_id": "open_severity_1_incident",
+      "name": "Open severity-1 incident",
+      "threshold": 1,
+      "comparison": "open_at_cutoff",
+      "cap": 79,
+      "scope": "qualifying severity-1 incidents whose opened time is on or before the assessment cutoff and whose resolved time is absent or after the cutoff"
+    },
+    {
+      "condition_id": "excessive_rejected_capacity_operations",
+      "name": "Excessive rejected capacity operations",
+      "threshold": 100,
+      "comparison": "greater_than",
+      "cap": 79,
+      "scope": "sum of rejected operations across capacities for hours in the assessment month through the assessment date"
+    },
+    {
+      "condition_id": "significant_production_gateway_outage",
+      "name": "Significant production gateway outage",
+      "threshold_hours": 12,
+      "comparison": "greater_than",
+      "cap": 79,
+      "scope": "longest continuous unavailable streak on one production gateway; unrelated streaks are not combined"
+    },
+    {
+      "condition_id": "unauthorized_guest_administrator",
+      "name": "Unauthorized guest administrator",
+      "threshold": 1,
+      "comparison": "unapproved_guest_admin",
+      "cap": 79,
+      "scope": "Guest principal with Admin on a governed shared workspace at the assessment snapshot",
+      "governed_tag": "Kinfield-Governed"
+    }
+  ]
+}

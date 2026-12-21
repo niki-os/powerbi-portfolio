@@ -2,7 +2,7 @@
 
 Demonstration ingestion and analytical framework for a fictional platform-operations case study. This phase reads API-shaped fixtures through a simulator and original supplementary files. It does not connect to a Microsoft tenant, Fabric, Azure, or Databricks.
 
-The framework persists original payloads in local Bronze storage, writes execution manifests, and keeps logical checkpoints. A deterministic generator produces the fictional Kinfield evidence set, and `replay` ingests that history through the same simulator. Silver and Gold then rebuild KPI actuals from that Bronze history. Scoring and reporting are not implemented here.
+The framework persists original payloads in local Bronze storage, writes execution manifests, and keeps logical checkpoints. A deterministic generator produces the fictional Kinfield evidence set, and `replay` ingests that history through the same simulator. Silver and Gold rebuild KPI actuals from that Bronze history. The scoring engine then evaluates those actuals with `kinfield-score-1`. Reporting is not implemented here.
 
 ## Install
 
@@ -43,6 +43,17 @@ python -m platform_intelligence calculate-kpis --output <analytics-output>
 python -m platform_intelligence inspect-coverage --output <analytics-output>
 python -m platform_intelligence validate-analytics --output <analytics-output>
 python -m platform_intelligence export-analytics --output <analytics-output> --export <csv-export>
+python -m platform_intelligence validate-scoring-config
+python -m platform_intelligence run-assessments --output <analytics-output>
+python -m platform_intelligence run-assessment --output <analytics-output> --assessment-date 2026-12-15 --assessment-version kinfield-assessment-1
+python -m platform_intelligence inspect-assessment --output <analytics-output>
+python -m platform_intelligence inspect-subjects --output <analytics-output>
+python -m platform_intelligence inspect-kpi-scores --output <analytics-output>
+python -m platform_intelligence inspect-critical --output <analytics-output>
+python -m platform_intelligence inspect-opportunities --output <analytics-output> --assessment-date 2026-12-15
+python -m platform_intelligence validate-scoring --output <analytics-output>
+python -m platform_intelligence reproduce-assessment --output <analytics-output> --config config/scoring/kinfield-score-1.json
+python -m platform_intelligence export-scoring --output <analytics-output> --export <csv-export>
 ```
 
 `generate` writes `fixtures/kinfield/` as `kinfield-evidence-2`. The large fixture files are gitignored and are reproduced from `generation/` plus `config/demonstration.json`. The evidence-1 manifests remain in `fixtures/kinfield/history/`. `replay` sends those fixtures through the simulator. It is a full-history walk: every snapshot date is requested on its own, and activity is requested in monthly windows with 15 Aug left as a gap. `recover-activity` then ingests the recovered 15 Aug extract. An incremental rerun is different. It continues from the committed watermark and re-reads the overlap day.
@@ -66,7 +77,7 @@ A failure in one source does not stop the rest of a group.
 ## Layout
 
 ```text
-config/             source registry, runtime settings, demonstration seeds
+config/             source registry, runtime settings, demonstration seeds, scoring policy
 generation/         deterministic Kinfield evidence generator
 fixtures/smoke/     small deterministic fixtures
 fixtures/kinfield/  generated evidence (large files are gitignored)

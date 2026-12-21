@@ -1,11 +1,13 @@
 # Analytical model
 
-Bronze remains the raw evidence. Silver normalizes it. Gold stores dimensions, facts, and KPI actuals. Scoring is not part of this phase.
+Bronze remains the raw evidence. Silver normalizes it. Gold stores dimensions, facts, and KPI actuals. Scoring reads those actuals and writes separate assessment facts.
 
 ```text
 Bronze manifests and payloads
         -> Silver tables
         -> Gold facts and KPI actuals
+        -> kinfield-score-1
+        -> Gold scoring facts
 ```
 
 The Bronze reader verifies artifact checksums, keeps complete extractions, and uses the execution log to recover the request URL. Access, refresh, and license responses do not carry the workspace, model, or user id in the payload. A duplicate logical commit is kept when the request URL differs, because two workspaces can return the same payload bytes. A complete empty extraction is trusted. An empty Graph license-details response is an unlicensed observation, not a missing extract.
@@ -16,7 +18,7 @@ Historical state uses the latest snapshot on or before the assessment date. Owne
 
 Gold dimensions describe the 15 Dec identity of workspaces, content, models, capacities, gateways, and users. Historical attributes stay on snapshot facts. Facts do not join to each other in the proposed semantic model. That model is Prompt 27.
 
-Original assessments use version `kinfield-assessment-1`. The restated 31 Aug assessment uses `kinfield-assessment-1-restated` and records the superseded version. Scoring-version persistence is not implemented.
+Original assessments use version `kinfield-assessment-1`. The restated 31 Aug assessment uses `kinfield-assessment-1-restated` and records the superseded version. Official scores use `kinfield-score-1`. Alternative configurations write to a separate directory and do not replace official rows.
 
 ## Known limitations
 
@@ -25,4 +27,4 @@ Original assessments use version `kinfield-assessment-1`. The restated 31 Aug as
 - The original 31 Aug excess-access extract remains missing, so that assessment and the restated August assessment stay incomplete.
 - The policy document is a single version.
 - Scan results omit `gatewayId` when no gateway is bound. That omission is treated as observed absence for cloud-preferred models.
-- No KPI score is calculated.
+- Scoring does not recalculate KPI actuals. A later what-if calculation in the semantic model must remain separate from stored official scores.

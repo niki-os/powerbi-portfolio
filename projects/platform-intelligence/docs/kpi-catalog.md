@@ -1,6 +1,6 @@
 # KPI actual catalog
 
-These are actuals only. Scores, grades, and caps are not calculated in this phase.
+These actuals remain the analytical inputs. Scoring curves and official scores are documented in `docs/scoring-methodology.md`.
 
 The assessment date is the as-of date. Evidence after that date is excluded. A zero denominator is not reported as zero or as a perfect rate.
 

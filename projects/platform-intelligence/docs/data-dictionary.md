@@ -47,4 +47,23 @@ Timestamps are stored as source UTC strings. Snapshot dates are the observation 
 | FactEvidenceCoverage | Assessment date and KPI |
 | FactActivity, FactRefresh, FactCapacityPerformance, FactGatewayAvailability, FactIncident | Source event or observation |
 
-`FactAssessmentKPI` stores actual, unit, numerator, denominator, populations, coverage, evidence status, official eligibility, policy version, and explanation. It does not store a score.
+`FactAssessmentKPI` stores actual, unit, numerator, denominator, populations, coverage, evidence status, official eligibility, policy version, and explanation. Scores live on `FactAssessmentKPIScore` so the independently validated actuals stay unchanged.
+
+## Scoring tables
+
+| Table | Grain |
+| --- | --- |
+| FactAssessmentKPIScore | Assessment date, assessment version, KPI, and scoring configuration |
+| FactAssessmentSubject | Assessment date, assessment version, subject, and scoring configuration |
+| FactAssessmentPlatform | Assessment date, assessment version, and scoring configuration |
+| FactCriticalCondition | Assessment date, assessment version, condition, and scoring configuration |
+| FactImprovementOpportunity | One independent KPI or critical-condition scenario |
+| DimScoringConfiguration | Scoring configuration identifier |
+| DimScoringCurve | Curve identifier and configuration |
+| FactScoringCurvePoint | Curve identifier, point order, and configuration |
+| DimSubjectWeight | Subject and configuration |
+| DimKPIWeight | KPI and configuration |
+| DimGradeBoundary | Grade and configuration |
+| DimCriticalCondition | Condition and configuration |
+
+Nullable official scores mean the assessment is incomplete. Possible-score bounds are not official scores.
