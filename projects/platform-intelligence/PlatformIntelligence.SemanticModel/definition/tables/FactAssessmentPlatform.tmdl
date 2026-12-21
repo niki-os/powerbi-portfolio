@@ -1,0 +1,83 @@
+/// One row per assessment version. Stores official platform results.
+table FactAssessmentPlatform
+
+	column 'Assessment Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Assessment Key
+
+	column 'Official Platform Score'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Official Platform Score
+
+	column 'Uncapped Platform Score'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Uncapped Platform Score
+
+	column 'Official Grade'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Official Grade
+
+	column 'Applicable Critical Cap'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Applicable Critical Cap
+
+	column 'Score Reduction From Cap'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Score Reduction From Cap
+
+	column 'Assessment Completeness'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Assessment Completeness
+
+	column 'Weighted Evidence Coverage'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Weighted Evidence Coverage
+
+	column 'Applicable KPI Count'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Applicable KPI Count
+
+	column 'Scored KPI Count'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Scored KPI Count
+
+	column 'Possible Lower Bound'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Possible Lower Bound
+
+	column 'Possible Upper Bound'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Possible Upper Bound
+
+	column 'Confirmed Critical Conditions'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Confirmed Critical Conditions
+
+	column 'Unevaluated Critical Conditions'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Unevaluated Critical Conditions
+
+	partition FactAssessmentPlatform = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "FactAssessmentPlatform.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Assessment Key", type text}, {"Official Platform Score", type number}, {"Uncapped Platform Score", type number}, {"Official Grade", type text}, {"Applicable Critical Cap", type number}, {"Score Reduction From Cap", type number}, {"Assessment Completeness", type text}, {"Weighted Evidence Coverage", type number}, {"Applicable KPI Count", Int64.Type}, {"Scored KPI Count", Int64.Type}, {"Possible Lower Bound", type number}, {"Possible Upper Bound", type number}, {"Confirmed Critical Conditions", type text}, {"Unevaluated Critical Conditions", type text}}, "en-US")
+				in
+				    Typed

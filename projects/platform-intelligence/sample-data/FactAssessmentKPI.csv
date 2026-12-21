@@ -1,0 +1,177 @@
+Assessment Key,KPI Key,Actual Value,Unit,Numerator,Denominator,Evidence Status,Evidence Coverage,Official Eligible,Explanation
+2026-06-30|kinfield-assessment-1,unused_content_rate,0.1791044776119403,ratio,12.0,67.0,available,1.0,True,Unused eligible items divided by eligible items aged at least 90 days.
+2026-06-30|kinfield-assessment-1,stale_content_rate,0.18518518518518517,ratio,5.0,27.0,available,1.0,True,Stale refresh-dependent models divided by models with complete refresh history.
+2026-06-30|kinfield-assessment-1,orphaned_content_rate,0.07352941176470588,ratio,5.0,68.0,available,1.0,True,Orphaned items divided by items with resolved ownership.
+2026-06-30|kinfield-assessment-1,individual_access_policy_violation_rate,0.0,ratio,0.0,16.0,available,1.0,True,Shared workspaces over the configured direct-user limit.
+2026-06-30|kinfield-assessment-1,personal_workspace_sharing_rate,0.6,ratio,3.0,5.0,available,1.0,True,Personal workspaces with non-owner access or item permission.
+2026-06-30|kinfield-assessment-1,non_compliant_workspace_rate,0.17647058823529413,ratio,3.0,17.0,available,1.0,True,Shared workspaces missing a valid administrator or the required tag.
+2026-06-30|kinfield-assessment-1,elevated_access_sprawl,0.0,ratio,0.0,18.0,available,1.0,True,Shared workspaces with an administrator outside the approved baseline.
+2026-06-30|kinfield-assessment-1,refresh_failure_rate,0.0,ratio,0.0,365.0,available,1.0,True,Failed terminal refreshes divided by completed and failed refreshes.
+2026-06-30|kinfield-assessment-1,long_running_refresh_rate,0.0821917808219178,ratio,30.0,365.0,available,1.0,True,Completed refreshes over the model duration threshold.
+2026-06-30|kinfield-assessment-1,model_reuse_rate,0.7368421052631579,ratio,14.0,19.0,available,1.0,True,Models bound to at least two reports divided by models with at least one binding.
+2026-06-30|kinfield-assessment-1,gateway_dependency_rate,0.09090909090909091,ratio,1.0,11.0,available,1.0,True,Cloud-preferred models with a gateway divided by cloud-preferred models.
+2026-06-30|kinfield-assessment-1,incident_frequency,1.0,count,1.0,,available,1.0,True,Qualifying incidents opened in the assessment month through the assessment date.
+2026-06-30|kinfield-assessment-1,gateway_availability,1.0,ratio,86398.0,86398.0,available,0.9999768518518518,True,Available minutes divided by observed minutes after maintenance is removed.
+2026-06-30|kinfield-assessment-1,capacity_throttling_rate,0.0,ratio,0.0,57100.0,available,0.9996498599439776,True,Delayed and rejected operations divided by eligible operations.
+2026-06-30|kinfield-assessment-1,active_monthly_users,13.0,users,13.0,,available,1.0,True,Distinct users with a report view in the assessment month.
+2026-06-30|kinfield-assessment-1,endorsed_content_consumption,0.030065359477124184,ratio,69.0,2295.0,available,1.0,True,Endorsed views divided by views with endorsement history.
+2026-06-30|kinfield-assessment-1,consumption_to_creation_ratio,573.75,views_per_create,2295.0,4.0,available,1.0,True,Report views divided by report creations.
+2026-06-30|kinfield-assessment-1,concentration_of_attention,0.5965141612200435,ratio,1369.0,2295.0,available,1.0,True,"Views in the top workspace set, including cutoff ties, divided by eligible workspace views."
+2026-06-30|kinfield-assessment-1,cost_per_active_user,342.3076923076923,demonstration_dollars_per_user,4450.0,13.0,available,1.0,True,Demonstration expenditure divided by active monthly users.
+2026-06-30|kinfield-assessment-1,unused_capacity_cost,0.27282029716848893,ratio,559.2816091954023,2050.0,available,0.9996498599439776,True,Estimated unused capacity cost divided by recorded capacity expenditure.
+2026-06-30|kinfield-assessment-1,capacity_utilization_efficiency,0.5040280210157618,ratio,86340.0,171300.0,available,0.9996498599439776,True,Healthy observed minutes divided by observed minutes.
+2026-06-30|kinfield-assessment-1,workload_to_license_alignment,0.6875,ratio,11.0,16.0,available,1.0,True,Workspaces meeting both the license requirement and the capacity placement requirement.
+2026-07-31|kinfield-assessment-1,unused_content_rate,0.19117647058823528,ratio,13.0,68.0,available,1.0,True,Unused eligible items divided by eligible items aged at least 90 days.
+2026-07-31|kinfield-assessment-1,stale_content_rate,0.2222222222222222,ratio,6.0,27.0,available,1.0,True,Stale refresh-dependent models divided by models with complete refresh history.
+2026-07-31|kinfield-assessment-1,orphaned_content_rate,0.07352941176470588,ratio,5.0,68.0,available,1.0,True,Orphaned items divided by items with resolved ownership.
+2026-07-31|kinfield-assessment-1,individual_access_policy_violation_rate,0.058823529411764705,ratio,1.0,17.0,available,1.0,True,Shared workspaces over the configured direct-user limit.
+2026-07-31|kinfield-assessment-1,personal_workspace_sharing_rate,0.6,ratio,3.0,5.0,available,1.0,True,Personal workspaces with non-owner access or item permission.
+2026-07-31|kinfield-assessment-1,non_compliant_workspace_rate,0.17647058823529413,ratio,3.0,17.0,available,1.0,True,Shared workspaces missing a valid administrator or the required tag.
+2026-07-31|kinfield-assessment-1,elevated_access_sprawl,0.05555555555555555,ratio,1.0,18.0,available,1.0,True,Shared workspaces with an administrator outside the approved baseline.
+2026-07-31|kinfield-assessment-1,refresh_failure_rate,0.0,ratio,0.0,338.0,available,1.0,True,Failed terminal refreshes divided by completed and failed refreshes.
+2026-07-31|kinfield-assessment-1,long_running_refresh_rate,0.09171597633136094,ratio,31.0,338.0,available,1.0,True,Completed refreshes over the model duration threshold.
+2026-07-31|kinfield-assessment-1,model_reuse_rate,0.7368421052631579,ratio,14.0,19.0,available,1.0,True,Models bound to at least two reports divided by models with at least one binding.
+2026-07-31|kinfield-assessment-1,gateway_dependency_rate,0.09090909090909091,ratio,1.0,11.0,available,1.0,True,Cloud-preferred models with a gateway divided by cloud-preferred models.
+2026-07-31|kinfield-assessment-1,incident_frequency,1.0,count,1.0,,available,1.0,True,Qualifying incidents opened in the assessment month through the assessment date.
+2026-07-31|kinfield-assessment-1,gateway_availability,1.0,ratio,89278.0,89278.0,available,0.9999775985663082,True,Available minutes divided by observed minutes after maintenance is removed.
+2026-07-31|kinfield-assessment-1,capacity_throttling_rate,0.0,ratio,0.0,59520.0,available,1.0,True,Delayed and rejected operations divided by eligible operations.
+2026-07-31|kinfield-assessment-1,active_monthly_users,15.0,users,15.0,,available,1.0,True,Distinct users with a report view in the assessment month.
+2026-07-31|kinfield-assessment-1,endorsed_content_consumption,0.026105263157894736,ratio,62.0,2375.0,available,1.0,True,Endorsed views divided by views with endorsement history.
+2026-07-31|kinfield-assessment-1,consumption_to_creation_ratio,95.0,views_per_create,2375.0,25.0,available,1.0,True,Report views divided by report creations.
+2026-07-31|kinfield-assessment-1,concentration_of_attention,0.6021052631578947,ratio,1430.0,2375.0,available,1.0,True,"Views in the top workspace set, including cutoff ties, divided by eligible workspace views."
+2026-07-31|kinfield-assessment-1,cost_per_active_user,296.6666666666667,demonstration_dollars_per_user,4450.0,15.0,available,1.0,True,Demonstration expenditure divided by active monthly users.
+2026-07-31|kinfield-assessment-1,unused_capacity_cost,0.2731707317073171,ratio,560.0,2050.0,available,1.0,True,Estimated unused capacity cost divided by recorded capacity expenditure.
+2026-07-31|kinfield-assessment-1,capacity_utilization_efficiency,0.5,ratio,89280.0,178560.0,available,1.0,True,Healthy observed minutes divided by observed minutes.
+2026-07-31|kinfield-assessment-1,workload_to_license_alignment,0.625,ratio,10.0,16.0,available,1.0,True,Workspaces meeting both the license requirement and the capacity placement requirement.
+2026-08-31|kinfield-assessment-1,unused_content_rate,,ratio,0.0,0.0,insufficient,0.0,False,"The 90-day activity window is incomplete, so unused status is not assigned."
+2026-08-31|kinfield-assessment-1,stale_content_rate,0.037037037037037035,ratio,1.0,27.0,available,1.0,True,Stale refresh-dependent models divided by models with complete refresh history.
+2026-08-31|kinfield-assessment-1,orphaned_content_rate,0.07462686567164178,ratio,5.0,67.0,available,1.0,True,Orphaned items divided by items with resolved ownership.
+2026-08-31|kinfield-assessment-1,individual_access_policy_violation_rate,0.0,ratio,0.0,15.0,available,0.9375,True,Shared workspaces over the configured direct-user limit.
+2026-08-31|kinfield-assessment-1,personal_workspace_sharing_rate,0.6,ratio,3.0,5.0,available,1.0,True,Personal workspaces with non-owner access or item permission.
+2026-08-31|kinfield-assessment-1,non_compliant_workspace_rate,0.2,ratio,3.0,15.0,insufficient,0.9375,False,Structural compliance needs both access and workspace tag evidence.
+2026-08-31|kinfield-assessment-1,elevated_access_sprawl,0.0625,ratio,1.0,16.0,available,0.9411764705882353,False,Shared workspaces with an administrator outside the approved baseline.
+2026-08-31|kinfield-assessment-1,refresh_failure_rate,0.011527377521613832,ratio,4.0,347.0,available,1.0,True,Failed terminal refreshes divided by completed and failed refreshes.
+2026-08-31|kinfield-assessment-1,long_running_refresh_rate,0.09037900874635568,ratio,31.0,343.0,available,1.0,True,Completed refreshes over the model duration threshold.
+2026-08-31|kinfield-assessment-1,model_reuse_rate,0.7368421052631579,ratio,14.0,19.0,available,1.0,True,Models bound to at least two reports divided by models with at least one binding.
+2026-08-31|kinfield-assessment-1,gateway_dependency_rate,0.09090909090909091,ratio,1.0,11.0,available,1.0,True,Cloud-preferred models with a gateway divided by cloud-preferred models.
+2026-08-31|kinfield-assessment-1,incident_frequency,2.0,count,2.0,,available,1.0,True,Qualifying incidents opened in the assessment month through the assessment date.
+2026-08-31|kinfield-assessment-1,gateway_availability,0.9892470709469298,ratio,88318.0,89278.0,available,0.9999775985663082,True,Available minutes divided by observed minutes after maintenance is removed.
+2026-08-31|kinfield-assessment-1,capacity_throttling_rate,0.0,ratio,0.0,59520.0,available,1.0,True,Delayed and rejected operations divided by eligible operations.
+2026-08-31|kinfield-assessment-1,active_monthly_users,,users,12.0,,insufficient,0.0,False,Activity evidence is incomplete for the assessment month.
+2026-08-31|kinfield-assessment-1,endorsed_content_consumption,,ratio,,,insufficient,0.0,False,Activity evidence is incomplete for the assessment month.
+2026-08-31|kinfield-assessment-1,consumption_to_creation_ratio,,views_per_create,,,insufficient,0.0,False,Activity evidence is incomplete.
+2026-08-31|kinfield-assessment-1,concentration_of_attention,,ratio,,,insufficient,0.0,False,Activity evidence is incomplete.
+2026-08-31|kinfield-assessment-1,cost_per_active_user,,demonstration_dollars_per_user,4450.0,,insufficient,0.0,False,Active-user evidence is incomplete.
+2026-08-31|kinfield-assessment-1,unused_capacity_cost,0.2731707317073171,ratio,560.0,2050.0,available,1.0,True,Estimated unused capacity cost divided by recorded capacity expenditure.
+2026-08-31|kinfield-assessment-1,capacity_utilization_efficiency,0.5,ratio,89280.0,178560.0,available,1.0,True,Healthy observed minutes divided by observed minutes.
+2026-08-31|kinfield-assessment-1,workload_to_license_alignment,0.5714285714285714,ratio,8.0,14.0,insufficient,0.9333333333333333,False,Missing license or access evidence is not treated as aligned.
+2026-08-31|kinfield-assessment-1-restated,unused_content_rate,0.22388059701492538,ratio,15.0,67.0,available,1.0,True,Unused eligible items divided by eligible items aged at least 90 days.
+2026-08-31|kinfield-assessment-1-restated,stale_content_rate,0.037037037037037035,ratio,1.0,27.0,available,1.0,True,Stale refresh-dependent models divided by models with complete refresh history.
+2026-08-31|kinfield-assessment-1-restated,orphaned_content_rate,0.07462686567164178,ratio,5.0,67.0,available,1.0,True,Orphaned items divided by items with resolved ownership.
+2026-08-31|kinfield-assessment-1-restated,individual_access_policy_violation_rate,0.0,ratio,0.0,15.0,available,0.9375,True,Shared workspaces over the configured direct-user limit.
+2026-08-31|kinfield-assessment-1-restated,personal_workspace_sharing_rate,0.6,ratio,3.0,5.0,available,1.0,True,Personal workspaces with non-owner access or item permission.
+2026-08-31|kinfield-assessment-1-restated,non_compliant_workspace_rate,0.2,ratio,3.0,15.0,insufficient,0.9375,False,Structural compliance needs both access and workspace tag evidence.
+2026-08-31|kinfield-assessment-1-restated,elevated_access_sprawl,0.0625,ratio,1.0,16.0,available,0.9411764705882353,False,Shared workspaces with an administrator outside the approved baseline.
+2026-08-31|kinfield-assessment-1-restated,refresh_failure_rate,0.011527377521613832,ratio,4.0,347.0,available,1.0,True,Failed terminal refreshes divided by completed and failed refreshes.
+2026-08-31|kinfield-assessment-1-restated,long_running_refresh_rate,0.09037900874635568,ratio,31.0,343.0,available,1.0,True,Completed refreshes over the model duration threshold.
+2026-08-31|kinfield-assessment-1-restated,model_reuse_rate,0.7368421052631579,ratio,14.0,19.0,available,1.0,True,Models bound to at least two reports divided by models with at least one binding.
+2026-08-31|kinfield-assessment-1-restated,gateway_dependency_rate,0.09090909090909091,ratio,1.0,11.0,available,1.0,True,Cloud-preferred models with a gateway divided by cloud-preferred models.
+2026-08-31|kinfield-assessment-1-restated,incident_frequency,2.0,count,2.0,,available,1.0,True,Qualifying incidents opened in the assessment month through the assessment date.
+2026-08-31|kinfield-assessment-1-restated,gateway_availability,0.9892470709469298,ratio,88318.0,89278.0,available,0.9999775985663082,True,Available minutes divided by observed minutes after maintenance is removed.
+2026-08-31|kinfield-assessment-1-restated,capacity_throttling_rate,0.0,ratio,0.0,59520.0,available,1.0,True,Delayed and rejected operations divided by eligible operations.
+2026-08-31|kinfield-assessment-1-restated,active_monthly_users,12.0,users,12.0,,available,1.0,True,Distinct users with a report view in the assessment month.
+2026-08-31|kinfield-assessment-1-restated,endorsed_content_consumption,0.07047619047619047,ratio,148.0,2100.0,available,1.0,True,Endorsed views divided by views with endorsement history.
+2026-08-31|kinfield-assessment-1-restated,consumption_to_creation_ratio,,views_per_create,2100.0,0.0,available,1.0,True,No creation. The ratio is undefined.
+2026-08-31|kinfield-assessment-1-restated,concentration_of_attention,0.5719047619047619,ratio,1201.0,2100.0,available,1.0,True,"Views in the top workspace set, including cutoff ties, divided by eligible workspace views."
+2026-08-31|kinfield-assessment-1-restated,cost_per_active_user,370.8333333333333,demonstration_dollars_per_user,4450.0,12.0,available,1.0,True,Demonstration expenditure divided by active monthly users.
+2026-08-31|kinfield-assessment-1-restated,unused_capacity_cost,0.2731707317073171,ratio,560.0,2050.0,available,1.0,True,Estimated unused capacity cost divided by recorded capacity expenditure.
+2026-08-31|kinfield-assessment-1-restated,capacity_utilization_efficiency,0.5,ratio,89280.0,178560.0,available,1.0,True,Healthy observed minutes divided by observed minutes.
+2026-08-31|kinfield-assessment-1-restated,workload_to_license_alignment,0.5714285714285714,ratio,8.0,14.0,insufficient,0.9333333333333333,False,Missing license or access evidence is not treated as aligned.
+2026-09-30|kinfield-assessment-1,unused_content_rate,0.22388059701492538,ratio,15.0,67.0,available,1.0,True,Unused eligible items divided by eligible items aged at least 90 days.
+2026-09-30|kinfield-assessment-1,stale_content_rate,0.14814814814814814,ratio,4.0,27.0,available,1.0,True,Stale refresh-dependent models divided by models with complete refresh history.
+2026-09-30|kinfield-assessment-1,orphaned_content_rate,0.07462686567164178,ratio,5.0,67.0,available,1.0,True,Orphaned items divided by items with resolved ownership.
+2026-09-30|kinfield-assessment-1,individual_access_policy_violation_rate,0.0,ratio,0.0,16.0,available,1.0,True,Shared workspaces over the configured direct-user limit.
+2026-09-30|kinfield-assessment-1,personal_workspace_sharing_rate,0.6,ratio,3.0,5.0,available,1.0,True,Personal workspaces with non-owner access or item permission.
+2026-09-30|kinfield-assessment-1,non_compliant_workspace_rate,0.1875,ratio,3.0,16.0,available,1.0,True,Shared workspaces missing a valid administrator or the required tag.
+2026-09-30|kinfield-assessment-1,elevated_access_sprawl,0.0,ratio,0.0,17.0,available,1.0,True,Shared workspaces with an administrator outside the approved baseline.
+2026-09-30|kinfield-assessment-1,refresh_failure_rate,0.0,ratio,0.0,432.0,available,1.0,True,Failed terminal refreshes divided by completed and failed refreshes.
+2026-09-30|kinfield-assessment-1,long_running_refresh_rate,0.06944444444444445,ratio,30.0,432.0,available,1.0,True,Completed refreshes over the model duration threshold.
+2026-09-30|kinfield-assessment-1,model_reuse_rate,0.7368421052631579,ratio,14.0,19.0,available,1.0,True,Models bound to at least two reports divided by models with at least one binding.
+2026-09-30|kinfield-assessment-1,gateway_dependency_rate,0.09090909090909091,ratio,1.0,11.0,available,1.0,True,Cloud-preferred models with a gateway divided by cloud-preferred models.
+2026-09-30|kinfield-assessment-1,incident_frequency,1.0,count,1.0,,available,1.0,True,Qualifying incidents opened in the assessment month through the assessment date.
+2026-09-30|kinfield-assessment-1,gateway_availability,1.0,ratio,86158.0,86158.0,available,0.9999767873723305,True,Available minutes divided by observed minutes after maintenance is removed.
+2026-09-30|kinfield-assessment-1,capacity_throttling_rate,0.0,ratio,0.0,57600.0,available,1.0,True,Delayed and rejected operations divided by eligible operations.
+2026-09-30|kinfield-assessment-1,active_monthly_users,14.0,users,14.0,,available,1.0,True,Distinct users with a report view in the assessment month.
+2026-09-30|kinfield-assessment-1,endorsed_content_consumption,0.07043478260869565,ratio,162.0,2300.0,available,1.0,True,Endorsed views divided by views with endorsement history.
+2026-09-30|kinfield-assessment-1,consumption_to_creation_ratio,,views_per_create,2300.0,0.0,available,1.0,True,No creation. The ratio is undefined.
+2026-09-30|kinfield-assessment-1,concentration_of_attention,0.6021739130434782,ratio,1385.0,2300.0,available,1.0,True,"Views in the top workspace set, including cutoff ties, divided by eligible workspace views."
+2026-09-30|kinfield-assessment-1,cost_per_active_user,317.85714285714283,demonstration_dollars_per_user,4450.0,14.0,available,1.0,True,Demonstration expenditure divided by active monthly users.
+2026-09-30|kinfield-assessment-1,unused_capacity_cost,0.2731707317073171,ratio,560.0,2050.0,available,1.0,True,Estimated unused capacity cost divided by recorded capacity expenditure.
+2026-09-30|kinfield-assessment-1,capacity_utilization_efficiency,0.5,ratio,86400.0,172800.0,available,1.0,True,Healthy observed minutes divided by observed minutes.
+2026-09-30|kinfield-assessment-1,workload_to_license_alignment,0.6666666666666666,ratio,10.0,15.0,available,1.0,True,Workspaces meeting both the license requirement and the capacity placement requirement.
+2026-10-31|kinfield-assessment-1,unused_content_rate,0.208955223880597,ratio,14.0,67.0,available,1.0,True,Unused eligible items divided by eligible items aged at least 90 days.
+2026-10-31|kinfield-assessment-1,stale_content_rate,0.18518518518518517,ratio,5.0,27.0,available,1.0,True,Stale refresh-dependent models divided by models with complete refresh history.
+2026-10-31|kinfield-assessment-1,orphaned_content_rate,0.05970149253731343,ratio,4.0,67.0,available,1.0,True,Orphaned items divided by items with resolved ownership.
+2026-10-31|kinfield-assessment-1,individual_access_policy_violation_rate,0.0,ratio,0.0,15.0,available,1.0,True,Shared workspaces over the configured direct-user limit.
+2026-10-31|kinfield-assessment-1,personal_workspace_sharing_rate,0.6,ratio,3.0,5.0,available,1.0,True,Personal workspaces with non-owner access or item permission.
+2026-10-31|kinfield-assessment-1,non_compliant_workspace_rate,0.1875,ratio,3.0,16.0,available,1.0,True,Shared workspaces missing a valid administrator or the required tag.
+2026-10-31|kinfield-assessment-1,elevated_access_sprawl,0.0,ratio,0.0,17.0,available,1.0,True,Shared workspaces with an administrator outside the approved baseline.
+2026-10-31|kinfield-assessment-1,refresh_failure_rate,0.0,ratio,0.0,355.0,available,1.0,True,Failed terminal refreshes divided by completed and failed refreshes.
+2026-10-31|kinfield-assessment-1,long_running_refresh_rate,0.08732394366197183,ratio,31.0,355.0,available,1.0,True,Completed refreshes over the model duration threshold.
+2026-10-31|kinfield-assessment-1,model_reuse_rate,0.7368421052631579,ratio,14.0,19.0,available,1.0,True,Models bound to at least two reports divided by models with at least one binding.
+2026-10-31|kinfield-assessment-1,gateway_dependency_rate,0.09090909090909091,ratio,1.0,11.0,available,1.0,True,Cloud-preferred models with a gateway divided by cloud-preferred models.
+2026-10-31|kinfield-assessment-1,incident_frequency,1.0,count,1.0,,available,1.0,True,Qualifying incidents opened in the assessment month through the assessment date.
+2026-10-31|kinfield-assessment-1,gateway_availability,1.0,ratio,89278.0,89278.0,available,0.9999775985663082,True,Available minutes divided by observed minutes after maintenance is removed.
+2026-10-31|kinfield-assessment-1,capacity_throttling_rate,0.0015625,ratio,93.0,59520.0,available,1.0,True,Delayed and rejected operations divided by eligible operations.
+2026-10-31|kinfield-assessment-1,active_monthly_users,15.0,users,15.0,,available,1.0,True,Distinct users with a report view in the assessment month.
+2026-10-31|kinfield-assessment-1,endorsed_content_consumption,0.08926510196229319,ratio,232.0,2599.0,available,1.0,True,Endorsed views divided by views with endorsement history.
+2026-10-31|kinfield-assessment-1,consumption_to_creation_ratio,2599.0,views_per_create,2599.0,1.0,available,1.0,True,Report views divided by report creations.
+2026-10-31|kinfield-assessment-1,concentration_of_attention,0.6136975759907657,ratio,1595.0,2599.0,available,1.0,True,"Views in the top workspace set, including cutoff ties, divided by eligible workspace views."
+2026-10-31|kinfield-assessment-1,cost_per_active_user,296.6666666666667,demonstration_dollars_per_user,4450.0,15.0,available,1.0,True,Demonstration expenditure divided by active monthly users.
+2026-10-31|kinfield-assessment-1,unused_capacity_cost,0.2731707317073171,ratio,560.0,2050.0,available,1.0,True,Estimated unused capacity cost divided by recorded capacity expenditure.
+2026-10-31|kinfield-assessment-1,capacity_utilization_efficiency,0.5,ratio,89280.0,178560.0,available,1.0,True,Healthy observed minutes divided by observed minutes.
+2026-10-31|kinfield-assessment-1,workload_to_license_alignment,0.6666666666666666,ratio,10.0,15.0,available,1.0,True,Workspaces meeting both the license requirement and the capacity placement requirement.
+2026-11-30|kinfield-assessment-1,unused_content_rate,0.208955223880597,ratio,14.0,67.0,available,1.0,True,Unused eligible items divided by eligible items aged at least 90 days.
+2026-11-30|kinfield-assessment-1,stale_content_rate,0.0,ratio,0.0,27.0,available,1.0,True,Stale refresh-dependent models divided by models with complete refresh history.
+2026-11-30|kinfield-assessment-1,orphaned_content_rate,0.07462686567164178,ratio,5.0,67.0,available,1.0,True,Orphaned items divided by items with resolved ownership.
+2026-11-30|kinfield-assessment-1,individual_access_policy_violation_rate,0.0,ratio,0.0,16.0,available,1.0,True,Shared workspaces over the configured direct-user limit.
+2026-11-30|kinfield-assessment-1,personal_workspace_sharing_rate,0.6,ratio,3.0,5.0,available,1.0,True,Personal workspaces with non-owner access or item permission.
+2026-11-30|kinfield-assessment-1,non_compliant_workspace_rate,0.1875,ratio,3.0,16.0,available,1.0,True,Shared workspaces missing a valid administrator or the required tag.
+2026-11-30|kinfield-assessment-1,elevated_access_sprawl,0.0,ratio,0.0,17.0,available,1.0,True,Shared workspaces with an administrator outside the approved baseline.
+2026-11-30|kinfield-assessment-1,refresh_failure_rate,0.005449591280653951,ratio,2.0,367.0,available,1.0,True,Failed terminal refreshes divided by completed and failed refreshes.
+2026-11-30|kinfield-assessment-1,long_running_refresh_rate,0.0821917808219178,ratio,30.0,365.0,available,1.0,True,Completed refreshes over the model duration threshold.
+2026-11-30|kinfield-assessment-1,model_reuse_rate,0.7368421052631579,ratio,14.0,19.0,available,1.0,True,Models bound to at least two reports divided by models with at least one binding.
+2026-11-30|kinfield-assessment-1,gateway_dependency_rate,0.09090909090909091,ratio,1.0,11.0,available,1.0,True,Cloud-preferred models with a gateway divided by cloud-preferred models.
+2026-11-30|kinfield-assessment-1,incident_frequency,2.0,count,2.0,,available,1.0,True,Qualifying incidents opened in the assessment month through the assessment date.
+2026-11-30|kinfield-assessment-1,gateway_availability,0.9958274415262292,ratio,85918.0,86278.0,available,0.9985879629629629,True,Available minutes divided by observed minutes after maintenance is removed.
+2026-11-30|kinfield-assessment-1,capacity_throttling_rate,0.003125,ratio,180.0,57600.0,available,1.0,True,Delayed and rejected operations divided by eligible operations.
+2026-11-30|kinfield-assessment-1,active_monthly_users,15.0,users,15.0,,available,1.0,True,Distinct users with a report view in the assessment month.
+2026-11-30|kinfield-assessment-1,endorsed_content_consumption,0.08288674526616649,ratio,232.0,2799.0,available,1.0,True,Endorsed views divided by views with endorsement history.
+2026-11-30|kinfield-assessment-1,consumption_to_creation_ratio,,views_per_create,2799.0,0.0,available,1.0,True,No creation. The ratio is undefined.
+2026-11-30|kinfield-assessment-1,concentration_of_attention,0.5987852804573062,ratio,1676.0,2799.0,available,1.0,True,"Views in the top workspace set, including cutoff ties, divided by eligible workspace views."
+2026-11-30|kinfield-assessment-1,cost_per_active_user,296.6666666666667,demonstration_dollars_per_user,4450.0,15.0,available,1.0,True,Demonstration expenditure divided by active monthly users.
+2026-11-30|kinfield-assessment-1,unused_capacity_cost,0.2731707317073171,ratio,560.0,2050.0,available,1.0,True,Estimated unused capacity cost divided by recorded capacity expenditure.
+2026-11-30|kinfield-assessment-1,capacity_utilization_efficiency,0.46875,ratio,81000.0,172800.0,available,1.0,True,Healthy observed minutes divided by observed minutes.
+2026-11-30|kinfield-assessment-1,workload_to_license_alignment,0.6666666666666666,ratio,10.0,15.0,available,1.0,True,Workspaces meeting both the license requirement and the capacity placement requirement.
+2026-12-15|kinfield-assessment-1,unused_content_rate,0.19402985074626866,ratio,13.0,67.0,available,1.0,True,Unused eligible items divided by eligible items aged at least 90 days.
+2026-12-15|kinfield-assessment-1,stale_content_rate,0.18518518518518517,ratio,5.0,27.0,available,1.0,True,Stale refresh-dependent models divided by models with complete refresh history.
+2026-12-15|kinfield-assessment-1,orphaned_content_rate,0.07246376811594203,ratio,5.0,69.0,available,1.0,True,Orphaned items divided by items with resolved ownership.
+2026-12-15|kinfield-assessment-1,individual_access_policy_violation_rate,0.0,ratio,0.0,15.0,available,1.0,True,Shared workspaces over the configured direct-user limit.
+2026-12-15|kinfield-assessment-1,personal_workspace_sharing_rate,0.0,ratio,0.0,5.0,available,1.0,True,Personal workspaces with non-owner access or item permission.
+2026-12-15|kinfield-assessment-1,non_compliant_workspace_rate,0.1875,ratio,3.0,16.0,available,1.0,True,Shared workspaces missing a valid administrator or the required tag.
+2026-12-15|kinfield-assessment-1,elevated_access_sprawl,0.0,ratio,0.0,17.0,available,1.0,True,Shared workspaces with an administrator outside the approved baseline.
+2026-12-15|kinfield-assessment-1,refresh_failure_rate,0.0,ratio,0.0,173.0,available,1.0,True,Failed terminal refreshes divided by completed and failed refreshes.
+2026-12-15|kinfield-assessment-1,long_running_refresh_rate,0.08670520231213873,ratio,15.0,173.0,available,1.0,True,Completed refreshes over the model duration threshold.
+2026-12-15|kinfield-assessment-1,model_reuse_rate,0.7368421052631579,ratio,14.0,19.0,available,1.0,True,Models bound to at least two reports divided by models with at least one binding.
+2026-12-15|kinfield-assessment-1,gateway_dependency_rate,0.09090909090909091,ratio,1.0,11.0,available,1.0,True,Cloud-preferred models with a gateway divided by cloud-preferred models.
+2026-12-15|kinfield-assessment-1,incident_frequency,1.0,count,1.0,,available,1.0,True,Qualifying incidents opened in the assessment month through the assessment date.
+2026-12-15|kinfield-assessment-1,gateway_availability,1.0,ratio,43198.0,43198.0,available,0.9999537037037037,True,Available minutes divided by observed minutes after maintenance is removed.
+2026-12-15|kinfield-assessment-1,capacity_throttling_rate,0.0,ratio,0.0,21600.0,available,1.0,True,Delayed and rejected operations divided by eligible operations.
+2026-12-15|kinfield-assessment-1,active_monthly_users,15.0,users,15.0,,available,1.0,True,Distinct users with a report view in the assessment month.
+2026-12-15|kinfield-assessment-1,endorsed_content_consumption,0.09369475545079552,ratio,159.0,1697.0,available,1.0,True,Endorsed views divided by views with endorsement history.
+2026-12-15|kinfield-assessment-1,consumption_to_creation_ratio,848.5,views_per_create,1697.0,2.0,available,1.0,True,Report views divided by report creations.
+2026-12-15|kinfield-assessment-1,concentration_of_attention,0.6181496758986447,ratio,1049.0,1697.0,available,1.0,True,"Views in the top workspace set, including cutoff ties, divided by eligible workspace views."
+2026-12-15|kinfield-assessment-1,cost_per_active_user,133.73333333333332,demonstration_dollars_per_user,2006.0,15.0,available,1.0,True,Demonstration expenditure divided by active monthly users.
+2026-12-15|kinfield-assessment-1,unused_capacity_cost,0.19964497041420118,ratio,168.7,845.0,available,1.0,True,Estimated unused capacity cost divided by recorded capacity expenditure.
+2026-12-15|kinfield-assessment-1,capacity_utilization_efficiency,0.6666666666666666,ratio,43200.0,64800.0,available,1.0,True,Healthy observed minutes divided by observed minutes.
+2026-12-15|kinfield-assessment-1,workload_to_license_alignment,0.4,ratio,6.0,15.0,available,1.0,True,Workspaces meeting both the license requirement and the capacity placement requirement.

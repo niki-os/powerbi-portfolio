@@ -2,7 +2,7 @@
 
 Demonstration ingestion and analytical framework for a fictional platform-operations case study. This phase reads API-shaped fixtures through a simulator and original supplementary files. It does not connect to a Microsoft tenant, Fabric, Azure, or Databricks.
 
-The framework persists original payloads in local Bronze storage, writes execution manifests, and keeps logical checkpoints. A deterministic generator produces the fictional Kinfield evidence set, and `replay` ingests that history through the same simulator. Silver and Gold rebuild KPI actuals from that Bronze history. The scoring engine then evaluates those actuals with `kinfield-score-1`. Reporting is not implemented here.
+The framework persists original payloads in local Bronze storage, writes execution manifests, and keeps logical checkpoints. A deterministic generator produces the fictional Kinfield evidence set, and `replay` ingests that history through the same simulator. Silver and Gold rebuild KPI actuals from that Bronze history. The scoring engine then evaluates those actuals with `kinfield-score-1`. The Power BI semantic model imports those Gold results. Report pages are not authored yet.
 
 ## Install
 
@@ -54,6 +54,7 @@ python -m platform_intelligence inspect-opportunities --output <analytics-output
 python -m platform_intelligence validate-scoring --output <analytics-output>
 python -m platform_intelligence reproduce-assessment --output <analytics-output> --config config/scoring/kinfield-score-1.json
 python -m platform_intelligence export-scoring --output <analytics-output> --export <csv-export>
+python powerbi/export_gold.py --analytics <analytics-output> --export sample-data
 ```
 
 `generate` writes `fixtures/kinfield/` as `kinfield-evidence-2`. The large fixture files are gitignored and are reproduced from `generation/` plus `config/demonstration.json`. The evidence-1 manifests remain in `fixtures/kinfield/history/`. `replay` sends those fixtures through the simulator. It is a full-history walk: every snapshot date is requested on its own, and activity is requested in monthly windows with 15 Aug left as a gap. `recover-activity` then ingests the recovered 15 Aug extract. An incremental rerun is different. It continues from the committed watermark and re-reads the overlap day.
@@ -93,6 +94,12 @@ runtime/            generated Bronze, checkpoints, and logs
 
 Included: source registry, simulated API extraction, supplementary file intake, Bronze persistence, manifests, checkpoints, logs, and tests.
 
-Included in the analytical phase: Silver tables, Gold actuals for the 22 KPIs, historical recovery and restatement, and independent actual validation. Not included: KPI scores, subject or platform scores, letter grades, a semantic model, and report pages.
+Included in the analytical phase: Silver tables, Gold actuals for the 22 KPIs, historical recovery and restatement, and independent actual validation.
 
-See `docs/architecture.md` for the ingestion design, `docs/analytical-model.md` for Silver and Gold, and `PROVENANCE.md` for documentation sources.
+Included in the scoring phase: KPI scores, subject scores, platform scores, letter grades, critical conditions, and improvement opportunities.
+
+Included in the semantic-model phase: a PBIP import model, official measures, diagnostic measures, and disconnected scenario measures. Not included: the seven report pages.
+
+Open `PlatformIntelligence.pbip` after generating `sample-data` and setting `DataFolder`. See `powerbi/README.md`.
+
+See `docs/architecture.md` for the ingestion design, `docs/analytical-model.md` for Silver and Gold, `docs/scoring-methodology.md` for scoring, and `PROVENANCE.md` for documentation sources.

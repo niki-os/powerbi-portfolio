@@ -1,0 +1,837 @@
+/// Official measures read stored assessment results. Scenario measures use disconnected inputs and never replace official results.
+table Metrics
+
+	/// Assessment key used by official measures. Unfiltered context uses 15 December 2026. Two or more explicit selections return blank.
+	measure 'Assessment In Scope' =
+			VAR _Selected = VALUES ( 'DimAssessment'[Assessment Key] )
+			VAR _Count = COUNTROWS ( _Selected )
+			VAR _Total = COUNTROWS ( ALL ( 'DimAssessment' ) )
+			RETURN
+			    IF (
+			        _Count = 1,
+			        SELECTEDVALUE ( 'DimAssessment'[Assessment Key] ),
+			        IF (
+			            _Count = _Total,
+			            CALCULATE ( SELECTEDVALUE ( 'DimAssessment'[Assessment Key] ), 'DimAssessment'[Is Default Assessment] = TRUE () ),
+			            BLANK ()
+			        )
+			    )
+		isHidden
+		displayFolder: Technical
+
+	measure 'Official BI Platform Score' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF (
+			        ISBLANK ( _Key ),
+			        BLANK (),
+			        CALCULATE ( SELECTEDVALUE ( 'FactAssessmentPlatform'[Official Platform Score] ), TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ) )
+			    )
+		formatString: 0.00
+		displayFolder: Official Assessment\Platform
+	measure 'Uncapped BI Platform Score' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF (
+			        ISBLANK ( _Key ),
+			        BLANK (),
+			        CALCULATE ( SELECTEDVALUE ( 'FactAssessmentPlatform'[Uncapped Platform Score] ), TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ) )
+			    )
+		formatString: 0.00
+		displayFolder: Official Assessment\Platform
+
+	measure 'Official Platform Grade' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF (
+			        ISBLANK ( _Key ),
+			        BLANK (),
+			        CALCULATE ( SELECTEDVALUE ( 'FactAssessmentPlatform'[Official Grade] ), TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ) )
+			    )
+		displayFolder: Official Assessment\Platform
+
+	measure 'Assessment Completeness' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF (
+			        ISBLANK ( _Key ),
+			        BLANK (),
+			        CALCULATE ( SELECTEDVALUE ( 'FactAssessmentPlatform'[Assessment Completeness] ), TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ) )
+			    )
+		displayFolder: Official Assessment\Evidence Coverage
+
+	measure 'Assessment Status' = [Assessment Completeness]
+		displayFolder: Official Assessment\Evidence Coverage
+
+	measure 'Assessment Display Period' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF (
+			        ISBLANK ( _Key ),
+			        "Select one assessment",
+			        CALCULATE ( SELECTEDVALUE ( 'DimAssessment'[Display Label] ), TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ) )
+			    )
+		displayFolder: Official Assessment\Platform
+
+	measure 'Weighted Evidence Coverage' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF (
+			        ISBLANK ( _Key ),
+			        BLANK (),
+			        CALCULATE ( SELECTEDVALUE ( 'FactAssessmentPlatform'[Weighted Evidence Coverage] ), TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ) )
+			    )
+		formatString: 0.0%
+		displayFolder: Official Assessment\Evidence Coverage
+
+	measure 'Applicable KPI Count' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF ( ISBLANK ( _Key ), BLANK (), CALCULATE ( SELECTEDVALUE ( 'FactAssessmentPlatform'[Applicable KPI Count] ), TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ) ) )
+		formatString: 0
+		displayFolder: Official Assessment\Evidence Coverage
+
+	measure 'Scored KPI Count' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF ( ISBLANK ( _Key ), BLANK (), CALCULATE ( SELECTEDVALUE ( 'FactAssessmentPlatform'[Scored KPI Count] ), TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ) ) )
+		formatString: 0
+		displayFolder: Official Assessment\Evidence Coverage
+
+	measure 'Possible Score Lower Bound' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF ( ISBLANK ( _Key ), BLANK (), CALCULATE ( SELECTEDVALUE ( 'FactAssessmentPlatform'[Possible Lower Bound] ), TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ) ) )
+		formatString: 0.00
+		displayFolder: Official Assessment\Platform
+
+	measure 'Possible Score Upper Bound' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF ( ISBLANK ( _Key ), BLANK (), CALCULATE ( SELECTEDVALUE ( 'FactAssessmentPlatform'[Possible Upper Bound] ), TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ) ) )
+		formatString: 0.00
+		displayFolder: Official Assessment\Platform
+
+	measure 'Applicable Critical Cap' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF ( ISBLANK ( _Key ), BLANK (), CALCULATE ( SELECTEDVALUE ( 'FactAssessmentPlatform'[Applicable Critical Cap] ), TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ) ) )
+		formatString: 0.00
+		displayFolder: Official Assessment\Critical Conditions
+
+	measure 'Critical Cap Reduction' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF ( ISBLANK ( _Key ), BLANK (), CALCULATE ( SELECTEDVALUE ( 'FactAssessmentPlatform'[Score Reduction From Cap] ), TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ) ) )
+		formatString: 0.00
+		displayFolder: Official Assessment\Critical Conditions
+
+	measure 'Active Critical Condition Count' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF (
+			        ISBLANK ( _Key ),
+			        BLANK (),
+			        CALCULATE (
+			            COALESCE ( COUNTROWS ( FILTER ( 'FactCriticalCondition', 'FactCriticalCondition'[Trigger Status] = "triggered" ) ), 0 ),
+			            TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] )
+			        )
+			    )
+		formatString: 0
+		displayFolder: Official Assessment\Critical Conditions
+
+	measure 'Unevaluated Critical Condition Count' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF (
+			        ISBLANK ( _Key ),
+			        BLANK (),
+			        CALCULATE (
+			            COALESCE ( COUNTROWS ( FILTER ( 'FactCriticalCondition', 'FactCriticalCondition'[Trigger Status] = "unevaluated" ) ), 0 ),
+			            TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] )
+			        )
+			    )
+		formatString: 0
+		displayFolder: Official Assessment\Critical Conditions
+
+	measure 'Official Subject Score' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF (
+			        ISBLANK ( _Key ) || NOT HASONEVALUE ( 'DimSubject'[Subject Key] ),
+			        BLANK (),
+			        CALCULATE ( SELECTEDVALUE ( 'FactAssessmentSubject'[Official Subject Score] ), TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ) )
+			    )
+		formatString: 0.00
+		displayFolder: Official Assessment\Subjects
+
+	measure 'Official KPI Score' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF (
+			        ISBLANK ( _Key ) || NOT HASONEVALUE ( 'DimKPI'[KPI Key] ),
+			        BLANK (),
+			        CALCULATE ( SELECTEDVALUE ( 'FactAssessmentKPIScore'[KPI Score] ), TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ) )
+			    )
+		formatString: 0.00
+		displayFolder: Official Assessment\KPIs
+
+	measure 'KPI Actual' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF (
+			        ISBLANK ( _Key ) || NOT HASONEVALUE ( 'DimKPI'[KPI Key] ),
+			        BLANK (),
+			        CALCULATE ( SELECTEDVALUE ( 'FactAssessmentKPI'[Actual Value] ), TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ) )
+			    )
+		displayFolder: Official Assessment\KPIs
+		formatStringDefinition =
+			VAR _Unit = SELECTEDVALUE ( 'DimKPI'[Unit] )
+			RETURN
+			    SWITCH (
+			        _Unit,
+			        "ratio", "0.0%",
+			        "users", "0",
+			        "count", "0",
+			        "views_per_create", "0.00",
+			        "demonstration_dollars_per_user", "0.00",
+			        "0.00"
+			    )
+
+	measure 'KPI Numerator' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF ( ISBLANK ( _Key ) || NOT HASONEVALUE ( 'DimKPI'[KPI Key] ), BLANK (), CALCULATE ( SELECTEDVALUE ( 'FactAssessmentKPI'[Numerator] ), TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ) ) )
+		formatString: 0.00
+		displayFolder: Official Assessment\KPIs
+
+	measure 'KPI Denominator' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF ( ISBLANK ( _Key ) || NOT HASONEVALUE ( 'DimKPI'[KPI Key] ), BLANK (), CALCULATE ( SELECTEDVALUE ( 'FactAssessmentKPI'[Denominator] ), TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ) ) )
+		formatString: 0.00
+		displayFolder: Official Assessment\KPIs
+
+	measure 'KPI Display Status' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF (
+			        ISBLANK ( _Key ) || NOT HASONEVALUE ( 'DimKPI'[KPI Key] ),
+			        BLANK (),
+			        CALCULATE ( SELECTEDVALUE ( 'FactAssessmentKPIScore'[Display Status] ), TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ) )
+			    )
+		displayFolder: Official Assessment\KPIs
+
+	measure 'Not Applicable KPI Count' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF (
+			        ISBLANK ( _Key ),
+			        BLANK (),
+			        CALCULATE ( COALESCE ( COUNTROWS ( FILTER ( 'FactAssessmentKPIScore', 'FactAssessmentKPIScore'[Scoring Eligibility] = "not_applicable" ) ), 0 ), TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ) )
+			    )
+		formatString: 0
+		displayFolder: Official Assessment\Evidence Coverage
+
+	measure 'Insufficient KPI Count' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF (
+			        ISBLANK ( _Key ),
+			        BLANK (),
+			        CALCULATE ( COALESCE ( COUNTROWS ( FILTER ( 'FactAssessmentKPIScore', 'FactAssessmentKPIScore'[Scoring Eligibility] = "insufficient_evidence" ) ), 0 ), TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ) )
+			    )
+		formatString: 0
+		displayFolder: Official Assessment\Evidence Coverage
+
+	measure 'Unavailable KPI Count' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF (
+			        ISBLANK ( _Key ),
+			        BLANK (),
+			        CALCULATE ( COALESCE ( COUNTROWS ( FILTER ( 'FactAssessmentKPIScore', 'FactAssessmentKPIScore'[Scoring Eligibility] = "unavailable" ) ), 0 ), TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ) )
+			    )
+		formatString: 0
+		displayFolder: Official Assessment\Evidence Coverage
+
+	measure 'Available but Not Official KPI Count' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF (
+			        ISBLANK ( _Key ),
+			        BLANK (),
+			        CALCULATE (
+			            COALESCE (
+			                COUNTROWS (
+			                    FILTER (
+			                        'FactAssessmentKPI',
+			                        'FactAssessmentKPI'[Evidence Status] = "available" && 'FactAssessmentKPI'[Official Eligible] = FALSE ()
+			                    )
+			                ),
+			                0
+			            ),
+			            TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] )
+			        )
+			    )
+		formatString: 0
+		displayFolder: Official Assessment\Evidence Coverage
+
+	measure 'Platform Score (Default Trend)' =
+			CALCULATE ( [Official BI Platform Score], 'DimAssessment'[Is Default Trend] = TRUE () )
+		formatString: 0.00
+		displayFolder: Official Assessment\Historical Comparisons
+	measure 'Previous Chronological Platform Score' =
+			VAR _Key = [Assessment In Scope]
+			VAR _Date = CALCULATE ( SELECTEDVALUE ( 'DimAssessment'[Assessment Date] ), TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ) )
+			VAR _PreviousDate =
+			    CALCULATE (
+			        MAX ( 'DimAssessment'[Assessment Date] ),
+			        REMOVEFILTERS ( 'DimAssessment' ),
+			        'DimAssessment'[Is Default Trend] = TRUE (),
+			        'DimAssessment'[Assessment Date] < _Date
+			    )
+			VAR _PreviousKey =
+			    CALCULATE (
+			        SELECTEDVALUE ( 'DimAssessment'[Assessment Key] ),
+			        REMOVEFILTERS ( 'DimAssessment' ),
+			        'DimAssessment'[Is Default Trend] = TRUE (),
+			        'DimAssessment'[Assessment Date] = _PreviousDate
+			    )
+			RETURN
+			    IF (
+			        ISBLANK ( _Key ) || ISBLANK ( _PreviousKey ),
+			        BLANK (),
+			        CALCULATE ( SELECTEDVALUE ( 'FactAssessmentPlatform'[Official Platform Score] ), TREATAS ( { _PreviousKey }, 'DimAssessment'[Assessment Key] ) )
+			    )
+		formatString: 0.00
+		displayFolder: Official Assessment\Historical Comparisons
+	measure 'Previous Official Platform Score' =
+			VAR _Key = [Assessment In Scope]
+			VAR _Date = CALCULATE ( SELECTEDVALUE ( 'DimAssessment'[Assessment Date] ), TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ) )
+			VAR _PreviousKey =
+			    CALCULATE (
+			        SELECTEDVALUE ( 'DimAssessment'[Assessment Key] ),
+			        REMOVEFILTERS ( 'DimAssessment' ),
+			        'DimAssessment'[Is Default Trend] = TRUE (),
+			        'DimAssessment'[Assessment Date]
+			            = MAXX (
+			                FILTER (
+			                    ALL ( 'DimAssessment' ),
+			                    'DimAssessment'[Is Default Trend] = TRUE ()
+			                        && 'DimAssessment'[Assessment Date] < _Date
+			                        && LOOKUPVALUE ( 'FactAssessmentPlatform'[Assessment Completeness], 'FactAssessmentPlatform'[Assessment Key], 'DimAssessment'[Assessment Key] ) = "complete"
+			                ),
+			                'DimAssessment'[Assessment Date]
+			            )
+			    )
+			RETURN
+			    IF (
+			        ISBLANK ( _Key ) || ISBLANK ( _PreviousKey ),
+			        BLANK (),
+			        CALCULATE ( SELECTEDVALUE ( 'FactAssessmentPlatform'[Official Platform Score] ), TREATAS ( { _PreviousKey }, 'DimAssessment'[Assessment Key] ) )
+			    )
+		formatString: 0.00
+		displayFolder: Official Assessment\Historical Comparisons
+	measure 'Platform Score Change' = [Official BI Platform Score] - [Previous Official Platform Score]
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Official Assessment\Historical Comparisons
+
+	measure 'Baseline Platform Score' =
+			CALCULATE (
+			    SELECTEDVALUE ( 'FactAssessmentPlatform'[Official Platform Score] ),
+			    REMOVEFILTERS ( 'DimAssessment' ),
+			    'DimAssessment'[Assessment Key] = "2026-06-30|kinfield-assessment-1"
+			)
+		formatString: 0.00
+		displayFolder: Official Assessment\Historical Comparisons
+
+	measure 'Platform Score Change Since Baseline' = [Official BI Platform Score] - [Baseline Platform Score]
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Official Assessment\Historical Comparisons
+
+	measure 'Contributing Entity Count' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF (
+			        ISBLANK ( _Key ),
+			        BLANK (),
+			        CALCULATE ( COALESCE ( COUNTROWS ( 'FactKPIContribution' ), 0 ), TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ) )
+			    )
+		formatString: #,0
+		displayFolder: Operational Diagnostics
+
+	measure 'Violating Entity Count' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF (
+			        ISBLANK ( _Key ),
+			        BLANK (),
+			        CALCULATE (
+			            COALESCE ( COUNTROWS ( FILTER ( 'FactKPIContribution', 'FactKPIContribution'[Contribution Role] = "numerator" ) ), 0 ),
+			            TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Operational Diagnostics
+
+	measure 'Current KPI Score' = [Official KPI Score]
+		formatString: 0.00
+		displayFolder: Optimization\Improvement Opportunities
+
+	measure 'Target KPI Score' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF (
+			        ISBLANK ( _Key ) || NOT HASONEVALUE ( 'FactImprovementOpportunity'[Opportunity Key] ),
+			        BLANK (),
+			        CALCULATE ( SELECTEDVALUE ( 'FactImprovementOpportunity'[Target Score] ), TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ) )
+			    )
+		formatString: 0.00
+		displayFolder: Optimization\Improvement Opportunities
+
+	measure 'Potential KPI Score Gain' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF (
+			        ISBLANK ( _Key ) || NOT HASONEVALUE ( 'FactImprovementOpportunity'[Opportunity Key] ),
+			        BLANK (),
+			        CALCULATE ( SELECTEDVALUE ( 'FactImprovementOpportunity'[Potential KPI Score Improvement] ), TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ) )
+			    )
+		formatString: 0.00
+		displayFolder: Optimization\Improvement Opportunities
+
+	measure 'Potential Subject Score Gain' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF (
+			        ISBLANK ( _Key ) || NOT HASONEVALUE ( 'FactImprovementOpportunity'[Opportunity Key] ),
+			        BLANK (),
+			        CALCULATE ( SELECTEDVALUE ( 'FactImprovementOpportunity'[Potential Subject Score Improvement] ), TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ) )
+			    )
+		formatString: 0.00
+		displayFolder: Optimization\Improvement Opportunities
+
+	measure 'Potential Uncapped Platform Gain' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF (
+			        ISBLANK ( _Key ) || NOT HASONEVALUE ( 'FactImprovementOpportunity'[Opportunity Key] ),
+			        BLANK (),
+			        CALCULATE ( SELECTEDVALUE ( 'FactImprovementOpportunity'[Potential Uncapped Platform Improvement] ), TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ) )
+			    )
+		formatString: 0.00
+		displayFolder: Optimization\Improvement Opportunities
+
+	measure 'Potential Official Platform Gain' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF (
+			        ISBLANK ( _Key ) || NOT HASONEVALUE ( 'FactImprovementOpportunity'[Opportunity Key] ),
+			        BLANK (),
+			        CALCULATE ( SELECTEDVALUE ( 'FactImprovementOpportunity'[Potential Official Platform Improvement] ), TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ) )
+			    )
+		formatString: 0.00
+		displayFolder: Optimization\Improvement Opportunities
+	measure 'Potential Platform Score' = [Official BI Platform Score] + [Potential Official Platform Gain]
+		formatString: 0.00
+		displayFolder: Optimization\Improvement Opportunities
+
+	measure 'Improvement Opportunity Rank' =
+			VAR _Key = [Assessment In Scope]
+			VAR _Gain = [Potential Official Platform Gain]
+			VAR _Opportunity = SELECTEDVALUE ( 'FactImprovementOpportunity'[Opportunity Key] )
+			RETURN
+			    IF (
+			        ISBLANK ( _Gain ) || ISBLANK ( _Opportunity ),
+			        BLANK (),
+			        RANKX (
+			            FILTER (
+			                ALL ( 'FactImprovementOpportunity' ),
+			                'FactImprovementOpportunity'[Assessment Key] = _Key
+			                    && 'FactImprovementOpportunity'[Scenario Kind] = "kpi_improvement"
+			            ),
+			            'FactImprovementOpportunity'[Potential Official Platform Improvement],
+			            _Gain,
+			            DESC,
+			            Dense
+			        )
+			    )
+		formatString: 0
+		displayFolder: Optimization\Improvement Opportunities
+
+	measure 'Critical Cap Impact on Improvement' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF (
+			        ISBLANK ( _Key ) || NOT HASONEVALUE ( 'FactImprovementOpportunity'[Opportunity Key] ),
+			        BLANK (),
+			        CALCULATE ( SELECTEDVALUE ( 'FactImprovementOpportunity'[Critical Cap Limits Official Gain] ), TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ) )
+			    )
+		displayFolder: Optimization\Improvement Opportunities
+
+	measure 'Improvement Target Display' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF (
+			        ISBLANK ( _Key ) || NOT HASONEVALUE ( 'FactImprovementOpportunity'[Opportunity Key] ),
+			        BLANK (),
+			        CALCULATE ( SELECTEDVALUE ( 'FactImprovementOpportunity'[Target Actual] ), TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ) )
+			    )
+		formatString: 0.00
+		displayFolder: Optimization\Improvement Opportunities
+
+	measure 'Improvement Action Description' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF (
+			        ISBLANK ( _Key ) || NOT HASONEVALUE ( 'FactImprovementOpportunity'[Opportunity Key] ),
+			        BLANK (),
+			        CALCULATE ( SELECTEDVALUE ( 'FactImprovementOpportunity'[Explanation] ), TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ) )
+			    )
+		displayFolder: Optimization\Improvement Opportunities
+
+	measure 'Scenario Subject Relative Weight' =
+			VAR _Subject = SELECTEDVALUE ( 'DimSubject'[Subject Key] )
+			RETURN
+			    SWITCH (
+			        _Subject,
+			        "inventory_content_hygiene", SELECTEDVALUE ( 'Scenario Inventory Weight'[Value], 1 ),
+			        "governance_security", SELECTEDVALUE ( 'Scenario Governance Weight'[Value], 1 ),
+			        "semantic_model_data_health", SELECTEDVALUE ( 'Scenario Semantic Weight'[Value], 1 ),
+			        "reliability_operations", SELECTEDVALUE ( 'Scenario Reliability Weight'[Value], 1 ),
+			        "usage_adoption", SELECTEDVALUE ( 'Scenario Usage Weight'[Value], 1 ),
+			        "finops_capacity", SELECTEDVALUE ( 'Scenario FinOps Weight'[Value], 1 ),
+			        BLANK ()
+			    )
+		formatString: 0.00
+		displayFolder: Optimization\Scenario Inputs
+
+	measure 'Scenario Weight Total' =
+			SELECTEDVALUE ( 'Scenario Inventory Weight'[Value], 1 )
+			    + SELECTEDVALUE ( 'Scenario Governance Weight'[Value], 1 )
+			    + SELECTEDVALUE ( 'Scenario Semantic Weight'[Value], 1 )
+			    + SELECTEDVALUE ( 'Scenario Reliability Weight'[Value], 1 )
+			    + SELECTEDVALUE ( 'Scenario Usage Weight'[Value], 1 )
+			    + SELECTEDVALUE ( 'Scenario FinOps Weight'[Value], 1 )
+		formatString: 0.00
+		displayFolder: Optimization\Scenario Inputs
+
+	measure 'Scenario Effective Subject Weight' = DIVIDE ( [Scenario Subject Relative Weight], [Scenario Weight Total] )
+		formatString: 0.0%
+		displayFolder: Optimization\Scenario Inputs
+
+	measure 'Scenario Policy Name' = SELECTEDVALUE ( 'Scenario Policy'[Policy], "Official" )
+		displayFolder: Optimization\Scenario Inputs
+
+	measure 'Scenario KPI Actual' =
+			VAR _Official = [KPI Actual]
+			VAR _Unit = SELECTEDVALUE ( 'DimKPI'[Unit] )
+			VAR _Ratio = SELECTEDVALUE ( 'Scenario Ratio Input'[Value] )
+			VAR _Quantity = SELECTEDVALUE ( 'Scenario Quantity Input'[Value] )
+			RETURN
+			    IF (
+			        ISBLANK ( _Official ) && ISBLANK ( _Ratio ) && ISBLANK ( _Quantity ),
+			        BLANK (),
+			        IF ( _Unit = "ratio" && NOT ISBLANK ( _Ratio ), _Ratio, IF ( _Unit <> "ratio" && NOT ISBLANK ( _Quantity ), _Quantity, _Official ) )
+			    )
+		displayFolder: Optimization\Scenario Inputs
+
+	measure 'Scenario Interpolated Score' =
+			VAR _Actual = [Scenario KPI Actual]
+			VAR _Special = SELECTEDVALUE ( 'DimKPI'[Special Case] )
+			VAR _Partial = SELECTEDVALUE ( 'DimAssessment'[Is Partial Month] )
+			VAR _Curve =
+			    IF (
+			        _Special = "consumption_to_creation_ratio" && SELECTEDVALUE ( 'FactAssessmentKPI'[Denominator] ) = 0 && SELECTEDVALUE ( 'FactAssessmentKPI'[Numerator] ) > 0,
+			        SELECTEDVALUE ( 'DimKPI'[No Creation Curve Id] ),
+			        IF (
+			            SELECTEDVALUE ( 'DimKPI'[KPI Key] ) = "incident_frequency" && _Partial = TRUE (),
+			            "incident_frequency_partial",
+			            SELECTEDVALUE ( 'DimKPI'[Curve Id] )
+			        )
+			    )
+			VAR _Input =
+			    IF (
+			        _Special = "active_monthly_users",
+			        DIVIDE ( _Actual, SELECTEDVALUE ( 'FactAssessmentKPIScore'[Applicable Target] ) ),
+			        IF (
+			            _Special = "consumption_to_creation_ratio" && SELECTEDVALUE ( 'FactAssessmentKPI'[Denominator] ) = 0,
+			            DIVIDE ( SELECTEDVALUE ( 'FactAssessmentKPI'[Numerator] ), SELECTEDVALUE ( 'DimKPI'[Minimum Consumption Target] ) * IF ( _Partial = TRUE (), 15 / 31, 1 ) ),
+			            _Actual
+			        )
+			    )
+			VAR _Policy = [Scenario Policy Name]
+			VAR _Adjusted =
+			    SWITCH (
+			        TRUE (),
+			        _Policy = "Official", _Input,
+			        _Policy = "Stricter" && SELECTEDVALUE ( 'DimKPI'[Direction] ) = "lower_is_better", DIVIDE ( _Input, 0.8 ),
+			        _Policy = "Stricter" && SELECTEDVALUE ( 'DimKPI'[Direction] ) = "higher_is_better", _Input * 0.8,
+			        _Policy = "More lenient" && SELECTEDVALUE ( 'DimKPI'[Direction] ) = "lower_is_better", _Input * 0.8,
+			        _Policy = "More lenient" && SELECTEDVALUE ( 'DimKPI'[Direction] ) = "higher_is_better", DIVIDE ( _Input, 0.8 ),
+			        _Input
+			    )
+			VAR _Points = FILTER ( ALL ( 'FactScoringCurvePoint' ), 'FactScoringCurvePoint'[Curve Id] = _Curve )
+			VAR _MinX = MINX ( _Points, 'FactScoringCurvePoint'[Input Value] )
+			VAR _MaxX = MAXX ( _Points, 'FactScoringCurvePoint'[Input Value] )
+			VAR _BelowScore = CALCULATE ( SELECTEDVALUE ( 'DimScoringCurve'[Below First Point Score] ), TREATAS ( { _Curve }, 'DimScoringCurve'[Curve Id] ) )
+			VAR _LowX = MAXX ( FILTER ( _Points, 'FactScoringCurvePoint'[Input Value] <= _Adjusted + 0.000000001 ), 'FactScoringCurvePoint'[Input Value] )
+			VAR _HighX = MINX ( FILTER ( _Points, 'FactScoringCurvePoint'[Input Value] >= _Adjusted - 0.000000001 ), 'FactScoringCurvePoint'[Input Value] )
+			VAR _LowScore = MAXX ( FILTER ( _Points, ABS ( 'FactScoringCurvePoint'[Input Value] - _LowX ) < 0.000000001 ), 'FactScoringCurvePoint'[Score] )
+			VAR _HighScore = MAXX ( FILTER ( _Points, ABS ( 'FactScoringCurvePoint'[Input Value] - _HighX ) < 0.000000001 ), 'FactScoringCurvePoint'[Score] )
+			RETURN
+			    IF (
+			        ISBLANK ( _Adjusted ) || NOT HASONEVALUE ( 'DimKPI'[KPI Key] ),
+			        BLANK (),
+			        IF (
+			            _Adjusted < _MinX - 0.000000001,
+			            IF ( ISBLANK ( _BelowScore ), MAXX ( FILTER ( _Points, ABS ( 'FactScoringCurvePoint'[Input Value] - _MinX ) < 0.000000001 ), 'FactScoringCurvePoint'[Score] ), _BelowScore ),
+			            IF (
+			                _Adjusted > _MaxX + 0.000000001,
+			                MAXX ( FILTER ( _Points, ABS ( 'FactScoringCurvePoint'[Input Value] - _MaxX ) < 0.000000001 ), 'FactScoringCurvePoint'[Score] ),
+			                IF ( ABS ( _LowX - _HighX ) < 0.000000001, _LowScore, _LowScore + ( _HighScore - _LowScore ) * DIVIDE ( _Adjusted - _LowX, _HighX - _LowX ) )
+			            )
+			        )
+			    )
+		formatString: 0.00
+		displayFolder: Optimization\Scenario Scores
+		isHidden
+
+	measure 'Scenario KPI Score' =
+			VAR _ModifiedActual = [Scenario KPI Actual] <> [KPI Actual]
+			VAR _PolicyChanged = [Scenario Policy Name] <> "Official"
+			RETURN
+			    IF (
+			        NOT HASONEVALUE ( 'DimKPI'[KPI Key] ),
+			        BLANK (),
+			        IF ( _ModifiedActual || _PolicyChanged, [Scenario Interpolated Score], [Official KPI Score] )
+			    )
+		formatString: 0.00
+		displayFolder: Optimization\Scenario Scores
+
+	measure 'Scenario KPI Score Change' = [Scenario KPI Score] - [Official KPI Score]
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Optimization\Scenario Comparisons
+
+	measure 'Scenario Is Valid' = [Scenario Weight Total] > 0
+		displayFolder: Optimization\Scenario Inputs
+
+	measure 'Scenario Is Modified' =
+			[Scenario Weight Total] <> 6
+			    || [Scenario Policy Name] <> "Official"
+			    || NOT ISBLANK ( SELECTEDVALUE ( 'Scenario Ratio Input'[Value] ) )
+			    || NOT ISBLANK ( SELECTEDVALUE ( 'Scenario Quantity Input'[Value] ) )
+			    || ISFILTERED ( 'Scenario Remediation' )
+			    || SELECTEDVALUE ( 'Scenario KPI Weight 1'[Value], 1 ) <> 1
+			    || SELECTEDVALUE ( 'Scenario KPI Weight 2'[Value], 1 ) <> 1
+			    || SELECTEDVALUE ( 'Scenario KPI Weight 3'[Value], 1 ) <> 1
+			    || SELECTEDVALUE ( 'Scenario KPI Weight 4'[Value], 1 ) <> 1
+		displayFolder: Optimization\Scenario Inputs
+
+	measure 'Scenario Status' =
+			IF (
+			    NOT [Scenario Is Valid],
+			    "Invalid scenario: all subject weights are zero",
+			    IF (
+			        [Assessment Completeness] <> "complete",
+			        "Official assessment is incomplete. Hypothetical platform score is withheld.",
+			        IF ( [Scenario Is Modified], "Alternative scoring scenario", "Default scenario matches the official assessment" )
+			    )
+			)
+		displayFolder: Optimization\Scenario Scores
+
+	measure 'Scenario Description' = [Scenario Status]
+		displayFolder: Optimization\Scenario Scores
+
+	measure 'Scenario Subject Score' =
+			VAR _Key = [Assessment In Scope]
+			VAR _Subject = SELECTEDVALUE ( 'DimSubject'[Subject Key] )
+			VAR _Rows =
+			    FILTER (
+			        CALCULATETABLE ( 'FactAssessmentKPIScore', TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ), TREATAS ( { _Subject }, 'DimSubject'[Subject Key] ) ),
+			        'FactAssessmentKPIScore'[Scoring Eligibility] = "scored"
+			    )
+			VAR _SelectedSubject = SELECTEDVALUE ( 'Scenario Subject'[Subject Key] )
+			VAR _SubjectOrder = CALCULATE ( MIN ( 'DimKPI'[KPI Sort] ), ALL ( 'DimKPI' ), 'DimKPI'[Subject Key] = _Subject )
+			VAR _Weighted =
+			    SUMX (
+			        _Rows,
+			        VAR _Kpi = 'FactAssessmentKPIScore'[KPI Key]
+			        VAR _Order = CALCULATE ( SELECTEDVALUE ( 'DimKPI'[KPI Sort] ), ALL ( 'DimKPI' ), 'DimKPI'[KPI Key] = _Kpi )
+			        VAR _Slot = _Order - _SubjectOrder + 1
+			        VAR _Relative =
+			            IF (
+			                _SelectedSubject = _Subject,
+			                SWITCH (
+			                    _Slot,
+			                    1, SELECTEDVALUE ( 'Scenario KPI Weight 1'[Value], 1 ),
+			                    2, SELECTEDVALUE ( 'Scenario KPI Weight 2'[Value], 1 ),
+			                    3, SELECTEDVALUE ( 'Scenario KPI Weight 3'[Value], 1 ),
+			                    4, SELECTEDVALUE ( 'Scenario KPI Weight 4'[Value], 1 ),
+			                    1
+			                ),
+			                1
+			            )
+			        VAR _Score =
+			            IF (
+			                _Kpi = SELECTEDVALUE ( 'DimKPI'[KPI Key] ) && ( [Scenario KPI Actual] <> [KPI Actual] || [Scenario Policy Name] <> "Official" ),
+			                CALCULATE ( [Scenario Interpolated Score], TREATAS ( { _Kpi }, 'DimKPI'[KPI Key] ) ),
+			                'FactAssessmentKPIScore'[KPI Score]
+			            )
+			        RETURN _Score * _Relative
+			    )
+			VAR _Weight =
+			    SUMX (
+			        _Rows,
+			        VAR _Kpi = 'FactAssessmentKPIScore'[KPI Key]
+			        VAR _Order = CALCULATE ( SELECTEDVALUE ( 'DimKPI'[KPI Sort] ), ALL ( 'DimKPI' ), 'DimKPI'[KPI Key] = _Kpi )
+			        VAR _Slot = _Order - _SubjectOrder + 1
+			        RETURN
+			            IF (
+			                _SelectedSubject = _Subject,
+			                SWITCH (
+			                    _Slot,
+			                    1, SELECTEDVALUE ( 'Scenario KPI Weight 1'[Value], 1 ),
+			                    2, SELECTEDVALUE ( 'Scenario KPI Weight 2'[Value], 1 ),
+			                    3, SELECTEDVALUE ( 'Scenario KPI Weight 3'[Value], 1 ),
+			                    4, SELECTEDVALUE ( 'Scenario KPI Weight 4'[Value], 1 ),
+			                    1
+			                ),
+			                1
+			            )
+			    )
+			RETURN
+			    IF (
+			        ISBLANK ( _Key ) || ISBLANK ( _Subject ) || [Assessment Completeness] <> "complete" || NOT [Scenario Is Valid],
+			        BLANK (),
+			        IF ( NOT [Scenario Is Modified] && ISBLANK ( _SelectedSubject ), [Official Subject Score], DIVIDE ( _Weighted, _Weight ) )
+			    )
+		formatString: 0.00
+		displayFolder: Optimization\Scenario Scores
+
+	measure 'Scenario Subject Score Change' = [Scenario Subject Score] - [Official Subject Score]
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Optimization\Scenario Comparisons
+
+	measure 'Scenario Uncapped Platform Score' =
+			VAR _Key = [Assessment In Scope]
+			VAR _Score =
+			    SUMX (
+			        ALL ( 'DimSubject' ),
+			        VAR _SubjectScore = CALCULATE ( [Scenario Subject Score], TREATAS ( { 'DimSubject'[Subject Key] }, 'DimSubject'[Subject Key] ) )
+			        VAR _Weight = CALCULATE ( [Scenario Effective Subject Weight], TREATAS ( { 'DimSubject'[Subject Key] }, 'DimSubject'[Subject Key] ) )
+			        RETURN IF ( [Scenario Subject Relative Weight] = 0, 0, _SubjectScore * _Weight )
+			    )
+			RETURN
+			    IF (
+			        ISBLANK ( _Key ) || [Assessment Completeness] <> "complete" || NOT [Scenario Is Valid],
+			        BLANK (),
+			        IF ( NOT [Scenario Is Modified], [Uncapped BI Platform Score], _Score )
+			    )
+		formatString: 0.00
+		displayFolder: Optimization\Scenario Scores
+
+	measure 'Scenario Critical Cap' =
+			VAR _Key = [Assessment In Scope]
+			VAR _Remaining =
+			    CALCULATE (
+			        MIN ( 'FactCriticalCondition'[Applicable Cap] ),
+			        TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ),
+			        'FactCriticalCondition'[Trigger Status] = "triggered",
+			        NOT 'FactCriticalCondition'[Condition Key] IN VALUES ( 'Scenario Remediation'[Condition Key] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( _Key ), BLANK (), IF ( ISFILTERED ( 'Scenario Remediation' ), _Remaining, [Applicable Critical Cap] ) )
+		formatString: 0.00
+		displayFolder: Optimization\Scenario Scores
+
+	measure 'Scenario Platform Score' =
+			VAR _Uncapped = [Scenario Uncapped Platform Score]
+			VAR _Cap = [Scenario Critical Cap]
+			RETURN
+			    IF (
+			        ISBLANK ( _Uncapped ),
+			        BLANK (),
+			        IF ( ISBLANK ( _Cap ), _Uncapped, MIN ( _Uncapped, _Cap ) )
+			    )
+		formatString: 0.00
+		displayFolder: Optimization\Scenario Scores
+
+	measure 'Scenario Platform Grade' =
+			VAR _Score = [Scenario Platform Score]
+			RETURN
+			    IF (
+			        ISBLANK ( _Score ),
+			        BLANK (),
+			        MAXX (
+			            FILTER (
+			                ALL ( 'DimGradeBoundary' ),
+			                _Score >= 'DimGradeBoundary'[Minimum]
+			                    && ( 'DimGradeBoundary'[Maximum Inclusive] = TRUE () && _Score <= 'DimGradeBoundary'[Maximum]
+			                        || 'DimGradeBoundary'[Maximum Inclusive] = FALSE () && _Score < 'DimGradeBoundary'[Maximum] )
+			            ),
+			            'DimGradeBoundary'[Grade]
+			        )
+			    )
+		displayFolder: Optimization\Scenario Scores
+
+	measure 'Scenario Platform Score Change' = [Scenario Platform Score] - [Official BI Platform Score]
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Optimization\Scenario Comparisons
+
+	measure 'Scenario Weighted Evidence Coverage' = [Weighted Evidence Coverage]
+		formatString: 0.0%
+		displayFolder: Optimization\Scenario Scores
+
+	measure 'Scenario Effective KPI Weight' =
+			VAR _Subject = SELECTEDVALUE ( 'DimSubject'[Subject Key] )
+			RETURN
+			    IF (
+			        NOT HASONEVALUE ( 'DimKPI'[KPI Key] ),
+			        BLANK (),
+			        CALCULATE ( SELECTEDVALUE ( 'FactAssessmentKPIScore'[Effective KPI Weight] ), TREATAS ( { [Assessment In Scope] }, 'DimAssessment'[Assessment Key] ) )
+			    )
+		formatString: 0.0%
+		displayFolder: Optimization\Scenario Inputs
+
+	measure 'Platform Overview Insight' =
+			IF (
+			    ISBLANK ( [Assessment In Scope] ),
+			    "Select one assessment.",
+			    IF (
+			        [Assessment Completeness] <> "complete",
+			        [Assessment Display Period] & " is incomplete. Official score is withheld. Possible range " & FORMAT ( [Possible Score Lower Bound], "0.00" ) & " to " & FORMAT ( [Possible Score Upper Bound], "0.00" ) & ".",
+			        [Assessment Display Period] & " official score " & FORMAT ( [Official BI Platform Score], "0.00" ) & " grade " & [Official Platform Grade] & ". Change from previous complete assessment " & FORMAT ( [Platform Score Change], "+0.00;-0.00;0.00" ) & ". Active critical conditions: " & FORMAT ( [Active Critical Condition Count], "0" ) & "."
+			    )
+			)
+		displayFolder: Presentation\Dynamic Insights
+
+	measure 'Subject Insight' =
+			IF (
+			    ISBLANK ( [Official Subject Score] ) && [Assessment Completeness] = "complete",
+			    "Select one subject.",
+			    IF (
+			        [Assessment Completeness] <> "complete",
+			        "Subject score is withheld because the assessment is incomplete.",
+			        SELECTEDVALUE ( 'DimSubject'[Subject] ) & " score " & FORMAT ( [Official Subject Score], "0.00" ) & "."
+			    )
+			)
+		displayFolder: Presentation\Dynamic Insights
+
+	measure 'Scenario Insight' =
+			[Scenario Status]
+			    & IF (
+			        ISBLANK ( [Scenario Platform Score] ),
+			        "",
+			        " Official " & FORMAT ( [Official BI Platform Score], "0.00" ) & ", scenario " & FORMAT ( [Scenario Platform Score], "0.00" ) & ", change " & FORMAT ( [Scenario Platform Score Change], "+0.00;-0.00;0.00" ) & "."
+			    )
+		displayFolder: Presentation\Dynamic Insights
+
+	column Metrics
+		isHidden
+		sourceColumn: [Metrics]
+
+	partition Metrics = calculated
+		mode: import
+		source = ROW ( "Metrics", "Platform Intelligence" )

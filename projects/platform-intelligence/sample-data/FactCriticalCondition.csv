@@ -1,0 +1,33 @@
+Assessment Key,Condition Key,Trigger Status,Evidence Sufficiency,Observed Value,Applicable Cap,Contributing Entities,Triggering Evidence,Resolution Evidence
+2026-06-30|kinfield-assessment-1,open_severity_1_incident,not_triggered,sufficient,0.0,79,,No severity-1 incident is open at the assessment cutoff.,
+2026-06-30|kinfield-assessment-1,excessive_rejected_capacity_operations,not_triggered,sufficient,0.0,79,,Rejected operations do not exceed the approved monthly threshold.,
+2026-06-30|kinfield-assessment-1,significant_production_gateway_outage,not_triggered,sufficient,0.0,79,,No continuous production gateway outage exceeds the approved duration.,
+2026-06-30|kinfield-assessment-1,unauthorized_guest_administrator,not_triggered,sufficient,0.0,79,,No unapproved guest administrator is present on the assessment snapshot.,No unapproved guest administrator is present on the assessment snapshot.
+2026-07-31|kinfield-assessment-1,open_severity_1_incident,not_triggered,sufficient,0.0,79,,No severity-1 incident is open at the assessment cutoff.,
+2026-07-31|kinfield-assessment-1,excessive_rejected_capacity_operations,not_triggered,sufficient,0.0,79,,Rejected operations do not exceed the approved monthly threshold.,
+2026-07-31|kinfield-assessment-1,significant_production_gateway_outage,not_triggered,sufficient,0.0,79,,No continuous production gateway outage exceeds the approved duration.,
+2026-07-31|kinfield-assessment-1,unauthorized_guest_administrator,triggered,sufficient,1.0,79,f35854a5-84c9-5152-9365-75b293b5d9ce:39198366-7bef-5c54-867b-a141f9261505,Unapproved guest administrator observed on a governed workspace.,
+2026-08-31|kinfield-assessment-1,open_severity_1_incident,not_triggered,sufficient,0.0,79,,No severity-1 incident is open at the assessment cutoff.,
+2026-08-31|kinfield-assessment-1,excessive_rejected_capacity_operations,not_triggered,sufficient,0.0,79,,Rejected operations do not exceed the approved monthly threshold.,
+2026-08-31|kinfield-assessment-1,significant_production_gateway_outage,triggered,sufficient,16.0,79,b4e6d40e-4860-58cc-bbe6-dad376db91a2,b4e6d40e-4860-58cc-bbe6-dad376db91a2 unavailable from 2026-08-20T00:00:00Z to 2026-08-20T16:00:00Z (16.0 hours).,
+2026-08-31|kinfield-assessment-1,unauthorized_guest_administrator,triggered,sufficient,1.0,79,f35854a5-84c9-5152-9365-75b293b5d9ce:39198366-7bef-5c54-867b-a141f9261505,Unapproved guest administrator observed on a governed workspace.,
+2026-08-31|kinfield-assessment-1-restated,open_severity_1_incident,not_triggered,sufficient,0.0,79,,No severity-1 incident is open at the assessment cutoff.,
+2026-08-31|kinfield-assessment-1-restated,excessive_rejected_capacity_operations,not_triggered,sufficient,0.0,79,,Rejected operations do not exceed the approved monthly threshold.,
+2026-08-31|kinfield-assessment-1-restated,significant_production_gateway_outage,triggered,sufficient,16.0,79,b4e6d40e-4860-58cc-bbe6-dad376db91a2,b4e6d40e-4860-58cc-bbe6-dad376db91a2 unavailable from 2026-08-20T00:00:00Z to 2026-08-20T16:00:00Z (16.0 hours).,
+2026-08-31|kinfield-assessment-1-restated,unauthorized_guest_administrator,triggered,sufficient,1.0,79,f35854a5-84c9-5152-9365-75b293b5d9ce:39198366-7bef-5c54-867b-a141f9261505,Unapproved guest administrator observed on a governed workspace.,
+2026-09-30|kinfield-assessment-1,open_severity_1_incident,not_triggered,sufficient,0.0,79,,No severity-1 incident is open at the assessment cutoff.,
+2026-09-30|kinfield-assessment-1,excessive_rejected_capacity_operations,not_triggered,sufficient,0.0,79,,Rejected operations do not exceed the approved monthly threshold.,
+2026-09-30|kinfield-assessment-1,significant_production_gateway_outage,not_triggered,sufficient,0.0,79,,No continuous production gateway outage exceeds the approved duration.,
+2026-09-30|kinfield-assessment-1,unauthorized_guest_administrator,not_triggered,sufficient,0.0,79,,No unapproved guest administrator is present on the assessment snapshot.,No unapproved guest administrator is present on the assessment snapshot.
+2026-10-31|kinfield-assessment-1,open_severity_1_incident,not_triggered,sufficient,0.0,79,,No severity-1 incident is open at the assessment cutoff.,
+2026-10-31|kinfield-assessment-1,excessive_rejected_capacity_operations,not_triggered,sufficient,0.0,79,,Rejected operations do not exceed the approved monthly threshold.,
+2026-10-31|kinfield-assessment-1,significant_production_gateway_outage,not_triggered,sufficient,0.0,79,,No continuous production gateway outage exceeds the approved duration.,
+2026-10-31|kinfield-assessment-1,unauthorized_guest_administrator,not_triggered,sufficient,0.0,79,,No unapproved guest administrator is present on the assessment snapshot.,No unapproved guest administrator is present on the assessment snapshot.
+2026-11-30|kinfield-assessment-1,open_severity_1_incident,triggered,sufficient,1.0,79,INC-004,Severity-1 incident open at the assessment cutoff.,
+2026-11-30|kinfield-assessment-1,excessive_rejected_capacity_operations,triggered,sufficient,180.0,79,75c7fd14-1da3-5fe7-a104-980a79a5d2e5:180,Rejected operations exceed the approved monthly threshold.,
+2026-11-30|kinfield-assessment-1,significant_production_gateway_outage,not_triggered,sufficient,6.0,79,,No continuous production gateway outage exceeds the approved duration.,
+2026-11-30|kinfield-assessment-1,unauthorized_guest_administrator,not_triggered,sufficient,0.0,79,,No unapproved guest administrator is present on the assessment snapshot.,No unapproved guest administrator is present on the assessment snapshot.
+2026-12-15|kinfield-assessment-1,open_severity_1_incident,not_triggered,sufficient,0.0,79,,No severity-1 incident is open at the assessment cutoff.,INC-004 resolved 2026-12-05T16:00:00Z
+2026-12-15|kinfield-assessment-1,excessive_rejected_capacity_operations,not_triggered,sufficient,0.0,79,,Rejected operations do not exceed the approved monthly threshold.,
+2026-12-15|kinfield-assessment-1,significant_production_gateway_outage,not_triggered,sufficient,0.0,79,,No continuous production gateway outage exceeds the approved duration.,
+2026-12-15|kinfield-assessment-1,unauthorized_guest_administrator,not_triggered,sufficient,0.0,79,,No unapproved guest administrator is present on the assessment snapshot.,No unapproved guest administrator is present on the assessment snapshot.

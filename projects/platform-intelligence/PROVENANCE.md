@@ -75,6 +75,12 @@ Prompt 26B received implementation authorization for the independently designed 
 
 The ingestion framework still runs without these packages. KPI actuals follow the approved contracts and the targeted corrections. They are not employer formulas.
 
+## Semantic model
+
+The Power BI model imports CSV exports generated from the Gold analytical and scoring tables. Official measures read stored scores. The interactive scenario layer interpolates the imported `kinfield-score-1` curve points and does not replace official results. Power BI Desktop and the local Modeling MCP were used only against the personal demonstration project. No tenant publish, employer workspace, or live service connection was used.
+
+The public `DataFolder` placeholder is `C:/path/to/powerbi-portfolio/projects/platform-intelligence/sample-data/`. Independent development does not establish legal clearance.
+
 ## Original design choices
 
 - JSON configuration instead of YAML, so the project does not add a parser dependency.

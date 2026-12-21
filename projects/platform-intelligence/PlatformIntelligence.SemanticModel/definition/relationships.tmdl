@@ -1,0 +1,67 @@
+relationship AssessmentDate
+	fromColumn: DimAssessment.'Assessment Date'
+	toColumn: DimDate.Date
+
+relationship KPIActualAssessment
+	fromColumn: FactAssessmentKPI.'Assessment Key'
+	toColumn: DimAssessment.'Assessment Key'
+
+relationship KPIActualKPI
+	fromColumn: FactAssessmentKPI.'KPI Key'
+	toColumn: DimKPI.'KPI Key'
+
+relationship KPIScoreAssessment
+	fromColumn: FactAssessmentKPIScore.'Assessment Key'
+	toColumn: DimAssessment.'Assessment Key'
+
+relationship KPIScoreKPI
+	fromColumn: FactAssessmentKPIScore.'KPI Key'
+	toColumn: DimKPI.'KPI Key'
+
+relationship SubjectAssessment
+	fromColumn: FactAssessmentSubject.'Assessment Key'
+	toColumn: DimAssessment.'Assessment Key'
+
+relationship SubjectSubject
+	fromColumn: FactAssessmentSubject.'Subject Key'
+	toColumn: DimSubject.'Subject Key'
+
+relationship PlatformAssessment
+	fromColumn: FactAssessmentPlatform.'Assessment Key'
+	toColumn: DimAssessment.'Assessment Key'
+
+relationship CriticalAssessment
+	fromColumn: FactCriticalCondition.'Assessment Key'
+	toColumn: DimAssessment.'Assessment Key'
+
+relationship CriticalCondition
+	fromColumn: FactCriticalCondition.'Condition Key'
+	toColumn: DimCriticalCondition.'Condition Key'
+
+relationship OpportunityAssessment
+	fromColumn: FactImprovementOpportunity.'Assessment Key'
+	toColumn: DimAssessment.'Assessment Key'
+
+relationship OpportunityKPI
+	fromColumn: FactImprovementOpportunity.'KPI Key'
+	toColumn: DimKPI.'KPI Key'
+
+relationship OpportunityCondition
+	fromColumn: FactImprovementOpportunity.'Condition Key'
+	toColumn: DimCriticalCondition.'Condition Key'
+
+relationship ContributionAssessment
+	fromColumn: FactKPIContribution.'Assessment Key'
+	toColumn: DimAssessment.'Assessment Key'
+
+relationship ContributionKPI
+	fromColumn: FactKPIContribution.'KPI Key'
+	toColumn: DimKPI.'KPI Key'
+
+relationship KPISubject
+	fromColumn: DimKPI.'Subject Key'
+	toColumn: DimSubject.'Subject Key'
+
+relationship CurvePoint
+	fromColumn: FactScoringCurvePoint.'Curve Id'
+	toColumn: DimScoringCurve.'Curve Id'

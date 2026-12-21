@@ -1,0 +1,41 @@
+/// DimContent
+table DimContent
+
+	column 'Content Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Content Key
+
+	column Content
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: Content
+
+	column 'Workspace Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Workspace Key
+
+	column 'Model Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Model Key
+
+	column Endorsement
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Endorsement
+
+	partition DimContent = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimContent.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Content Key", type text}, {"Content", type text}, {"Workspace Key", type text}, {"Model Key", type text}, {"Endorsement", type text}}, "en-US")
+				in
+				    Typed

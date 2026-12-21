@@ -1,0 +1,54 @@
+/// Kinfield platform intelligence demonstration model. Official scores are stored results. Scenario measures never replace them.
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DimDate", "DimAssessment", "DimSubject", "DimKPI", "DimWorkspace", "DimContent", "DimSemanticModel", "DimUser", "DimCapacity", "DimGateway", "DimCriticalCondition", "DimScoringCurve", "DimGradeBoundary", "DimSubjectWeight", "DimKPIWeight", "FactScoringCurvePoint", "FactAssessmentKPI", "FactAssessmentKPIScore", "FactAssessmentSubject", "FactAssessmentPlatform", "FactCriticalCondition", "FactImprovementOpportunity", "FactKPIContribution", "Scenario Inventory Weight", "Scenario Governance Weight", "Scenario Semantic Weight", "Scenario Reliability Weight", "Scenario Usage Weight", "Scenario FinOps Weight", "Scenario KPI Weight 1", "Scenario KPI Weight 2", "Scenario KPI Weight 3", "Scenario KPI Weight 4", "Scenario Ratio Input", "Scenario Quantity Input", "Scenario Policy", "Scenario Remediation", "Scenario Subject", "Metrics", "DataFolder"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DimDate
+ref table DimAssessment
+ref table DimSubject
+ref table DimKPI
+ref table DimWorkspace
+ref table DimContent
+ref table DimSemanticModel
+ref table DimUser
+ref table DimCapacity
+ref table DimGateway
+ref table DimCriticalCondition
+ref table DimScoringCurve
+ref table DimGradeBoundary
+ref table DimSubjectWeight
+ref table DimKPIWeight
+ref table FactScoringCurvePoint
+ref table FactAssessmentKPI
+ref table FactAssessmentKPIScore
+ref table FactAssessmentSubject
+ref table FactAssessmentPlatform
+ref table FactCriticalCondition
+ref table FactImprovementOpportunity
+ref table FactKPIContribution
+ref table 'Scenario Inventory Weight'
+ref table 'Scenario Governance Weight'
+ref table 'Scenario Semantic Weight'
+ref table 'Scenario Reliability Weight'
+ref table 'Scenario Usage Weight'
+ref table 'Scenario FinOps Weight'
+ref table 'Scenario KPI Weight 1'
+ref table 'Scenario KPI Weight 2'
+ref table 'Scenario KPI Weight 3'
+ref table 'Scenario KPI Weight 4'
+ref table 'Scenario Ratio Input'
+ref table 'Scenario Quantity Input'
+ref table 'Scenario Policy'
+ref table 'Scenario Remediation'
+ref table 'Scenario Subject'
+ref table Metrics
+
+ref cultureInfo en-US

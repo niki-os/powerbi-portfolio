@@ -1,0 +1,39 @@
+/// One row per scoring curve point, including the December incident proration curve.
+table FactScoringCurvePoint
+
+	column 'Curve Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Curve Id
+
+	column 'Point Order'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Point Order
+
+	column 'Input Value'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Input Value
+
+	column Score
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Score
+
+	column 'Configuration Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Configuration Id
+
+	partition FactScoringCurvePoint = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "FactScoringCurvePoint.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Curve Id", type text}, {"Point Order", Int64.Type}, {"Input Value", type number}, {"Score", type number}, {"Configuration Id", type text}}, "en-US")
+				in
+				    Typed

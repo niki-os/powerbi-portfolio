@@ -1,0 +1,9 @@
+Assessment Key,Official Platform Score,Uncapped Platform Score,Official Grade,Applicable Critical Cap,Score Reduction From Cap,Assessment Completeness,Weighted Evidence Coverage,Applicable KPI Count,Scored KPI Count,Possible Lower Bound,Possible Upper Bound,Confirmed Critical Conditions,Unevaluated Critical Conditions
+2026-06-30|kinfield-assessment-1,67.1805884946599,67.1805884946599,D,,0.0,complete,0.9999500834284332,22,22,,,,
+2026-07-31|kinfield-assessment-1,63.914302809945916,63.914302809945916,D,79,0.0,complete,0.999998755475906,22,22,,,unauthorized_guest_administrator,
+2026-08-31|kinfield-assessment-1,,,,79,,incomplete,0.7256727750837492,22,13,45.51369440630509,79.0,"significant_production_gateway_outage,unauthorized_guest_administrator",
+2026-08-31|kinfield-assessment-1-restated,,,,79,,incomplete,0.989561663972638,22,19,62.89756078867894,75.39756078867894,"significant_production_gateway_outage,unauthorized_guest_administrator",
+2026-09-30|kinfield-assessment-1,67.76530614408198,67.76530614408198,D,,0.0,complete,0.9999987104095739,22,22,,,,
+2026-10-31|kinfield-assessment-1,67.51233414515738,67.51233414515738,D,,0.0,complete,0.999998755475906,22,22,,,,
+2026-11-30|kinfield-assessment-1,68.72356836013617,68.72356836013617,D,79,0.0,complete,0.9999215534979423,22,22,,,"open_severity_1_incident,excessive_rejected_capacity_operations",
+2026-12-15|kinfield-assessment-1,72.07345046144953,72.07345046144953,C,,0.0,complete,0.9999974279835392,22,22,,,,

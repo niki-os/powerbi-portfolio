@@ -1,0 +1,41 @@
+/// DimScoringCurve
+table DimScoringCurve
+
+	column 'Curve Id'
+		dataType: string
+		isHidden
+		isUnique
+		summarizeBy: none
+		sourceColumn: Curve Id
+
+	column Direction
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Direction
+
+	column 'Input Unit'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Input Unit
+
+	column 'Configuration Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Configuration Id
+
+	column 'Below First Point Score'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Below First Point Score
+
+	partition DimScoringCurve = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimScoringCurve.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Curve Id", type text}, {"Direction", type text}, {"Input Unit", type text}, {"Configuration Id", type text}, {"Below First Point Score", type number}}, "en-US")
+				in
+				    Typed

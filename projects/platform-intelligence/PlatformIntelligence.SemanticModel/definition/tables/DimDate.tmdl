@@ -1,0 +1,68 @@
+/// Calendar covering the demonstration evidence window. Marked as the date table.
+table DimDate
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isUnique
+		isKey
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: Date
+		formatString: yyyy-mm-dd
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Year
+
+	column 'Quarter Number'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Quarter Number
+
+	column Quarter
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	column 'Month Number'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Month Number
+
+	column 'Month Name'
+		dataType: string
+		sortByColumn: 'Month Number'
+		summarizeBy: none
+		sourceColumn: Month Name
+
+	column 'Year Month'
+		dataType: string
+		sortByColumn: 'Year Month Sort'
+		summarizeBy: none
+		sourceColumn: Year Month
+
+	column 'Year Month Sort'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Year Month Sort
+
+	column Day
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Day
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimDate.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Date", type date}, {"Year", Int64.Type}, {"Quarter Number", Int64.Type}, {"Quarter", type text}, {"Month Number", Int64.Type}, {"Month Name", type text}, {"Year Month", type text}, {"Year Month Sort", Int64.Type}, {"Day", Int64.Type}}, "en-US")
+				in
+				    Typed

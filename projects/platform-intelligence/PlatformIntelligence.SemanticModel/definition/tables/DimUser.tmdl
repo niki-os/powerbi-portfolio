@@ -1,0 +1,34 @@
+/// DimUser
+table DimUser
+
+	column 'User Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: User Key
+
+	column User
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: User
+
+	column 'User Type'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: User Type
+
+	column 'Account Enabled'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: Account Enabled
+
+	partition DimUser = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimUser.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"User Key", type text}, {"User", type text}, {"User Type", type text}, {"Account Enabled", type logical}}, "en-US")
+				in
+				    Typed

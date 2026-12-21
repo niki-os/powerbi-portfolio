@@ -1,0 +1,30 @@
+/// DimSubjectWeight
+table DimSubjectWeight
+
+	column 'Subject Key'
+		dataType: string
+		isHidden
+		isUnique
+		summarizeBy: none
+		sourceColumn: Subject Key
+
+	column 'Relative Weight'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Relative Weight
+
+	column 'Configuration Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Configuration Id
+
+	partition DimSubjectWeight = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimSubjectWeight.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Subject Key", type text}, {"Relative Weight", type number}, {"Configuration Id", type text}}, "en-US")
+				in
+				    Typed

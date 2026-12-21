@@ -1,0 +1,107 @@
+/// One row per stored independent improvement scenario.
+table FactImprovementOpportunity
+
+	column 'Opportunity Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Opportunity Key
+
+	column 'Assessment Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Assessment Key
+
+	column 'KPI Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: KPI Key
+
+	column 'Subject Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Subject Key
+
+	column 'Condition Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Condition Key
+
+	column 'Scenario Kind'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Scenario Kind
+
+	column 'Current Actual'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Current Actual
+
+	column 'Current KPI Score'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Current KPI Score
+
+	column 'Target Actual'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Target Actual
+
+	column 'Target Score'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Target Score
+
+	column 'Potential KPI Score Improvement'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Potential KPI Score Improvement
+
+	column 'Potential Subject Score Improvement'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Potential Subject Score Improvement
+
+	column 'Potential Uncapped Platform Improvement'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Potential Uncapped Platform Improvement
+
+	column 'Potential Official Platform Improvement'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Potential Official Platform Improvement
+
+	column 'Critical Cap Limits Official Gain'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: Critical Cap Limits Official Gain
+
+	column 'Action Category'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Action Category
+
+	column 'Reason Code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Reason Code
+
+	column Explanation
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Explanation
+
+	partition FactImprovementOpportunity = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "FactImprovementOpportunity.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Opportunity Key", type text}, {"Assessment Key", type text}, {"KPI Key", type text}, {"Subject Key", type text}, {"Condition Key", type text}, {"Scenario Kind", type text}, {"Current Actual", type number}, {"Current KPI Score", type number}, {"Target Actual", type number}, {"Target Score", type number}, {"Potential KPI Score Improvement", type number}, {"Potential Subject Score Improvement", type number}, {"Potential Uncapped Platform Improvement", type number}, {"Potential Official Platform Improvement", type number}, {"Critical Cap Limits Official Gain", type logical}, {"Action Category", type text}, {"Reason Code", type text}, {"Explanation", type text}}, "en-US")
+				in
+				    Typed

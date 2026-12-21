@@ -1,0 +1,40 @@
+/// DimWorkspace
+table DimWorkspace
+
+	column 'Workspace Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Workspace Key
+
+	column Workspace
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: Workspace
+
+	column 'Workspace Type'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Workspace Type
+
+	column State
+		dataType: string
+		summarizeBy: none
+		sourceColumn: State
+
+	column 'Capacity Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Capacity Key
+
+	partition DimWorkspace = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimWorkspace.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Workspace Key", type text}, {"Workspace", type text}, {"Workspace Type", type text}, {"State", type text}, {"Capacity Key", type text}}, "en-US")
+				in
+				    Typed

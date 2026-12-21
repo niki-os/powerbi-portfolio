@@ -1,0 +1,87 @@
+/// One row per assessment version and KPI. Stores official scores.
+table FactAssessmentKPIScore
+
+	column 'Assessment Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Assessment Key
+
+	column 'KPI Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: KPI Key
+
+	column 'Subject Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Subject Key
+
+	column 'Actual Value'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Actual Value
+
+	column 'KPI Score'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: KPI Score
+
+	column 'Scoring Eligibility'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Scoring Eligibility
+
+	column 'Scoring Input Value'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Scoring Input Value
+
+	column 'Curve Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Curve Id
+
+	column 'Effective KPI Weight'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Effective KPI Weight
+
+	column 'Weighted Contribution'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Weighted Contribution
+
+	column 'Applicable Target'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Applicable Target
+
+	column 'Display Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Display Status
+
+	column 'Estimated Unused Cost'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Estimated Unused Cost
+
+	column 'Scoring Configuration'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Scoring Configuration
+
+	partition FactAssessmentKPIScore = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "FactAssessmentKPIScore.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Assessment Key", type text}, {"KPI Key", type text}, {"Subject Key", type text}, {"Actual Value", type number}, {"KPI Score", type number}, {"Scoring Eligibility", type text}, {"Scoring Input Value", type number}, {"Curve Id", type text}, {"Effective KPI Weight", type number}, {"Weighted Contribution", type number}, {"Applicable Target", type number}, {"Display Status", type text}, {"Estimated Unused Cost", type number}, {"Scoring Configuration", type text}}, "en-US")
+				in
+				    Typed

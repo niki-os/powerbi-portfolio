@@ -1,0 +1,59 @@
+/// One row per assessment version and critical condition.
+table FactCriticalCondition
+
+	column 'Assessment Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Assessment Key
+
+	column 'Condition Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Condition Key
+
+	column 'Trigger Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Trigger Status
+
+	column 'Evidence Sufficiency'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Evidence Sufficiency
+
+	column 'Observed Value'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Observed Value
+
+	column 'Applicable Cap'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Applicable Cap
+
+	column 'Contributing Entities'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Contributing Entities
+
+	column 'Triggering Evidence'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Triggering Evidence
+
+	column 'Resolution Evidence'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Resolution Evidence
+
+	partition FactCriticalCondition = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "FactCriticalCondition.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Assessment Key", type text}, {"Condition Key", type text}, {"Trigger Status", type text}, {"Evidence Sufficiency", type text}, {"Observed Value", type number}, {"Applicable Cap", type number}, {"Contributing Entities", type text}, {"Triggering Evidence", type text}, {"Resolution Evidence", type text}}, "en-US")
+				in
+				    Typed

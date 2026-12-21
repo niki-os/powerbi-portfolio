@@ -1,0 +1,47 @@
+/// DimKPIWeight
+table DimKPIWeight
+
+	column 'KPI Key'
+		dataType: string
+		isHidden
+		isUnique
+		summarizeBy: none
+		sourceColumn: KPI Key
+
+	column 'Subject Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Subject Key
+
+	column 'Relative Weight'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Relative Weight
+
+	column Direction
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Direction
+
+	column 'Curve Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Curve Id
+
+	column 'Configuration Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Configuration Id
+
+	partition DimKPIWeight = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimKPIWeight.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"KPI Key", type text}, {"Subject Key", type text}, {"Relative Weight", type number}, {"Direction", type text}, {"Curve Id", type text}, {"Configuration Id", type text}}, "en-US")
+				in
+				    Typed

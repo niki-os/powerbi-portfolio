@@ -1,0 +1,12 @@
+/// Disconnected critical-condition remediation choices. Selecting a condition assumes it is resolved in the scenario only.
+table 'Scenario Remediation'
+
+	column 'Condition Key'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Condition Key]
+		isHidden
+
+	partition 'Scenario Remediation' = calculated
+		mode: import
+		source = DATATABLE ( "Condition Key", STRING, { { "unauthorized_guest_administrator" }, { "significant_production_gateway_outage" }, { "open_severity_1_incident" }, { "excessive_rejected_capacity_operations" } } )

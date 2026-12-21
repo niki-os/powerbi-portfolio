@@ -1,0 +1,29 @@
+/// DimGateway
+table DimGateway
+
+	column 'Gateway Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Gateway Key
+
+	column Gateway
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: Gateway
+
+	column Status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Status
+
+	partition DimGateway = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimGateway.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Gateway Key", type text}, {"Gateway", type text}, {"Status", type text}}, "en-US")
+				in
+				    Typed

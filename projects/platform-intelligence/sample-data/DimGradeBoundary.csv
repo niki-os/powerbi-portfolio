@@ -1,0 +1,6 @@
+Grade,Minimum,Maximum,Maximum Inclusive
+A,90,100,True
+B,80,90,False
+C,70,80,False
+D,60,70,False
+F,0,60,False

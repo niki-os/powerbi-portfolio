@@ -1,0 +1,22 @@
+/// Disconnected subject selector for KPI weight simulation. KPI weights are adjusted for one subject at a time.
+table 'Scenario Subject'
+
+	column 'Subject Key'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Subject Key]
+		isHidden
+
+	column Subject
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Subject]
+
+	column 'Subject Sort'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: [Subject Sort]
+
+	partition 'Scenario Subject' = calculated
+		mode: import
+		source = DATATABLE ( "Subject Key", STRING, "Subject", STRING, "Subject Sort", INTEGER, { { "inventory_content_hygiene", "Inventory & Content Hygiene", 1 }, { "governance_security", "Governance & Security", 2 }, { "semantic_model_data_health", "Semantic Model & Data Health", 3 }, { "reliability_operations", "Reliability & Operations", 4 }, { "usage_adoption", "Usage & Adoption Effectiveness", 5 }, { "finops_capacity", "FinOps & Capacity Management", 6 } } )

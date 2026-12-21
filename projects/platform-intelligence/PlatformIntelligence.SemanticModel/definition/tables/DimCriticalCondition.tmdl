@@ -1,0 +1,40 @@
+/// DimCriticalCondition
+table DimCriticalCondition
+
+	column 'Condition Key'
+		dataType: string
+		isHidden
+		isUnique
+		summarizeBy: none
+		sourceColumn: Condition Key
+
+	column Condition
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: Condition
+
+	column Cap
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Cap
+
+	column Threshold
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Threshold
+
+	column Scope
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Scope
+
+	partition DimCriticalCondition = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimCriticalCondition.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Condition Key", type text}, {"Condition", type text}, {"Cap", type number}, {"Threshold", type number}, {"Scope", type text}}, "en-US")
+				in
+				    Typed

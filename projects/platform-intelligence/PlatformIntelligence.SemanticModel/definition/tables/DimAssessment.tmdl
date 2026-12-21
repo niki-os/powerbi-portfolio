@@ -1,0 +1,122 @@
+/// One row per assessment version. Eight versions, including original and restated August.
+table DimAssessment
+
+	column 'Assessment Key'
+		dataType: string
+		isHidden
+		isUnique
+		summarizeBy: none
+		sourceColumn: Assessment Key
+
+	column 'Assessment Date'
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Assessment Date
+		formatString: yyyy-mm-dd
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Assessment Period'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Assessment Period
+
+	column 'Assessment Version'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Assessment Version
+
+	column 'Is Restated'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: Is Restated
+
+	column 'Evidence Generation Version'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Evidence Generation Version
+
+	column 'Evidence Cutoff'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Evidence Cutoff
+
+	column 'Observation Start'
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Observation Start
+		formatString: yyyy-mm-dd
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Observation End'
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Observation End
+		formatString: yyyy-mm-dd
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Is Partial Month'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: Is Partial Month
+
+	column 'Publication Time'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Publication Time
+
+	column 'Restatement Reason'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Restatement Reason
+
+	column Supersedes
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Supersedes
+
+	column 'Scoring Configuration'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Scoring Configuration
+
+	column 'Display Label'
+		dataType: string
+		isDefaultLabel
+		sortByColumn: 'Assessment Sort'
+		summarizeBy: none
+		sourceColumn: Display Label
+
+	column 'Is Latest Official'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: Is Latest Official
+
+	column 'Is Default Trend'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: Is Default Trend
+
+	column 'Is Default Assessment'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: Is Default Assessment
+
+	column 'Assessment Sort'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Assessment Sort
+
+	partition DimAssessment = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimAssessment.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Assessment Key", type text}, {"Assessment Date", type date}, {"Assessment Period", type text}, {"Assessment Version", type text}, {"Is Restated", type logical}, {"Evidence Generation Version", type text}, {"Evidence Cutoff", type text}, {"Observation Start", type date}, {"Observation End", type date}, {"Is Partial Month", type logical}, {"Publication Time", type text}, {"Restatement Reason", type text}, {"Supersedes", type text}, {"Scoring Configuration", type text}, {"Display Label", type text}, {"Is Latest Official", type logical}, {"Is Default Trend", type logical}, {"Is Default Assessment", type logical}, {"Assessment Sort", Int64.Type}}, "en-US")
+				in
+				    Typed

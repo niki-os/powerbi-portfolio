@@ -67,3 +67,7 @@ Timestamps are stored as source UTC strings. Snapshot dates are the observation 
 | DimCriticalCondition | Condition and configuration |
 
 Nullable official scores mean the assessment is incomplete. Possible-score bounds are not official scores.
+
+## Power BI export
+
+`powerbi/export_gold.py` writes the semantic-model CSV files under `sample-data/`. Assessment keys combine assessment date and assessment version. Empty numeric fields stay empty so missing actuals and incomplete official scores remain blank. The export adds the December incident curve `incident_frequency_partial` from the scoring configuration. It does not change Gold scoring results.

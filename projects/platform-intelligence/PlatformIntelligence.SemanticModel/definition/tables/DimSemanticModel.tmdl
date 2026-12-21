@@ -1,0 +1,36 @@
+/// DimSemanticModel
+table DimSemanticModel
+
+	column 'Model Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Model Key
+
+	column 'Semantic Model'
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: Semantic Model
+
+	column 'Workspace Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Workspace Key
+
+	column 'Gateway Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Gateway Key
+
+	partition DimSemanticModel = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimSemanticModel.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Model Key", type text}, {"Semantic Model", type text}, {"Workspace Key", type text}, {"Gateway Key", type text}}, "en-US")
+				in
+				    Typed

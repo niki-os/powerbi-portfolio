@@ -1,0 +1,355 @@
+{
+  "data_folder_placeholder": "C:/path/to/powerbi-portfolio/projects/platform-intelligence/sample-data/",
+  "evidence_generation_version": "kinfield-evidence-2",
+  "scoring_configuration": "kinfield-score-1",
+  "source_analytics": "kinfield-analytics-v2",
+  "tables": {
+    "DimAssessment": {
+      "columns": [
+        "Assessment Key",
+        "Assessment Date",
+        "Assessment Period",
+        "Assessment Version",
+        "Is Restated",
+        "Evidence Generation Version",
+        "Evidence Cutoff",
+        "Observation Start",
+        "Observation End",
+        "Is Partial Month",
+        "Publication Time",
+        "Restatement Reason",
+        "Supersedes",
+        "Scoring Configuration",
+        "Display Label",
+        "Is Latest Official",
+        "Is Default Trend",
+        "Is Default Assessment",
+        "Assessment Sort"
+      ],
+      "export_rows": 8,
+      "sha256": "a4c4f08000c75df31be2c6cd459987fab172090fc3949dbff081d79b52466300",
+      "source_rows": 8
+    },
+    "DimCapacity": {
+      "columns": [
+        "Capacity Key",
+        "Capacity",
+        "SKU",
+        "State"
+      ],
+      "export_rows": 4,
+      "sha256": "a8249429662c48c9f6ae0cef6543ddf698a6f3101b1f0bd4a9c4641bd52531ed",
+      "source_rows": 4
+    },
+    "DimContent": {
+      "columns": [
+        "Content Key",
+        "Content",
+        "Workspace Key",
+        "Model Key",
+        "Endorsement"
+      ],
+      "export_rows": 48,
+      "sha256": "d7696a5d6306feb9b90a871af78f4e6a733e067379e4fa98962cf0afde0d5bb7",
+      "source_rows": 48
+    },
+    "DimCriticalCondition": {
+      "columns": [
+        "Condition Key",
+        "Condition",
+        "Cap",
+        "Threshold",
+        "Scope"
+      ],
+      "export_rows": 4,
+      "sha256": "c941b8f779ef94622b6cff11e907825c7e2dcc3347544251bc6bb5ee5c5ac55f",
+      "source_rows": 4
+    },
+    "DimDate": {
+      "columns": [
+        "Date",
+        "Year",
+        "Quarter Number",
+        "Quarter",
+        "Month Number",
+        "Month Name",
+        "Year Month",
+        "Year Month Sort",
+        "Day"
+      ],
+      "export_rows": 259,
+      "sha256": "1a64ae63828a4e8b603ed54116f73047000687aecb21f6ff125685a00c7f85a9",
+      "source_rows": 259
+    },
+    "DimGateway": {
+      "columns": [
+        "Gateway Key",
+        "Gateway",
+        "Status"
+      ],
+      "export_rows": 2,
+      "sha256": "f380af66b394f15ac21aa33416caf824f5839fed80d1f91d2e3752e7bf59bfb3",
+      "source_rows": 2
+    },
+    "DimGradeBoundary": {
+      "columns": [
+        "Grade",
+        "Minimum",
+        "Maximum",
+        "Maximum Inclusive"
+      ],
+      "export_rows": 5,
+      "sha256": "a8cf4b12df297cc4238985008f24beb5e57a7381c52fd436f133c80a7c451e4b",
+      "source_rows": 5
+    },
+    "DimKPI": {
+      "columns": [
+        "KPI Key",
+        "KPI",
+        "Subject Key",
+        "Subject",
+        "Unit",
+        "Direction",
+        "Curve Id",
+        "No Creation Curve Id",
+        "Special Case",
+        "Target Actual",
+        "Target Score",
+        "Full Month Target",
+        "Minimum Consumption Target",
+        "Partial Month Prorate",
+        "Below First Point Score",
+        "Action Category",
+        "KPI Sort"
+      ],
+      "export_rows": 22,
+      "sha256": "f34b88217594f0e4f46c2255ce76d483e59d33d80dab836c8b0871d462f3006c",
+      "source_rows": 22
+    },
+    "DimKPIWeight": {
+      "columns": [
+        "KPI Key",
+        "Subject Key",
+        "Relative Weight",
+        "Direction",
+        "Curve Id",
+        "Configuration Id"
+      ],
+      "export_rows": 22,
+      "sha256": "2d41bcabc31bf3e57af41bf0b0c0ae255e4d4d34b6a8cce090fdf2ed7ddc48a4",
+      "source_rows": 22
+    },
+    "DimScoringCurve": {
+      "columns": [
+        "Curve Id",
+        "Direction",
+        "Input Unit",
+        "Configuration Id",
+        "Below First Point Score"
+      ],
+      "export_rows": 24,
+      "sha256": "1e0df67841a6dea88a7ab5548a047a38a653f67b43953330be93b73213cd8a90",
+      "source_rows": 24
+    },
+    "DimSemanticModel": {
+      "columns": [
+        "Model Key",
+        "Semantic Model",
+        "Workspace Key",
+        "Gateway Key"
+      ],
+      "export_rows": 28,
+      "sha256": "6a7a7a9532e9a42d4ba05d906410b08a2a57f39988d738578e891a6ef6cb3c0a",
+      "source_rows": 28
+    },
+    "DimSubject": {
+      "columns": [
+        "Subject Key",
+        "Subject",
+        "Subject Sort"
+      ],
+      "export_rows": 6,
+      "sha256": "3c2c89b56c2a359da7b5944b82caebfee32d72778c401a8ce35e40ab87db3f27",
+      "source_rows": 6
+    },
+    "DimSubjectWeight": {
+      "columns": [
+        "Subject Key",
+        "Relative Weight",
+        "Configuration Id"
+      ],
+      "export_rows": 6,
+      "sha256": "aee18ba480418778c732496076deae072a0130497ae680fcde7a9015e997c318",
+      "source_rows": 6
+    },
+    "DimUser": {
+      "columns": [
+        "User Key",
+        "User",
+        "User Type",
+        "Account Enabled"
+      ],
+      "export_rows": 18,
+      "sha256": "ac584c86fe74c3d0a80345b7047584446753e75d2d590b836ae1730c8e1cac8c",
+      "source_rows": 18
+    },
+    "DimWorkspace": {
+      "columns": [
+        "Workspace Key",
+        "Workspace",
+        "Workspace Type",
+        "State",
+        "Capacity Key"
+      ],
+      "export_rows": 24,
+      "sha256": "8e7764ba10f4440656236a87e9e3727ded0bd23ba1f70f39d927a0dc0b9c1343",
+      "source_rows": 24
+    },
+    "FactAssessmentKPI": {
+      "columns": [
+        "Assessment Key",
+        "KPI Key",
+        "Actual Value",
+        "Unit",
+        "Numerator",
+        "Denominator",
+        "Evidence Status",
+        "Evidence Coverage",
+        "Official Eligible",
+        "Explanation"
+      ],
+      "export_rows": 176,
+      "sha256": "4a65c807c162ae3cc2ba8adb4b4da7797d61f709f1704955493063419042b4dd",
+      "source_rows": 176
+    },
+    "FactAssessmentKPIScore": {
+      "columns": [
+        "Assessment Key",
+        "KPI Key",
+        "Subject Key",
+        "Actual Value",
+        "KPI Score",
+        "Scoring Eligibility",
+        "Scoring Input Value",
+        "Curve Id",
+        "Effective KPI Weight",
+        "Weighted Contribution",
+        "Applicable Target",
+        "Display Status",
+        "Estimated Unused Cost",
+        "Scoring Configuration"
+      ],
+      "export_rows": 176,
+      "sha256": "c3ae2ef6bf596b21df00ae5eee5aecace6c4b7c3599d19d428d8bbbe92f314e8",
+      "source_rows": 176
+    },
+    "FactAssessmentPlatform": {
+      "columns": [
+        "Assessment Key",
+        "Official Platform Score",
+        "Uncapped Platform Score",
+        "Official Grade",
+        "Applicable Critical Cap",
+        "Score Reduction From Cap",
+        "Assessment Completeness",
+        "Weighted Evidence Coverage",
+        "Applicable KPI Count",
+        "Scored KPI Count",
+        "Possible Lower Bound",
+        "Possible Upper Bound",
+        "Confirmed Critical Conditions",
+        "Unevaluated Critical Conditions"
+      ],
+      "export_rows": 8,
+      "sha256": "835115f98ef08ae5d825770388ff28ead5e01b738b57712194423c1b89e28db7",
+      "source_rows": 8
+    },
+    "FactAssessmentSubject": {
+      "columns": [
+        "Assessment Key",
+        "Subject Key",
+        "Official Subject Score",
+        "Assessment Status",
+        "Applicable KPI Count",
+        "Scored KPI Count",
+        "Not Applicable KPI Count",
+        "Insufficient KPI Count",
+        "Unavailable KPI Count",
+        "Weighted Evidence Coverage",
+        "Possible Lower Bound",
+        "Possible Upper Bound",
+        "Effective Relative Weight"
+      ],
+      "export_rows": 48,
+      "sha256": "1ebe900a8aca78a95157b43b8b430a7da42e9ad1f5fdd4fe06ba070c3e55d6f1",
+      "source_rows": 48
+    },
+    "FactCriticalCondition": {
+      "columns": [
+        "Assessment Key",
+        "Condition Key",
+        "Trigger Status",
+        "Evidence Sufficiency",
+        "Observed Value",
+        "Applicable Cap",
+        "Contributing Entities",
+        "Triggering Evidence",
+        "Resolution Evidence"
+      ],
+      "export_rows": 32,
+      "sha256": "c7a13a8000414b430133cbc669f5da5c937d4fe5e88e6a3a8a2c3ea56069f45c",
+      "source_rows": 32
+    },
+    "FactImprovementOpportunity": {
+      "columns": [
+        "Opportunity Key",
+        "Assessment Key",
+        "KPI Key",
+        "Subject Key",
+        "Condition Key",
+        "Scenario Kind",
+        "Current Actual",
+        "Current KPI Score",
+        "Target Actual",
+        "Target Score",
+        "Potential KPI Score Improvement",
+        "Potential Subject Score Improvement",
+        "Potential Uncapped Platform Improvement",
+        "Potential Official Platform Improvement",
+        "Critical Cap Limits Official Gain",
+        "Action Category",
+        "Reason Code",
+        "Explanation"
+      ],
+      "export_rows": 171,
+      "sha256": "41875b3ebf03866b68771345462c7eb397dde3dc5f5d46c526ccf52e7edc6baa",
+      "source_rows": 171
+    },
+    "FactKPIContribution": {
+      "columns": [
+        "Assessment Key",
+        "KPI Key",
+        "Entity Id",
+        "Entity Type",
+        "Entity Name",
+        "Contribution Role",
+        "Reason Code"
+      ],
+      "export_rows": 24352,
+      "sha256": "f5f7c4a350905827f0188a4ceea3797bc7f7a83a35444d5ce91f16207033b9a5",
+      "source_rows": 24352
+    },
+    "FactScoringCurvePoint": {
+      "columns": [
+        "Curve Id",
+        "Point Order",
+        "Input Value",
+        "Score",
+        "Configuration Id"
+      ],
+      "export_rows": 71,
+      "sha256": "bc0474206bd74c8f190616db3935a95d578e2390138e4d9d07294cc0897d0932",
+      "source_rows": 71
+    }
+  }
+}

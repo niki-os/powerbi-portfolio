@@ -1,0 +1,5 @@
+Capacity Key,Capacity,SKU,State
+93f2989b-b47d-5068-9a5f-9f41e35826be,kf-finance,F64,Active
+ab394946-6710-5e44-bbec-2624233598c2,kf-operations,F32,Active
+8258f52f-3d0c-5dfe-9e77-733a1b73bf94,kf-commercial,F8,Suspended
+75c7fd14-1da3-5fe7-a104-980a79a5d2e5,kf-platform,F16,Active

@@ -1,0 +1,79 @@
+/// One row per assessment version and subject.
+table FactAssessmentSubject
+
+	column 'Assessment Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Assessment Key
+
+	column 'Subject Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Subject Key
+
+	column 'Official Subject Score'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Official Subject Score
+
+	column 'Assessment Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Assessment Status
+
+	column 'Applicable KPI Count'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Applicable KPI Count
+
+	column 'Scored KPI Count'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Scored KPI Count
+
+	column 'Not Applicable KPI Count'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Not Applicable KPI Count
+
+	column 'Insufficient KPI Count'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Insufficient KPI Count
+
+	column 'Unavailable KPI Count'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Unavailable KPI Count
+
+	column 'Weighted Evidence Coverage'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Weighted Evidence Coverage
+
+	column 'Possible Lower Bound'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Possible Lower Bound
+
+	column 'Possible Upper Bound'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Possible Upper Bound
+
+	column 'Effective Relative Weight'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Effective Relative Weight
+
+	partition FactAssessmentSubject = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "FactAssessmentSubject.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Assessment Key", type text}, {"Subject Key", type text}, {"Official Subject Score", type number}, {"Assessment Status", type text}, {"Applicable KPI Count", Int64.Type}, {"Scored KPI Count", Int64.Type}, {"Not Applicable KPI Count", Int64.Type}, {"Insufficient KPI Count", Int64.Type}, {"Unavailable KPI Count", Int64.Type}, {"Weighted Evidence Coverage", type number}, {"Possible Lower Bound", type number}, {"Possible Upper Bound", type number}, {"Effective Relative Weight", type number}}, "en-US")
+				in
+				    Typed

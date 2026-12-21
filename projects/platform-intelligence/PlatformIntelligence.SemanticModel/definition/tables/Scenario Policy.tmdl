@@ -1,0 +1,17 @@
+/// Disconnected scoring-policy scenario. Official keeps the imported curve. Stricter and More lenient apply a documented constrained adjustment.
+table 'Scenario Policy'
+
+	column Policy
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Policy]
+
+	column 'Policy Sort'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: [Policy Sort]
+		isHidden
+
+	partition 'Scenario Policy' = calculated
+		mode: import
+		source = DATATABLE ( "Policy", STRING, "Policy Sort", INTEGER, { { "Official", 1 }, { "Stricter", 2 }, { "More lenient", 3 } } )

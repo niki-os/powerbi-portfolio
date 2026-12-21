@@ -1,0 +1,7 @@
+Subject Key,Relative Weight,Configuration Id
+inventory_content_hygiene,1,kinfield-score-1
+governance_security,1,kinfield-score-1
+semantic_model_data_health,1,kinfield-score-1
+reliability_operations,1,kinfield-score-1
+usage_adoption,1,kinfield-score-1
+finops_capacity,1,kinfield-score-1

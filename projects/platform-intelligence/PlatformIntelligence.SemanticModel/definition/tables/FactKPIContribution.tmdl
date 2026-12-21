@@ -1,0 +1,50 @@
+/// One row per assessment, KPI, and contributing entity.
+table FactKPIContribution
+
+	column 'Assessment Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Assessment Key
+
+	column 'KPI Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: KPI Key
+
+	column 'Entity Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Entity Id
+
+	column 'Entity Type'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Entity Type
+
+	column 'Entity Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Entity Name
+
+	column 'Contribution Role'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Contribution Role
+
+	column 'Reason Code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Reason Code
+
+	partition FactKPIContribution = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "FactKPIContribution.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Assessment Key", type text}, {"KPI Key", type text}, {"Entity Id", type text}, {"Entity Type", type text}, {"Entity Name", type text}, {"Contribution Role", type text}, {"Reason Code", type text}}, "en-US")
+				in
+				    Typed

@@ -1,0 +1,2 @@
+/// Folder that contains the Platform Intelligence CSV exports. Include a trailing slash. The committed value is a public placeholder.
+expression DataFolder = "C:/path/to/powerbi-portfolio/projects/platform-intelligence/sample-data/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]

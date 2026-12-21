@@ -1,0 +1,107 @@
+/// One row per approved KPI, including scoring metadata used by the scenario engine.
+table DimKPI
+
+	column 'KPI Key'
+		dataType: string
+		isHidden
+		isUnique
+		summarizeBy: none
+		sourceColumn: KPI Key
+
+	column KPI
+		dataType: string
+		isDefaultLabel
+		sortByColumn: 'KPI Sort'
+		summarizeBy: none
+		sourceColumn: KPI
+
+	column 'Subject Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Subject Key
+
+	column Subject
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Subject
+
+	column Unit
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Unit
+
+	column Direction
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Direction
+
+	column 'Curve Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Curve Id
+
+	column 'No Creation Curve Id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: No Creation Curve Id
+
+	column 'Special Case'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Special Case
+
+	column 'Target Actual'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Target Actual
+
+	column 'Target Score'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Target Score
+
+	column 'Full Month Target'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Full Month Target
+
+	column 'Minimum Consumption Target'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Minimum Consumption Target
+
+	column 'Partial Month Prorate'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: Partial Month Prorate
+
+	column 'Below First Point Score'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Below First Point Score
+
+	column 'Action Category'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Action Category
+
+	column 'KPI Sort'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: KPI Sort
+
+	partition DimKPI = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimKPI.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"KPI Key", type text}, {"KPI", type text}, {"Subject Key", type text}, {"Subject", type text}, {"Unit", type text}, {"Direction", type text}, {"Curve Id", type text}, {"No Creation Curve Id", type text}, {"Special Case", type text}, {"Target Actual", type number}, {"Target Score", type number}, {"Full Month Target", type number}, {"Minimum Consumption Target", type number}, {"Partial Month Prorate", type logical}, {"Below First Point Score", type number}, {"Action Category", type text}, {"KPI Sort", Int64.Type}}, "en-US")
+				in
+				    Typed

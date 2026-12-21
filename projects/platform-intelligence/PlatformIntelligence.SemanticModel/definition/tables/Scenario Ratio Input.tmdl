@@ -1,0 +1,11 @@
+/// Disconnected hypothetical ratio actual. Leave unselected to keep the official actual.
+table 'Scenario Ratio Input'
+
+	column Value
+		dataType: double
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Scenario Ratio Input' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 0, 100, 1 ), "Value", [Value] / 100 )

@@ -1,0 +1,32 @@
+/// DimGradeBoundary
+table DimGradeBoundary
+
+	column Grade
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Grade
+
+	column Minimum
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Minimum
+
+	column Maximum
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Maximum
+
+	column 'Maximum Inclusive'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: Maximum Inclusive
+
+	partition DimGradeBoundary = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimGradeBoundary.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Grade", type text}, {"Minimum", type number}, {"Maximum", type number}, {"Maximum Inclusive", type logical}}, "en-US")
+				in
+				    Typed

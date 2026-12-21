@@ -1,0 +1,64 @@
+/// One row per assessment version and KPI. Stores official actuals.
+table FactAssessmentKPI
+
+	column 'Assessment Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Assessment Key
+
+	column 'KPI Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: KPI Key
+
+	column 'Actual Value'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Actual Value
+
+	column Unit
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Unit
+
+	column Numerator
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Numerator
+
+	column Denominator
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Denominator
+
+	column 'Evidence Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Evidence Status
+
+	column 'Evidence Coverage'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Evidence Coverage
+
+	column 'Official Eligible'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: Official Eligible
+
+	column Explanation
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Explanation
+
+	partition FactAssessmentKPI = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "FactAssessmentKPI.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Assessment Key", type text}, {"KPI Key", type text}, {"Actual Value", type number}, {"Unit", type text}, {"Numerator", type number}, {"Denominator", type number}, {"Evidence Status", type text}, {"Evidence Coverage", type number}, {"Official Eligible", type logical}, {"Explanation", type text}}, "en-US")
+				in
+				    Typed

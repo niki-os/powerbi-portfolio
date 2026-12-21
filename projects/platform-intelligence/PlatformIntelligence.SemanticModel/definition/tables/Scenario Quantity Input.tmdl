@@ -1,0 +1,11 @@
+/// Disconnected hypothetical count, ratio, or demonstration-dollar actual. Leave unselected to keep the official actual.
+table 'Scenario Quantity Input'
+
+	column Value
+		dataType: double
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Scenario Quantity Input' = calculated
+		mode: import
+		source = GENERATESERIES ( 0, 400, 1 )

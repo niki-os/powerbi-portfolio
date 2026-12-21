@@ -1,0 +1,34 @@
+/// DimCapacity
+table DimCapacity
+
+	column 'Capacity Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Capacity Key
+
+	column Capacity
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: Capacity
+
+	column SKU
+		dataType: string
+		summarizeBy: none
+		sourceColumn: SKU
+
+	column State
+		dataType: string
+		summarizeBy: none
+		sourceColumn: State
+
+	partition DimCapacity = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimCapacity.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Capacity Key", type text}, {"Capacity", type text}, {"SKU", type text}, {"State", type text}}, "en-US")
+				in
+				    Typed
