@@ -1,31 +1,53 @@
 # Evidence coverage
 
-This review uses the canonical Kinfield Bronze history. It does not change that evidence.
+This review uses the refined Kinfield Bronze history after activity recovery. It does not calculate scores.
 
-## Intentional gaps
+## Why the evidence was refined
 
-| Gap | Effect |
+`kinfield-evidence-1` left every assessment incomplete because ownership, personal-permission, and license extracts were missing on every date, and because August activity, November gateway intervals, and December endorsement history were incomplete. `kinfield-evidence-2` fills those canonical gaps from original fictional evidence. Missing-evidence cases remain in validation fixtures.
+
+## Assessment completeness
+
+A complete assessment has an official actual, or a genuine not-applicable result, for every applicable KPI, and enough evidence to evaluate the four critical conditions. Scores are not calculated.
+
+| Assessment | Version | Official KPIs | Insufficient | Unavailable | Status | Remaining gap |
+| --- | --- | --- | --- | --- | --- | --- |
+| 30 Jun | `kinfield-assessment-1` | 22 | 0 | 0 | Complete | None |
+| 31 Jul | `kinfield-assessment-1` | 22 | 0 | 0 | Complete | None |
+| 31 Aug | `kinfield-assessment-1` | 13 | 8 | 0 | Incomplete | 15 Aug activity was not yet available. The 31 Aug excess-access extract is missing. |
+| 31 Aug | `kinfield-assessment-1-restated` | 19 | 2 | 0 | Incomplete | Recovered activity is available. The access gap is still unresolved. |
+| 30 Sep | `kinfield-assessment-1` | 22 | 0 | 0 | Complete | None |
+| 31 Oct | `kinfield-assessment-1` | 22 | 0 | 0 | Complete | None |
+| 30 Nov | `kinfield-assessment-1` | 22 | 0 | 0 | Complete | None |
+| 15 Dec | `kinfield-assessment-1` | 22 | 0 | 0 | Complete | None |
+
+No KPI was not applicable on these dates.
+
+## Original August assessment
+
+The original 31 Aug cutoff is `2026-09-01T00:00:00Z`. Recovered 15 Aug activity becomes available at `2026-09-10T00:00:00Z`, so the original assessment still treats that day as missing. Unused content, active users, endorsed consumption, consumption-to-creation, concentration, and cost per active user stay insufficient. The missing excess-access extract makes non-compliant workspace and workload alignment insufficient. Elevated access is observed, and the official actual is withheld because one workspace lacks access evidence.
+
+The restated assessment uses cutoff `2026-09-16T00:00:00Z`. It can use recovered activity. It does not overwrite the original assessment. The access gap still withholds non-compliant workspace, elevated access, and workload alignment.
+
+## Time fields
+
+| Field | Meaning in this demonstration |
 | --- | --- |
-| No activity extract for 15 Aug 2026 | Unused content is insufficient on 31 Aug, 30 Sep, and 31 Oct, because each 90-day window includes that day. August active users, endorsed consumption, consumption-to-creation, concentration, and cost per active user are insufficient on 31 Aug. |
-| No access extract for the excess-access workspace on 31 Aug | That workspace is unknown for access KPIs on 31 Aug. The missing share stays within the 10 percent rule, so the individual-access actual can still be calculated. |
-| Quinn has no license extract | Quinn has no workspace access on the assessment snapshots, so this gap does not by itself block workload alignment. |
-| License extracts exist only for users in the license fixture | Several workspace users have no license-details extract. Missing license evidence is not treated as licensed or unlicensed. Workload-to-license alignment is insufficient on every assessment date. |
-| `model-unbound` has no ownership row | Missing ownership is not an orphan. The orphaned-content actual is observed, and the official actual is withheld on every assessment date. |
-| The incomplete personal workspace has no item-permission observation | Missing permission evidence is not treated as unshared. Personal workspace sharing is insufficient on every assessment date. |
-| Refresh extracts can be truncated at 60 rows | Silver reconstructs attempts from earlier snapshots. A month with no refresh attempts is not treated as truncated. |
-| West gateway intervals are absent for 1–7 Nov | November gateway availability is insufficient because missing minutes exceed 5 percent of net expected time. |
-| A December report view can precede the first snapshot that contains that report | 15 Dec endorsed consumption is insufficient because those views have no endorsement history. |
+| Event time | `CreationTime` on the activity row. Recovered 15 Aug events keep their original timestamps. |
+| Observation time | Snapshot date or activity window end requested by the replay. |
+| Extraction time | Simulator clock. Historical replay uses 16 Dec 2026. Recovery uses 10 Sep 2026. |
+| Evidence availability | Date the observation can be used. Ordinary days are available at the end of the observation day. Recovered 15 Aug activity is available on 10 Sep. |
+| Assessment cutoff | Last instant of evidence the assessment version may use. |
+| Restatement time | Publication time of `kinfield-assessment-1-restated`, 16 Sep 2026. |
+
+These timestamps are simulated. They are not the wall-clock time of a later local run.
+
+## Remaining intentional gaps
+
+- Canonical 15 Aug activity is absent from the original extract set. The recovered file is ingested later.
+- The 31 Aug excess-access extract remains missing.
+- Validation fixtures still cover missing activity, ownership, permissions, licenses, endorsement history, unknown endorsement, truncated refresh history, missing gateway observations, missing capacity telemetry, invalid operations, zero denominators, lifecycle boundaries, and expired exceptions.
 
 ## Official-actual eligibility
 
-An official KPI actual is produced only when the approved evidence minimum is met. An observed actual can still be stored beside an insufficient status. Missing activity is not zero usage. Missing ownership is not orphaned content. Missing permission evidence is not an unshared workspace. Missing capacity telemetry is not idle time. Missing refresh history is not a successful refresh.
-
-## Proposed evidence decisions
-
-These changes are not applied. They need approval.
-
-1. Recover the 15 Aug activity extract in a later ingestion, and keep the gap only in an isolated validation fixture. That would allow unused-content and August activity KPIs to be assessed without weakening the 90-day rule.
-2. Publish empty Graph license-details responses for unlicensed users. An empty response is evidence of no Power BI license. A missing extract is not.
-3. Keep the missing ownership row and the incomplete personal-permission extract if the goal is to demonstrate withheld official actuals. If the goal is a complete historical trend, those two gaps need recovered evidence or an isolated validation fixture.
-
-Until those decisions are made, a historical platform score trend cannot be official on any assessment date, because orphaned content, personal sharing, and workload alignment remain insufficient.
+Missing activity is not zero usage. Missing ownership is not orphaned content. An empty permission observation is observed absence. A missing permission record is not. An empty license-details response is unlicensed. A missing license extract is not. Missing gateway minutes are not available time.

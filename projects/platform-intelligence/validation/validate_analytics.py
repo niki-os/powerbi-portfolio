@@ -12,6 +12,12 @@ import pyarrow.parquet as pq
 from reference_actuals import recompute
 
 
+def _matrix_key(row, config) -> str:
+    if row.get("assessment_version") == config["assessment_version"]:
+        return row["assessment_date"]
+    return f"{row['assessment_date']}|{row['assessment_version']}"
+
+
 COUNT_KPIS = {
     "unused_content_rate",
     "stale_content_rate",
@@ -52,12 +58,13 @@ def main(argv: list[str] | None = None) -> int:
         print("DuckDB and PyArrow row counts differ.", file=sys.stderr)
         return 1
     contributions = pq.read_table(output / "gold" / "FactKPIContribution.parquet").to_pylist()
-    by_key = {(row["assessment_date"], row["kpi_id"]): row for row in rows}
+    by_key = {( _matrix_key(row, config), row["kpi_id"]): row for row in rows}
     reference = recompute(output / "silver", config)
     failures = []
     unverified = []
-    if len(rows) != 154:
-        failures.append(f"expected 154 KPI rows, found {len(rows)}")
+    expected_rows = 22 * len(config.get("assessment_runs") or config["assessment_dates"])
+    if len(rows) != expected_rows:
+        failures.append(f"expected {expected_rows} KPI rows, found {len(rows)}")
     independently_checked = {kpi["id"] for kpi in config["kpis"]}
     for day, expected in reference.items():
         for kpi_id in independently_checked:
@@ -79,13 +86,16 @@ def main(argv: list[str] | None = None) -> int:
                 matched = [
                     item
                     for item in contributions
-                    if item.get("assessment_date") == day and item.get("kpi_id") == kpi_id and item.get("contribution_role") == "numerator"
+                    if item.get("assessment_date") == row["assessment_date"]
+                    and item.get("assessment_version") == row["assessment_version"]
+                    and item.get("kpi_id") == kpi_id
+                    and item.get("contribution_role") == "numerator"
                 ]
                 if kpi_id == "elevated_access_sprawl":
                     matched = [item for item in matched if item.get("entity_type") == "workspace"]
                 if int(row["numerator"]) != len(matched):
                     failures.append(f"{day} {kpi_id} numerator {row['numerator']} != {len(matched)} contributing rows")
-    for day in config["assessment_dates"]:
+    for day in reference:
         for kpi in config["kpis"]:
             if kpi["id"] not in reference.get(day, {}):
                 unverified.append(f"{day} {kpi['id']}")
@@ -95,6 +105,51 @@ def main(argv: list[str] | None = None) -> int:
         unused = by_key.get((day, "unused_content_rate"))
         if unused and unused["denominator"] == 0 and unused["actual_value"] is not None:
             failures.append(f"{day} unused content must not invent a rate from a zero denominator")
+    original_august = by_key.get(("2026-08-31", "unused_content_rate"))
+    restated_august = by_key.get(("2026-08-31|kinfield-assessment-1-restated", "unused_content_rate"))
+    if original_august and original_august["evidence_status"] != "insufficient":
+        failures.append("original August unused content must remain insufficient")
+    if restated_august and restated_august["assessment_version"] == original_august.get("assessment_version"):
+        failures.append("restated August must not reuse the original assessment version")
+    if original_august and restated_august and original_august.get("evidence_cutoff") == restated_august.get("evidence_cutoff"):
+        failures.append("original and restated August cutoffs must differ")
+    coverage = pq.read_table(output / "silver" / "activity_coverage_day.parquet").to_pylist()
+    recovered = next((row for row in coverage if row.get("activity_date") == "2026-08-15"), None)
+    if not recovered or not recovered.get("covered") or recovered.get("available_at") != "2026-09-10T00:00:00Z":
+        failures.append("recovered August 15 activity is missing or has the wrong availability timestamp")
+    licenses = pq.read_table(output / "silver" / "license_detail.parquet").to_pylist()
+    if not any(row.get("snapshot_date") == "2026-06-30" and row.get("sku_part_number") is None for row in licenses):
+        failures.append("empty license responses were not retained as unlicensed observations")
+    permissions = pq.read_table(output / "silver" / "item_permission.parquet").to_pylist()
+    if not any(row.get("observation_kind") == "empty" for row in permissions):
+        failures.append("empty permission observations are missing")
+    ownership = pq.read_table(output / "silver" / "ownership.parquet").to_pylist()
+    if not any(row.get("owner_status") == "absent" for row in ownership):
+        failures.append("confirmed absent ownership is missing")
+    lifecycle = pq.read_table(output / "silver" / "content_lifecycle.parquet").to_pylist()
+    if not lifecycle:
+        failures.append("content lifecycle evidence is missing")
+    exceptions = pq.read_table(output / "silver" / "governance_exception.parquet").to_pylist()
+    if not any(row.get("approval_status") == "revoked" for row in exceptions) or not any(row.get("effective_to") for row in exceptions):
+        failures.append("effective-dated exceptions are incomplete")
+    access = pq.read_table(output / "silver" / "access_assignment.parquet").to_pylist()
+    users = {row["user_id"]: row for row in pq.read_table(output / "silver" / "user_snapshot.parquet").to_pylist() if row.get("snapshot_date") == "2026-07-31"}
+    guest_admins = [
+        row for row in access
+        if row.get("snapshot_date") == "2026-07-31" and row.get("access_right") == "Admin" and users.get(row.get("principal_id"), {}).get("user_type") == "Guest"
+    ]
+    if not guest_admins:
+        failures.append("July unauthorized guest administrator evidence is missing")
+    intervals = pq.read_table(output / "silver" / "gateway_interval.parquet").to_pylist()
+    if sum(1 for row in intervals if row.get("state") == "unavailable" and str(row.get("interval_start")).startswith("2026-08-20")) < 16:
+        failures.append("August production gateway outage evidence is missing")
+    hours = pq.read_table(output / "silver" / "capacity_hour.parquet").to_pylist()
+    if sum(int(row.get("rejected_operations") or 0) for row in hours if str(row.get("hour_start")).startswith("2026-11")) <= 100:
+        failures.append("November rejected-operation evidence is missing")
+    incidents = pq.read_table(output / "silver" / "incident.parquet").to_pylist()
+    severe = next((row for row in incidents if row.get("incident_id") == "INC-004"), None)
+    if not severe or not (str(severe.get("opened_time")) <= "2026-11-30" < str(severe.get("resolved_time"))):
+        failures.append("November severity-1 incident evidence is missing")
     report = {
         "rows": len(rows),
         "failures": failures,
@@ -114,7 +169,7 @@ def main(argv: list[str] | None = None) -> int:
             }
             for kpi in config["kpis"]
         }
-        for day in config["assessment_dates"]
+        for day in reference
     }
     (project / "validation" / "expected_analytics.json").write_text(json.dumps(expected, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     if failures or unverified:

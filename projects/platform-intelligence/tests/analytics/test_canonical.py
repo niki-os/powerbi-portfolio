@@ -18,13 +18,24 @@ def _rows(path: Path) -> list[dict]:
     return table.to_pylist()
 
 
-def test_silver_keeps_the_august_activity_gap_and_dedupes_events(analytics_output: Path):
+def _gold(analytics_output: Path) -> dict:
+    return {
+        (row["assessment_date"], row["assessment_version"], row["kpi_id"]): row
+        for row in _rows(analytics_output / "gold" / "FactAssessmentKPI.parquet")
+    }
+
+
+def test_silver_keeps_recovered_august_activity_and_dedupes_events(analytics_output: Path):
     summary = json.loads((analytics_output / "silver" / "silver-summary.json").read_text(encoding="utf-8"))
-    assert summary["missing_activity_days"] == ["2026-08-15"]
+    assert summary["missing_activity_days"] == []
     assert summary["activity_rows_after"] == 19997
     assert summary["activity_duplicates"] == 3
     assert summary["checksum_failures"] == 0
     assert summary["refresh_rows_after"] < summary["refresh_rows_before"]
+    coverage = {row["activity_date"]: row for row in _rows(analytics_output / "silver" / "activity_coverage_day.parquet")}
+    assert coverage["2026-08-15"]["covered"] is True
+    assert coverage["2026-08-15"]["recovered"] is True
+    assert coverage["2026-08-15"]["available_at"] == "2026-09-10T00:00:00Z"
 
 
 def test_historical_ownership_changes_on_the_effective_date(analytics_output: Path):
@@ -52,13 +63,17 @@ def test_governance_policy_limit_comes_from_the_ingested_document(analytics_outp
 def test_all_22_actuals_match_the_independent_reference(analytics_output: Path):
     project = Path(__file__).resolve().parents[2]
     config = json.loads((project / "config" / "analytics.json").read_text(encoding="utf-8"))
-    gold = {(row["assessment_date"], row["kpi_id"]): row for row in _rows(analytics_output / "gold" / "FactAssessmentKPI.parquet")}
+    gold = _gold(analytics_output)
     reference = recompute(analytics_output / "silver", config)
-    assert len(gold) == 154
+    assert len(gold) == 176
     assert "score" not in next(iter(gold.values()))
-    for day, expected in reference.items():
+    for key, expected in reference.items():
+        if "|" in key:
+            day, version = key.split("|", 1)
+        else:
+            day, version = key, "kinfield-assessment-1"
         for kpi_id, want in expected.items():
-            row = gold[(day, kpi_id)]
+            row = gold[(day, version, kpi_id)]
             assert row["evidence_status"] == want["status"]
             if want["actual"] is None:
                 if want["status"] != "insufficient":
@@ -68,21 +83,28 @@ def test_all_22_actuals_match_the_independent_reference(analytics_output: Path):
 
 
 def test_missing_evidence_does_not_become_a_healthy_actual(analytics_output: Path):
-    gold = {(row["assessment_date"], row["kpi_id"]): row for row in _rows(analytics_output / "gold" / "FactAssessmentKPI.parquet")}
-    for day in ("2026-08-31", "2026-09-30", "2026-10-31"):
-        assert gold[(day, "unused_content_rate")]["evidence_status"] == "insufficient"
-        assert gold[(day, "unused_content_rate")]["official_eligible"] is False
-    assert gold[("2026-08-31", "active_monthly_users")]["evidence_status"] == "insufficient"
-    assert gold[("2026-11-30", "gateway_availability")]["evidence_status"] == "insufficient"
-    for day in ("2026-06-30", "2026-07-31", "2026-08-31", "2026-09-30", "2026-10-31", "2026-11-30", "2026-12-15"):
-        assert gold[(day, "orphaned_content_rate")]["evidence_status"] == "insufficient"
-        assert gold[(day, "personal_workspace_sharing_rate")]["evidence_status"] == "insufficient"
-        assert gold[(day, "workload_to_license_alignment")]["evidence_status"] == "insufficient"
+    gold = _gold(analytics_output)
+    original = "kinfield-assessment-1"
+    restated = "kinfield-assessment-1-restated"
+    assert gold[("2026-08-31", original, "unused_content_rate")]["evidence_status"] == "insufficient"
+    assert gold[("2026-08-31", original, "active_monthly_users")]["evidence_status"] == "insufficient"
+    assert gold[("2026-08-31", original, "unused_content_rate")]["official_eligible"] is False
+    assert gold[("2026-08-31", restated, "unused_content_rate")]["evidence_status"] == "available"
+    assert gold[("2026-08-31", restated, "active_monthly_users")]["evidence_status"] == "available"
+    assert gold[("2026-08-31", restated, "non_compliant_workspace_rate")]["evidence_status"] == "insufficient"
+    for day in ("2026-09-30", "2026-10-31"):
+        assert gold[(day, original, "unused_content_rate")]["evidence_status"] == "available"
+    for day in ("2026-06-30", "2026-07-31", "2026-09-30", "2026-10-31", "2026-11-30", "2026-12-15"):
+        assert gold[(day, original, "orphaned_content_rate")]["evidence_status"] == "available"
+        assert gold[(day, original, "personal_workspace_sharing_rate")]["evidence_status"] == "available"
+        assert gold[(day, original, "workload_to_license_alignment")]["evidence_status"] == "available"
+    assert gold[("2026-11-30", original, "gateway_availability")]["evidence_status"] == "available"
+    assert gold[("2026-12-15", original, "endorsed_content_consumption")]["evidence_status"] == "available"
 
 
 def test_zero_creation_leaves_the_ratio_undefined(analytics_output: Path):
-    gold = {(row["assessment_date"], row["kpi_id"]): row for row in _rows(analytics_output / "gold" / "FactAssessmentKPI.parquet")}
-    row = gold[("2026-11-30", "consumption_to_creation_ratio")]
+    gold = _gold(analytics_output)
+    row = gold[("2026-11-30", "kinfield-assessment-1", "consumption_to_creation_ratio")]
     assert row["denominator"] == 0
     assert row["numerator"] > 0
     assert row["actual_value"] is None
@@ -113,7 +135,7 @@ def test_rebuild_is_deterministic(analytics_output: Path, tmp_path: Path):
     from platform_intelligence.analytics.pipeline import build_analytics
 
     project = Path(__file__).resolve().parents[2]
-    bronze = Path(os.environ.get("KINFIELD_BRONZE") or (Path(os.environ.get("TEMP") or ".") / "kinfield-bronze"))
+    bronze = Path(os.environ.get("KINFIELD_BRONZE") or (Path(os.environ.get("TEMP") or ".") / "kinfield-bronze-v2"))
     second = tmp_path / "rebuild"
     build_analytics(project, bronze, second)
     first = json.loads((analytics_output / "gold" / "kpi-actual-matrix.json").read_text(encoding="utf-8"))

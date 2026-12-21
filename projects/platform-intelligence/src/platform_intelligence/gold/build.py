@@ -27,16 +27,24 @@ def build_gold(silver_dir: Path, output_dir: Path, config: dict) -> dict:
     workspaces = [row for row in _rows(silver_dir / "workspace_snapshot.parquet") if row.get("snapshot_date") == last]
     reports = [row for row in _rows(silver_dir / "report_snapshot.parquet") if row.get("snapshot_date") == last]
     models = [row for row in _rows(silver_dir / "model_snapshot.parquet") if row.get("snapshot_date") == last]
+    runs = config.get("assessment_runs") or [
+        {"assessment_date": day, "assessment_version": config["assessment_version"], "publication_time": config["publication_time"], "evidence_cutoff": config["publication_time"]}
+        for day in config["assessment_dates"]
+    ]
     tables = {
         "DimAssessment": [
             {
-                "assessment_date": day,
-                "assessment_version": config["assessment_version"],
-                "publication_time": config["publication_time"],
+                "assessment_date": run["assessment_date"],
+                "assessment_version": run["assessment_version"],
+                "evidence_cutoff": run.get("evidence_cutoff"),
+                "publication_time": run.get("publication_time") or config["publication_time"],
                 "policy_version": config["policy_version"],
-                "partial_month": day.endswith("-12-15"),
+                "partial_month": run["assessment_date"].endswith("-12-15"),
+                "restatement_reason": run.get("restatement_reason"),
+                "supersedes": run.get("supersedes"),
+                "evidence_generation_version": config.get("evidence_generation_version"),
             }
-            for day in config["assessment_dates"]
+            for run in runs
         ],
         "DimKPI": config["kpis"],
         "DimSubject": [
@@ -68,6 +76,7 @@ def build_gold(silver_dir: Path, output_dir: Path, config: dict) -> dict:
         "FactRefresh": _rows(silver_dir / "refresh_attempt.parquet"),
         "FactWorkspaceAccess": [row for row in _rows(silver_dir / "access_assignment.parquet") if row.get("evidence") == "workspace_access"],
         "FactItemPermission": _rows(silver_dir / "item_permission.parquet"),
+        "FactContentLifecycle": _rows(silver_dir / "content_lifecycle.parquet"),
         "FactIncident": _rows(silver_dir / "incident.parquet"),
         "FactGatewayAvailability": _rows(silver_dir / "gateway_interval.parquet"),
         "FactCapacityPerformance": _rows(silver_dir / "capacity_hour.parquet"),
@@ -108,13 +117,15 @@ def build_gold(silver_dir: Path, output_dir: Path, config: dict) -> dict:
     (gold / "gold-summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     matrix = {}
     for row in kpi_rows:
-        matrix.setdefault(row["assessment_date"], {})[row["kpi_id"]] = {
+        key = row["assessment_date"] if row["assessment_version"] == config["assessment_version"] else f"{row['assessment_date']}|{row['assessment_version']}"
+        matrix.setdefault(key, {})[row["kpi_id"]] = {
             "actual_value": row["actual_value"],
             "evidence_status": row["evidence_status"],
             "numerator": row["numerator"],
             "denominator": row["denominator"],
             "official_eligible": row["official_eligible"],
             "evidence_coverage": row["evidence_coverage"],
+            "assessment_version": row["assessment_version"],
         }
     (gold / "kpi-actual-matrix.json").write_text(json.dumps(matrix, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return summary

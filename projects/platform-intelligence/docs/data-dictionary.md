@@ -17,9 +17,11 @@ Analytical outputs are written under the runtime analytics directory. They are n
 | license_detail | User, snapshot date, and SKU |
 | access_assignment | Workspace or item principal and snapshot date |
 | activity_event | Activity event id |
+| activity_coverage_day | Activity date, covered flag, availability timestamp, and recovery flag |
 | refresh_attempt | Model and refresh request id |
 | ownership | Ownership row |
 | item_permission | Item permission row |
+| content_lifecycle | Content lifecycle row |
 | capacity_hour | Capacity and hour |
 | gateway_interval | Gateway and interval |
 | incident | Incident id |
@@ -40,6 +42,7 @@ Timestamps are stored as source UTC strings. Snapshot dates are the observation 
 | BridgeReportModel | Report-to-model binding and snapshot date |
 | BridgeWorkspaceCapacity | Workspace capacity assignment and snapshot date |
 | FactAssessmentKPI | Assessment date, version, and KPI |
+| FactContentLifecycle | Content lifecycle row |
 | FactKPIContribution | Assessment date, KPI, and contributing entity |
 | FactEvidenceCoverage | Assessment date and KPI |
 | FactActivity, FactRefresh, FactCapacityPerformance, FactGatewayAvailability, FactIncident | Source event or observation |

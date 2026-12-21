@@ -6,7 +6,7 @@ The assessment date is the as-of date. Evidence after that date is excluded. A z
 
 | KPI | Actual | Official minimum |
 | --- | --- | --- |
-| Unused content rate | Unused eligible shared reports and models divided by eligible items aged at least 90 days. New items stay out. Model use includes views of historically bound reports. | Every day in the 90-day window has an activity extract. |
+| Unused content rate | Unused eligible shared reports and models divided by eligible items aged at least 90 days. New items stay out. Model use includes views of historically bound reports. Age comes from the lifecycle contract. | Every day in the 90-day window has activity evidence available by the assessment cutoff, and every eligible item has lifecycle evidence. |
 | Stale-content rate | Refresh-dependent models whose latest completed refresh is older than the freshness allowance. | A completed refresh with an end time. DirectQuery is excluded. |
 | Orphaned content rate | Departed, disabled, or confirmed-absent owners divided by items with an ownership row. | Every shared item has an ownership row. |
 | Individual access policy violation rate | Shared workspaces over `max_direct_users` for Member, Contributor, or Viewer users. | Access extracts exist. More than 10 percent missing makes the KPI unavailable. |
@@ -29,4 +29,4 @@ The assessment date is the as-of date. Evidence after that date is excluded. A z
 | Capacity utilization efficiency | Healthy provisioned minutes divided by observed provisioned minutes. Healthy is 40 through 80 percent. | Observed provisioned time is at least 90 percent. |
 | Workload-to-license alignment | Workspaces that meet both the license requirement and the capacity placement requirement. | License details exist for named users, and unclassified workspaces are at most 10 percent. |
 
-Model created dates are not present on the scan result. A model first seen on the first snapshot is treated as created on or before 1 Apr 2026. That inference is labeled in the unused-content explanation path and is not a scan field.
+Scan results do not carry a semantic-model created date. The original lifecycle contract supplies created and deleted timestamps for reports and models. First observed snapshot date is not used as a creation date. If lifecycle evidence is missing, unused status is withheld.

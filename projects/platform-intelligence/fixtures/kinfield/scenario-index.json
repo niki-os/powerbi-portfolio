@@ -277,6 +277,10 @@
     "fixtures/validation/activity-blank-user.json",
     "fixtures/validation/capacity-invalid-operations.json",
     "fixtures/validation/endorsement-unknown.json",
-    "fixtures/validation/license-spend-no-users.json"
+    "fixtures/validation/license-spend-no-users.json",
+    "fixtures/validation/missing-ownership.json",
+    "fixtures/validation/missing-permission.json",
+    "fixtures/validation/missing-license.json",
+    "fixtures/validation/expired-exception.json"
   ]
 }

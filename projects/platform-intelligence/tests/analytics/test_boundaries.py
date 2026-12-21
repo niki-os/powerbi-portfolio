@@ -43,6 +43,30 @@ def test_missing_august_15_breaks_the_unused_window_for_three_assessments():
     assert blocked == ["2026-08-31", "2026-09-30", "2026-10-31"]
 
 
+def test_recovered_august_activity_is_unavailable_before_the_recovery_cutoff():
+    coverage = {}
+    cursor = date(2026, 4, 1)
+    while cursor <= date(2026, 12, 15):
+        coverage[cursor.isoformat()] = {
+            "covered": True,
+            "available_at": "2026-09-10T00:00:00Z" if cursor == date(2026, 8, 15) else f"{cursor.isoformat()}T23:59:59Z",
+        }
+        cursor += timedelta(days=1)
+
+    def complete(start, end, cutoff):
+        day = start
+        while day <= end:
+            row = coverage[day.isoformat()]
+            if not row["covered"] or row["available_at"] > cutoff:
+                return False
+            day += timedelta(days=1)
+        return True
+
+    assert complete(date(2026, 8, 1), date(2026, 8, 31), "2026-09-01T00:00:00Z") is False
+    assert complete(date(2026, 8, 1), date(2026, 8, 31), "2026-09-16T00:00:00Z") is True
+    assert complete(date(2026, 7, 3), date(2026, 9, 30), "2026-10-01T00:00:00Z") is True
+
+
 def test_concentration_cutoff_rounds_half_away_from_zero():
     import math
 

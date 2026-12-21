@@ -10,7 +10,7 @@ from tests.conftest import project_config
 def test_valid_configuration_loads_the_smoke_catalog():
     config = project_config()
     assert config.config_version == "ingestion-1"
-    assert len(config.sources) == 26
+    assert len(config.sources) == 27
     assert "powerbi.activity_events" in config.groups["smoke"]
     assert config.sources["powerbi.activity_events"].raw["pagination"] == "activity_continuation"
 

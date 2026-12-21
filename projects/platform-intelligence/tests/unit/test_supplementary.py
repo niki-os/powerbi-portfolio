@@ -86,7 +86,17 @@ def test_partial_record_quarantine_does_not_commit(tmp_path: Path):
                 "source_id": "supplementary.governance_exceptions",
                 "classification": "configuration",
                 "records": [
-                    {"workspace_id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa", "exception_type": "direct_user_limit"},
+                    {
+                        "approval_reference": "SMOKE-EX-001",
+                        "approval_status": "approved",
+                        "effective_from": "2026-04-01",
+                        "exception_id": "SMOKE-EX-001",
+                        "exception_type": "direct_user_limit",
+                        "observed_at": "2026-04-01T00:00:00Z",
+                        "policy_id": "smoke-policy-1",
+                        "reason": "Smoke exception",
+                        "workspace_id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+                    },
                     {"workspace_id": ""},
                 ],
             }

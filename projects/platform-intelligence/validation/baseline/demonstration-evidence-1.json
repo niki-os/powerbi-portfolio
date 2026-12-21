@@ -1,0 +1,44 @@
+{
+  "generator_version": "kinfield-evidence-1",
+  "organization": "Kinfield",
+  "evidence_start": "2026-04-01",
+  "evidence_end": "2026-12-15",
+  "assessment_dates": [
+    "2026-06-30",
+    "2026-07-31",
+    "2026-08-31",
+    "2026-09-30",
+    "2026-10-31",
+    "2026-11-30",
+    "2026-12-15"
+  ],
+  "seeds": {
+    "activity": 25041,
+    "refresh": 25042,
+    "capacity": 25043,
+    "gateway": 25044
+  },
+  "activity_page_size": 80,
+  "activity_targets": {
+    "2026-04": 1800,
+    "2026-05": 2000,
+    "2026-06": 2300,
+    "2026-07": 2400,
+    "2026-08": 2100,
+    "2026-09": 2300,
+    "2026-10": 2600,
+    "2026-11": 2800,
+    "2026-12": 1700
+  },
+  "policy": {
+    "version": "kinfield-policy-1",
+    "max_direct_users": 8,
+    "unused_observation_days": 90,
+    "required_workspace_tag": "Kinfield-Governed",
+    "gateway_outage_hours": 12,
+    "rejected_operations_month": 100,
+    "full_month_active_user_target": 12,
+    "full_month_days_december": 31,
+    "observed_days_december": 15
+  }
+}

@@ -94,7 +94,7 @@ def discover_bronze(runtime_root: Path) -> list[BronzeExtract]:
         extract.trusted = (
             checksum_ok
             and extract.completeness_status == "complete"
-            and extract.extraction_status == "succeeded"
+            and extract.extraction_status in {"succeeded", "empty"}
             and extract.logical_commit in {"committed", "duplicate"}
         )
         extracts.append(extract)

@@ -17,7 +17,7 @@ The registry is `config/sources.json`. Classification `api_shaped_fixture` means
 | `graph.license_details` | Graph | snapshot | none | `GET /v1.0/users/{id}/licenseDetails` |
 | `graph.subscribed_skus` | Graph | snapshot | none | `GET /v1.0/subscribedSkus` |
 | `supplementary.ownership_registry` | Supplementary operational | records | file | Ownership authority for a later phase |
-| `supplementary.item_permissions` | Supplementary operational | records | file | Item permission rows |
+| `supplementary.item_permissions` | Supplementary operational | records | file | Item permission grants and empty observations |
 | `supplementary.freshness_requirements` | Configuration | records | file | Freshness rules per model |
 | `supplementary.gateway_architecture` | Configuration | records | file | `cloud_preferred`, `gateway_required`, or `either` |
 | `supplementary.gateway_availability` | Supplementary operational | records | file | Availability intervals |
@@ -27,9 +27,10 @@ The registry is `config/sources.json`. Classification `api_shaped_fixture` means
 | `supplementary.capacity_expenditure` | Supplementary financial | records | file | Demonstration dollars by capacity |
 | `supplementary.workload_requirements` | Configuration | records | file | License requirement and capacity placement |
 | `supplementary.governance_policy` | Configuration | document | file | Policy version and unused-content window |
-| `supplementary.governance_exceptions` | Configuration | records | file | Approved exceptions |
+| `supplementary.governance_exceptions` | Configuration | records | file | Effective-dated exceptions |
 | `supplementary.approved_external_admins` | Configuration | records | file | External admin allow list |
 | `supplementary.adoption_targets` | Configuration | document | file | Monthly active-user target |
+| `supplementary.content_lifecycle` | Supplementary operational | records | file | Created and deleted timestamps for reports and models |
 
 Reports and semantic models are read from the scanner result. There is no separate Get Reports or Get Datasets source. Workspace access uses the admin group-users operation. Graph groups are not a source. Gateway availability is not inferred from the current gateway list. Capacity utilization is not inferred from the capacity inventory.
 

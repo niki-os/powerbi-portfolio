@@ -1,5 +1,12 @@
 {
-  "generator_version": "kinfield-evidence-1",
+  "generator_version": "kinfield-evidence-2",
+  "previous_generator_version": "kinfield-evidence-1",
+  "recovery": {
+    "activity_gap_date": "2026-08-15",
+    "available_at": "2026-09-10T00:00:00Z",
+    "original_august_cutoff": "2026-09-01T00:00:00Z",
+    "restated_august_cutoff": "2026-09-16T00:00:00Z"
+  },
   "organization": "Kinfield",
   "evidence_start": "2026-04-01",
   "evidence_end": "2026-12-15",

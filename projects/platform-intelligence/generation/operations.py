@@ -29,7 +29,7 @@ def build_capacity(world: dict) -> list[dict]:
             elif capacity["key"] == "cap-finance" and stamp == "2026-06-01T01:00:00Z":
                 utilization = 80
             elif capacity["key"] == "cap-operations":
-                utilization = 8
+                utilization = 8 if day.month < 10 else 18
             elif capacity["key"] == "cap-commercial":
                 utilization = 15
             elif capacity["key"] == "cap-platform" and day.month == 11 and hour in {13, 14, 15}:
@@ -84,14 +84,16 @@ def build_gateway(world: dict) -> list[dict]:
         gateway = indexes[key]
         for day, hour in _hours():
             start = datetime(day.year, day.month, day.day, hour)
-            if key == "gw-west" and date(2026, 11, 1) <= day <= date(2026, 11, 7):
-                continue
             if key == "gw-west" and day == date(2026, 5, 2) and hour <= 2:
                 state = "unknown"
             elif key == "gw-east" and day == date(2026, 8, 20) and hour <= 15:
                 state = "unavailable"
             elif key == "gw-east" and day == date(2026, 9, 5) and 1 <= hour <= 4:
                 state = "maintenance"
+            elif key == "gw-west" and day == date(2026, 11, 3) and hour <= 5:
+                state = "unavailable"
+            elif key == "gw-west" and day == date(2026, 11, 5) and hour <= 1:
+                state = "unknown"
             else:
                 state = "available"
             end = start + timedelta(hours=1)

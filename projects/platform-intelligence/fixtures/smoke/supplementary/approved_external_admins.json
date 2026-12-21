@@ -4,8 +4,9 @@
   "contract": "original_demonstration",
   "records": [
     {
-      "workspace_id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
-      "principal_id": "66666666-6666-6666-6666-666666666666"
+      "effective_from": "2026-04-01",
+      "principal_id": "66666666-6666-6666-6666-666666666666",
+      "workspace_id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
     }
   ]
 }

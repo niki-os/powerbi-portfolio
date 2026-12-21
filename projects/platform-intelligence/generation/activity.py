@@ -105,8 +105,15 @@ def explicit_events(world: dict) -> list[dict]:
 
 def _viewers(world: dict, day: date) -> list[dict]:
     chosen = []
+    inactive = set()
+    if day.month == 6:
+        inactive.update({"farah", "giles", "owen"})
+    elif day.month == 8:
+        inactive.update({"farah", "lina", "priya"})
+    elif day.month == 9:
+        inactive.update({"giles"})
     for person in world["people"]:
-        if person["key"] == "mina":
+        if person["key"] == "mina" or person["key"] in inactive:
             continue
         until = person.get("enabled_until")
         if until and day > parse_day(until):
@@ -151,7 +158,7 @@ def _choose(rng: random.Random, weighted):
 
 def build_activity(world: dict, targets: dict[str, int], seed: int) -> dict[str, list[dict]]:
     rng = random.Random(seed)
-    by_day: dict[str, list[dict]] = {day.isoformat(): [] for day in each_day() if day != ACTIVITY_GAP}
+    by_day: dict[str, list[dict]] = {day.isoformat(): [] for day in each_day()}
     for event in explicit_events(world):
         delivery = event["_delivery_day"]
         payload = {key: value for key, value in event.items() if not key.startswith("_")}
@@ -165,7 +172,7 @@ def build_activity(world: dict, targets: dict[str, int], seed: int) -> dict[str,
         remaining = target - explicit_counts.get(month_key, 0)
         if remaining < 0:
             raise RuntimeError(f"{month_key} explicit events exceed the target")
-        days = [day for day in each_day(month_start, month_end) if day != ACTIVITY_GAP and day <= END]
+        days = [day for day in each_day(month_start, month_end) if day <= END]
         base, extra = divmod(remaining, len(days))
         for index, day in enumerate(days):
             count = base + (1 if index < extra else 0)

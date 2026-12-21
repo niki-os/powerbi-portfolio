@@ -35,10 +35,18 @@ def main(argv: list[str] | None = None) -> int:
         file_path = kinfield / relative
         actual = hashlib.sha256(file_path.read_bytes()).hexdigest()
         check(f"checksum {relative}", actual == digest, "file bytes do not match the generation manifest")
-    check("activity-count", coverage["activity_events"] == 20000, str(coverage["activity_events"]))
+    check("activity-count", coverage["activity_events"] + coverage.get("recovered_activity_events", 0) == 20000, str(coverage["activity_events"]))
     check("workspaces", len(coverage["workspaces"]) == 24, str(len(coverage["workspaces"])))
     check("models", len(coverage["models"]) == 28, str(len(coverage["models"])))
     check("gap-absent", not (kinfield / "api" / "activity" / "2026-08-15.json").is_file(), "gap day was generated")
+    check("recovery-present", (kinfield / "recovery" / "api" / "activity" / "2026-08-15.json").is_file(), "recovered August 15 activity is missing")
+    check("generator-version", manifest.get("generator_version") == "kinfield-evidence-2", str(manifest.get("generator_version")))
+    recovered_ids = []
+    for page in load(kinfield / "recovery" / "api" / "activity" / "2026-08-15.json")["pages"]:
+        for event in page["activityEventEntities"]:
+            recovered_ids.append(event["Id"])
+            check("recovered-event-time", event["CreationTime"][:10] == "2026-08-15", event["Id"])
+    check("recovered-count", len(recovered_ids) == coverage.get("recovered_activity_events"), str(len(recovered_ids)))
     check("no-december-16", not (kinfield / "api" / "activity" / "2026-12-16.json").is_file(), "December 16 activity exists")
     activity_ids = []
     late = 0
@@ -52,7 +60,7 @@ def main(argv: list[str] | None = None) -> int:
                 check("event-time", "2026-04-01" <= created <= "2026-12-15", event["Id"])
                 if path.stem > created:
                     late += 1
-    check("activity-events", len(activity_ids) == 20000, str(len(activity_ids)))
+    check("activity-events", len(activity_ids) == coverage["activity_events"], str(len(activity_ids)))
     check("late-arrival", late >= 1, "no late-arriving activity row")
     check("duplicate-activity", len(activity_ids) != len(set(activity_ids)), "canonical duplicate activity id missing")
     scan = load(kinfield / "api" / "scanner" / "2026-12-15.json")["result"]["workspaces"]
@@ -131,9 +139,25 @@ def main(argv: list[str] | None = None) -> int:
     check("directquery-empty", entities["model-direct"] not in refreshes, "directquery model has import refreshes")
     ownership = load(kinfield / "supplementary" / "ownership_registry.json")["records"]
     owned = {row["item_id"] for row in ownership}
-    check("missing-ownership", entities["model-unbound"] not in owned and entities["report-personal-incomplete"] not in owned, "missing ownership was filled")
+    check("canonical-ownership", entities["model-unbound"] in owned and entities["report-personal-incomplete"] in owned, "canonical ownership is incomplete")
     check("absent-ownership", any(row["owner_status"] == "absent" for row in ownership), "confirmed absent owner missing")
     check("reassignment", sum(1 for row in ownership if row["item_id"] == entities["report-old-used"]) >= 2, "ownership was not reassigned")
+    lifecycle = load(kinfield / "supplementary" / "content_lifecycle.json")["records"]
+    life_ids = {row["content_id"] for row in lifecycle}
+    check("lifecycle-reports", report_ids <= life_ids, "a report is missing lifecycle evidence")
+    check("lifecycle-models", model_ids <= life_ids, "a model is missing lifecycle evidence")
+    permissions = load(kinfield / "supplementary" / "item_permissions.json")["records"]
+    check("empty-permission", any(row.get("observation_kind") == "empty" for row in permissions), "empty permission observation missing")
+    licenses = load(kinfield / "api" / "licenses.json")
+    check("empty-license", any(payload.get("value") == [] for payload in licenses.values()), "empty license response missing")
+    check("license-complete", coverage.get("license_skipped_user_ids") == [], "canonical license extract still skipped")
+    exceptions = load(kinfield / "supplementary" / "governance_exceptions.json")["records"]
+    check("future-exception", any(row.get("effective_from") == "2026-12-01" for row in exceptions), "future exception missing")
+    check("expired-exception", any(row.get("effective_to") == "2026-06-30" for row in exceptions), "expired exception missing")
+    check("revoked-exception", any(row.get("approval_status") == "revoked" for row in exceptions), "revoked exception missing")
+    west_nov = [row for row in gateways if row["gateway_id"] == entities["gw-west"] and row["interval_start"].startswith("2026-11-0")]
+    check("november-west-coverage", len(west_nov) >= 24 * 7, str(len(west_nov)))
+    check("december-snapshot", (kinfield / "api" / "scanner" / "2026-12-02.json").is_file(), "December 2 snapshot missing")
     spend = load(kinfield / "supplementary" / "license_expenditure.json")["records"]
     check("spend-periods", spend[-1]["period_end"] == "2026-12-15" and all(row["period_end"] <= "2026-12-15" for row in spend), spend[-1]["period_end"])
     capacity_spend = load(kinfield / "supplementary" / "capacity_expenditure.json")["records"]

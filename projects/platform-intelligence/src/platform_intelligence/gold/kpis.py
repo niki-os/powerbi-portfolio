@@ -74,7 +74,8 @@ class Silver:
         self.workloads = _rows(silver_dir / "workload_requirement.parquet")
         self.exceptions = _rows(silver_dir / "governance_exception.parquet")
         self.external_admins = _rows(silver_dir / "approved_external_admin.parquet")
-        self.coverage_days = {row["activity_date"]: row["covered"] for row in _rows(silver_dir / "activity_coverage_day.parquet")}
+        self.lifecycle = _rows(silver_dir / "content_lifecycle.parquet")
+        self.coverage_days = {row["activity_date"]: row for row in _rows(silver_dir / "activity_coverage_day.parquet")}
         self.policy = self.documents.get("supplementary.governance_policy", {})
         self.adoption = self.documents.get("supplementary.adoption_targets", {})
 
@@ -88,9 +89,15 @@ def calculate(silver_dir: Path, config: dict) -> tuple[list[dict], list[dict], l
     kpi_rows: list[dict] = []
     contributions: list[dict] = []
     coverage_rows: list[dict] = []
-    for assessment_text in config["assessment_dates"]:
-        assessment = date.fromisoformat(assessment_text)
-        for result, contribs, coverage in _assess(silver, config, assessment):
+    runs = config.get("assessment_runs") or [
+        {"assessment_date": day, "assessment_version": config["assessment_version"], "evidence_cutoff": config["publication_time"]}
+        for day in config["assessment_dates"]
+    ]
+    for run in runs:
+        scoped = dict(config)
+        scoped["_assessment_run"] = run
+        assessment = date.fromisoformat(run["assessment_date"])
+        for result, contribs, coverage in _assess(silver, scoped, assessment):
             kpi_rows.append(result)
             contributions.extend(contribs)
             coverage_rows.append(coverage)
@@ -129,11 +136,22 @@ def _assess(silver: Silver, config: dict, assessment: date) -> list[tuple[dict, 
     return results
 
 
+def _run(config) -> dict:
+    return config.get("_assessment_run") or {
+        "assessment_version": config["assessment_version"],
+        "evidence_cutoff": config.get("publication_time"),
+    }
+
+
 def _result(config, assessment, kpi_id, unit, status, actual, numerator, denominator, eligible, excluded, unknown, coverage, explanation, official):
+    run = _run(config)
     return {
         "kpi_id": kpi_id,
         "assessment_date": assessment.isoformat(),
-        "assessment_version": config["assessment_version"],
+        "assessment_version": run["assessment_version"],
+        "evidence_cutoff": run.get("evidence_cutoff"),
+        "restatement_reason": run.get("restatement_reason"),
+        "supersedes": run.get("supersedes"),
         "actual_value": actual,
         "unit": unit,
         "numerator": numerator,
@@ -153,7 +171,7 @@ def _contrib(config, assessment, kpi_id, entity_id, entity_type, role, reason):
     return {
         "kpi_id": kpi_id,
         "assessment_date": assessment.isoformat(),
-        "assessment_version": config["assessment_version"],
+        "assessment_version": _run(config)["assessment_version"],
         "entity_id": entity_id,
         "entity_type": entity_type,
         "contribution_role": role,
@@ -165,7 +183,7 @@ def _coverage(config, assessment, kpi_id, status, coverage, detail):
     return {
         "kpi_id": kpi_id,
         "assessment_date": assessment.isoformat(),
-        "assessment_version": config["assessment_version"],
+        "assessment_version": _run(config)["assessment_version"],
         "evidence_status": status,
         "evidence_coverage": coverage,
         "detail": detail,
@@ -206,40 +224,65 @@ def _personal_workspaces(silver: Silver, snap: str) -> list[dict]:
     return rows
 
 
-def _activity_complete(silver: Silver, start: date, end: date) -> bool:
+def _cutoff(config) -> str:
+    return _run(config).get("evidence_cutoff") or "9999-12-31T00:00:00Z"
+
+
+def _day_available(silver: Silver, day: date, config) -> bool:
+    row = silver.coverage_days.get(day.isoformat())
+    if not row or not row.get("covered"):
+        return False
+    available = row.get("available_at")
+    return not available or available <= _cutoff(config)
+
+
+def _activity_complete(silver: Silver, start: date, end: date, config) -> bool:
     cursor = start
     while cursor <= end:
-        if not silver.coverage_days.get(cursor.isoformat()):
+        if not _day_available(silver, cursor, config):
             return False
         cursor += timedelta(days=1)
     return True
 
 
-def _views(silver: Silver, start: date, end: date) -> list[dict]:
+def _event_available(silver: Silver, event: dict, config) -> bool:
+    when = _date(event.get("creation_time"))
+    return bool(when and _day_available(silver, when, config))
+
+
+def _views(silver: Silver, start: date, end: date, config) -> list[dict]:
     rows = []
     for event in silver.activity:
         if event.get("operation") != "ViewReport":
             continue
         when = _date(event.get("creation_time"))
-        if when and start <= when <= end:
+        if when and start <= when <= end and _event_available(silver, event, config):
             rows.append(event)
     return rows
+
+
+def _lifecycle_on(silver: Silver, content_id: str, assessment: date) -> dict | None:
+    rows = []
+    for row in silver.lifecycle:
+        if row.get("content_id") != content_id:
+            continue
+        start = _date(row.get("effective_from"))
+        end = _date(row.get("effective_to"))
+        if start and start <= assessment and (end is None or assessment <= end):
+            rows.append(row)
+    if not rows:
+        return None
+    return sorted(rows, key=lambda row: row.get("effective_from") or "")[-1]
 
 
 def unused_content(silver, config, assessment, snap):
     kpi = "unused_content_rate"
     window_start = assessment - timedelta(days=config["unused_observation_days"] - 1)
-    complete = _activity_complete(silver, window_start, assessment)
+    complete = _activity_complete(silver, window_start, assessment, config)
     shared = {row["workspace_id"] for row in _shared_workspaces(silver, snap)}
     reports = [row for row in silver.reports if row.get("snapshot_date") == snap and row.get("workspace_id") in shared]
     models = [row for row in silver.models if row.get("snapshot_date") == snap and row.get("workspace_id") in shared]
-    first_seen = {}
-    first_snapshot = min((row["snapshot_date"] for row in silver.models if row.get("snapshot_date")), default=None)
-    for row in silver.models:
-        current = first_seen.get(row["model_id"])
-        if current is None or row["snapshot_date"] < current:
-            first_seen[row["model_id"]] = row["snapshot_date"]
-    views = _views(silver, window_start, assessment)
+    views = _views(silver, window_start, assessment, config)
     viewed_reports = {row.get("report_id") for row in views}
     binding_by_report = {}
     for report in silver.reports:
@@ -256,14 +299,23 @@ def unused_content(silver, config, assessment, snap):
                 used_models.add(latest["dataset_id"])
     contribs = []
     unused = eligible = new = insufficient = 0
-    for item, item_id, created, kind in (
-        [(row, row["report_id"], row.get("created_at"), "report") for row in reports]
-        + [(row, row["model_id"], _inferred_model_created(first_seen.get(row["model_id"]), first_snapshot), "semantic_model") for row in models]
+    for item, item_id, kind in (
+        [(row, row["report_id"], "report") for row in reports]
+        + [(row, row["model_id"], "semantic_model") for row in models]
     ):
-        created_day = _date(created)
+        life = _lifecycle_on(silver, item_id, assessment)
+        if life is None or not life.get("created_at"):
+            insufficient += 1
+            contribs.append(_contrib(config, assessment, kpi, item_id, kind, "unknown", "missing_lifecycle_evidence"))
+            continue
+        deleted = _date(life.get("deleted_at"))
+        if deleted and deleted <= assessment:
+            contribs.append(_contrib(config, assessment, kpi, item_id, kind, "excluded", "deleted_content"))
+            continue
+        created_day = _date(life.get("created_at"))
         if created_day is None:
             insufficient += 1
-            contribs.append(_contrib(config, assessment, kpi, item_id, kind, "unknown", "missing_created_date"))
+            contribs.append(_contrib(config, assessment, kpi, item_id, kind, "unknown", "missing_lifecycle_evidence"))
             continue
         age = (assessment - created_day).days
         if age < config["unused_observation_days"]:
@@ -283,18 +335,12 @@ def unused_content(silver, config, assessment, snap):
             contribs.append(_contrib(config, assessment, kpi, item_id, kind, "denominator", "qualifying_usage"))
     if not complete:
         return _pack(config, assessment, kpi, "ratio", "insufficient", None, unused, eligible, eligible, new, insufficient, 0.0, "The 90-day activity window is incomplete, so unused status is not assigned.", False, contribs, "missing activity day in the 90-day window")
+    if insufficient:
+        coverage = _ratio(eligible, eligible + insufficient) or 0.0
+        return _pack(config, assessment, kpi, "ratio", "insufficient", None, unused, eligible, eligible, new, insufficient, coverage, "Missing lifecycle evidence is not treated as a confirmed creation date.", False, contribs, "lifecycle coverage")
     actual = _ratio(unused, eligible)
     status = "not_applicable" if eligible == 0 else "available"
     return _pack(config, assessment, kpi, "ratio", status, actual, unused, eligible, eligible, new, insufficient, 1.0, "Unused eligible items divided by eligible items aged at least 90 days.", status == "available", contribs, "complete 90-day activity window")
-
-
-def _inferred_model_created(first_seen: str | None, first_snapshot: str | None) -> str | None:
-    """Scan results do not carry a model created date. Infer it from first observation."""
-    if not first_seen:
-        return None
-    if first_snapshot and first_seen == first_snapshot:
-        return "2026-04-01T00:00:00Z"
-    return first_seen + "T00:00:00Z"
 
 
 def stale_content(silver, config, assessment, snap):
@@ -389,8 +435,40 @@ def orphaned_content(silver, config, assessment, snap):
     return _pack(config, assessment, kpi, "ratio", status, _ratio(orphaned, eligible), orphaned, eligible, eligible, 0, unknown, coverage, "Orphaned items divided by items with resolved ownership.", status == "available", contribs, "ownership registry")
 
 
-def _exception(silver, workspace_id, kind) -> bool:
-    return any(row.get("workspace_id") == workspace_id and row.get("exception_type") == kind for row in silver.exceptions)
+def _exception(silver, workspace_id, kind, assessment: date) -> bool:
+    for row in silver.exceptions:
+        if row.get("workspace_id") != workspace_id or row.get("exception_type") != kind:
+            continue
+        if row.get("approval_status") != "approved":
+            continue
+        start = _date(row.get("effective_from"))
+        end = _date(row.get("effective_to"))
+        if start and start <= assessment and (end is None or assessment <= end):
+            return True
+    return False
+
+
+def _approved_external(silver, workspace_id, principal_id, assessment: date) -> bool:
+    for row in silver.external_admins:
+        if row.get("workspace_id") != workspace_id or row.get("principal_id") != principal_id:
+            continue
+        start = _date(row.get("effective_from")) or date(2026, 4, 1)
+        end = _date(row.get("effective_to"))
+        if start <= assessment and (end is None or assessment <= end):
+            return True
+    return False
+
+
+def _permission_rows(silver, workspace_id, item_id, assessment: date) -> list[dict]:
+    rows = []
+    for row in silver.permissions:
+        if row.get("workspace_id") != workspace_id or row.get("item_id") != item_id:
+            continue
+        start = _date(row.get("effective_from"))
+        end = _date(row.get("effective_to"))
+        if start and start <= assessment and (end is None or assessment <= end):
+            rows.append(row)
+    return rows
 
 
 def _access_present(silver, snap, workspace_id) -> bool:
@@ -405,7 +483,7 @@ def individual_access(silver, config, assessment, snap):
     violating = eligible = excluded = unknown = 0
     for workspace in workspaces:
         workspace_id = workspace["workspace_id"]
-        if _exception(silver, workspace_id, "direct_user_limit"):
+        if _exception(silver, workspace_id, "direct_user_limit", assessment):
             excluded += 1
             contribs.append(_contrib(config, assessment, kpi, workspace_id, "workspace", "excluded", "approved_exception"))
             continue
@@ -440,7 +518,7 @@ def personal_sharing(silver, config, assessment, snap):
     reports = [row for row in silver.reports if row.get("snapshot_date") == snap]
     for workspace in workspaces:
         workspace_id = workspace["workspace_id"]
-        if _exception(silver, workspace_id, "personal_sharing"):
+        if _exception(silver, workspace_id, "personal_sharing", assessment):
             excluded += 1
             contribs.append(_contrib(config, assessment, kpi, workspace_id, "workspace", "excluded", "approved_sharing_exception"))
             continue
@@ -449,7 +527,12 @@ def personal_sharing(silver, config, assessment, snap):
             contribs.append(_contrib(config, assessment, kpi, workspace_id, "workspace", "unknown", "missing_access_extract"))
             continue
         workspace_reports = [row for row in reports if row.get("workspace_id") == workspace_id]
-        if any(not row.get("users_observed") for row in workspace_reports):
+        missing_permission = False
+        for report in workspace_reports:
+            observed = _permission_rows(silver, workspace_id, report.get("report_id"), assessment)
+            if not report.get("users_observed") and not observed:
+                missing_permission = True
+        if missing_permission:
             unknown += 1
             contribs.append(_contrib(config, assessment, kpi, workspace_id, "workspace", "unknown", "missing_item_permission_evidence"))
             continue
@@ -468,7 +551,10 @@ def personal_sharing(silver, config, assessment, snap):
             and row.get("principal_id") not in owners and row.get("access_right") not in {None, "Owner"}
             for row in silver.access
         ) or any(
-            row.get("workspace_id") == workspace_id and row.get("principal_id") not in owners and (_date(row.get("effective_from")) or assessment) <= assessment
+            row.get("workspace_id") == workspace_id
+            and row.get("observation_kind") != "empty"
+            and row.get("principal_id") not in owners
+            and row in _permission_rows(silver, workspace_id, row.get("item_id"), assessment)
             for row in silver.permissions
         )
         eligible += 1
@@ -494,7 +580,7 @@ def noncompliant_workspace(silver, config, assessment, snap):
     bad = eligible = excluded = unknown = 0
     for workspace in _shared_workspaces(silver, snap):
         workspace_id = workspace["workspace_id"]
-        if _exception(silver, workspace_id, "structural_compliance"):
+        if _exception(silver, workspace_id, "structural_compliance", assessment):
             excluded += 1
             contribs.append(_contrib(config, assessment, kpi, workspace_id, "workspace", "excluded", "structural_exception"))
             continue
@@ -529,7 +615,11 @@ def noncompliant_workspace(silver, config, assessment, snap):
 
 def elevated_access(silver, config, assessment, snap):
     kpi = "elevated_access_sprawl"
-    approved = {(row.get("workspace_id"), row.get("principal_id")) for row in silver.external_admins}
+    approved = {
+        (row.get("workspace_id"), row.get("principal_id"))
+        for row in silver.external_admins
+        if _approved_external(silver, row.get("workspace_id"), row.get("principal_id"), assessment)
+    }
     contribs = []
     sprawl = eligible = unknown = 0
     for workspace in _shared_workspaces(silver, snap):
@@ -677,7 +767,7 @@ def long_running(silver, config, assessment, snap):
 
 def model_reuse(silver, config, assessment, snap):
     kpi = "model_reuse_rate"
-    exception_workspaces = {row["workspace_id"] for row in silver.exceptions if row.get("exception_type") == "single_report_model"}
+    exception_workspaces = {row["workspace_id"] for row in silver.exceptions if _exception(silver, row.get("workspace_id"), "single_report_model", assessment)}
     contribs = []
     reused = eligible = excluded = 0
     models = [row for row in silver.models if row.get("snapshot_date") == snap]
@@ -819,8 +909,8 @@ def capacity_throttling(silver, config, assessment, snap):
 def active_users(silver, config, assessment, snap):
     kpi = "active_monthly_users"
     start = _month_start(assessment)
-    complete = _activity_complete(silver, start, assessment)
-    views = _views(silver, start, assessment)
+    complete = _activity_complete(silver, start, assessment, config)
+    views = _views(silver, start, assessment, config)
     users = {row.get("user_id") for row in views if row.get("user_id")}
     blank = sum(1 for row in views if not row.get("user_id"))
     target = silver.adoption.get("full_month_active_users")
@@ -835,9 +925,9 @@ def active_users(silver, config, assessment, snap):
 def endorsed_consumption(silver, config, assessment, snap):
     kpi = "endorsed_content_consumption"
     start = _month_start(assessment)
-    if not _activity_complete(silver, start, assessment):
+    if not _activity_complete(silver, start, assessment, config):
         return _pack(config, assessment, kpi, "ratio", "insufficient", None, None, None, 0, 0, 0, 0.0, "Activity evidence is incomplete for the assessment month.", False, [], "activity coverage")
-    views = _views(silver, start, assessment)
+    views = _views(silver, start, assessment, config)
     contribs = []
     endorsed = eligible = unknown = 0
     for event in views:
@@ -872,10 +962,10 @@ def endorsed_consumption(silver, config, assessment, snap):
 def consumption_ratio(silver, config, assessment, snap):
     kpi = "consumption_to_creation_ratio"
     start = _month_start(assessment)
-    if not _activity_complete(silver, start, assessment):
+    if not _activity_complete(silver, start, assessment, config):
         return _pack(config, assessment, kpi, "views_per_create", "insufficient", None, None, None, 0, 0, 0, 0.0, "Activity evidence is incomplete.", False, [], "activity coverage")
-    views = len(_views(silver, start, assessment))
-    creates = sum(1 for row in silver.activity if row.get("operation") == "CreateReport" and _date(row.get("creation_time")) and start <= _date(row.get("creation_time")) <= assessment)
+    views = len(_views(silver, start, assessment, config))
+    creates = sum(1 for row in silver.activity if row.get("operation") == "CreateReport" and _date(row.get("creation_time")) and start <= _date(row.get("creation_time")) <= assessment and _event_available(silver, row, config))
     target = config["minimum_consumption_target"]
     if assessment.month == 12:
         target = target * config["observed_days_december"] / config["full_month_days_december"]
@@ -893,12 +983,12 @@ def consumption_ratio(silver, config, assessment, snap):
 def concentration(silver, config, assessment, snap):
     kpi = "concentration_of_attention"
     start = _month_start(assessment)
-    if not _activity_complete(silver, start, assessment):
+    if not _activity_complete(silver, start, assessment, config):
         return _pack(config, assessment, kpi, "ratio", "insufficient", None, None, None, 0, 0, 0, 0.0, "Activity evidence is incomplete.", False, [], "activity coverage")
     shared = {row["workspace_id"] for row in _shared_workspaces(silver, snap)}
     report_workspaces = {row["workspace_id"] for row in silver.reports if row.get("snapshot_date") == snap and row.get("workspace_id") in shared}
     eligible = sorted(report_workspaces)
-    views = _views(silver, start, assessment)
+    views = _views(silver, start, assessment, config)
     counts = {workspace_id: 0 for workspace_id in eligible}
     for event in views:
         if event.get("workspace_id") in counts:
@@ -1027,7 +1117,7 @@ def workload_alignment(silver, config, assessment, snap):
             unclassified += 1
             contribs.append(_contrib(config, assessment, kpi, workspace_id, "workspace", "excluded", "unclassified"))
             continue
-        if _exception(silver, workspace_id, "workload_placement"):
+        if _exception(silver, workspace_id, "workload_placement", assessment):
             excluded += 1
             contribs.append(_contrib(config, assessment, kpi, workspace_id, "workspace", "excluded", "approved_exception"))
             continue

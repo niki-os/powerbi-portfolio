@@ -2,6 +2,7 @@
   "assessment_version": "kinfield-assessment-1",
   "policy_version": "kinfield-policy-1",
   "publication_time": "2026-12-16T00:00:00Z",
+  "evidence_generation_version": "kinfield-evidence-2",
   "evidence_start": "2026-04-01",
   "evidence_end": "2026-12-15",
   "assessment_dates": [
@@ -12,6 +13,16 @@
     "2026-10-31",
     "2026-11-30",
     "2026-12-15"
+  ],
+  "assessment_runs": [
+    {"assessment_date": "2026-06-30", "assessment_version": "kinfield-assessment-1", "evidence_cutoff": "2026-07-01T00:00:00Z", "publication_time": "2026-07-01T00:00:00Z"},
+    {"assessment_date": "2026-07-31", "assessment_version": "kinfield-assessment-1", "evidence_cutoff": "2026-08-01T00:00:00Z", "publication_time": "2026-08-01T00:00:00Z"},
+    {"assessment_date": "2026-08-31", "assessment_version": "kinfield-assessment-1", "evidence_cutoff": "2026-09-01T00:00:00Z", "publication_time": "2026-09-01T00:00:00Z"},
+    {"assessment_date": "2026-08-31", "assessment_version": "kinfield-assessment-1-restated", "evidence_cutoff": "2026-09-16T00:00:00Z", "publication_time": "2026-09-16T00:00:00Z", "restatement_reason": "Recovered August 15 activity evidence", "supersedes": "kinfield-assessment-1"},
+    {"assessment_date": "2026-09-30", "assessment_version": "kinfield-assessment-1", "evidence_cutoff": "2026-10-01T00:00:00Z", "publication_time": "2026-10-01T00:00:00Z"},
+    {"assessment_date": "2026-10-31", "assessment_version": "kinfield-assessment-1", "evidence_cutoff": "2026-11-01T00:00:00Z", "publication_time": "2026-11-01T00:00:00Z"},
+    {"assessment_date": "2026-11-30", "assessment_version": "kinfield-assessment-1", "evidence_cutoff": "2026-12-01T00:00:00Z", "publication_time": "2026-12-01T00:00:00Z"},
+    {"assessment_date": "2026-12-15", "assessment_version": "kinfield-assessment-1", "evidence_cutoff": "2026-12-16T00:00:00Z", "publication_time": "2026-12-16T00:00:00Z"}
   ],
   "unused_observation_days": 90,
   "access_missing_limit": 0.10,

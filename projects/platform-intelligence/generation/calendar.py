@@ -27,6 +27,9 @@ def snapshot_dates() -> list[date]:
     for item in ASSESSMENTS:
         if item not in found:
             found.append(item)
+    for item in (date(2026, 12, 1), date(2026, 12, 2)):
+        if item not in found:
+            found.append(item)
     return sorted(found)
 
 

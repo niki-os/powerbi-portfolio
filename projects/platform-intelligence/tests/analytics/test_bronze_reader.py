@@ -50,6 +50,16 @@ def test_incomplete_and_bad_checksum_extracts_are_not_trusted(tmp_path: Path):
     assert any(item.completeness_status != "complete" for item in extracts)
 
 
+def test_complete_empty_extract_is_trusted(tmp_path: Path):
+    _write_extract(tmp_path, "run-empty", {"value": []})
+    manifest_path = next(tmp_path.rglob("manifest.json"))
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["extraction_status"] = "empty"
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    trusted = trusted_extracts(discover_bronze(tmp_path))
+    assert [item.run_id for item in trusted] == ["run-empty"]
+
+
 def test_duplicate_logical_commit_is_kept_when_the_request_differs(tmp_path: Path):
     _write_extract(tmp_path, "run-a", {"value": []}, commit="committed")
     _write_extract(tmp_path, "run-b", {"value": []}, commit="duplicate")

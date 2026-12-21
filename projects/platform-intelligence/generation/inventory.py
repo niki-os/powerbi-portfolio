@@ -110,7 +110,13 @@ def access_for(workspace: dict, world: dict, day: date) -> list[dict]:
     if key == "ws-multi-violation":
         return [user_row("cora", "Member")]
     if key == "ws-excess-access":
-        return [user_row(person["key"], "Viewer" if index else "Admin") for index, person in enumerate(world["people"][:9])]
+        if date(2026, 7, 15) <= day < date(2026, 9, 15):
+            chosen = world["people"][:12]
+        elif day >= date(2026, 9, 15):
+            chosen = world["people"][:5]
+        else:
+            chosen = world["people"][:9]
+        return [user_row(person["key"], "Viewer" if index else "Admin") for index, person in enumerate(chosen)]
     if key == "ws-group-access":
         return [
             user_row("ada", "Admin"),
@@ -126,7 +132,7 @@ def access_for(workspace: dict, world: dict, day: date) -> list[dict]:
     rows = []
     if workspace["type"] == "Personal":
         rows.append(user_row(workspace["owner"], "Admin"))
-        if key in {"ws-personal-ws", "ws-personal-both"}:
+        if key in {"ws-personal-ws", "ws-personal-both"} and day < date(2026, 12, 1):
             rows.append(user_row("farah", "Viewer"))
         if key == "ws-personal-exception":
             rows.append(user_row("giles", "Viewer"))
@@ -206,14 +212,13 @@ def build_snapshot(world: dict, day: date) -> dict:
         }
         if endorsement:
             record["endorsementDetails"] = {"endorsement": endorsement}
-        if report["key"] != "report-personal-incomplete":
-            owner_key = next(row["owner"] for row in world["workspaces"] if row["key"] == report["workspace"]) or "hana"
-            owner = next(row for row in world["people"] if row["key"] == (owner_key or "hana"))
-            users = [{"emailAddress": owner["email"], "identifier": owner["id"], "reportUserAccessRight": "Owner"}]
-            if report["key"] in {"report-personal-item", "report-personal-both"}:
-                giles = next(row for row in world["people"] if row["key"] == "giles")
-                users.append({"emailAddress": giles["email"], "identifier": giles["id"], "reportUserAccessRight": "Read"})
-            record["users"] = users
+        owner_key = next(row["owner"] for row in world["workspaces"] if row["key"] == report["workspace"]) or "hana"
+        owner = next(row for row in world["people"] if row["key"] == (owner_key or "hana"))
+        users = [{"emailAddress": owner["email"], "identifier": owner["id"], "reportUserAccessRight": "Owner"}]
+        if report["key"] in {"report-personal-item", "report-personal-both"} and day < date(2026, 12, 1):
+            giles = next(row for row in world["people"] if row["key"] == "giles")
+            users.append({"emailAddress": giles["email"], "identifier": giles["id"], "reportUserAccessRight": "Read"})
+        record["users"] = users
         reports_by_workspace[report["workspace"]].append(record)
     scan_workspaces = []
     for workspace in world["workspaces"]:

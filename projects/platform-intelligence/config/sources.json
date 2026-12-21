@@ -26,7 +26,8 @@
       "supplementary.governance_policy",
       "supplementary.governance_exceptions",
       "supplementary.approved_external_admins",
-      "supplementary.adoption_targets"
+      "supplementary.adoption_targets",
+    "supplementary.content_lifecycle"
     ]
   },
   "sources": [
@@ -217,8 +218,8 @@
       "classification": "supplementary_operational",
       "strategy": "supplementary_records",
       "file": "fixtures/smoke/supplementary/item_permissions.json",
-      "fields": {"workspace_id": "string", "item_id": "string", "principal_id": "string", "permission": "string", "effective_from": "string"},
-      "documentation": "Original demonstration contract for item-level sharing when a scan user collection is absent."
+      "fields": {"workspace_id": "string", "item_id": "string", "observation_kind": "string", "principal_id": "string_optional", "permission": "string_optional", "effective_from": "string", "effective_to": "string_optional"},
+      "documentation": "Original demonstration contract for item-level sharing. observation_kind empty is an observed absence of non-owner permission."
     },
     {
       "id": "supplementary.freshness_requirements",
@@ -307,8 +308,8 @@
       "classification": "configuration",
       "strategy": "supplementary_records",
       "file": "fixtures/smoke/supplementary/governance_exceptions.json",
-      "fields": {"workspace_id": "string", "exception_type": "string"},
-      "documentation": "Original exception list."
+      "fields": {"exception_id": "string", "policy_id": "string", "workspace_id": "string", "exception_type": "string", "approval_status": "string", "effective_from": "string", "effective_to": "string_optional", "approval_reference": "string", "reason": "string", "observed_at": "string"},
+      "documentation": "Original effective-dated exception list."
     },
     {
       "id": "supplementary.approved_external_admins",
@@ -316,7 +317,7 @@
       "classification": "configuration",
       "strategy": "supplementary_records",
       "file": "fixtures/smoke/supplementary/approved_external_admins.json",
-      "fields": {"workspace_id": "string", "principal_id": "string"},
+      "fields": {"workspace_id": "string", "principal_id": "string", "effective_from": "string", "effective_to": "string_optional"},
       "documentation": "Original allow list. Approved external administrators are not unauthorized access."
     },
     {
@@ -327,6 +328,15 @@
       "file": "fixtures/smoke/supplementary/adoption_targets.json",
       "fields": {"version": "string", "full_month_active_users": "int"},
       "documentation": "Original monthly target. Not a Microsoft benchmark."
+    },
+    {
+      "id": "supplementary.content_lifecycle",
+      "family": "supplementary",
+      "classification": "supplementary_operational",
+      "strategy": "supplementary_records",
+      "file": "fixtures/smoke/supplementary/content_lifecycle.json",
+      "fields": {"content_id": "string", "content_type": "string", "workspace_id": "string", "created_at": "string", "deleted_at": "string_optional", "lifecycle_status": "string", "effective_from": "string", "effective_to": "string_optional", "observed_at": "string", "source_classification": "string"},
+      "documentation": "Original lifecycle contract. Scan results do not provide a reliable model created date."
     }
   ]
 }

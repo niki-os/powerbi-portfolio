@@ -33,7 +33,8 @@ def _ratio(numerator, denominator):
 def recompute(silver_dir: Path, config: dict) -> dict:
     data = {
         "activity": _rows(silver_dir / "activity_event.parquet"),
-        "coverage": {row["activity_date"]: row["covered"] for row in _rows(silver_dir / "activity_coverage_day.parquet")},
+        "coverage": {row["activity_date"]: row for row in _rows(silver_dir / "activity_coverage_day.parquet")},
+        "lifecycle": _rows(silver_dir / "content_lifecycle.parquet"),
         "incidents": _rows(silver_dir / "incident.parquet"),
         "refreshes": _rows(silver_dir / "refresh_attempt.parquet"),
         "hours": _rows(silver_dir / "capacity_hour.parquet"),
@@ -59,18 +60,54 @@ def recompute(silver_dir: Path, config: dict) -> dict:
         "policy": json.loads((silver_dir / "documents.json").read_text(encoding="utf-8")).get("supplementary.governance_policy", {}),
     }
     results = {}
-    for day_text in config["assessment_dates"]:
-        results[day_text] = _one(data, config, date.fromisoformat(day_text))
+    runs = config.get("assessment_runs") or [
+        {"assessment_date": day, "assessment_version": config["assessment_version"], "evidence_cutoff": config["publication_time"]}
+        for day in config["assessment_dates"]
+    ]
+    for run in runs:
+        key = run["assessment_date"] if run["assessment_version"] == config["assessment_version"] else f"{run['assessment_date']}|{run['assessment_version']}"
+        results[key] = _one(data, config, date.fromisoformat(run["assessment_date"]), run.get("evidence_cutoff") or config["publication_time"])
     return results
 
 
-def _complete(coverage, start: date, end: date) -> bool:
+def _day_available(coverage, day: date, cutoff: str) -> bool:
+    row = coverage.get(day.isoformat())
+    if not row or not row.get("covered"):
+        return False
+    available = row.get("available_at")
+    return not available or available <= cutoff
+
+
+def _complete(coverage, start: date, end: date, cutoff: str) -> bool:
     cursor = start
     while cursor <= end:
-        if not coverage.get(cursor.isoformat()):
+        if not _day_available(coverage, cursor, cutoff):
             return False
         cursor += timedelta(days=1)
     return True
+
+
+def _exception_on(exceptions, workspace_id, kind, day: date) -> bool:
+    for row in exceptions:
+        if row.get("workspace_id") != workspace_id or row.get("exception_type") != kind or row.get("approval_status") != "approved":
+            continue
+        start = _day(row.get("effective_from"))
+        end = row.get("effective_to")
+        if start <= day.isoformat() and (not end or day.isoformat() <= _day(end)):
+            return True
+    return False
+
+
+def _lifecycle(data, content_id, day: date):
+    rows = []
+    for row in data["lifecycle"]:
+        if row.get("content_id") != content_id:
+            continue
+        start = _day(row.get("effective_from"))
+        end = row.get("effective_to")
+        if start <= day.isoformat() and (not end or day.isoformat() <= _day(end)):
+            rows.append(row)
+    return sorted(rows, key=lambda row: row.get("effective_from") or "")[-1] if rows else None
 
 
 def _snap(data, day: date) -> str:
@@ -91,16 +128,16 @@ def _shared(data, snap: str) -> set[str]:
     return ids
 
 
-def _one(data, config, day: date) -> dict:
+def _one(data, config, day: date, cutoff: str) -> dict:
     day_text = day.isoformat()
     start = day.replace(day=1)
     snap = _snap(data, day)
     shared = _shared(data, snap)
-    month_complete = _complete(data["coverage"], start, day)
+    month_complete = _complete(data["coverage"], start, day, cutoff)
     window_start = day - timedelta(days=config["unused_observation_days"] - 1)
-    unused_complete = _complete(data["coverage"], window_start, day)
-    views = [row for row in data["activity"] if row.get("operation") == "ViewReport" and start.isoformat() <= _day(row.get("creation_time")) <= day_text]
-    creates = [row for row in data["activity"] if row.get("operation") == "CreateReport" and start.isoformat() <= _day(row.get("creation_time")) <= day_text]
+    unused_complete = _complete(data["coverage"], window_start, day, cutoff)
+    views = [row for row in data["activity"] if row.get("operation") == "ViewReport" and start.isoformat() <= _day(row.get("creation_time")) <= day_text and _day_available(data["coverage"], date.fromisoformat(_day(row.get("creation_time"))), cutoff)]
+    creates = [row for row in data["activity"] if row.get("operation") == "CreateReport" and start.isoformat() <= _day(row.get("creation_time")) <= day_text and _day_available(data["coverage"], date.fromisoformat(_day(row.get("creation_time"))), cutoff)]
     users = {row.get("user_id") for row in views if row.get("user_id")}
     qualifying = [
         row for row in data["incidents"]
@@ -134,22 +171,22 @@ def _one(data, config, day: date) -> dict:
             "available" if month_hours and len(observed) / len(month_hours) >= config["capacity_observed_floor"] else "insufficient",
             None if not eligible_ops else throttled / eligible_ops,
         ),
-        "unused_content_rate": _unused(data, config, day, snap, shared, unused_complete),
+        "unused_content_rate": _unused(data, config, day, snap, shared, unused_complete, cutoff),
         "stale_content_rate": _stale(data, day, snap),
         "orphaned_content_rate": _orphan(data, day, snap, shared),
-        "individual_access_policy_violation_rate": _access(data, snap, shared),
+        "individual_access_policy_violation_rate": _access(data, day, snap, shared),
         "personal_workspace_sharing_rate": _personal(data, day, snap),
-        "non_compliant_workspace_rate": _structure(data, snap, shared),
-        "elevated_access_sprawl": _sprawl(data, snap, shared),
+        "non_compliant_workspace_rate": _structure(data, day, snap, shared),
+        "elevated_access_sprawl": _sprawl(data, day, snap, shared),
         "long_running_refresh_rate": _long(data, day),
-        "model_reuse_rate": _reuse(data, snap),
+        "model_reuse_rate": _reuse(data, day, snap),
         "gateway_dependency_rate": _gateway(data, snap),
         "gateway_availability": _availability(data, config, day),
         "endorsed_content_consumption": _endorsed(data, config, day, month_complete, views),
         "concentration_of_attention": _concentration(data, config, day, snap, shared, month_complete, views),
         "cost_per_active_user": _cost(data, day, month_complete, len(users)),
         "unused_capacity_cost": _unused_cost(data, config, day, month_hours),
-        "workload_to_license_alignment": _workload(data, config, snap, shared),
+        "workload_to_license_alignment": _workload(data, config, day, snap, shared),
     }
     return out
 
@@ -158,11 +195,11 @@ def _item(status, actual):
     return {"status": status, "actual": actual}
 
 
-def _unused(data, config, day, snap, shared, complete):
+def _unused(data, config, day, snap, shared, complete, cutoff):
     if not complete:
         return _item("insufficient", None)
     window_start = day - timedelta(days=config["unused_observation_days"] - 1)
-    views = [row for row in data["activity"] if row.get("operation") == "ViewReport" and window_start.isoformat() <= _day(row.get("creation_time")) <= day.isoformat()]
+    views = [row for row in data["activity"] if row.get("operation") == "ViewReport" and window_start.isoformat() <= _day(row.get("creation_time")) <= day.isoformat() and _day_available(data["coverage"], date.fromisoformat(_day(row.get("creation_time"))), cutoff)]
     viewed = {row.get("report_id") for row in views}
     used_models = {row.get("dataset_id") for row in views if row.get("dataset_id")}
     reports = [row for row in data["reports"] if row.get("snapshot_date") == snap]
@@ -170,12 +207,17 @@ def _unused(data, config, day, snap, shared, complete):
         history = [row for row in data["reports"] if row.get("report_id") == event.get("report_id") and row.get("snapshot_date") <= _day(event.get("creation_time"))]
         if history:
             used_models.add(sorted(history, key=lambda row: row["snapshot_date"])[-1].get("dataset_id"))
-    first_snapshot = min(row["snapshot_date"] for row in data["models"])
-    unused = eligible = 0
+    unused = eligible = unknown = 0
     for row in reports:
         if row.get("workspace_id") not in shared:
             continue
-        age = (day - date.fromisoformat(_day(row.get("created_at")))).days
+        life = _lifecycle(data, row.get("report_id"), day)
+        if life is None or not life.get("created_at"):
+            unknown += 1
+            continue
+        if life.get("deleted_at") and _day(life.get("deleted_at")) <= day.isoformat():
+            continue
+        age = (day - date.fromisoformat(_day(life.get("created_at")))).days
         if age < config["unused_observation_days"]:
             continue
         eligible += 1
@@ -184,13 +226,20 @@ def _unused(data, config, day, snap, shared, complete):
     for row in data["models"]:
         if row.get("snapshot_date") != snap or row.get("workspace_id") not in shared:
             continue
-        first = min(item["snapshot_date"] for item in data["models"] if item.get("model_id") == row.get("model_id"))
-        created = "2026-04-01" if first == first_snapshot else first
+        life = _lifecycle(data, row.get("model_id"), day)
+        if life is None or not life.get("created_at"):
+            unknown += 1
+            continue
+        if life.get("deleted_at") and _day(life.get("deleted_at")) <= day.isoformat():
+            continue
+        created = _day(life.get("created_at"))
         if (day - date.fromisoformat(created)).days < config["unused_observation_days"]:
             continue
         eligible += 1
         if row.get("model_id") not in used_models:
             unused += 1
+    if unknown:
+        return _item("insufficient", None)
     return _item("available" if eligible else "not_applicable", _ratio(unused, eligible))
 
 
@@ -246,12 +295,11 @@ def _has_access(data, snap, workspace_id) -> bool:
     return any(row.get("snapshot_date") == snap and row.get("workspace_id") == workspace_id for row in data["access_extracts"])
 
 
-def _access(data, snap, shared):
+def _access(data, day, snap, shared):
     limit = int(data["policy"].get("max_direct_users") or 0)
-    exceptions = {row["workspace_id"] for row in data["exceptions"] if row.get("exception_type") == "direct_user_limit"}
     violating = eligible = unknown = 0
     for workspace_id in shared:
-        if workspace_id in exceptions:
+        if _exception_on(data["exceptions"], workspace_id, "direct_user_limit", day):
             continue
         if not _has_access(data, snap, workspace_id):
             unknown += 1
@@ -269,33 +317,48 @@ def _personal(data, day, snap):
     for row in data["workspaces"]:
         if row.get("snapshot_date") == snap and (fabric.get(row["workspace_id"], row).get("workspace_type") == "Personal" or row.get("workspace_type") == "Personal"):
             personal.append(row["workspace_id"])
-    exceptions = {row["workspace_id"] for row in data["exceptions"] if row.get("exception_type") == "personal_sharing"}
     shared_count = eligible = unknown = 0
     reports = [row for row in data["reports"] if row.get("snapshot_date") == snap]
     for workspace_id in personal:
-        if workspace_id in exceptions:
+        if _exception_on(data["exceptions"], workspace_id, "personal_sharing", day):
             continue
         workspace_reports = [row for row in reports if row.get("workspace_id") == workspace_id]
-        if not _has_access(data, snap, workspace_id) or any(not row.get("users_observed") for row in workspace_reports):
+        missing = False
+        for report in workspace_reports:
+            observed = [
+                row for row in data["permissions"]
+                if row.get("workspace_id") == workspace_id and row.get("item_id") == report.get("report_id")
+                and _day(row.get("effective_from")) <= day.isoformat()
+                and (not row.get("effective_to") or day.isoformat() <= _day(row.get("effective_to")))
+            ]
+            if not report.get("users_observed") and not observed:
+                missing = True
+        if not _has_access(data, snap, workspace_id) or missing:
             unknown += 1
             continue
         owners = {row.get("principal_id") for row in data["access"] if row.get("snapshot_date") == snap and row.get("workspace_id") == workspace_id and row.get("evidence") == "workspace_access" and row.get("access_right") == "Admin"}
         non_owner = any(row.get("snapshot_date") == snap and row.get("workspace_id") == workspace_id and row.get("principal_id") not in owners and row.get("access_right") not in {None, "Owner", "Admin"} for row in data["access"])
-        non_owner = non_owner or any(row.get("workspace_id") == workspace_id and row.get("principal_id") not in owners for row in data["permissions"])
+        non_owner = non_owner or any(
+            row.get("workspace_id") == workspace_id
+            and row.get("observation_kind") != "empty"
+            and row.get("principal_id") not in owners
+            and _day(row.get("effective_from")) <= day.isoformat()
+            and (not row.get("effective_to") or day.isoformat() <= _day(row.get("effective_to")))
+            for row in data["permissions"]
+        )
         eligible += 1
         if non_owner:
             shared_count += 1
     return _item("insufficient" if unknown else "available", _ratio(shared_count, eligible))
 
 
-def _structure(data, snap, shared):
+def _structure(data, day, snap, shared):
     required = data["policy"].get("required_workspace_tag")
     fabric = {row["workspace_id"]: row for row in data["fabric"] if row.get("snapshot_date") == snap}
     users = {row["user_id"]: row for row in data["users"] if row.get("snapshot_date") == snap}
-    exceptions = {row["workspace_id"] for row in data["exceptions"] if row.get("exception_type") == "structural_compliance"}
     bad = eligible = unknown = 0
     for workspace_id in shared:
-        if workspace_id in exceptions:
+        if _exception_on(data["exceptions"], workspace_id, "structural_compliance", day):
             continue
         if not _has_access(data, snap, workspace_id) or workspace_id not in fabric:
             unknown += 1
@@ -309,8 +372,13 @@ def _structure(data, snap, shared):
     return _item("insufficient" if unknown else "available", _ratio(bad, eligible))
 
 
-def _sprawl(data, snap, shared):
-    approved = {(row.get("workspace_id"), row.get("principal_id")) for row in data["external"]}
+def _sprawl(data, day, snap, shared):
+    approved = set()
+    for row in data["external"]:
+        start = _day(row.get("effective_from") or "2026-04-01")
+        end = row.get("effective_to")
+        if start <= day.isoformat() and (not end or day.isoformat() <= _day(end)):
+            approved.add((row.get("workspace_id"), row.get("principal_id")))
     users = {row["user_id"]: row for row in data["users"] if row.get("snapshot_date") == snap}
     sprawl = eligible = unknown = 0
     for workspace_id in shared:
@@ -343,13 +411,12 @@ def _long(data, day):
     return _item("insufficient" if unknown else ("available" if eligible else "not_applicable"), _ratio(long_count, eligible))
 
 
-def _reuse(data, snap):
-    exceptions = {row["workspace_id"] for row in data["exceptions"] if row.get("exception_type") == "single_report_model"}
+def _reuse(data, day, snap):
     reports = [row for row in data["reports"] if row.get("snapshot_date") == snap]
     reused = eligible = 0
     for model in [row for row in data["models"] if row.get("snapshot_date") == snap]:
         bound = {row["report_id"] for row in reports if row.get("dataset_id") == model["model_id"]}
-        if model.get("workspace_id") in exceptions or not bound:
+        if _exception_on(data["exceptions"], model.get("workspace_id"), "single_report_model", day) or not bound:
             continue
         eligible += 1
         if len(bound) >= 2:
@@ -475,19 +542,18 @@ def _unused_cost(data, config, day, hours):
     return _item("available", None if not expenditure else estimate / expenditure)
 
 
-def _workload(data, config, snap, shared):
+def _workload(data, config, day, snap, shared):
     requirements = {row["workspace_id"]: row for row in data["workloads"]}
     capacities = {row["capacity_id"]: row for row in data["capacities"] if row.get("snapshot_date") == snap}
     extracted = {row.get("user_id") for row in data["licenses"] if row.get("snapshot_date") == snap}
     licensed = {row.get("user_id") for row in data["licenses"] if row.get("snapshot_date") == snap and row.get("sku_part_number") == "POWER_BI_PRO"}
-    exceptions = {row["workspace_id"] for row in data["exceptions"] if row.get("exception_type") == "workload_placement"}
     aligned = eligible = unknown = unclassified = 0
     for workspace_id in shared:
         requirement = requirements.get(workspace_id)
         if requirement is None:
             unclassified += 1
             continue
-        if workspace_id in exceptions:
+        if _exception_on(data["exceptions"], workspace_id, "workload_placement", day):
             continue
         if not _has_access(data, snap, workspace_id):
             unknown += 1

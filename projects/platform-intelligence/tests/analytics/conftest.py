@@ -14,7 +14,7 @@ def bronze_runtime() -> Path:
     configured = os.environ.get("KINFIELD_BRONZE")
     if configured:
         return Path(configured)
-    return Path(os.environ.get("TEMP") or os.environ.get("TMP") or "/tmp") / "kinfield-bronze"
+    return Path(os.environ.get("TEMP") or os.environ.get("TMP") or "/tmp") / "kinfield-bronze-v2"
 
 
 @pytest.fixture(scope="session")

@@ -37,6 +37,7 @@ SUPPLEMENTARY = {
     "supplementary.governance_exceptions": "governance_exceptions.json",
     "supplementary.approved_external_admins": "approved_external_admins.json",
     "supplementary.adoption_targets": "adoption_targets.json",
+    "supplementary.content_lifecycle": "content_lifecycle.json",
 }
 
 
@@ -174,6 +175,50 @@ def replay_kinfield(
     }
     runtime_root.mkdir(parents=True, exist_ok=True)
     (runtime_root / "replay-summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return summary
+
+
+def recover_activity(
+    config: ProjectConfig,
+    runtime_root: Path,
+    fixture_dir: Path | None = None,
+) -> dict:
+    """Ingest the recovered August 15 activity day through the same framework.
+
+    The original replay leaves that day absent. Recovery writes a later Bronze
+    extract. The demonstration availability timestamp is recorded separately
+    from the extraction clock.
+    """
+    fixture_dir = fixture_dir or (config.root / "fixtures" / "kinfield")
+    coverage = json.loads((fixture_dir / "coverage.json").read_text(encoding="utf-8"))
+    recovery = coverage["recovery"]
+    day = date.fromisoformat(recovery["activity_gap_date"])
+    available_at = recovery["available_at"]
+    clock = FixedClock(datetime.fromisoformat(available_at.replace("Z", "+00:00")))
+    recovery_fixtures = fixture_dir / "recovery"
+    transport = KinfieldTransport(recovery_fixtures, "success", f"{day.isoformat()}T23:59:59Z")
+    manifest = execute_source(
+        replace(config, overlap_days=0),
+        config.sources["powerbi.activity_events"],
+        runtime_root,
+        scenario="success",
+        window=(day, day),
+        clock=clock,
+        sleeper=Sleeper(),
+        transport=transport,
+        profile="kinfield",
+        observation_at=f"{day.isoformat()}T23:59:59Z",
+        fixture_dir=recovery_fixtures,
+    )
+    summary = {
+        "available_at": available_at,
+        "completeness_status": manifest.get("completeness_status"),
+        "extracted_at": manifest.get("extracted_at"),
+        "observation_at": manifest.get("observation_at"),
+        "recovered_day": day.isoformat(),
+        "run_id": manifest.get("run_id"),
+    }
+    (runtime_root / "recovery-summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return summary
 
 

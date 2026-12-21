@@ -74,6 +74,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("validate-evidence", help="Check generated Kinfield evidence without calculating KPIs.")
     replay = sub.add_parser("replay", help="Ingest Kinfield history through the simulator.")
     replay.add_argument("--profile", default="kinfield", choices=["kinfield"], help="Evidence profile.")
+    recover = sub.add_parser("recover-activity", help="Ingest the recovered August 15 activity day.")
+    recover.add_argument("--profile", default="kinfield", choices=["kinfield"], help="Evidence profile.")
     analytics = sub.add_parser("build-analytics", help="Build Silver and Gold KPI actuals from a Bronze runtime.")
     analytics.add_argument("--bronze", required=True, help="Bronze runtime directory containing bronze/, logs/, and checkpoints/.")
     analytics.add_argument("--output", help="Analytical output directory. Defaults to <runtime>/analytics.")
@@ -198,6 +200,15 @@ def main(argv: list[str] | None = None) -> int:
             copied += 1
         print(f"Exported {copied} Gold CSV tables.")
         return 0 if copied else 1
+    if args.command == "recover-activity":
+        from platform_intelligence.replay import recover_activity
+
+        summary = recover_activity(config, runtime, root / "fixtures" / "kinfield")
+        print(
+            f"Recovered activity day={summary['recovered_day']} available_at={summary['available_at']} "
+            f"status={summary['completeness_status']}"
+        )
+        return 0 if summary["completeness_status"] == "complete" else 1
     if args.command == "replay":
         from platform_intelligence.replay import replay_kinfield
 

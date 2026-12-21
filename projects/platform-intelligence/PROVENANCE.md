@@ -58,7 +58,9 @@ The Kinfield population, activity, refreshes, and supplementary files are origin
 
 Activity events use documented fields `Id`, `CreationTime`, `Operation`, `Activity`, `UserId`, `Workload`, `WorkspaceId`, `ReportId`, and `DatasetId`. Scanner results use documented workspace, report, and dataset fields. `endorsement` value `Promoted` is included because the endorsement overview documents that badge. The scanner samples reviewed for Prompt 24 show `Certified`. `Promoted` is not claimed to be a sample enum value. `MysteryBadge` is only in a validation fixture.
 
-Capacity hours, gateway intervals, incidents, ownership, expenditure, and policy files are original demonstration contracts. Amounts are whole demonstration dollars. They are not Microsoft prices and not employer figures.
+Capacity hours, gateway intervals, incidents, ownership, item permissions, content lifecycle, expenditure, and policy files are original demonstration contracts. Amounts are whole demonstration dollars. They are not Microsoft prices and not employer figures.
+
+`kinfield-evidence-2` keeps the evidence-1 seeds and entity identifiers. It adds a lifecycle contract because scan results do not provide a reliable model created date. Governance exceptions and approved external administrators are effective-dated. Empty Graph license-details responses are generated only for users whose fictional population record is unlicensed. Recovered 15 Aug activity is generated from the same activity method and stored separately from the original missing extract. The evidence-1 manifests remain under `fixtures/kinfield/history/`.
 
 No scoring routine is implemented. Policy numbers stored in the governance document are evidence for a later phase.
 

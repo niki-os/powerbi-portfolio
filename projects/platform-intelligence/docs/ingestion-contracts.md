@@ -53,7 +53,7 @@ Scenarios apply only where the test selects them. A gateway inventory is not tre
 
 ## Kinfield profile
 
-`KinfieldTransport` reads `fixtures/kinfield/` by request URL and `observation_at`. It does not import the generator. Refresh responses are the latest 60 rows whose `startTime` is at or before `observation_at`. A missing activity file returns HTTP 404 with `EvidenceGap` rather than an empty collection.
+`KinfieldTransport` reads `fixtures/kinfield/` by request URL and `observation_at`. It does not import the generator. Refresh responses are the latest 60 rows whose `startTime` is at or before `observation_at`. A missing activity file returns HTTP 404 with `EvidenceGap` rather than an empty collection. Recovered 15 Aug activity is stored under `fixtures/kinfield/recovery/` and is ingested by `recover-activity` after the original replay. The recovered extract keeps the original event timestamps. Its demonstration availability time is recorded separately from the extraction clock.
 
 Validation-only files under `fixtures/validation/` are not part of that profile. Simulator fault scenarios such as HTTP 429 remain separate from both.
 

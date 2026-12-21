@@ -16,7 +16,7 @@ def test_smoke_group_completes_without_credentials(tmp_path: Path):
         window=None,
         clock=CLOCK,
     )
-    assert len(manifests) == 26
+    assert len(manifests) == 27
     incomplete = [item["source_id"] for item in manifests if item["completeness_status"] != "complete"]
     assert incomplete == []
     by_id = {item["source_id"]: item for item in manifests}

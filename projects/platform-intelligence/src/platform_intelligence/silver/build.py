@@ -370,6 +370,7 @@ def build_silver(runtime_root: Path, output_dir: Path) -> dict:
         "refresh_extract": refresh_extracts,
         "ownership": supplementary.get("supplementary.ownership_registry", []),
         "item_permission": supplementary.get("supplementary.item_permissions", []),
+        "content_lifecycle": supplementary.get("supplementary.content_lifecycle", []),
         "freshness_requirement": supplementary.get("supplementary.freshness_requirements", []),
         "gateway_architecture": supplementary.get("supplementary.gateway_architecture", []),
         "gateway_interval": supplementary.get("supplementary.gateway_availability", []),
@@ -381,7 +382,7 @@ def build_silver(runtime_root: Path, output_dir: Path) -> dict:
         "governance_exception": supplementary.get("supplementary.governance_exceptions", []),
         "approved_external_admin": supplementary.get("supplementary.approved_external_admins", []),
         "quarantine": quarantine,
-        "activity_coverage_day": [{"activity_date": day, "covered": day in coverage_days} for day in expected_days],
+        "activity_coverage_day": _coverage_rows(runtime_root, expected_days, coverage_days, extracts),
         "ingestion_execution": [
             {
                 "source_id": item.source_id,
@@ -424,6 +425,24 @@ def build_silver(runtime_root: Path, output_dir: Path) -> dict:
     }
     (silver / "silver-summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return summary
+
+
+def _coverage_rows(runtime_root: Path, expected_days: list[str], coverage_days: set[str], extracts: list[BronzeExtract]) -> list[dict]:
+    recovery_path = runtime_root / "recovery-summary.json"
+    recovered_day = None
+    recovered_at = None
+    if recovery_path.is_file():
+        recovery = json.loads(recovery_path.read_text(encoding="utf-8"))
+        recovered_day = recovery.get("recovered_day")
+        recovered_at = recovery.get("available_at")
+    rows = []
+    for day in expected_days:
+        covered = day in coverage_days
+        available_at = f"{day}T23:59:59Z" if covered else None
+        if covered and day == recovered_day and recovered_at:
+            available_at = recovered_at
+        rows.append({"activity_date": day, "available_at": available_at, "covered": covered, "recovered": day == recovered_day and covered})
+    return rows
 
 
 def _dedupe(rows: list[dict], key: str) -> tuple[list[dict], int]:

@@ -10,3 +10,5 @@ fixtures/kinfield/**
 !fixtures/kinfield/generation-manifest.json
 !fixtures/kinfield/coverage.json
 !fixtures/kinfield/scenario-index.json
+!fixtures/kinfield/history/
+!fixtures/kinfield/history/**

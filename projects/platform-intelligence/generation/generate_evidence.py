@@ -37,7 +37,15 @@ def generate(project_root: Path, output_dir: Path | None = None) -> dict:
         checksums[f"api/subscribed-skus/{stamp}.json"] = dump(output_dir / "api" / "subscribed-skus" / f"{stamp}.json", snapshot["skus"])
     activity = build_activity(world, settings["activity_targets"], settings["seeds"]["activity"])
     activity_count = 0
+    recovered_count = 0
     for day, events in activity.items():
+        if day == ACTIVITY_GAP.isoformat():
+            recovered_count = len(events)
+            checksums[f"recovery/api/activity/{day}.json"] = dump(
+                output_dir / "recovery" / "api" / "activity" / f"{day}.json",
+                pages_for(events, day, settings["activity_page_size"]),
+            )
+            continue
         activity_count += len(events)
         checksums[f"api/activity/{day}.json"] = dump(
             output_dir / "api" / "activity" / f"{day}.json",
@@ -48,8 +56,6 @@ def generate(project_root: Path, output_dir: Path | None = None) -> dict:
     checksums["api/refreshes.json"] = dump(output_dir / "api" / "refreshes.json", refreshes)
     licenses = {}
     for person in world["people"]:
-        if person["key"] == "quinn":
-            continue
         details = []
         if person["licensed"]:
             details.append({"skuId": eid("sku-pro"), "skuPartNumber": "POWER_BI_PRO"})
@@ -62,7 +68,7 @@ def generate(project_root: Path, output_dir: Path | None = None) -> dict:
     supplementary.update(build_financial(world, settings["policy"]))
     for name, payload in supplementary.items():
         checksums[f"supplementary/{name}"] = dump(output_dir / "supplementary" / name, payload)
-    coverage = _coverage(world, snapshots, activity_count, refresh_count, supplementary)
+    coverage = _coverage(world, snapshots, activity_count, recovered_count, refresh_count, supplementary, settings)
     scenario_index = _scenario_index(world)
     checksums["coverage.json"] = dump(output_dir / "coverage.json", coverage)
     checksums["scenario-index.json"] = dump(output_dir / "scenario-index.json", scenario_index)
@@ -73,6 +79,8 @@ def generate(project_root: Path, output_dir: Path | None = None) -> dict:
         "evidence_end": END.isoformat(),
         "evidence_start": START.isoformat(),
         "generator_version": settings["generator_version"],
+        "previous_generator_version": settings.get("previous_generator_version"),
+        "recovered_activity_events": recovered_count,
         "refresh_attempts": refresh_count,
         "seeds": settings["seeds"],
         "snapshot_count": len(snapshots),
@@ -85,7 +93,8 @@ def _records(source_id: str, classification: str, records: list[dict]) -> dict:
     return {"classification": classification, "contract": "original_demonstration", "records": records, "source_id": source_id}
 
 
-def _coverage(world, snapshots, activity_count, refresh_count, supplementary) -> dict:
+def _coverage(world, snapshots, activity_count, recovered_count, refresh_count, supplementary, settings) -> dict:
+    recovery = settings["recovery"]
     return {
         "activity_events": activity_count,
         "activity_gap_dates": [ACTIVITY_GAP.isoformat()],
@@ -95,8 +104,15 @@ def _coverage(world, snapshots, activity_count, refresh_count, supplementary) ->
         "evidence_start": START.isoformat(),
         "gateway_observations": len(supplementary["gateway_availability.json"]["records"]),
         "incidents": len(supplementary["incidents.json"]["records"]),
-        "license_skipped_user_ids": [next(row["id"] for row in world["people"] if row["key"] == "quinn")],
+        "license_skipped_user_ids": [],
         "models": [{"id": row["id"], "key": row["key"], "mode": row["mode"], "workspace_id": eid(row["workspace"])} for row in world["models"]],
+        "recovered_activity_events": recovered_count,
+        "recovery": {
+            "activity_gap_date": recovery["activity_gap_date"],
+            "available_at": recovery["available_at"],
+            "original_august_cutoff": recovery["original_august_cutoff"],
+            "restated_august_cutoff": recovery["restated_august_cutoff"],
+        },
         "refresh_attempts": refresh_count,
         "skipped_access": [{"date": "2026-08-31", "reason": "intentional missing access extract", "workspace_id": eid("ws-excess-access")}],
         "activity_windows": [[start.isoformat(), end.isoformat()] for start, end in _windows()],
@@ -156,6 +172,10 @@ def _scenario_index(world: dict) -> dict:
             "fixtures/validation/capacity-invalid-operations.json",
             "fixtures/validation/endorsement-unknown.json",
             "fixtures/validation/license-spend-no-users.json",
+            "fixtures/validation/missing-ownership.json",
+            "fixtures/validation/missing-permission.json",
+            "fixtures/validation/missing-license.json",
+            "fixtures/validation/expired-exception.json",
         ],
     }
 

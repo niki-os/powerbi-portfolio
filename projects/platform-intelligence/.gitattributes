@@ -1,1 +1,2 @@
 fixtures/kinfield/*.json text eol=lf
+fixtures/kinfield/history/*.json text eol=lf

@@ -28,7 +28,12 @@ def test_generation_is_byte_identical(tmp_path: Path):
     generate(PROJECT, second)
     assert _hashes(first) == _hashes(second)
     coverage = json.loads((first / "coverage.json").read_text(encoding="utf-8"))
-    assert coverage["activity_events"] == 20000
+    manifest = json.loads((first / "generation-manifest.json").read_text(encoding="utf-8"))
+    assert manifest["generator_version"] == "kinfield-evidence-2"
+    assert manifest["previous_generator_version"] == "kinfield-evidence-1"
+    assert coverage["activity_events"] + coverage["recovered_activity_events"] == 20000
+    assert coverage["recovered_activity_events"] > 0
+    assert (first / "recovery" / "api" / "activity" / "2026-08-15.json").is_file()
     assert len(coverage["workspaces"]) == 24
     assert len(coverage["models"]) == 28
     assert "2026-08-15" in coverage["activity_gap_dates"]

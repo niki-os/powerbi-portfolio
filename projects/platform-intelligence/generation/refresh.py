@@ -60,6 +60,8 @@ def build_refreshes(world: dict) -> dict[str, list[dict]]:
             if key == "model-fresh":
                 rows.append(_row(model["id"], _stamp(day, 2), _stamp(day, 2, 10), "Completed"))
                 rows.append(_row(model["id"], _stamp(day, 14), _stamp(day, 14, 8), "Completed"))
+                if day in {date(2026, 8, 18), date(2026, 8, 19), date(2026, 8, 20), date(2026, 11, 12), date(2026, 11, 13)}:
+                    rows.append(_row(model["id"], _stamp(day, 18), _stamp(day, 18, 20), "Failed"))
                 continue
             rows.append(_row(model["id"], _stamp(day, 4), _stamp(day, 4, 15), "Completed"))
         rows.sort(key=lambda item: item["startTime"])

@@ -8,22 +8,21 @@ Bronze manifests and payloads
         -> Gold facts and KPI actuals
 ```
 
-The Bronze reader verifies artifact checksums, keeps complete extractions, and uses the execution log to recover the request URL. Access, refresh, and license responses do not carry the workspace, model, or user id in the payload. A duplicate logical commit is kept when the request URL differs, because two workspaces can return the same payload bytes.
+The Bronze reader verifies artifact checksums, keeps complete extractions, and uses the execution log to recover the request URL. Access, refresh, and license responses do not carry the workspace, model, or user id in the payload. A duplicate logical commit is kept when the request URL differs, because two workspaces can return the same payload bytes. A complete empty extraction is trusted. An empty Graph license-details response is an unlicensed observation, not a missing extract.
 
 Silver deduplicates activity by event id and refreshes by model and request id. Duplicate source rows stay counted in the Silver summary. Conflicting refresh observations keep the later snapshot.
 
-Historical state uses the latest snapshot on or before the assessment date. Ownership, endorsement, access, and capacity assignment are not taken from a later snapshot.
+Historical state uses the latest snapshot on or before the assessment date. Ownership, endorsement, access, capacity assignment, lifecycle, and governance exceptions are not taken from a later snapshot. An assessment version also applies an evidence cutoff. Recovered activity is ignored until its availability timestamp is on or before that cutoff.
 
 Gold dimensions describe the 15 Dec identity of workspaces, content, models, capacities, gateways, and users. Historical attributes stay on snapshot facts. Facts do not join to each other in the proposed semantic model. That model is Prompt 27.
 
-Assessment rows are version `kinfield-assessment-1`, published at `2026-12-16T00:00:00Z`. A later correction would be a new assessment version. This phase writes one version.
+Original assessments use version `kinfield-assessment-1`. The restated 31 Aug assessment uses `kinfield-assessment-1-restated` and records the superseded version. Scoring-version persistence is not implemented.
 
 ## Known limitations
 
 - Transformations are Python over Parquet. DuckDB is used to check Gold row counts. Set-based SQL files are not the execution path.
-- Model created dates are inferred from first snapshot appearance.
-- Governance exceptions in the ingested contract have no effective dates, so they apply to every assessment.
+- Scan results do not carry a semantic-model created date. Unused-content eligibility uses the original lifecycle contract. First snapshot appearance is not treated as a creation date.
+- The original 31 Aug excess-access extract remains missing, so that assessment and the restated August assessment stay incomplete.
 - The policy document is a single version.
 - Scan results omit `gatewayId` when no gateway is bound. That omission is treated as observed absence for cloud-preferred models.
-- Official actuals stay withheld where ownership, personal-permission, or license extracts are missing.
 - No KPI score is calculated.

@@ -1,4 +1,4 @@
-"""Ownership, permissions, policy, and other original demonstration contracts."""
+"""Ownership, permissions, policy, lifecycle, and other original demonstration contracts."""
 
 from __future__ import annotations
 
@@ -28,9 +28,8 @@ def build_governance(world: dict, policy: dict) -> dict[str, dict]:
     groups = world["groups"][0]
     services = {row["key"]: row for row in world["services"]}
     ownership = []
+    lifecycle = []
     for report in world["reports"]:
-        if report["key"] == "report-personal-incomplete":
-            continue
         owner_key, kind, status, start, end = _owner_for_report(report["key"])
         principal = _principal(owner_key, kind, people, groups, services)
         row = {
@@ -55,9 +54,33 @@ def build_governance(world: dict, policy: dict) -> dict[str, dict]:
                     "owner_status": "active",
                 }
             )
+        if report["key"] == "report-plain":
+            ownership[-1]["effective_to"] = "2026-10-31"
+            ownership.append(
+                {
+                    "effective_from": "2026-11-01",
+                    "item_id": report["id"],
+                    "item_type": "report",
+                    "owner_kind": "user",
+                    "owner_principal_id": people["jules"]["id"],
+                    "owner_status": "departed",
+                }
+            )
+        workspace = next(item for item in world["workspaces"] if item["key"] == report["workspace"])
+        life = {
+            "content_id": report["id"],
+            "content_type": "report",
+            "created_at": report["created"],
+            "effective_from": report["created"][:10],
+            "lifecycle_status": "deleted" if workspace.get("deleted_on") else "active",
+            "observed_at": "2026-12-15T23:59:59Z",
+            "source_classification": "original_demonstration",
+            "workspace_id": workspace["id"],
+        }
+        if workspace.get("deleted_on"):
+            life["deleted_at"] = f"{workspace['deleted_on']}T00:00:00Z"
+        lifecycle.append(life)
     for model in world["models"]:
-        if model["key"] == "model-unbound":
-            continue
         owner_key, kind, status, start = _owner_for_model(model["key"])
         ownership.append(
             {
@@ -69,10 +92,28 @@ def build_governance(world: dict, policy: dict) -> dict[str, dict]:
                 "owner_status": status,
             }
         )
+        workspace = next(item for item in world["workspaces"] if item["key"] == model["workspace"])
+        lifecycle.append(
+            {
+                "content_id": model["id"],
+                "content_type": "semantic_model",
+                "created_at": model["created"],
+                "effective_from": model["created"][:10],
+                "lifecycle_status": "active",
+                "observed_at": "2026-12-15T23:59:59Z",
+                "source_classification": "original_demonstration",
+                "workspace_id": workspace["id"],
+            }
+        )
     permissions = [
-        _permission(world, "ws-personal-item", "report-personal-item", "giles", "Read"),
-        _permission(world, "ws-personal-both", "report-personal-both", "giles", "Read"),
-        _permission(world, "ws-personal-exception", "report-personal-exception", "farah", "Read"),
+        _permission(world, "ws-personal-item", "report-personal-item", "giles", "Read", "2026-11-30"),
+        _permission(world, "ws-personal-both", "report-personal-both", "giles", "Read", "2026-11-30"),
+        _permission(world, "ws-personal-exception", "report-personal-exception", "farah", "Read", None),
+        _empty_permission(world, "ws-personal-owner", "report-personal-owner"),
+        _empty_permission(world, "ws-personal-ws", "report-personal-ws"),
+        _empty_permission(world, "ws-personal-incomplete", "report-personal-incomplete"),
+        _empty_permission(world, "ws-personal-item", "report-personal-item", "2026-12-01"),
+        _empty_permission(world, "ws-personal-both", "report-personal-both", "2026-12-01"),
     ]
     freshness = []
     architecture = []
@@ -101,14 +142,22 @@ def build_governance(world: dict, policy: dict) -> dict[str, dict]:
             }
         )
     exceptions = [
-        {"exception_type": "direct_user_limit", "workspace_id": eid("ws-exception-access")},
-        {"exception_type": "structural_compliance", "workspace_id": eid("ws-exception-structure")},
-        {"exception_type": "personal_sharing", "workspace_id": eid("ws-personal-exception")},
-        {"exception_type": "single_report_model", "workspace_id": eid("ws-people-prod")},
-        {"exception_type": "workload_placement", "workspace_id": eid("ws-either")},
+        _exception("EX-001", "direct_user_limit", "ws-exception-access", "approved", "2026-04-01", None, "Standing access exception"),
+        _exception("EX-002", "structural_compliance", "ws-exception-structure", "approved", "2026-04-01", None, "Standing structure exception"),
+        _exception("EX-003", "personal_sharing", "ws-personal-exception", "approved", "2026-04-01", None, "Approved personal share"),
+        _exception("EX-004", "single_report_model", "ws-people-prod", "approved", "2026-04-01", None, "Single-report exception"),
+        _exception("EX-005", "workload_placement", "ws-either", "approved", "2026-04-01", None, "Either placement allowed"),
+        _exception("EX-006", "direct_user_limit", "ws-excess-access", "approved", "2026-12-01", None, "Future approval after remediation"),
+        _exception("EX-007", "direct_user_limit", "ws-finance-prod", "approved", "2026-04-01", "2026-06-30", "Expired finance exception"),
+        _exception("EX-008", "structural_compliance", "ws-missing-tag", "revoked", "2026-05-01", "2026-08-31", "Revoked tag exception"),
+        _exception("EX-009", "direct_user_limit", "ws-excess-access", "approved", "2026-10-01", "2026-10-31", "Approval after the July violation"),
     ]
     admins = [
-        {"principal_id": people["nico"]["id"], "workspace_id": eid("ws-commercial-prod")},
+        {
+            "effective_from": "2026-04-01",
+            "principal_id": people["nico"]["id"],
+            "workspace_id": eid("ws-commercial-prod"),
+        }
     ]
     months = []
     for month, last in ((4, 30), (5, 31), (6, 30), (7, 31), (8, 31), (9, 30), (10, 31), (11, 30), (12, 15)):
@@ -122,6 +171,7 @@ def build_governance(world: dict, policy: dict) -> dict[str, dict]:
     return {
         "ownership_registry.json": _record("supplementary.ownership_registry", "supplementary_operational", ownership),
         "item_permissions.json": _record("supplementary.item_permissions", "supplementary_operational", permissions),
+        "content_lifecycle.json": _record("supplementary.content_lifecycle", "supplementary_operational", lifecycle),
         "freshness_requirements.json": _record("supplementary.freshness_requirements", "configuration", freshness),
         "gateway_architecture.json": _record("supplementary.gateway_architecture", "configuration", architecture),
         "workload_requirements.json": _record("supplementary.workload_requirements", "configuration", workload),
@@ -184,20 +234,54 @@ def _owner_for_model(key: str):
         return "svc-deploy", "service", "active", "2026-01-10"
     if key == "model-fresh":
         return "grp-finance-readers", "group", "active", "2026-01-10"
+    if key == "model-unbound":
+        return "svc-refresh", "service", "active", "2026-01-10"
     return "ellie", "user", "active", "2026-01-10"
 
 
-def _permission(world, workspace_key, report_key, person_key, permission) -> dict:
+def _permission(world, workspace_key, report_key, person_key, permission, effective_to) -> dict:
     workspace = next(row for row in world["workspaces"] if row["key"] == workspace_key)
     report = next(row for row in world["reports"] if row["key"] == report_key)
     person = next(row for row in world["people"] if row["key"] == person_key)
-    return {
+    row = {
         "effective_from": "2026-04-02",
         "item_id": report["id"],
+        "observation_kind": "grant",
         "permission": permission,
         "principal_id": person["id"],
         "workspace_id": workspace["id"],
     }
+    if effective_to:
+        row["effective_to"] = effective_to
+    return row
+
+
+def _empty_permission(world, workspace_key, report_key, effective_from: str = "2026-04-02") -> dict:
+    workspace = next(row for row in world["workspaces"] if row["key"] == workspace_key)
+    report = next(row for row in world["reports"] if row["key"] == report_key)
+    return {
+        "effective_from": effective_from,
+        "item_id": report["id"],
+        "observation_kind": "empty",
+        "workspace_id": workspace["id"],
+    }
+
+
+def _exception(exception_id, kind, workspace_key, status, start, end, reason) -> dict:
+    row = {
+        "approval_reference": exception_id,
+        "approval_status": status,
+        "effective_from": start,
+        "exception_id": exception_id,
+        "exception_type": kind,
+        "observed_at": f"{start}T00:00:00Z",
+        "policy_id": "kinfield-policy-1",
+        "reason": reason,
+        "workspace_id": eid(workspace_key),
+    }
+    if end:
+        row["effective_to"] = end
+    return row
 
 
 def _workload(key: str) -> tuple[str, str]:
