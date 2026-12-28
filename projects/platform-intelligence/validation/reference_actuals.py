@@ -264,7 +264,7 @@ def _stale(data, day, snap):
     return _item(status, _ratio(stale, eligible))
 
 
-def _owner(data, item_id, day):
+def _owners(data, item_id, day):
     rows = []
     for row in data["ownership"]:
         if row.get("item_id") != item_id:
@@ -273,7 +273,15 @@ def _owner(data, item_id, day):
         end = row.get("effective_to")
         if start <= day.isoformat() and (not end or day.isoformat() <= _day(end)):
             rows.append(row)
-    return sorted(rows, key=lambda row: row.get("effective_from") or "")[-1] if rows else None
+    return rows
+
+
+def _owner_valid(owner) -> bool:
+    return owner.get("owner_status") == "active" and owner.get("owner_kind") in {"user", "service", "group"}
+
+
+def _owner_invalid(owner) -> bool:
+    return owner.get("owner_status") in {"departed", "disabled", "absent"} or owner.get("owner_kind") == "none"
 
 
 def _orphan(data, day, snap, shared):
@@ -281,13 +289,18 @@ def _orphan(data, day, snap, shared):
     items += [("model", row["model_id"]) for row in data["models"] if row.get("snapshot_date") == snap and row.get("workspace_id") in shared]
     orphaned = eligible = unknown = 0
     for _, item_id in items:
-        owner = _owner(data, item_id, day)
-        if owner is None:
+        owners = _owners(data, item_id, day)
+        if not owners:
+            unknown += 1
+            continue
+        if any(_owner_valid(owner) for owner in owners):
+            eligible += 1
+            continue
+        if any(not _owner_valid(owner) and not _owner_invalid(owner) for owner in owners):
             unknown += 1
             continue
         eligible += 1
-        if owner.get("owner_status") in {"departed", "disabled", "absent"} or owner.get("owner_kind") == "none":
-            orphaned += 1
+        orphaned += 1
     return _item("insufficient" if unknown else "available", _ratio(orphaned, eligible))
 
 

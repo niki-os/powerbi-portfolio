@@ -1,14 +1,17 @@
 /// DimContent
 table DimContent
+	lineageTag: 9e1d8637-0c7e-4b64-9e77-dddf2dfb84cf
 
 	column 'Content Key'
 		dataType: string
 		isHidden
+		lineageTag: 6916c128-31ba-4191-ab06-99421b5def24
 		summarizeBy: none
 		sourceColumn: Content Key
 
 	column Content
 		dataType: string
+		lineageTag: 18acb222-0e48-426d-ab68-1741513ebf7e
 		isDefaultLabel
 		summarizeBy: none
 		sourceColumn: Content
@@ -16,17 +19,20 @@ table DimContent
 	column 'Workspace Key'
 		dataType: string
 		isHidden
+		lineageTag: 1bb68efa-7b23-42a6-80bc-fba140217dbe
 		summarizeBy: none
 		sourceColumn: Workspace Key
 
 	column 'Model Key'
 		dataType: string
 		isHidden
+		lineageTag: 93daa586-2877-4c14-a1c0-e20634843b3d
 		summarizeBy: none
 		sourceColumn: Model Key
 
 	column Endorsement
 		dataType: string
+		lineageTag: 3feacd3a-c01d-4a36-bac9-5e2b5b7dc59c
 		summarizeBy: none
 		sourceColumn: Endorsement
 
@@ -39,3 +45,4 @@ table DimContent
 				    Typed = Table.TransformColumnTypes(Promoted, {{"Content Key", type text}, {"Content", type text}, {"Workspace Key", type text}, {"Model Key", type text}, {"Endorsement", type text}}, "en-US")
 				in
 				    Typed
+

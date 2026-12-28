@@ -1,0 +1,3 @@
+Item Type Key,Item Type,Item Type Sort,Unused KPI Eligible Type,Orphan KPI Eligible Type
+report,Report,1,True,True
+semantic_model,Semantic model,2,True,True

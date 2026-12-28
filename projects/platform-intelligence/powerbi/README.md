@@ -19,7 +19,7 @@ The export writes CSV files and `sample-data/export-manifest.json`. The manifest
 3. Refresh the model.
 4. The committed `DataFolder` value is the public placeholder `C:/path/to/powerbi-portfolio/projects/platform-intelligence/sample-data/`.
 
-The report is a blank shell. Official scores are stored results. Scenario measures are separate and do not replace them.
+The Scorecard and six subject pages use the shared presentation standard in `powerbi/subject-page-design.md`. Official scores are stored results. Scenario measures are separate and do not replace them. Inventory Hygiene diagnostic tables and measures are documented in `docs/inventory-hygiene-architecture.md` and `docs/inventory-hygiene-measures.md`.
 
 ## Default assessment
 

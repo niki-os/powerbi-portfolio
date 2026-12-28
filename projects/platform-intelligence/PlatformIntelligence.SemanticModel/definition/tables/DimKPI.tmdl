@@ -1,100 +1,157 @@
 /// One row per approved KPI, including scoring metadata used by the scenario engine.
 table DimKPI
+	lineageTag: 2c733d31-b944-467e-95c0-c86495be32c0
 
 	column 'KPI Key'
 		dataType: string
 		isHidden
 		isUnique
+		lineageTag: f6175deb-fc07-4522-8411-bc4c6f32fe58
 		summarizeBy: none
 		sourceColumn: KPI Key
 
 	column KPI
 		dataType: string
+		lineageTag: fa65ceda-50cd-4b7b-9b2c-4e44c3d44949
 		isDefaultLabel
-		sortByColumn: 'KPI Sort'
 		summarizeBy: none
 		sourceColumn: KPI
+		sortByColumn: 'KPI Sort'
 
 	column 'Subject Key'
 		dataType: string
 		isHidden
+		lineageTag: 9b93ff9d-c1e8-442d-b72a-e39e3005b098
 		summarizeBy: none
 		sourceColumn: Subject Key
 
 	column Subject
 		dataType: string
+		lineageTag: ea61be91-79c8-46b0-b184-0cd81e7f06e1
 		summarizeBy: none
 		sourceColumn: Subject
 
 	column Unit
 		dataType: string
+		lineageTag: 433f5dfe-1ad9-447d-8d40-681f5a024971
 		summarizeBy: none
 		sourceColumn: Unit
 
 	column Direction
 		dataType: string
+		lineageTag: 0803cac7-dee3-4723-a18a-ca22e7e8e455
 		summarizeBy: none
 		sourceColumn: Direction
 
 	column 'Curve Id'
 		dataType: string
 		isHidden
+		lineageTag: 4f40448e-937e-4f89-8d04-8fc33a04a913
 		summarizeBy: none
 		sourceColumn: Curve Id
 
 	column 'No Creation Curve Id'
 		dataType: string
 		isHidden
+		lineageTag: 9fd5a656-2676-48d6-88b8-9f9cf5912cc6
 		summarizeBy: none
 		sourceColumn: No Creation Curve Id
 
 	column 'Special Case'
 		dataType: string
 		isHidden
+		lineageTag: c6db3924-2a3c-454e-b408-a3eb496275aa
 		summarizeBy: none
 		sourceColumn: Special Case
 
 	column 'Target Actual'
 		dataType: double
+		lineageTag: 78eabd7f-6043-453a-832d-eab0bd0ed0d8
 		summarizeBy: none
 		sourceColumn: Target Actual
 
 	column 'Target Score'
 		dataType: double
+		lineageTag: ae540e85-15a9-4516-833a-33925e28c113
 		summarizeBy: none
 		sourceColumn: Target Score
 
 	column 'Full Month Target'
 		dataType: double
+		lineageTag: c311c5a4-ea75-44f9-b2f7-983cccbaebf9
 		summarizeBy: none
 		sourceColumn: Full Month Target
 
 	column 'Minimum Consumption Target'
 		dataType: double
+		lineageTag: 61fb4370-177e-4635-ac08-90edc768ba89
 		summarizeBy: none
 		sourceColumn: Minimum Consumption Target
 
 	column 'Partial Month Prorate'
 		dataType: boolean
+		lineageTag: 7a92c675-0be4-49c5-8804-2da762a08b0c
 		summarizeBy: none
 		sourceColumn: Partial Month Prorate
 
 	column 'Below First Point Score'
 		dataType: double
 		isHidden
+		lineageTag: 94bb9285-0910-4060-b4df-2aadd4c3ffc7
 		summarizeBy: none
 		sourceColumn: Below First Point Score
 
 	column 'Action Category'
 		dataType: string
+		lineageTag: 73c81357-a807-4b26-815a-0ca4c0da543d
 		summarizeBy: none
 		sourceColumn: Action Category
 
 	column 'KPI Sort'
 		dataType: int64
 		isHidden
+		lineageTag: 569b0cde-9e73-4cde-9444-6fe611186df3
 		summarizeBy: none
 		sourceColumn: KPI Sort
+
+	/// Presentation-only KPI label without KPI Sort, so Scorecard ranking can follow Opportunity Rank.
+	column 'Opportunity KPI' = 'DimKPI'[KPI]
+		dataType: string
+		isHidden
+		lineageTag: f1bd5f7b-6da5-4a72-9925-934bef596509
+		summarizeBy: none
+
+	/// Presentation-only sentence-case KPI label for Scorecard opportunity ranking.
+	column 'Opportunity Label' =
+			SWITCH (
+			    'DimKPI'[KPI],
+			    "Unused Content Rate", "Unused content rate",
+			    "Stale Content Rate", "Stale content rate",
+			    "Orphaned Content Rate", "Orphaned content rate",
+			    "Individual Access Policy Violation Rate", "Individual access policy violation rate",
+			    "Personal Workspace Sharing Rate", "Personal workspace sharing rate",
+			    "Non Compliant Workspace Rate", "Non-compliant workspace rate",
+			    "Elevated Access Sprawl", "Elevated access sprawl",
+			    "Refresh Failure Rate", "Refresh failure rate",
+			    "Long Running Refresh Rate", "Long-running refresh rate",
+			    "Model Reuse Rate", "Model reuse rate",
+			    "Gateway Dependency Rate", "Gateway dependency rate",
+			    "Incident Frequency", "Incident frequency",
+			    "Gateway Availability", "Gateway availability",
+			    "Capacity Throttling Rate", "Capacity throttling rate",
+			    "Active Monthly Users", "Active monthly users",
+			    "Endorsed Content Consumption", "Endorsed content consumption",
+			    "Consumption To Creation Ratio", "Consumption-to-creation ratio",
+			    "Concentration Of Attention", "Concentration of attention",
+			    "Cost Per Active User", "Cost per active user",
+			    "Unused Capacity Cost", "Unused capacity cost",
+			    "Capacity Utilization Efficiency", "Capacity utilization efficiency",
+			    "Workload To License Alignment", "Workload-to-license alignment",
+			    'DimKPI'[KPI]
+			)
+		dataType: string
+		lineageTag: de5fad2d-2dd9-492c-9676-afece3dbab99
+		summarizeBy: none
 
 	partition DimKPI = m
 		mode: import
@@ -105,3 +162,4 @@ table DimKPI
 				    Typed = Table.TransformColumnTypes(Promoted, {{"KPI Key", type text}, {"KPI", type text}, {"Subject Key", type text}, {"Subject", type text}, {"Unit", type text}, {"Direction", type text}, {"Curve Id", type text}, {"No Creation Curve Id", type text}, {"Special Case", type text}, {"Target Actual", type number}, {"Target Score", type number}, {"Full Month Target", type number}, {"Minimum Consumption Target", type number}, {"Partial Month Prorate", type logical}, {"Below First Point Score", type number}, {"Action Category", type text}, {"KPI Sort", Int64.Type}}, "en-US")
 				in
 				    Typed
+

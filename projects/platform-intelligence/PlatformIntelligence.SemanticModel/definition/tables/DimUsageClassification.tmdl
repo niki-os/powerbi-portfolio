@@ -1,0 +1,32 @@
+/// Unused-content diagnostic classifications. These are not a used/unused Boolean.
+table DimUsageClassification
+
+	column 'Usage Classification Key'
+		dataType: string
+		isHidden
+		isUnique
+		summarizeBy: none
+		sourceColumn: Usage Classification Key
+
+	column 'Usage Classification'
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: Usage Classification
+		sortByColumn: 'Usage Classification Sort'
+
+	column 'Usage Classification Sort'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Usage Classification Sort
+
+	partition DimUsageClassification = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimUsageClassification.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Usage Classification Key", type text}, {"Usage Classification", type text}, {"Usage Classification Sort", Int64.Type}}, "en-US")
+				in
+				    Typed

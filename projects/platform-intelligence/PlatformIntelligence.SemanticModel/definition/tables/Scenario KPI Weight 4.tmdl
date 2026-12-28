@@ -1,11 +1,14 @@
 /// Disconnected what-if weight. Default selection is 1. Zero excludes the member from an alternative scenario.
 table 'Scenario KPI Weight 4'
+	lineageTag: 85e9e036-daf4-41eb-b4d6-dc71058ed6c7
 
 	column Value
 		dataType: double
+		lineageTag: fb21c8bb-1ca7-429b-af61-bb15d5186702
 		summarizeBy: none
 		sourceColumn: [Value]
 
 	partition 'Scenario KPI Weight 4' = calculated
 		mode: import
 		source = GENERATESERIES ( 0, 3, 0.25 )
+

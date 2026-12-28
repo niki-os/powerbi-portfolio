@@ -1,115 +1,141 @@
 /// One row per assessment version. Eight versions, including original and restated August.
 table DimAssessment
+	lineageTag: 4ca326fd-820c-4c34-bb91-e78ab46e548b
 
 	column 'Assessment Key'
 		dataType: string
 		isHidden
 		isUnique
+		lineageTag: 30e5925d-8f9c-40bf-82cf-24c62bca2675
 		summarizeBy: none
 		sourceColumn: Assessment Key
 
 	column 'Assessment Date'
 		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 4b6c43f8-06c4-4d7e-9803-faec933993e5
 		summarizeBy: none
 		sourceColumn: Assessment Date
-		formatString: yyyy-mm-dd
 
 		annotation UnderlyingDateTimeDataType = Date
 
 	column 'Assessment Period'
 		dataType: string
+		lineageTag: cd1618a5-2687-4f59-8b58-c33503c532bc
 		summarizeBy: none
 		sourceColumn: Assessment Period
 
 	column 'Assessment Version'
 		dataType: string
+		lineageTag: 734e572d-b0de-4b47-9169-b0f785f63716
 		summarizeBy: none
 		sourceColumn: Assessment Version
 
 	column 'Is Restated'
 		dataType: boolean
+		lineageTag: c20974fc-e9d5-4eb9-9e06-46da963bbba5
 		summarizeBy: none
 		sourceColumn: Is Restated
 
 	column 'Evidence Generation Version'
 		dataType: string
+		lineageTag: a0e50e2e-e018-4dbd-a337-9e243b64bd3b
 		summarizeBy: none
 		sourceColumn: Evidence Generation Version
 
 	column 'Evidence Cutoff'
 		dataType: string
+		lineageTag: fa9c5d0c-953f-49ee-852e-dc8e959b7e2c
 		summarizeBy: none
 		sourceColumn: Evidence Cutoff
 
 	column 'Observation Start'
 		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 4a7acde8-4e94-49df-9457-ccee24d9d26c
 		summarizeBy: none
 		sourceColumn: Observation Start
-		formatString: yyyy-mm-dd
 
 		annotation UnderlyingDateTimeDataType = Date
 
 	column 'Observation End'
 		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 09dcbe64-ce6b-496e-afc3-b3a8dee3bd41
 		summarizeBy: none
 		sourceColumn: Observation End
-		formatString: yyyy-mm-dd
 
 		annotation UnderlyingDateTimeDataType = Date
 
 	column 'Is Partial Month'
 		dataType: boolean
+		lineageTag: 59ab756c-0dc3-491c-8937-0d12bd8c675f
 		summarizeBy: none
 		sourceColumn: Is Partial Month
 
 	column 'Publication Time'
 		dataType: string
+		lineageTag: 14d4acf8-0b93-4f8f-9da6-57cb28ed0411
 		summarizeBy: none
 		sourceColumn: Publication Time
 
 	column 'Restatement Reason'
 		dataType: string
+		lineageTag: 9db42d96-6a50-45ca-81e6-1908dce4af28
 		summarizeBy: none
 		sourceColumn: Restatement Reason
 
 	column Supersedes
 		dataType: string
+		lineageTag: 4c8c9f77-2e24-4403-81c6-f9a55cb7ea71
 		summarizeBy: none
 		sourceColumn: Supersedes
 
 	column 'Scoring Configuration'
 		dataType: string
 		isHidden
+		lineageTag: 892b4d52-6c8c-449e-8a69-a79f9602fbba
 		summarizeBy: none
 		sourceColumn: Scoring Configuration
 
 	column 'Display Label'
 		dataType: string
+		lineageTag: f3a0a45a-fb8d-42f3-8b19-16836760dcae
 		isDefaultLabel
-		sortByColumn: 'Assessment Sort'
 		summarizeBy: none
 		sourceColumn: Display Label
+		sortByColumn: 'Assessment Sort'
 
 	column 'Is Latest Official'
 		dataType: boolean
+		lineageTag: 11a22dae-7d15-48be-882f-52e3b7267b62
 		summarizeBy: none
 		sourceColumn: Is Latest Official
 
 	column 'Is Default Trend'
 		dataType: boolean
+		lineageTag: e2a5b78b-5271-4a0a-b376-c74754007346
 		summarizeBy: none
 		sourceColumn: Is Default Trend
 
 	column 'Is Default Assessment'
 		dataType: boolean
+		lineageTag: b729f781-1440-46db-a9a6-1267d42aeeab
 		summarizeBy: none
 		sourceColumn: Is Default Assessment
 
 	column 'Assessment Sort'
 		dataType: int64
 		isHidden
+		lineageTag: 2316e58e-61d0-459f-b0fd-bac417a3d8a8
 		summarizeBy: none
 		sourceColumn: Assessment Sort
+
+	column 'Assessment Selector Label' = SWITCH ( 'DimAssessment'[Display Label], "2026-06-30 original", "June 30, 2026", "2026-07-31 original", "July 31, 2026", "2026-08-31 original", "August 31, 2026 original", "2026-08-31 restated", "August 31, 2026 restated", "2026-09-30 original", "September 30, 2026", "2026-10-31 original", "October 31, 2026", "2026-11-30 original", "November 30, 2026", "2026-12-15 original", "December 15, 2026 partial month", 'DimAssessment'[Display Label] )
+		dataType: string
+		lineageTag: 829b6bcb-33b6-4b4f-8e04-0ecaf3fc6767
+		summarizeBy: none
+		sortByColumn: 'Assessment Sort'
 
 	partition DimAssessment = m
 		mode: import
@@ -120,3 +146,4 @@ table DimAssessment
 				    Typed = Table.TransformColumnTypes(Promoted, {{"Assessment Key", type text}, {"Assessment Date", type date}, {"Assessment Period", type text}, {"Assessment Version", type text}, {"Is Restated", type logical}, {"Evidence Generation Version", type text}, {"Evidence Cutoff", type text}, {"Observation Start", type date}, {"Observation End", type date}, {"Is Partial Month", type logical}, {"Publication Time", type text}, {"Restatement Reason", type text}, {"Supersedes", type text}, {"Scoring Configuration", type text}, {"Display Label", type text}, {"Is Latest Official", type logical}, {"Is Default Trend", type logical}, {"Is Default Assessment", type logical}, {"Assessment Sort", Int64.Type}}, "en-US")
 				in
 				    Typed
+

@@ -1,23 +1,27 @@
 /// One row per administration subject.
 table DimSubject
+	lineageTag: 4c06040c-00f0-4e78-a211-b640d2647acb
 
 	column 'Subject Key'
 		dataType: string
 		isHidden
 		isUnique
+		lineageTag: 24795ee4-be3c-4333-a19e-d291caeae69e
 		summarizeBy: none
 		sourceColumn: Subject Key
 
 	column Subject
 		dataType: string
+		lineageTag: 1973d511-7439-48fc-8f5b-331667873a7e
 		isDefaultLabel
-		sortByColumn: 'Subject Sort'
 		summarizeBy: none
 		sourceColumn: Subject
+		sortByColumn: 'Subject Sort'
 
 	column 'Subject Sort'
 		dataType: int64
 		isHidden
+		lineageTag: a055734c-8d0a-490c-bccf-ebda80241d4c
 		summarizeBy: none
 		sourceColumn: Subject Sort
 
@@ -30,3 +34,4 @@ table DimSubject
 				    Typed = Table.TransformColumnTypes(Promoted, {{"Subject Key", type text}, {"Subject", type text}, {"Subject Sort", Int64.Type}}, "en-US")
 				in
 				    Typed
+

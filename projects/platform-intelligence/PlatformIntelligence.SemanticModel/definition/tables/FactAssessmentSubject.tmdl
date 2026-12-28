@@ -1,70 +1,84 @@
 /// One row per assessment version and subject.
 table FactAssessmentSubject
+	lineageTag: ee492189-88f6-49d7-964b-3c138fe00778
 
 	column 'Assessment Key'
 		dataType: string
 		isHidden
+		lineageTag: 560ef5fb-ff9d-46bb-ae96-b7c16e36efe0
 		summarizeBy: none
 		sourceColumn: Assessment Key
 
 	column 'Subject Key'
 		dataType: string
 		isHidden
+		lineageTag: f72bccae-84cd-460e-a441-6ebfe8e4a6ef
 		summarizeBy: none
 		sourceColumn: Subject Key
 
 	column 'Official Subject Score'
 		dataType: double
+		lineageTag: 50c6196d-e7ea-44a4-931b-b1a6e910cf52
 		summarizeBy: none
 		sourceColumn: Official Subject Score
 
 	column 'Assessment Status'
 		dataType: string
+		lineageTag: b9aa48cf-53f7-4117-a94f-b5532c8e2f15
 		summarizeBy: none
 		sourceColumn: Assessment Status
 
 	column 'Applicable KPI Count'
 		dataType: int64
+		lineageTag: 2276b5d3-0f21-431e-a6ac-5a99de22731b
 		summarizeBy: none
 		sourceColumn: Applicable KPI Count
 
 	column 'Scored KPI Count'
 		dataType: int64
+		lineageTag: 15337738-d10c-453d-bcaf-1b2a515f9d9c
 		summarizeBy: none
 		sourceColumn: Scored KPI Count
 
 	column 'Not Applicable KPI Count'
 		dataType: int64
+		lineageTag: f3c6d057-f7c6-4cac-83d7-83a72bb0f3c9
 		summarizeBy: none
 		sourceColumn: Not Applicable KPI Count
 
 	column 'Insufficient KPI Count'
 		dataType: int64
+		lineageTag: c347b899-cf06-4cde-9f85-b543034e1afe
 		summarizeBy: none
 		sourceColumn: Insufficient KPI Count
 
 	column 'Unavailable KPI Count'
 		dataType: int64
+		lineageTag: 9319742f-4284-4c85-8870-e9498677cb3b
 		summarizeBy: none
 		sourceColumn: Unavailable KPI Count
 
 	column 'Weighted Evidence Coverage'
 		dataType: double
+		lineageTag: fdbd7475-2381-48a6-a48e-fa3d11b5766b
 		summarizeBy: none
 		sourceColumn: Weighted Evidence Coverage
 
 	column 'Possible Lower Bound'
 		dataType: double
+		lineageTag: c01deecc-e550-4bff-9152-5bbdeafa58f5
 		summarizeBy: none
 		sourceColumn: Possible Lower Bound
 
 	column 'Possible Upper Bound'
 		dataType: double
+		lineageTag: 90035f70-fbb6-40bd-93f0-6624b55e59c7
 		summarizeBy: none
 		sourceColumn: Possible Upper Bound
 
 	column 'Effective Relative Weight'
 		dataType: double
+		lineageTag: 7122124e-03f7-4ee5-a4b5-105ffb660407
 		summarizeBy: none
 		sourceColumn: Effective Relative Weight
 
@@ -77,3 +91,4 @@ table FactAssessmentSubject
 				    Typed = Table.TransformColumnTypes(Promoted, {{"Assessment Key", type text}, {"Subject Key", type text}, {"Official Subject Score", type number}, {"Assessment Status", type text}, {"Applicable KPI Count", Int64.Type}, {"Scored KPI Count", Int64.Type}, {"Not Applicable KPI Count", Int64.Type}, {"Insufficient KPI Count", Int64.Type}, {"Unavailable KPI Count", Int64.Type}, {"Weighted Evidence Coverage", type number}, {"Possible Lower Bound", type number}, {"Possible Upper Bound", type number}, {"Effective Relative Weight", type number}}, "en-US")
 				in
 				    Typed
+

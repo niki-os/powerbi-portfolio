@@ -1,31 +1,37 @@
 /// DimCriticalCondition
 table DimCriticalCondition
+	lineageTag: bdc6ac6c-1de7-4da6-9db2-e778b9799eee
 
 	column 'Condition Key'
 		dataType: string
 		isHidden
 		isUnique
+		lineageTag: b0dba553-0bbc-4e15-b344-173b62dd6b55
 		summarizeBy: none
 		sourceColumn: Condition Key
 
 	column Condition
 		dataType: string
+		lineageTag: 4d7a0d41-1a1f-43ff-bcc2-1d3b06eb6c6d
 		isDefaultLabel
 		summarizeBy: none
 		sourceColumn: Condition
 
 	column Cap
 		dataType: double
+		lineageTag: ef0afc2b-24ae-46c7-ac2a-00d3dc91f7a0
 		summarizeBy: none
 		sourceColumn: Cap
 
 	column Threshold
 		dataType: double
+		lineageTag: 1aa6cda8-33f9-4ea2-b300-3d8ab1662749
 		summarizeBy: none
 		sourceColumn: Threshold
 
 	column Scope
 		dataType: string
+		lineageTag: 186da426-7c48-411d-97c8-a04e791ac171
 		summarizeBy: none
 		sourceColumn: Scope
 
@@ -38,3 +44,4 @@ table DimCriticalCondition
 				    Typed = Table.TransformColumnTypes(Promoted, {{"Condition Key", type text}, {"Condition", type text}, {"Cap", type number}, {"Threshold", type number}, {"Scope", type text}}, "en-US")
 				in
 				    Typed
+

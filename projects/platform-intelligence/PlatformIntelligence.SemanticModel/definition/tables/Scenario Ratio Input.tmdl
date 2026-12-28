@@ -1,11 +1,14 @@
 /// Disconnected hypothetical ratio actual. Leave unselected to keep the official actual.
 table 'Scenario Ratio Input'
+	lineageTag: 4b807dd4-4629-4ad3-b733-1d5f99adf45e
 
 	column Value
 		dataType: double
+		lineageTag: 47b1985c-5a49-49d3-95d3-0d776db769d0
 		summarizeBy: none
 		sourceColumn: [Value]
 
 	partition 'Scenario Ratio Input' = calculated
 		mode: import
 		source = SELECTCOLUMNS ( GENERATESERIES ( 0, 100, 1 ), "Value", [Value] / 100 )
+

@@ -389,7 +389,7 @@ def stale_content(silver, config, assessment, snap):
     return _pack(config, assessment, kpi, "ratio", status, _ratio(stale, eligible), stale, eligible, eligible, excluded, unknown, coverage, "Stale refresh-dependent models divided by models with complete refresh history.", official, contribs, "freshness allowance from the supplementary requirement")
 
 
-def _owner_on(silver: Silver, item_id: str, assessment: date) -> dict | None:
+def _owners_on(silver: Silver, item_id: str, assessment: date) -> list[dict]:
     rows = []
     for row in silver.ownership:
         if row.get("item_id") != item_id:
@@ -398,9 +398,22 @@ def _owner_on(silver: Silver, item_id: str, assessment: date) -> dict | None:
         end = _date(row.get("effective_to"))
         if start and start <= assessment and (end is None or assessment <= end):
             rows.append(row)
+    return rows
+
+
+def _owner_on(silver: Silver, item_id: str, assessment: date) -> dict | None:
+    rows = _owners_on(silver, item_id, assessment)
     if not rows:
         return None
     return sorted(rows, key=lambda row: row.get("effective_from") or "")[-1]
+
+
+def _owner_is_valid(owner: dict) -> bool:
+    return owner.get("owner_status") == "active" and owner.get("owner_kind") in {"user", "service", "group"}
+
+
+def _owner_is_invalid(owner: dict) -> bool:
+    return owner.get("owner_status") in {"departed", "disabled", "absent"} or owner.get("owner_kind") == "none"
 
 
 def orphaned_content(silver, config, assessment, snap):
@@ -411,23 +424,23 @@ def orphaned_content(silver, config, assessment, snap):
     contribs = []
     orphaned = eligible = unknown = 0
     for kind, item_id in items:
-        owner = _owner_on(silver, item_id, assessment)
-        if owner is None:
+        owners = _owners_on(silver, item_id, assessment)
+        if not owners:
             unknown += 1
             contribs.append(_contrib(config, assessment, kpi, item_id, kind, "unknown", "missing_ownership"))
             continue
-        eligible += 1
-        status = owner.get("owner_status")
-        kind_owner = owner.get("owner_kind")
-        if status in {"departed", "disabled", "absent"} or kind_owner == "none":
-            orphaned += 1
-            contribs.append(_contrib(config, assessment, kpi, item_id, kind, "numerator", f"owner_{status}"))
-        elif status == "active" and kind_owner in {"user", "service", "group"}:
+        if any(_owner_is_valid(owner) for owner in owners):
+            eligible += 1
             contribs.append(_contrib(config, assessment, kpi, item_id, kind, "denominator", "valid_owner"))
-        else:
-            eligible -= 1
+            continue
+        if any(not _owner_is_valid(owner) and not _owner_is_invalid(owner) for owner in owners):
             unknown += 1
             contribs.append(_contrib(config, assessment, kpi, item_id, kind, "unknown", "unresolved_owner_status"))
+            continue
+        eligible += 1
+        orphaned += 1
+        status = owners[0].get("owner_status")
+        contribs.append(_contrib(config, assessment, kpi, item_id, kind, "numerator", f"owner_{status}"))
     coverage = _ratio(eligible, eligible + unknown) or 0.0
     if unknown:
         return _pack(config, assessment, kpi, "ratio", "insufficient", _ratio(orphaned, eligible), orphaned, eligible, eligible, 0, unknown, coverage, "Missing ownership stays out of the orphan rate and blocks an official actual.", False, contribs, "ownership registry")

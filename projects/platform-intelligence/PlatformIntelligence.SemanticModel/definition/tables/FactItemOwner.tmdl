@@ -1,0 +1,82 @@
+/// One row per assessment version, item, and current ownership observation. Missing ownership is an explicit row.
+table FactItemOwner
+
+	column 'Assessment Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Assessment Key
+
+	column 'Item Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Item Key
+
+	column 'Item Type Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Item Type Key
+
+	column 'Owner Principal Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Owner Principal Key
+
+	column 'Owner Kind'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Owner Kind
+
+	column 'Owner Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Owner Status
+
+	column 'Owner Validity'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Owner Validity
+
+	column 'Effective From'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: Effective From
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Effective To'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: Effective To
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Is Valid Owner'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: Is Valid Owner
+
+	column 'Is Active Employee Owner'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: Is Active Employee Owner
+
+	column 'Is Approved Non Person Owner'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: Is Approved Non Person Owner
+
+	partition FactItemOwner = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "FactItemOwner.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Assessment Key", type text}, {"Item Key", type text}, {"Item Type Key", type text}, {"Owner Principal Key", type text}, {"Owner Kind", type text}, {"Owner Status", type text}, {"Owner Validity", type text}, {"Effective From", type date}, {"Effective To", type date}, {"Is Valid Owner", type logical}, {"Is Active Employee Owner", type logical}, {"Is Approved Non Person Owner", type logical}}, "en-US")
+				in
+				    Typed

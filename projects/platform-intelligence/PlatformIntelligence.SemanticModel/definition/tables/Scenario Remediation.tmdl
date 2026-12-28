@@ -1,12 +1,20 @@
 /// Disconnected critical-condition remediation choices. Selecting a condition assumes it is resolved in the scenario only.
 table 'Scenario Remediation'
+	lineageTag: 7fb24027-8177-4859-9018-25e4134c3418
 
 	column 'Condition Key'
 		dataType: string
+		isHidden
+		lineageTag: 7fa1c9cc-1fbf-412c-ab6b-1cf2c30553bb
 		summarizeBy: none
 		sourceColumn: [Condition Key]
-		isHidden
+
+	column Condition = LOOKUPVALUE ( 'DimCriticalCondition'[Condition], 'DimCriticalCondition'[Condition Key], 'Scenario Remediation'[Condition Key] )
+		dataType: string
+		lineageTag: ec65d3d9-767e-472a-b28d-ee9941692c49
+		summarizeBy: none
 
 	partition 'Scenario Remediation' = calculated
 		mode: import
 		source = DATATABLE ( "Condition Key", STRING, { { "unauthorized_guest_administrator" }, { "significant_production_gateway_outage" }, { "open_severity_1_incident" }, { "excessive_rejected_capacity_operations" } } )
+

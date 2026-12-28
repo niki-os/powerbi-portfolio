@@ -1,0 +1,32 @@
+/// Semantic-model freshness classifications used by stale-content diagnostics.
+table DimFreshnessClassification
+
+	column 'Freshness Classification Key'
+		dataType: string
+		isHidden
+		isUnique
+		summarizeBy: none
+		sourceColumn: Freshness Classification Key
+
+	column 'Freshness Classification'
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: Freshness Classification
+		sortByColumn: 'Freshness Classification Sort'
+
+	column 'Freshness Classification Sort'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Freshness Classification Sort
+
+	partition DimFreshnessClassification = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimFreshnessClassification.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Freshness Classification Key", type text}, {"Freshness Classification", type text}, {"Freshness Classification Sort", Int64.Type}}, "en-US")
+				in
+				    Typed

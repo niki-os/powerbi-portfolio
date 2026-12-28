@@ -1,38 +1,45 @@
 /// DimKPIWeight
 table DimKPIWeight
+	lineageTag: b2423cda-6b7c-4da8-9274-881189d023a0
 
 	column 'KPI Key'
 		dataType: string
 		isHidden
 		isUnique
+		lineageTag: 3486ff31-af30-4b51-a8e2-c1717b1b2f2d
 		summarizeBy: none
 		sourceColumn: KPI Key
 
 	column 'Subject Key'
 		dataType: string
 		isHidden
+		lineageTag: 9c188681-51f5-4d4b-85fe-fb4c09fc3b4b
 		summarizeBy: none
 		sourceColumn: Subject Key
 
 	column 'Relative Weight'
 		dataType: double
+		lineageTag: f3305200-477f-4469-bd70-2438377f5852
 		summarizeBy: none
 		sourceColumn: Relative Weight
 
 	column Direction
 		dataType: string
+		lineageTag: a2b92742-ab05-4619-8373-f6915c60e72b
 		summarizeBy: none
 		sourceColumn: Direction
 
 	column 'Curve Id'
 		dataType: string
 		isHidden
+		lineageTag: 9db7ff08-5f8a-491e-a441-75f9e89e5b77
 		summarizeBy: none
 		sourceColumn: Curve Id
 
 	column 'Configuration Id'
 		dataType: string
 		isHidden
+		lineageTag: d1bc4371-0f85-49db-8748-4984cf23fe6f
 		summarizeBy: none
 		sourceColumn: Configuration Id
 
@@ -45,3 +52,4 @@ table DimKPIWeight
 				    Typed = Table.TransformColumnTypes(Promoted, {{"KPI Key", type text}, {"Subject Key", type text}, {"Relative Weight", type number}, {"Direction", type text}, {"Curve Id", type text}, {"Configuration Id", type text}}, "en-US")
 				in
 				    Typed
+

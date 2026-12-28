@@ -1,74 +1,89 @@
 /// One row per assessment version. Stores official platform results.
 table FactAssessmentPlatform
+	lineageTag: fffb7667-bee0-427f-bc57-2cb502dcbf18
 
 	column 'Assessment Key'
 		dataType: string
 		isHidden
+		lineageTag: 4927bd62-b2e1-41b2-8363-5b9ce7f69902
 		summarizeBy: none
 		sourceColumn: Assessment Key
 
 	column 'Official Platform Score'
 		dataType: double
+		lineageTag: 22c54688-6cc6-4fea-9614-e6638e214f0d
 		summarizeBy: none
 		sourceColumn: Official Platform Score
 
 	column 'Uncapped Platform Score'
 		dataType: double
+		lineageTag: 03d40249-8a43-4d0f-95c0-8ba5cd8d3ccd
 		summarizeBy: none
 		sourceColumn: Uncapped Platform Score
 
 	column 'Official Grade'
 		dataType: string
+		lineageTag: 720c6a9b-6e8c-41d0-bb8f-685a47a3c215
 		summarizeBy: none
 		sourceColumn: Official Grade
 
 	column 'Applicable Critical Cap'
 		dataType: double
+		lineageTag: 9aeea0ad-da50-4d29-93fe-8127184cca06
 		summarizeBy: none
 		sourceColumn: Applicable Critical Cap
 
 	column 'Score Reduction From Cap'
 		dataType: double
+		lineageTag: a2e535fb-84d4-4faa-b63b-ed556ff47a9c
 		summarizeBy: none
 		sourceColumn: Score Reduction From Cap
 
 	column 'Assessment Completeness'
 		dataType: string
+		lineageTag: 55a890de-f9cf-4fcd-8618-224cf72395e4
 		summarizeBy: none
 		sourceColumn: Assessment Completeness
 
 	column 'Weighted Evidence Coverage'
 		dataType: double
+		lineageTag: 8ce0db93-85d8-4f6c-99d9-371b22d99656
 		summarizeBy: none
 		sourceColumn: Weighted Evidence Coverage
 
 	column 'Applicable KPI Count'
 		dataType: int64
+		lineageTag: 0cd3641f-08a0-4bc2-b002-0b66332d91ca
 		summarizeBy: none
 		sourceColumn: Applicable KPI Count
 
 	column 'Scored KPI Count'
 		dataType: int64
+		lineageTag: 28461e82-b1ba-4cfc-ac46-c22ceffab715
 		summarizeBy: none
 		sourceColumn: Scored KPI Count
 
 	column 'Possible Lower Bound'
 		dataType: double
+		lineageTag: 86161358-d194-4bc2-983f-9d3f527d6e1a
 		summarizeBy: none
 		sourceColumn: Possible Lower Bound
 
 	column 'Possible Upper Bound'
 		dataType: double
+		lineageTag: d46cb2b5-ca3b-45b5-aa1e-0626c2e81e39
 		summarizeBy: none
 		sourceColumn: Possible Upper Bound
 
 	column 'Confirmed Critical Conditions'
 		dataType: string
+		lineageTag: b6ae905d-62da-41a3-b713-2dcf6c419388
 		summarizeBy: none
 		sourceColumn: Confirmed Critical Conditions
 
 	column 'Unevaluated Critical Conditions'
 		dataType: string
+		lineageTag: 6402b9ca-f828-4b40-9e99-f185f105f967
 		summarizeBy: none
 		sourceColumn: Unevaluated Critical Conditions
 
@@ -81,3 +96,4 @@ table FactAssessmentPlatform
 				    Typed = Table.TransformColumnTypes(Promoted, {{"Assessment Key", type text}, {"Official Platform Score", type number}, {"Uncapped Platform Score", type number}, {"Official Grade", type text}, {"Applicable Critical Cap", type number}, {"Score Reduction From Cap", type number}, {"Assessment Completeness", type text}, {"Weighted Evidence Coverage", type number}, {"Applicable KPI Count", Int64.Type}, {"Scored KPI Count", Int64.Type}, {"Possible Lower Bound", type number}, {"Possible Upper Bound", type number}, {"Confirmed Critical Conditions", type text}, {"Unevaluated Critical Conditions", type text}}, "en-US")
 				in
 				    Typed
+

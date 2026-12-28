@@ -1,11 +1,14 @@
 /// Disconnected what-if weight. Default selection is 1. Zero excludes the member from an alternative scenario.
 table 'Scenario Inventory Weight'
+	lineageTag: dfd5acae-3c6b-4ae2-b5ec-54c6d65be4eb
 
 	column Value
 		dataType: double
+		lineageTag: 48b8ff10-1c70-401b-a37f-5ebe0b3864cc
 		summarizeBy: none
 		sourceColumn: [Value]
 
 	partition 'Scenario Inventory Weight' = calculated
 		mode: import
 		source = GENERATESERIES ( 0, 3, 0.25 )
+

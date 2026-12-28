@@ -1,0 +1,45 @@
+/// Disconnected historical assessment axis. One default-trend row per assessment date.
+table 'History Axis'
+	lineageTag: b93ed7cb-7d49-4562-879c-a0e8c4a99904
+
+	column 'Assessment Date'
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 28c725c4-532e-4a94-97e4-45dfd441bff6
+		summarizeBy: none
+		sourceColumn: [Assessment Date]
+		sortByColumn: 'Date Sort'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Assessment Label'
+		dataType: string
+		lineageTag: f10fbc50-8043-42d3-a24a-dcd877e7ef8e
+		summarizeBy: none
+		sourceColumn: [Assessment Label]
+
+	column 'Assessment Key'
+		dataType: string
+		isHidden
+		lineageTag: 9a261d33-bc41-4fd5-94f6-9d3abed487bd
+		summarizeBy: none
+		sourceColumn: [Assessment Key]
+
+	column 'Date Sort'
+		dataType: int64
+		isHidden
+		lineageTag: b9f99446-8a0f-4fa1-b9e9-8c6f1f5b096d
+		summarizeBy: none
+		sourceColumn: [Date Sort]
+
+	partition 'History Axis' = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS (
+					FILTER ( 'DimAssessment', 'DimAssessment'[Is Default Trend] = TRUE () ),
+					"Assessment Date", 'DimAssessment'[Assessment Date],
+					"Assessment Label", 'DimAssessment'[Assessment Selector Label],
+					"Assessment Key", 'DimAssessment'[Assessment Key],
+					"Date Sort", 'DimAssessment'[Assessment Sort]
+				)
+

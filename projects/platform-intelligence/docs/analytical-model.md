@@ -16,7 +16,7 @@ Silver deduplicates activity by event id and refreshes by model and request id. 
 
 Historical state uses the latest snapshot on or before the assessment date. Ownership, endorsement, access, capacity assignment, lifecycle, and governance exceptions are not taken from a later snapshot. An assessment version also applies an evidence cutoff. Recovered activity is ignored until its availability timestamp is on or before that cutoff.
 
-Gold dimensions describe the 15 Dec identity of workspaces, content, models, capacities, gateways, and users. Historical attributes stay on snapshot facts. Facts do not join to each other in the proposed semantic model. That model is Prompt 27.
+Gold dimensions describe the 15 Dec identity of workspaces, content, models, capacities, gateways, and users. Historical attributes stay on snapshot facts. Inventory Hygiene diagnostics use assessment-relative facts described in `docs/inventory-hygiene-architecture.md`. Those facts store historical names and workspace placement. They do not join to each other in the semantic model.
 
 Original assessments use version `kinfield-assessment-1`. The restated 31 Aug assessment uses `kinfield-assessment-1-restated` and records the superseded version. Official scores use `kinfield-score-1`. Alternative configurations write to a separate directory and do not replace official rows.
 

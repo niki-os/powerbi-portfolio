@@ -1,0 +1,42 @@
+/// Content item types. Official Inventory Hygiene KPIs currently include reports and semantic models only.
+table DimItemType
+
+	column 'Item Type Key'
+		dataType: string
+		isHidden
+		isUnique
+		summarizeBy: none
+		sourceColumn: Item Type Key
+
+	column 'Item Type'
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: Item Type
+		sortByColumn: 'Item Type Sort'
+
+	column 'Item Type Sort'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Item Type Sort
+
+	column 'Unused KPI Eligible Type'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: Unused KPI Eligible Type
+
+	column 'Orphan KPI Eligible Type'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: Orphan KPI Eligible Type
+
+	partition DimItemType = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimItemType.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Item Type Key", type text}, {"Item Type", type text}, {"Item Type Sort", Int64.Type}, {"Unused KPI Eligible Type", type logical}, {"Orphan KPI Eligible Type", type logical}}, "en-US")
+				in
+				    Typed

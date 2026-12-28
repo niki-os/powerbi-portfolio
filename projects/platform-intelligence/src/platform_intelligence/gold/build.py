@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pyarrow.parquet as pq
 
+from platform_intelligence.gold.inventory_diagnostics import build_inventory_diagnostics
 from platform_intelligence.gold.kpis import calculate
 from platform_intelligence.silver.build import _write
 
@@ -105,6 +106,7 @@ def build_gold(silver_dir: Path, output_dir: Path, config: dict) -> dict:
             for row in _rows(silver_dir / "workspace_snapshot.parquet")
         ],
     }
+    tables.update(build_inventory_diagnostics(silver_dir, config))
     for name, rows in tables.items():
         _write(gold / f"{name}.parquet", rows)
         _write_csv(gold / f"{name}.csv", rows)

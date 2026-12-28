@@ -1,0 +1,149 @@
+/// One row per assessment version and report, plus one row for each semantic model with no associated report.
+table FactReportModelBinding
+
+	column 'Assessment Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Assessment Key
+
+	column 'Evidence Cutoff'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Evidence Cutoff
+
+	column 'Binding Row Key'
+		dataType: string
+		isHidden
+		isUnique
+		summarizeBy: none
+		sourceColumn: Binding Row Key
+
+	column 'Report Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Report Key
+
+	column 'Report Name'
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: Report Name
+
+	column 'Report Workspace Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Report Workspace Key
+
+	column 'Workspace Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Workspace Name
+
+	column 'Report Assessment Workspace Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Report Assessment Workspace Key
+
+	column 'Model Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Model Key
+
+	column 'Semantic Model'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Semantic Model
+
+	column 'Model Workspace Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Model Workspace Key
+
+	column 'Model Workspace Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Model Workspace Name
+
+	column 'Has Associated Report'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: Has Associated Report
+
+	column 'Binding Evidence Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Binding Evidence Status
+
+	column 'Last Successful Refresh At'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		summarizeBy: none
+		sourceColumn: Last Successful Refresh At
+
+	column 'Last Successful Refresh Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: Last Successful Refresh Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Hours Since Last Successful Refresh'
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: Hours Since Last Successful Refresh
+
+	column 'Days Since Last Successful Refresh'
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: Days Since Last Successful Refresh
+
+	column 'Max Age Hours'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Max Age Hours
+
+	column 'Freshness Class'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Freshness Class
+
+	column 'Freshness Classification Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Freshness Classification Key
+
+	column 'Freshness Classification'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Freshness Classification
+
+	column 'Stale Status'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: Stale Status
+
+	column 'Refresh Evidence Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Refresh Evidence Status
+
+	partition FactReportModelBinding = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "FactReportModelBinding.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Assessment Key", type text}, {"Evidence Cutoff", type text}, {"Binding Row Key", type text}, {"Report Key", type text}, {"Report Name", type text}, {"Report Workspace Key", type text}, {"Workspace Name", type text}, {"Report Assessment Workspace Key", type text}, {"Model Key", type text}, {"Semantic Model", type text}, {"Model Workspace Key", type text}, {"Model Workspace Name", type text}, {"Has Associated Report", type logical}, {"Binding Evidence Status", type text}, {"Last Successful Refresh At", type datetime}, {"Last Successful Refresh Date", type date}, {"Hours Since Last Successful Refresh", type number}, {"Days Since Last Successful Refresh", type number}, {"Max Age Hours", type number}, {"Freshness Class", type text}, {"Freshness Classification Key", type text}, {"Freshness Classification", type text}, {"Stale Status", type logical}, {"Refresh Evidence Status", type text}}, "en-US")
+				in
+				    Typed

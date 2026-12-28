@@ -102,4 +102,4 @@ Included in the semantic-model phase: a PBIP import model, official measures, di
 
 Open `PlatformIntelligence.pbip` after generating `sample-data` and setting `DataFolder`. See `powerbi/README.md`.
 
-See `docs/architecture.md` for the ingestion design, `docs/analytical-model.md` for Silver and Gold, `docs/scoring-methodology.md` for scoring, and `PROVENANCE.md` for documentation sources.
+See `docs/architecture.md` for the ingestion design, `docs/analytical-model.md` for Silver and Gold, `docs/inventory-hygiene-architecture.md` for Inventory Hygiene diagnostics, `docs/scoring-methodology.md` for scoring, and `PROVENANCE.md` for documentation sources.

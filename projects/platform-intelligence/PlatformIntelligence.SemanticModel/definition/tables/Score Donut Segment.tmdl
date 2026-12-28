@@ -1,0 +1,22 @@
+/// Disconnected donut segments. Score uses the unrounded result. Remainder is the complement to 100.
+table 'Score Donut Segment'
+	lineageTag: 6f2a91c4-8d07-4b15-a3e6-1c9d4f70b825
+
+	column Segment
+		dataType: string
+		lineageTag: 1a7c3e90-5b24-4d68-9f01-8e2a6c4d7b13
+		summarizeBy: none
+		sourceColumn: [Segment]
+		sortByColumn: 'Segment Sort'
+
+	column 'Segment Sort'
+		dataType: int64
+		isHidden
+		lineageTag: 9d4b2f18-6c70-4a35-b8e1-0f5a7c3d9e24
+		summarizeBy: none
+		sourceColumn: [Segment Sort]
+
+	partition 'Score Donut Segment' = calculated
+		mode: import
+		source = DATATABLE ( "Segment", STRING, "Segment Sort", INTEGER, { { "Score", 1 }, { "Remainder", 2 } } )
+

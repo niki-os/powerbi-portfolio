@@ -1,0 +1,122 @@
+/// One row per assessment version and semantic model. This is the stale-content KPI grain.
+table FactModelFreshness
+
+	column 'Assessment Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Assessment Key
+
+	column 'Evidence Cutoff'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Evidence Cutoff
+
+	column 'Model Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Model Key
+
+	column 'Semantic Model'
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: Semantic Model
+
+	column 'Workspace Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Workspace Key
+
+	column 'Workspace Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Workspace Name
+
+	column 'Assessment Workspace Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Assessment Workspace Key
+
+	column 'Associated Report Count'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Associated Report Count
+
+	column 'Refresh Dependent'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: Refresh Dependent
+
+	column 'Freshness Class'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Freshness Class
+
+	column 'Max Age Hours'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Max Age Hours
+
+	column 'Last Successful Refresh At'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		summarizeBy: none
+		sourceColumn: Last Successful Refresh At
+
+	column 'Hours Since Last Successful Refresh'
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: Hours Since Last Successful Refresh
+
+	column 'Days Since Last Successful Refresh'
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: Days Since Last Successful Refresh
+
+	column 'Freshness Classification Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Freshness Classification Key
+
+	column 'Freshness Classification'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Freshness Classification
+
+	column 'Stale Status'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: Stale Status
+
+	column 'Refresh Evidence Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Refresh Evidence Status
+
+	column 'Refresh KPI Eligible'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: Refresh KPI Eligible
+
+	column 'Last Refresh Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Last Refresh Status
+
+	partition FactModelFreshness = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "FactModelFreshness.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Assessment Key", type text}, {"Evidence Cutoff", type text}, {"Model Key", type text}, {"Semantic Model", type text}, {"Workspace Key", type text}, {"Workspace Name", type text}, {"Assessment Workspace Key", type text}, {"Associated Report Count", Int64.Type}, {"Refresh Dependent", type logical}, {"Freshness Class", type text}, {"Max Age Hours", type number}, {"Last Successful Refresh At", type datetime}, {"Hours Since Last Successful Refresh", type number}, {"Days Since Last Successful Refresh", type number}, {"Freshness Classification Key", type text}, {"Freshness Classification", type text}, {"Stale Status", type logical}, {"Refresh Evidence Status", type text}, {"Refresh KPI Eligible", type logical}, {"Last Refresh Status", type text}}, "en-US")
+				in
+				    Typed

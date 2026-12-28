@@ -1,23 +1,28 @@
 /// DimGradeBoundary
 table DimGradeBoundary
+	lineageTag: 25265ed5-77bf-4ab0-8830-f51d0a36b121
 
 	column Grade
 		dataType: string
+		lineageTag: fcfc8f6f-e4d0-471d-bfd8-3410b36307bd
 		summarizeBy: none
 		sourceColumn: Grade
 
 	column Minimum
 		dataType: double
+		lineageTag: e356a3d5-f3ea-4988-b810-7642fb149a49
 		summarizeBy: none
 		sourceColumn: Minimum
 
 	column Maximum
 		dataType: double
+		lineageTag: 6f4e9de1-795f-4fbd-897c-10af829c877b
 		summarizeBy: none
 		sourceColumn: Maximum
 
 	column 'Maximum Inclusive'
 		dataType: boolean
+		lineageTag: b3f87aca-492d-42ec-9243-a0fe97e6162f
 		summarizeBy: none
 		sourceColumn: Maximum Inclusive
 
@@ -30,3 +35,4 @@ table DimGradeBoundary
 				    Typed = Table.TransformColumnTypes(Promoted, {{"Grade", type text}, {"Minimum", type number}, {"Maximum", type number}, {"Maximum Inclusive", type logical}}, "en-US")
 				in
 				    Typed
+

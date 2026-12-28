@@ -2,8 +2,20 @@
   "data_folder_placeholder": "C:/path/to/powerbi-portfolio/projects/platform-intelligence/sample-data/",
   "evidence_generation_version": "kinfield-evidence-2",
   "scoring_configuration": "kinfield-score-1",
-  "source_analytics": "kinfield-analytics-v2",
+  "source_analytics": "kinfield-analytics-28g",
   "tables": {
+    "DimAgeBucket": {
+      "columns": [
+        "Age Bucket Key",
+        "Age Bucket",
+        "Age Bucket Sort",
+        "Minimum Days",
+        "Maximum Days"
+      ],
+      "export_rows": 7,
+      "sha256": "bb6b5f925d3d0ad22e09bba766b7f38ade09c3de1d9d44e4630928771e81ae7b",
+      "source_rows": 7
+    },
     "DimAssessment": {
       "columns": [
         "Assessment Key",
@@ -29,6 +41,19 @@
       "export_rows": 8,
       "sha256": "a4c4f08000c75df31be2c6cd459987fab172090fc3949dbff081d79b52466300",
       "source_rows": 8
+    },
+    "DimAssessmentWorkspace": {
+      "columns": [
+        "Assessment Workspace Key",
+        "Assessment Key",
+        "Workspace Key",
+        "Workspace",
+        "Workspace Type",
+        "Workspace State"
+      ],
+      "export_rows": 192,
+      "sha256": "c30f757d5d4f50a303f8882d9e8b6c94058434609779cd2014268c4dfe73e151",
+      "source_rows": 192
     },
     "DimCapacity": {
       "columns": [
@@ -81,6 +106,16 @@
       "sha256": "1a64ae63828a4e8b603ed54116f73047000687aecb21f6ff125685a00c7f85a9",
       "source_rows": 259
     },
+    "DimFreshnessClassification": {
+      "columns": [
+        "Freshness Classification Key",
+        "Freshness Classification",
+        "Freshness Classification Sort"
+      ],
+      "export_rows": 5,
+      "sha256": "2b1e6cccaca011465c37c5885c5720d603fbd24e94cf0c4e1ff7712018aacbdc",
+      "source_rows": 5
+    },
     "DimGateway": {
       "columns": [
         "Gateway Key",
@@ -101,6 +136,18 @@
       "export_rows": 5,
       "sha256": "a8cf4b12df297cc4238985008f24beb5e57a7381c52fd436f133c80a7c451e4b",
       "source_rows": 5
+    },
+    "DimItemType": {
+      "columns": [
+        "Item Type Key",
+        "Item Type",
+        "Item Type Sort",
+        "Unused KPI Eligible Type",
+        "Orphan KPI Eligible Type"
+      ],
+      "export_rows": 2,
+      "sha256": "81e2216d49df1627e5f5d3f217a0f8dda0fff7250f323d4a3b76d2428ff60f01",
+      "source_rows": 2
     },
     "DimKPI": {
       "columns": [
@@ -138,6 +185,16 @@
       "export_rows": 22,
       "sha256": "2d41bcabc31bf3e57af41bf0b0c0ae255e4d4d34b6a8cce090fdf2ed7ddc48a4",
       "source_rows": 22
+    },
+    "DimOwnershipClassification": {
+      "columns": [
+        "Ownership Classification Key",
+        "Ownership Classification",
+        "Ownership Classification Sort"
+      ],
+      "export_rows": 5,
+      "sha256": "7087a3e2e283f6c82d7fb581c319abeefea71fa4831c2713341a2c655fba207d",
+      "source_rows": 5
     },
     "DimScoringCurve": {
       "columns": [
@@ -181,6 +238,16 @@
       "export_rows": 6,
       "sha256": "aee18ba480418778c732496076deae072a0130497ae680fcde7a9015e997c318",
       "source_rows": 6
+    },
+    "DimUsageClassification": {
+      "columns": [
+        "Usage Classification Key",
+        "Usage Classification",
+        "Usage Classification Sort"
+      ],
+      "export_rows": 5,
+      "sha256": "ec83a5ef4d9ed30055df6eb8c8d2ed753a26c1b024614d65b96aec37a37bd1bc",
+      "source_rows": 5
     },
     "DimUser": {
       "columns": [
@@ -325,6 +392,75 @@
       "sha256": "41875b3ebf03866b68771345462c7eb397dde3dc5f5d46c526ccf52e7edc6baa",
       "source_rows": 171
     },
+    "FactInventoryItem": {
+      "columns": [
+        "Assessment Key",
+        "Assessment Item Key",
+        "Evidence Cutoff",
+        "Item Key",
+        "Item Name",
+        "Item Type Key",
+        "Item Type",
+        "Workspace Key",
+        "Workspace Name",
+        "Workspace Type",
+        "Workspace State",
+        "Assessment Workspace Key",
+        "Created At",
+        "Deleted At",
+        "Lifecycle Status",
+        "Item Age Days",
+        "Age Bucket Key",
+        "Age Bucket",
+        "Age Bucket Sort",
+        "Unused KPI In Scope",
+        "Unused KPI Eligible",
+        "Usage Classification Key",
+        "Usage Classification",
+        "Usage Reason",
+        "Qualifying Usage In Window",
+        "Activity Window Complete",
+        "Last Qualifying Usage At",
+        "Days Since Last Qualifying Usage",
+        "Never Used Claim Supported",
+        "Ownership Classification Key",
+        "Ownership Classification",
+        "Ownership Evidence Status",
+        "Orphan Classification",
+        "Orphan Reason",
+        "Valid Owner Count",
+        "Active Employee Owner Count",
+        "Approved Non Person Owner Count",
+        "Invalid Owner Count",
+        "No Active Employee Owner",
+        "Official Orphan",
+        "Ownership Assessed",
+        "Evidence Completeness",
+        "Snapshot Date"
+      ],
+      "export_rows": 594,
+      "sha256": "66e1a7ff21da58b62693a73251f56ac08409ffdee5d5b152e0c43aae35062abc",
+      "source_rows": 594
+    },
+    "FactItemOwner": {
+      "columns": [
+        "Assessment Key",
+        "Item Key",
+        "Item Type Key",
+        "Owner Principal Key",
+        "Owner Kind",
+        "Owner Status",
+        "Owner Validity",
+        "Effective From",
+        "Effective To",
+        "Is Valid Owner",
+        "Is Active Employee Owner",
+        "Is Approved Non Person Owner"
+      ],
+      "export_rows": 594,
+      "sha256": "23e9b072aa38abc391241c76f77210a3f394f2d337505baf6dedfc26d5556dcf",
+      "source_rows": 594
+    },
     "FactKPIContribution": {
       "columns": [
         "Assessment Key",
@@ -338,6 +474,64 @@
       "export_rows": 24352,
       "sha256": "f5f7c4a350905827f0188a4ceea3797bc7f7a83a35444d5ce91f16207033b9a5",
       "source_rows": 24352
+    },
+    "FactModelFreshness": {
+      "columns": [
+        "Assessment Key",
+        "Evidence Cutoff",
+        "Model Key",
+        "Semantic Model",
+        "Workspace Key",
+        "Workspace Name",
+        "Assessment Workspace Key",
+        "Associated Report Count",
+        "Refresh Dependent",
+        "Freshness Class",
+        "Max Age Hours",
+        "Last Successful Refresh At",
+        "Hours Since Last Successful Refresh",
+        "Days Since Last Successful Refresh",
+        "Freshness Classification Key",
+        "Freshness Classification",
+        "Stale Status",
+        "Refresh Evidence Status",
+        "Refresh KPI Eligible",
+        "Last Refresh Status"
+      ],
+      "export_rows": 224,
+      "sha256": "c32fd49a803829e20d41d24849a3d5ba0b0843462795068685f2f68430e861f5",
+      "source_rows": 224
+    },
+    "FactReportModelBinding": {
+      "columns": [
+        "Assessment Key",
+        "Evidence Cutoff",
+        "Binding Row Key",
+        "Report Key",
+        "Report Name",
+        "Report Workspace Key",
+        "Workspace Name",
+        "Report Assessment Workspace Key",
+        "Model Key",
+        "Semantic Model",
+        "Model Workspace Key",
+        "Model Workspace Name",
+        "Has Associated Report",
+        "Binding Evidence Status",
+        "Last Successful Refresh At",
+        "Last Successful Refresh Date",
+        "Hours Since Last Successful Refresh",
+        "Days Since Last Successful Refresh",
+        "Max Age Hours",
+        "Freshness Class",
+        "Freshness Classification Key",
+        "Freshness Classification",
+        "Stale Status",
+        "Refresh Evidence Status"
+      ],
+      "export_rows": 421,
+      "sha256": "4ebf8edc0e7db8378e8fb8e9074a46fa30965192ccdf719cb80df1c1bb917487",
+      "source_rows": 421
     },
     "FactScoringCurvePoint": {
       "columns": [

@@ -1,0 +1,32 @@
+/// Item-level ownership classifications for orphaned-content diagnostics.
+table DimOwnershipClassification
+
+	column 'Ownership Classification Key'
+		dataType: string
+		isHidden
+		isUnique
+		summarizeBy: none
+		sourceColumn: Ownership Classification Key
+
+	column 'Ownership Classification'
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: Ownership Classification
+		sortByColumn: 'Ownership Classification Sort'
+
+	column 'Ownership Classification Sort'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Ownership Classification Sort
+
+	partition DimOwnershipClassification = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimOwnershipClassification.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Ownership Classification Key", type text}, {"Ownership Classification", type text}, {"Ownership Classification Sort", Int64.Type}}, "en-US")
+				in
+				    Typed

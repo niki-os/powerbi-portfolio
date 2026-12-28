@@ -1,0 +1,44 @@
+/// Mutually exclusive item-age buckets. Unknown is reserved for missing, invalid, or negative ages.
+table DimAgeBucket
+
+	column 'Age Bucket Key'
+		dataType: string
+		isHidden
+		isUnique
+		summarizeBy: none
+		sourceColumn: Age Bucket Key
+
+	column 'Age Bucket'
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: Age Bucket
+		sortByColumn: 'Age Bucket Sort'
+
+	column 'Age Bucket Sort'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Age Bucket Sort
+
+	column 'Minimum Days'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Minimum Days
+
+	column 'Maximum Days'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Maximum Days
+
+	partition DimAgeBucket = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimAgeBucket.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Age Bucket Key", type text}, {"Age Bucket", type text}, {"Age Bucket Sort", Int64.Type}, {"Minimum Days", Int64.Type}, {"Maximum Days", Int64.Type}}, "en-US")
+				in
+				    Typed

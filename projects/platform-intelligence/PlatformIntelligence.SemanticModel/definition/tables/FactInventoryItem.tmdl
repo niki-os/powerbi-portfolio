@@ -1,0 +1,246 @@
+/// One row per assessment version and content item. Historical names and workspace placement are stored on the fact.
+table FactInventoryItem
+
+	column 'Assessment Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Assessment Key
+
+	column 'Assessment Item Key'
+		dataType: string
+		isHidden
+		isUnique
+		summarizeBy: none
+		sourceColumn: Assessment Item Key
+
+	column 'Evidence Cutoff'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Evidence Cutoff
+
+	column 'Item Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Item Key
+
+	column 'Item Name'
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: Item Name
+
+	column 'Item Type Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Item Type Key
+
+	column 'Item Type'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Item Type
+
+	column 'Workspace Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Workspace Key
+
+	column 'Workspace Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Workspace Name
+
+	column 'Workspace Type'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Workspace Type
+
+	column 'Workspace State'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Workspace State
+
+	column 'Assessment Workspace Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Assessment Workspace Key
+
+	column 'Created At'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		summarizeBy: none
+		sourceColumn: Created At
+
+	column 'Deleted At'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		summarizeBy: none
+		sourceColumn: Deleted At
+
+	column 'Lifecycle Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Lifecycle Status
+
+	column 'Item Age Days'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Item Age Days
+
+	column 'Age Bucket Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Age Bucket Key
+
+	column 'Age Bucket'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Age Bucket
+
+	column 'Age Bucket Sort'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Age Bucket Sort
+
+	column 'Unused KPI In Scope'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: Unused KPI In Scope
+
+	column 'Unused KPI Eligible'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: Unused KPI Eligible
+
+	column 'Usage Classification Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Usage Classification Key
+
+	column 'Usage Classification'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Usage Classification
+
+	column 'Usage Reason'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Usage Reason
+
+	column 'Qualifying Usage In Window'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: Qualifying Usage In Window
+
+	column 'Activity Window Complete'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: Activity Window Complete
+
+	column 'Last Qualifying Usage At'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		summarizeBy: none
+		sourceColumn: Last Qualifying Usage At
+
+	column 'Days Since Last Qualifying Usage'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Days Since Last Qualifying Usage
+
+	column 'Never Used Claim Supported'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: Never Used Claim Supported
+
+	column 'Ownership Classification Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Ownership Classification Key
+
+	column 'Ownership Classification'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Ownership Classification
+
+	column 'Ownership Evidence Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Ownership Evidence Status
+
+	column 'Orphan Classification'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Orphan Classification
+
+	column 'Orphan Reason'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Orphan Reason
+
+	column 'Valid Owner Count'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Valid Owner Count
+
+	column 'Active Employee Owner Count'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Active Employee Owner Count
+
+	column 'Approved Non Person Owner Count'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Approved Non Person Owner Count
+
+	column 'Invalid Owner Count'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Invalid Owner Count
+
+	column 'No Active Employee Owner'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: No Active Employee Owner
+
+	column 'Official Orphan'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: Official Orphan
+
+	column 'Ownership Assessed'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: Ownership Assessed
+
+	column 'Evidence Completeness'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Evidence Completeness
+
+	column 'Snapshot Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: Snapshot Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition FactInventoryItem = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "FactInventoryItem.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Assessment Key", type text}, {"Assessment Item Key", type text}, {"Evidence Cutoff", type text}, {"Item Key", type text}, {"Item Name", type text}, {"Item Type Key", type text}, {"Item Type", type text}, {"Workspace Key", type text}, {"Workspace Name", type text}, {"Workspace Type", type text}, {"Workspace State", type text}, {"Assessment Workspace Key", type text}, {"Created At", type datetime}, {"Deleted At", type datetime}, {"Lifecycle Status", type text}, {"Item Age Days", Int64.Type}, {"Age Bucket Key", type text}, {"Age Bucket", type text}, {"Age Bucket Sort", Int64.Type}, {"Unused KPI In Scope", type logical}, {"Unused KPI Eligible", type logical}, {"Usage Classification Key", type text}, {"Usage Classification", type text}, {"Usage Reason", type text}, {"Qualifying Usage In Window", type logical}, {"Activity Window Complete", type logical}, {"Last Qualifying Usage At", type datetime}, {"Days Since Last Qualifying Usage", Int64.Type}, {"Never Used Claim Supported", type logical}, {"Ownership Classification Key", type text}, {"Ownership Classification", type text}, {"Ownership Evidence Status", type text}, {"Orphan Classification", type text}, {"Orphan Reason", type text}, {"Valid Owner Count", Int64.Type}, {"Active Employee Owner Count", Int64.Type}, {"Approved Non Person Owner Count", Int64.Type}, {"Invalid Owner Count", Int64.Type}, {"No Active Employee Owner", type logical}, {"Official Orphan", type logical}, {"Ownership Assessed", type logical}, {"Evidence Completeness", type text}, {"Snapshot Date", type date}}, "en-US")
+				in
+				    Typed

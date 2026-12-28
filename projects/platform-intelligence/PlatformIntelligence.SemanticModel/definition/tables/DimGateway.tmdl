@@ -1,20 +1,24 @@
 /// DimGateway
 table DimGateway
+	lineageTag: 34d63d54-3cf2-415b-bfc3-7d30a74f0501
 
 	column 'Gateway Key'
 		dataType: string
 		isHidden
+		lineageTag: 3b29108a-d36e-4766-a71c-f0f5dbcbfe4a
 		summarizeBy: none
 		sourceColumn: Gateway Key
 
 	column Gateway
 		dataType: string
+		lineageTag: b0904c8d-eb3f-45cd-a3a7-e3c323a98e26
 		isDefaultLabel
 		summarizeBy: none
 		sourceColumn: Gateway
 
 	column Status
 		dataType: string
+		lineageTag: d51f3107-073b-49aa-8104-4e96519f425e
 		summarizeBy: none
 		sourceColumn: Status
 
@@ -27,3 +31,4 @@ table DimGateway
 				    Typed = Table.TransformColumnTypes(Promoted, {{"Gateway Key", type text}, {"Gateway", type text}, {"Status", type text}}, "en-US")
 				in
 				    Typed
+

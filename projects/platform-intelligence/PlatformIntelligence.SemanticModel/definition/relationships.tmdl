@@ -65,3 +65,52 @@ relationship KPISubject
 relationship CurvePoint
 	fromColumn: FactScoringCurvePoint.'Curve Id'
 	toColumn: DimScoringCurve.'Curve Id'
+
+relationship InventoryAssessment
+	fromColumn: FactInventoryItem.'Assessment Key'
+	toColumn: DimAssessment.'Assessment Key'
+
+relationship InventoryAgeBucket
+	fromColumn: FactInventoryItem.'Age Bucket Key'
+	toColumn: DimAgeBucket.'Age Bucket Key'
+
+relationship InventoryUsage
+	fromColumn: FactInventoryItem.'Usage Classification Key'
+	toColumn: DimUsageClassification.'Usage Classification Key'
+
+relationship InventoryOwnership
+	fromColumn: FactInventoryItem.'Ownership Classification Key'
+	toColumn: DimOwnershipClassification.'Ownership Classification Key'
+
+relationship InventoryItemType
+	fromColumn: FactInventoryItem.'Item Type Key'
+	toColumn: DimItemType.'Item Type Key'
+
+relationship OwnerAssessment
+	fromColumn: FactItemOwner.'Assessment Key'
+	toColumn: DimAssessment.'Assessment Key'
+
+relationship OwnerItemType
+	fromColumn: FactItemOwner.'Item Type Key'
+	toColumn: DimItemType.'Item Type Key'
+
+relationship FreshnessAssessment
+	fromColumn: FactModelFreshness.'Assessment Key'
+	toColumn: DimAssessment.'Assessment Key'
+
+relationship FreshnessClassification
+	fromColumn: FactModelFreshness.'Freshness Classification Key'
+	toColumn: DimFreshnessClassification.'Freshness Classification Key'
+
+relationship BindingAssessment
+	fromColumn: FactReportModelBinding.'Assessment Key'
+	toColumn: DimAssessment.'Assessment Key'
+
+relationship BindingFreshness
+	fromColumn: FactReportModelBinding.'Freshness Classification Key'
+	toColumn: DimFreshnessClassification.'Freshness Classification Key'
+
+relationship AssessmentWorkspace
+	fromColumn: DimAssessmentWorkspace.'Assessment Key'
+	toColumn: DimAssessment.'Assessment Key'
+

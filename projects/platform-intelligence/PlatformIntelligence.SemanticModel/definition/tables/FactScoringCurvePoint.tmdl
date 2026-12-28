@@ -1,30 +1,36 @@
 /// One row per scoring curve point, including the December incident proration curve.
 table FactScoringCurvePoint
+	lineageTag: b6173d3e-3140-4aa9-9b2f-2fe8ed78430d
 
 	column 'Curve Id'
 		dataType: string
 		isHidden
+		lineageTag: d45023e2-b268-45aa-88d8-e0ad7ed65e2a
 		summarizeBy: none
 		sourceColumn: Curve Id
 
 	column 'Point Order'
 		dataType: int64
+		lineageTag: 31699f47-9162-4044-9e86-b067c1ffbafd
 		summarizeBy: none
 		sourceColumn: Point Order
 
 	column 'Input Value'
 		dataType: double
+		lineageTag: 29a3fded-05ba-4e1f-b4d8-2497013c06fe
 		summarizeBy: none
 		sourceColumn: Input Value
 
 	column Score
 		dataType: double
+		lineageTag: a090c553-ece7-4f03-aaee-573d62d96c64
 		summarizeBy: none
 		sourceColumn: Score
 
 	column 'Configuration Id'
 		dataType: string
 		isHidden
+		lineageTag: 7b3e31a2-0110-40b3-bf64-58d12d3611fe
 		summarizeBy: none
 		sourceColumn: Configuration Id
 
@@ -37,3 +43,4 @@ table FactScoringCurvePoint
 				    Typed = Table.TransformColumnTypes(Promoted, {{"Curve Id", type text}, {"Point Order", Int64.Type}, {"Input Value", type number}, {"Score", type number}, {"Configuration Id", type text}}, "en-US")
 				in
 				    Typed
+
