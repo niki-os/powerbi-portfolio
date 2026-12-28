@@ -116,7 +116,18 @@ TABLE_SPECS = {
         ],
     ),
     "DimAssessmentWorkspace": (
-        "One row per assessment version and workspace. Names and state are historical as of the assessment snapshot.",
+        "One row per assessment version and workspace. This is the item and report workspace role.",
+        [
+            ("Assessment Workspace Key", {**HIDDEN, "unique": True}),
+            ("Assessment Key", HIDDEN),
+            ("Workspace Key", HIDDEN),
+            ("Workspace", {**TEXT, "label": True}),
+            ("Workspace Type", TEXT),
+            ("Workspace State", TEXT),
+        ],
+    ),
+    "DimModelWorkspace": (
+        "Role-playing copy of the assessment-relative workspace snapshot for semantic-model workspace filtering.",
         [
             ("Assessment Workspace Key", {**HIDDEN, "unique": True}),
             ("Assessment Key", HIDDEN),
@@ -180,6 +191,7 @@ TABLE_SPECS = {
             ("Assessment Key", HIDDEN),
             ("Item Key", HIDDEN),
             ("Item Type Key", HIDDEN),
+            ("Assessment Workspace Key", HIDDEN),
             ("Owner Principal Key", HIDDEN),
             ("Owner Kind", TEXT),
             ("Owner Status", TEXT),
@@ -231,6 +243,7 @@ TABLE_SPECS = {
             ("Semantic Model", TEXT),
             ("Model Workspace Key", HIDDEN),
             ("Model Workspace Name", TEXT),
+            ("Model Assessment Workspace Key", HIDDEN),
             ("Has Associated Report", BOOL),
             ("Binding Evidence Status", TEXT),
             ("Last Successful Refresh At", DATETIME),

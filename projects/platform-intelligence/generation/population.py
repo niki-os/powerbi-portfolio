@@ -134,6 +134,7 @@ def build_population() -> dict:
                 "fill": True,
             }
         )
+    _apply_lifecycle(models, reports)
     if len(people) != 18 or len(services) != 2 or len(workspaces) != 24 or len(models) != 28 or len(reports) != 48:
         raise RuntimeError(
             f"Population counts drifted: people={len(people)} services={len(services)} "
@@ -197,6 +198,91 @@ def _report(key, name, workspace, created, model, endorsements=None, binding_cha
         "endorsements": endorsements or [],
         "fill": fill,
     }
+
+
+# Deterministic creation dates for kinfield-evidence-3. Scenario reports that
+# already have dated activity, ownership, or June age-boundary checks keep
+# their original created timestamps unless listed here.
+_CREATED = {
+    "model-fresh": "2023-01-16T00:00:00Z",
+    "model-stale": "2023-06-02T00:00:00Z",
+    "model-reused": "2024-03-11T00:00:00Z",
+    "model-downstream": "2024-09-04T00:00:00Z",
+    "model-long": "2025-02-17T00:00:00Z",
+    "model-short": "2024-06-01T00:00:00Z",
+    "model-truncated": "2025-11-08T00:00:00Z",
+    "model-unknown": "2026-01-10T00:00:00Z",
+    "model-failed-long": "2026-02-20T00:00:00Z",
+    "model-gateway-required": "2024-08-19T00:00:00Z",
+    "model-single": "2026-01-18T00:00:00Z",
+    "model-single-exception": "2026-07-01T00:00:00Z",
+    "model-cloud-clean": "2026-08-12T00:00:00Z",
+    "model-cloud-gateway": "2023-11-03T00:00:00Z",
+    "model-missing-source": "2025-04-09T00:00:00Z",
+    "model-unbound": "2026-09-28T00:00:00Z",
+    "model-direct": "2024-01-22T00:00:00Z",
+    "model-bg-01": "2023-05-30T00:00:00Z",
+    "model-bg-02": "2024-10-16T00:00:00Z",
+    "model-bg-03": "2025-06-11T00:00:00Z",
+    "model-bg-04": "2025-12-18T00:00:00Z",
+    "model-bg-05": "2026-03-09T00:00:00Z",
+    "model-bg-06": "2026-06-25T00:00:00Z",
+    "model-bg-07": "2026-08-30T00:00:00Z",
+    "model-bg-08": "2026-09-19T00:00:00Z",
+    "model-bg-09": "2026-10-27T00:00:00Z",
+    "model-bg-10": "2026-11-21T00:00:00Z",
+    "model-bg-11": "2026-12-04T00:00:00Z",
+    "report-single": "2026-07-20T00:00:00Z",
+    "report-exception": "2026-08-18T00:00:00Z",
+    "report-rebound": "2026-09-20T00:00:00Z",
+    "report-personal-owner": "2026-10-18T00:00:00Z",
+    "report-personal-ws": "2026-11-08T00:00:00Z",
+    "report-personal-item": "2026-11-25T00:00:00Z",
+    "report-personal-both": "2025-05-12T00:00:00Z",
+    "report-personal-exception": "2024-12-03T00:00:00Z",
+    "report-personal-incomplete": "2026-06-30T00:00:00Z",
+    "report-bg-01": "2023-06-15T00:00:00Z",
+    "report-bg-02": "2024-11-01T00:00:00Z",
+    "report-bg-03": "2025-06-20T00:00:00Z",
+    "report-bg-04": "2025-12-28T00:00:00Z",
+    "report-bg-05": "2026-03-20T00:00:00Z",
+    "report-bg-06": "2026-06-28T00:00:00Z",
+    "report-bg-07": "2026-09-02T00:00:00Z",
+    "report-bg-08": "2026-09-25T00:00:00Z",
+    "report-bg-09": "2026-11-01T00:00:00Z",
+    "report-bg-10": "2026-11-28T00:00:00Z",
+    "report-bg-11": "2026-12-10T00:00:00Z",
+    "report-bg-12": "2026-07-14T00:00:00Z",
+    "report-bg-13": "2026-08-09T00:00:00Z",
+    "report-bg-14": "2026-09-21T00:00:00Z",
+    "report-bg-15": "2026-10-03T00:00:00Z",
+    "report-bg-16": "2026-10-22T00:00:00Z",
+    "report-bg-17": "2026-11-04T00:00:00Z",
+    "report-bg-18": "2026-11-18T00:00:00Z",
+    "report-bg-19": "2026-12-08T00:00:00Z",
+    "report-bg-20": "2026-11-10T00:00:00Z",
+}
+
+_UNUSED_FILL = {"report-bg-03", "report-bg-15", "report-bg-17", "report-bg-19"}
+_DELETED = {"report-bg-01": "2026-08-15", "report-bg-02": "2026-11-05"}
+
+
+def _apply_lifecycle(models: list[dict], reports: list[dict]) -> None:
+    for model in models:
+        created = _CREATED.get(model["key"])
+        if created:
+            model["created"] = created
+    for report in reports:
+        created = _CREATED.get(report["key"])
+        if created:
+            report["created"] = created
+            report["bindings"][0]["from"] = created[:10]
+        if report["key"] in _UNUSED_FILL:
+            report["fill"] = False
+        deleted_on = _DELETED.get(report["key"])
+        if deleted_on:
+            report["deleted_on"] = deleted_on
+            report["fill"] = False
 
 
 def _named_reports() -> list[dict]:

@@ -1,0 +1,47 @@
+/// Role-playing copy of the assessment-relative workspace snapshot for semantic-model workspace filtering.
+table DimModelWorkspace
+
+	column 'Assessment Workspace Key'
+		dataType: string
+		isHidden
+		isUnique
+		summarizeBy: none
+		sourceColumn: Assessment Workspace Key
+
+	column 'Assessment Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Assessment Key
+
+	column 'Workspace Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Workspace Key
+
+	column Workspace
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: Workspace
+
+	column 'Workspace Type'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Workspace Type
+
+	column 'Workspace State'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Workspace State
+
+	partition DimModelWorkspace = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimModelWorkspace.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Assessment Workspace Key", type text}, {"Assessment Key", type text}, {"Workspace Key", type text}, {"Workspace", type text}, {"Workspace Type", type text}, {"Workspace State", type text}}, "en-US")
+				in
+				    Typed

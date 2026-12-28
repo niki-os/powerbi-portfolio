@@ -1,15 +1,18 @@
 /// One row per assessment version and report, plus one row for each semantic model with no associated report.
 table FactReportModelBinding
+	lineageTag: ae8ee611-275e-4b0c-9006-04c32bfd98e0
 
 	column 'Assessment Key'
 		dataType: string
 		isHidden
+		lineageTag: 1a42fd07-f2c6-4670-93e0-141b16d7b913
 		summarizeBy: none
 		sourceColumn: Assessment Key
 
 	column 'Evidence Cutoff'
 		dataType: string
 		isHidden
+		lineageTag: af0afa28-6b5b-4d7a-a334-5c43c052b773
 		summarizeBy: none
 		sourceColumn: Evidence Cutoff
 
@@ -17,17 +20,20 @@ table FactReportModelBinding
 		dataType: string
 		isHidden
 		isUnique
+		lineageTag: 5675823e-024b-4a6c-a63a-95ef0f5984a0
 		summarizeBy: none
 		sourceColumn: Binding Row Key
 
 	column 'Report Key'
 		dataType: string
 		isHidden
+		lineageTag: 3589b82f-c091-415c-88bd-e072ea191c28
 		summarizeBy: none
 		sourceColumn: Report Key
 
 	column 'Report Name'
 		dataType: string
+		lineageTag: fc0757f2-a511-4101-adc5-142e6f3ddf7f
 		isDefaultLabel
 		summarizeBy: none
 		sourceColumn: Report Name
@@ -35,61 +41,78 @@ table FactReportModelBinding
 	column 'Report Workspace Key'
 		dataType: string
 		isHidden
+		lineageTag: fae8948f-1aa8-45b2-b2fa-81479df5615c
 		summarizeBy: none
 		sourceColumn: Report Workspace Key
 
 	column 'Workspace Name'
 		dataType: string
+		lineageTag: 258d87e0-c6bc-4838-be9b-2370883bac2f
 		summarizeBy: none
 		sourceColumn: Workspace Name
 
 	column 'Report Assessment Workspace Key'
 		dataType: string
 		isHidden
+		lineageTag: cc8013a7-1a6a-4e4e-a2d2-b97f52e37985
 		summarizeBy: none
 		sourceColumn: Report Assessment Workspace Key
 
 	column 'Model Key'
 		dataType: string
 		isHidden
+		lineageTag: d544c974-28e1-4402-882d-033899bd8091
 		summarizeBy: none
 		sourceColumn: Model Key
 
 	column 'Semantic Model'
 		dataType: string
+		lineageTag: ee14ffb1-4e48-4e62-8f9e-e0208ba3ae1a
 		summarizeBy: none
 		sourceColumn: Semantic Model
 
 	column 'Model Workspace Key'
 		dataType: string
 		isHidden
+		lineageTag: 538a2fb0-ccbf-47c4-88a1-865968db9df4
 		summarizeBy: none
 		sourceColumn: Model Workspace Key
 
 	column 'Model Workspace Name'
 		dataType: string
+		lineageTag: 977ba274-f090-4cd1-b879-151d71048006
 		summarizeBy: none
 		sourceColumn: Model Workspace Name
 
+	column 'Model Assessment Workspace Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Model Assessment Workspace Key
+
 	column 'Has Associated Report'
 		dataType: boolean
+		lineageTag: 205aca18-8cef-4319-a69f-63e99f5cd54f
 		summarizeBy: none
 		sourceColumn: Has Associated Report
 
 	column 'Binding Evidence Status'
 		dataType: string
+		lineageTag: 55f9bff4-4d67-434a-8913-effd776631ae
 		summarizeBy: none
 		sourceColumn: Binding Evidence Status
 
 	column 'Last Successful Refresh At'
 		dataType: dateTime
 		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: f506e572-2a69-4979-975a-8e2b0bb76ad2
 		summarizeBy: none
 		sourceColumn: Last Successful Refresh At
 
 	column 'Last Successful Refresh Date'
 		dataType: dateTime
 		formatString: yyyy-mm-dd
+		lineageTag: 4c8158c7-568a-4581-b8fe-eda5ca69c47f
 		summarizeBy: none
 		sourceColumn: Last Successful Refresh Date
 
@@ -98,43 +121,51 @@ table FactReportModelBinding
 	column 'Hours Since Last Successful Refresh'
 		dataType: double
 		formatString: 0.00
+		lineageTag: 738b09bf-6f1a-4fc2-b4bd-62174889b886
 		summarizeBy: none
 		sourceColumn: Hours Since Last Successful Refresh
 
 	column 'Days Since Last Successful Refresh'
 		dataType: double
 		formatString: 0.00
+		lineageTag: 25d9e143-c86d-48c9-a998-b9c07959c352
 		summarizeBy: none
 		sourceColumn: Days Since Last Successful Refresh
 
 	column 'Max Age Hours'
 		dataType: double
+		lineageTag: 4280a8af-95f8-42ae-8af0-e09988eb2656
 		summarizeBy: none
 		sourceColumn: Max Age Hours
 
 	column 'Freshness Class'
 		dataType: string
+		lineageTag: dc4bee5c-4a50-4f2a-9641-0f2491365f3e
 		summarizeBy: none
 		sourceColumn: Freshness Class
 
 	column 'Freshness Classification Key'
 		dataType: string
 		isHidden
+		lineageTag: 24f58701-55b4-4dfd-924b-fbc494de2e9c
 		summarizeBy: none
 		sourceColumn: Freshness Classification Key
 
 	column 'Freshness Classification'
 		dataType: string
+		lineageTag: 6ac0d623-dcf6-4c9f-9280-37947438b03f
 		summarizeBy: none
 		sourceColumn: Freshness Classification
 
 	column 'Stale Status'
 		dataType: boolean
+		lineageTag: d4061872-5d19-4b30-b63e-04e4bf58df66
 		summarizeBy: none
 		sourceColumn: Stale Status
 
 	column 'Refresh Evidence Status'
 		dataType: string
+		lineageTag: c1e23e39-1ca2-4b2a-a5e3-93365bf9db8c
 		summarizeBy: none
 		sourceColumn: Refresh Evidence Status
 
@@ -144,6 +175,7 @@ table FactReportModelBinding
 				let
 				    Source = Csv.Document(File.Contents(DataFolder & "FactReportModelBinding.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-				    Typed = Table.TransformColumnTypes(Promoted, {{"Assessment Key", type text}, {"Evidence Cutoff", type text}, {"Binding Row Key", type text}, {"Report Key", type text}, {"Report Name", type text}, {"Report Workspace Key", type text}, {"Workspace Name", type text}, {"Report Assessment Workspace Key", type text}, {"Model Key", type text}, {"Semantic Model", type text}, {"Model Workspace Key", type text}, {"Model Workspace Name", type text}, {"Has Associated Report", type logical}, {"Binding Evidence Status", type text}, {"Last Successful Refresh At", type datetime}, {"Last Successful Refresh Date", type date}, {"Hours Since Last Successful Refresh", type number}, {"Days Since Last Successful Refresh", type number}, {"Max Age Hours", type number}, {"Freshness Class", type text}, {"Freshness Classification Key", type text}, {"Freshness Classification", type text}, {"Stale Status", type logical}, {"Refresh Evidence Status", type text}}, "en-US")
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Assessment Key", type text}, {"Evidence Cutoff", type text}, {"Binding Row Key", type text}, {"Report Key", type text}, {"Report Name", type text}, {"Report Workspace Key", type text}, {"Workspace Name", type text}, {"Report Assessment Workspace Key", type text}, {"Model Key", type text}, {"Semantic Model", type text}, {"Model Workspace Key", type text}, {"Model Workspace Name", type text}, {"Model Assessment Workspace Key", type text}, {"Has Associated Report", type logical}, {"Binding Evidence Status", type text}, {"Last Successful Refresh At", type datetime}, {"Last Successful Refresh Date", type date}, {"Hours Since Last Successful Refresh", type number}, {"Days Since Last Successful Refresh", type number}, {"Max Age Hours", type number}, {"Freshness Class", type text}, {"Freshness Classification Key", type text}, {"Freshness Classification", type text}, {"Stale Status", type logical}, {"Refresh Evidence Status", type text}}, "en-US")
 				in
 				    Typed
+

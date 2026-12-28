@@ -4,10 +4,13 @@ model Model
 	defaultPowerBIDataSourceVersion: powerBI_V3
 	discourageImplicitMeasures
 	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["DimDate", "DimAssessment", "DimSubject", "DimKPI", "DimWorkspace", "DimContent", "DimSemanticModel", "DimUser", "DimCapacity", "DimGateway", "DimCriticalCondition", "DimScoringCurve", "DimGradeBoundary", "DimSubjectWeight", "DimKPIWeight", "FactScoringCurvePoint", "FactAssessmentKPI", "FactAssessmentKPIScore", "FactAssessmentSubject", "FactAssessmentPlatform", "FactCriticalCondition", "FactImprovementOpportunity", "FactKPIContribution", "DimAgeBucket", "DimUsageClassification", "DimOwnershipClassification", "DimFreshnessClassification", "DimItemType", "DimAssessmentWorkspace", "FactInventoryItem", "FactItemOwner", "FactModelFreshness", "FactReportModelBinding", "Scenario Inventory Weight", "Scenario Governance Weight", "Scenario Semantic Weight", "Scenario Reliability Weight", "Scenario Usage Weight", "Scenario FinOps Weight", "Scenario KPI Weight 1", "Scenario KPI Weight 2", "Scenario KPI Weight 3", "Scenario KPI Weight 4", "Scenario Ratio Input", "Scenario Quantity Input", "Scenario Policy", "Scenario Remediation", "Scenario Subject", "Score Donut Segment", "History Axis", "Metrics", "DataFolder"]
+annotation PBI_QueryOrder = ["DimDate", "DimAssessment", "DimSubject", "DimKPI", "DimWorkspace", "DimContent", "DimSemanticModel", "DimUser", "DimCapacity", "DimGateway", "DimCriticalCondition", "DimScoringCurve", "DimGradeBoundary", "DimSubjectWeight", "DimKPIWeight", "FactScoringCurvePoint", "FactAssessmentKPI", "FactAssessmentKPIScore", "FactAssessmentSubject", "FactAssessmentPlatform", "FactCriticalCondition", "FactImprovementOpportunity", "FactKPIContribution", "DimAgeBucket", "DimUsageClassification", "DimOwnershipClassification", "DimFreshnessClassification", "DimItemType", "DimAssessmentWorkspace", "DimModelWorkspace", "FactInventoryItem", "FactItemOwner", "FactModelFreshness", "FactReportModelBinding", "Scenario Inventory Weight", "Scenario Governance Weight", "Scenario Semantic Weight", "Scenario Reliability Weight", "Scenario Usage Weight", "Scenario FinOps Weight", "Scenario KPI Weight 1", "Scenario KPI Weight 2", "Scenario KPI Weight 3", "Scenario KPI Weight 4", "Scenario Ratio Input", "Scenario Quantity Input", "Scenario Policy", "Scenario Remediation", "Scenario Subject", "Score Donut Segment", "History Axis", "Metrics", "DataFolder"]
 
 annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
 
@@ -34,16 +37,6 @@ ref table FactAssessmentPlatform
 ref table FactCriticalCondition
 ref table FactImprovementOpportunity
 ref table FactKPIContribution
-ref table DimAgeBucket
-ref table DimUsageClassification
-ref table DimOwnershipClassification
-ref table DimFreshnessClassification
-ref table DimItemType
-ref table DimAssessmentWorkspace
-ref table FactInventoryItem
-ref table FactItemOwner
-ref table FactModelFreshness
-ref table FactReportModelBinding
 ref table 'Scenario Inventory Weight'
 ref table 'Scenario Governance Weight'
 ref table 'Scenario Semantic Weight'
@@ -62,6 +55,17 @@ ref table 'Scenario Subject'
 ref table Metrics
 ref table 'Score Donut Segment'
 ref table 'History Axis'
+ref table DimAgeBucket
+ref table DimUsageClassification
+ref table DimOwnershipClassification
+ref table DimFreshnessClassification
+ref table DimItemType
+ref table DimAssessmentWorkspace
+ref table DimModelWorkspace
+ref table FactInventoryItem
+ref table FactItemOwner
+ref table FactModelFreshness
+ref table FactReportModelBinding
 
 ref cultureInfo en-US
 

@@ -1,15 +1,18 @@
 /// Semantic-model freshness classifications used by stale-content diagnostics.
 table DimFreshnessClassification
+	lineageTag: 554797e2-f949-4619-b6ce-dab9211b3598
 
 	column 'Freshness Classification Key'
 		dataType: string
 		isHidden
 		isUnique
+		lineageTag: 1a17ba25-75a5-48a2-a0be-81b14d8dceaa
 		summarizeBy: none
 		sourceColumn: Freshness Classification Key
 
 	column 'Freshness Classification'
 		dataType: string
+		lineageTag: 2711eddf-9776-4fe9-a2dc-c60e41436efa
 		isDefaultLabel
 		summarizeBy: none
 		sourceColumn: Freshness Classification
@@ -18,6 +21,7 @@ table DimFreshnessClassification
 	column 'Freshness Classification Sort'
 		dataType: int64
 		isHidden
+		lineageTag: b4fb94bd-1262-4996-89f5-6afa112a0ac8
 		summarizeBy: none
 		sourceColumn: Freshness Classification Sort
 
@@ -30,3 +34,4 @@ table DimFreshnessClassification
 				    Typed = Table.TransformColumnTypes(Promoted, {{"Freshness Classification Key", type text}, {"Freshness Classification", type text}, {"Freshness Classification Sort", Int64.Type}}, "en-US")
 				in
 				    Typed
+

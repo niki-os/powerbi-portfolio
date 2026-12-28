@@ -1,26 +1,31 @@
 /// One row per assessment version and semantic model. This is the stale-content KPI grain.
 table FactModelFreshness
+	lineageTag: 95f6fd10-09b9-4e05-a736-8bf5731bdc20
 
 	column 'Assessment Key'
 		dataType: string
 		isHidden
+		lineageTag: 12265dbd-8826-46e9-b4e7-8d6ae69e6aea
 		summarizeBy: none
 		sourceColumn: Assessment Key
 
 	column 'Evidence Cutoff'
 		dataType: string
 		isHidden
+		lineageTag: 12a69ede-b021-4b77-80d8-e213769e5301
 		summarizeBy: none
 		sourceColumn: Evidence Cutoff
 
 	column 'Model Key'
 		dataType: string
 		isHidden
+		lineageTag: d496e7e2-7847-43f4-94a2-3225d081e3b8
 		summarizeBy: none
 		sourceColumn: Model Key
 
 	column 'Semantic Model'
 		dataType: string
+		lineageTag: 038e6f22-5668-4994-beee-121ec775477d
 		isDefaultLabel
 		summarizeBy: none
 		sourceColumn: Semantic Model
@@ -28,86 +33,102 @@ table FactModelFreshness
 	column 'Workspace Key'
 		dataType: string
 		isHidden
+		lineageTag: f2637333-8a44-4b51-a11f-62c3c5ab9950
 		summarizeBy: none
 		sourceColumn: Workspace Key
 
 	column 'Workspace Name'
 		dataType: string
+		lineageTag: 4c107546-0c22-4043-8d45-ee5761c1a22b
 		summarizeBy: none
 		sourceColumn: Workspace Name
 
 	column 'Assessment Workspace Key'
 		dataType: string
 		isHidden
+		lineageTag: fedda6db-b812-49ce-ae25-4ffcb8cbb7e6
 		summarizeBy: none
 		sourceColumn: Assessment Workspace Key
 
 	column 'Associated Report Count'
 		dataType: int64
+		lineageTag: 00c78628-ad57-488b-a5c1-91147f74b42f
 		summarizeBy: none
 		sourceColumn: Associated Report Count
 
 	column 'Refresh Dependent'
 		dataType: boolean
+		lineageTag: ebeafae4-3a40-42fe-8682-89f83594823b
 		summarizeBy: none
 		sourceColumn: Refresh Dependent
 
 	column 'Freshness Class'
 		dataType: string
+		lineageTag: 08b83a3d-4737-4a8a-a711-9cde74aee2a0
 		summarizeBy: none
 		sourceColumn: Freshness Class
 
 	column 'Max Age Hours'
 		dataType: double
+		lineageTag: d5b1b5ce-b2ec-4f5b-b495-925202c23ed8
 		summarizeBy: none
 		sourceColumn: Max Age Hours
 
 	column 'Last Successful Refresh At'
 		dataType: dateTime
 		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 2c57df2b-fb2a-4fb9-ba48-55047c0c4af7
 		summarizeBy: none
 		sourceColumn: Last Successful Refresh At
 
 	column 'Hours Since Last Successful Refresh'
 		dataType: double
 		formatString: 0.00
+		lineageTag: 89a3bbaa-480b-42e2-a5f6-8c95ef43b8e4
 		summarizeBy: none
 		sourceColumn: Hours Since Last Successful Refresh
 
 	column 'Days Since Last Successful Refresh'
 		dataType: double
 		formatString: 0.00
+		lineageTag: 481d5045-84e1-4281-b44a-1aac9a9a577e
 		summarizeBy: none
 		sourceColumn: Days Since Last Successful Refresh
 
 	column 'Freshness Classification Key'
 		dataType: string
 		isHidden
+		lineageTag: ed135dd6-8946-4591-90d5-9a41c2aa1739
 		summarizeBy: none
 		sourceColumn: Freshness Classification Key
 
 	column 'Freshness Classification'
 		dataType: string
+		lineageTag: ac602898-c32e-492b-a910-5c11e3e6e0c6
 		summarizeBy: none
 		sourceColumn: Freshness Classification
 
 	column 'Stale Status'
 		dataType: boolean
+		lineageTag: ddbf15bc-020a-4196-a356-4117f8534be7
 		summarizeBy: none
 		sourceColumn: Stale Status
 
 	column 'Refresh Evidence Status'
 		dataType: string
+		lineageTag: e2f0a939-f75d-4f80-8234-2b1901602e94
 		summarizeBy: none
 		sourceColumn: Refresh Evidence Status
 
 	column 'Refresh KPI Eligible'
 		dataType: boolean
+		lineageTag: fa69e7d2-910f-402a-9cfd-f146caacecf3
 		summarizeBy: none
 		sourceColumn: Refresh KPI Eligible
 
 	column 'Last Refresh Status'
 		dataType: string
+		lineageTag: f2796a86-3837-443f-87ad-c089a0e6fdf3
 		summarizeBy: none
 		sourceColumn: Last Refresh Status
 
@@ -120,3 +141,4 @@ table FactModelFreshness
 				    Typed = Table.TransformColumnTypes(Promoted, {{"Assessment Key", type text}, {"Evidence Cutoff", type text}, {"Model Key", type text}, {"Semantic Model", type text}, {"Workspace Key", type text}, {"Workspace Name", type text}, {"Assessment Workspace Key", type text}, {"Associated Report Count", Int64.Type}, {"Refresh Dependent", type logical}, {"Freshness Class", type text}, {"Max Age Hours", type number}, {"Last Successful Refresh At", type datetime}, {"Hours Since Last Successful Refresh", type number}, {"Days Since Last Successful Refresh", type number}, {"Freshness Classification Key", type text}, {"Freshness Classification", type text}, {"Stale Status", type logical}, {"Refresh Evidence Status", type text}, {"Refresh KPI Eligible", type logical}, {"Last Refresh Status", type text}}, "en-US")
 				in
 				    Typed
+

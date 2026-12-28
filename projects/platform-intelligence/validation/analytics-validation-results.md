@@ -1,6 +1,6 @@
 # Analytical validation results
 
-Executed on 21 December 2026 from `projects/platform-intelligence` against `kinfield-evidence-2`.
+Executed on 28 December 2026 from `projects/platform-intelligence` against `kinfield-evidence-3`.
 
 The independent checker reads Silver tables and `config/analytics.json`. It does not import `platform_intelligence.gold.kpis`.
 
@@ -24,17 +24,22 @@ Known coverage outcomes confirmed by the checker:
 - Restated 31 Aug uses recovered activity and still withholds the access-dependent KPIs.
 - No KPI score, subject score, platform score, or letter grade was calculated.
 
+December Inventory Hygiene actuals after the evidence-3 rebuild:
+
+| KPI | Numerator | Denominator | Actual |
+| --- | ---: | ---: | ---: |
+| Unused content rate | 13 | 48 | 0.2708333333333333 |
+| Stale content rate | 5 | 27 | 0.18518518518518517 |
+| Orphaned content rate | 5 | 67 | 0.07462686567164178 |
+
 ## Regression
 
-Command: `python -m pytest -q` from `projects/platform-intelligence`.
+Command: `.\.venv\Scripts\python.exe -m pytest -q` from `projects/platform-intelligence` with `KINFIELD_BRONZE=%TEMP%\kinfield-bronze-v3`.
 
 | Measure | Result |
 | --- | --- |
-| Baseline tests | 59 |
-| New tests | 7 |
-| Executed | 66 |
-| Passed | 66 |
+| Executed | 93 |
+| Passed | 93 |
 | Failed | 0 |
 | Skipped | 0 |
-| Not executed | 0 |
-| Runtime | 375 seconds |
+| Runtime | 818.77 seconds |

@@ -16,7 +16,7 @@ Diagnostic measures use `Assessment In Scope`. One selected assessment is used a
 | Unused Eligible Item Count | Inventory items classified `eligible_unused`. |
 | Newly Created Item Count | Inventory items classified `new_content`. |
 | Insufficient Evidence Item Count | Inventory items classified `insufficient_evidence`. |
-| Inventory Item Count % of Grand Total | Distinct item count divided by the same measure after item-type and age-bucket grouping is removed. Usage, workspace, evidence, and assessment filters remain. |
+| Inventory Item Count % of Grand Total | Distinct item count divided by the same measure after item-type and age-bucket grouping is removed. Usage, workspace, evidence, and assessment filters remain. Item workspace filters come from `DimAssessmentWorkspace`. |
 | Unused Content Rate Diagnostic | Unused eligible items divided by eligible items in the current diagnostic filter context. |
 | Official Unused Content Actual | Stored `unused_content_rate` actual for the selected assessment. |
 

@@ -110,7 +110,23 @@ relationship BindingFreshness
 	fromColumn: FactReportModelBinding.'Freshness Classification Key'
 	toColumn: DimFreshnessClassification.'Freshness Classification Key'
 
-relationship AssessmentWorkspace
-	fromColumn: DimAssessmentWorkspace.'Assessment Key'
-	toColumn: DimAssessment.'Assessment Key'
+relationship InventoryWorkspace
+	fromColumn: FactInventoryItem.'Assessment Workspace Key'
+	toColumn: DimAssessmentWorkspace.'Assessment Workspace Key'
+
+relationship OwnerWorkspace
+	fromColumn: FactItemOwner.'Assessment Workspace Key'
+	toColumn: DimAssessmentWorkspace.'Assessment Workspace Key'
+
+relationship BindingReportWorkspace
+	fromColumn: FactReportModelBinding.'Report Assessment Workspace Key'
+	toColumn: DimAssessmentWorkspace.'Assessment Workspace Key'
+
+relationship FreshnessModelWorkspace
+	fromColumn: FactModelFreshness.'Assessment Workspace Key'
+	toColumn: DimModelWorkspace.'Assessment Workspace Key'
+
+relationship BindingModelWorkspace
+	fromColumn: FactReportModelBinding.'Model Assessment Workspace Key'
+	toColumn: DimModelWorkspace.'Assessment Workspace Key'
 

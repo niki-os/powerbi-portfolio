@@ -31,6 +31,8 @@ def build_governance(world: dict, policy: dict) -> dict[str, dict]:
     lifecycle = []
     for report in world["reports"]:
         owner_key, kind, status, start, end = _owner_for_report(report["key"])
+        if report["created"][:10] > start:
+            start = report["created"][:10]
         principal = _principal(owner_key, kind, people, groups, services)
         row = {
             "effective_from": start,
@@ -72,16 +74,19 @@ def build_governance(world: dict, policy: dict) -> dict[str, dict]:
             "content_type": "report",
             "created_at": report["created"],
             "effective_from": report["created"][:10],
-            "lifecycle_status": "deleted" if workspace.get("deleted_on") else "active",
+            "lifecycle_status": "deleted" if workspace.get("deleted_on") or report.get("deleted_on") else "active",
             "observed_at": "2026-12-15T23:59:59Z",
             "source_classification": "original_demonstration",
             "workspace_id": workspace["id"],
         }
-        if workspace.get("deleted_on"):
-            life["deleted_at"] = f"{workspace['deleted_on']}T00:00:00Z"
+        deleted_on = report.get("deleted_on") or workspace.get("deleted_on")
+        if deleted_on:
+            life["deleted_at"] = f"{deleted_on}T00:00:00Z"
         lifecycle.append(life)
     for model in world["models"]:
         owner_key, kind, status, start = _owner_for_model(model["key"])
+        if model["created"][:10] > start:
+            start = model["created"][:10]
         ownership.append(
             {
                 "effective_from": start,

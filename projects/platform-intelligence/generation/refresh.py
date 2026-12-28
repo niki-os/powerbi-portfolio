@@ -31,9 +31,12 @@ def build_refreshes(world: dict) -> dict[str, list[dict]]:
             continue
         rows = []
         key = model["key"]
-        if key == "model-failed-long":
+        created = date.fromisoformat(model["created"][:10])
+        if key == "model-failed-long" and created <= date(2026, 8, 10):
             rows.append(_row(model["id"], "2026-08-10T01:00:00Z", "2026-08-10T03:30:00Z", "Failed"))
         for day in each_day(START, END):
+            if day < created:
+                continue
             if key == "model-stale" and date(2026, 7, 15) <= day <= date(2026, 8, 31):
                 continue
             if key == "model-truncated" and day.month == 9:
@@ -64,6 +67,8 @@ def build_refreshes(world: dict) -> dict[str, list[dict]]:
                     rows.append(_row(model["id"], _stamp(day, 18), _stamp(day, 18, 20), "Failed"))
                 continue
             rows.append(_row(model["id"], _stamp(day, 4), _stamp(day, 4, 15), "Completed"))
+        if START <= created <= END and not any(row["startTime"][:10] == created.isoformat() and row["status"] == "Completed" for row in rows):
+            rows.append(_row(model["id"], _stamp(created, 4), _stamp(created, 4, 15), "Completed"))
         rows.sort(key=lambda item: item["startTime"])
         grouped[model["id"]] = rows
     return grouped

@@ -1,8 +1,8 @@
 {
   "data_folder_placeholder": "C:/path/to/powerbi-portfolio/projects/platform-intelligence/sample-data/",
-  "evidence_generation_version": "kinfield-evidence-2",
+  "evidence_generation_version": "kinfield-evidence-3",
   "scoring_configuration": "kinfield-score-1",
-  "source_analytics": "kinfield-analytics-28g",
+  "source_analytics": "kinfield-analytics-28g1",
   "tables": {
     "DimAgeBucket": {
       "columns": [
@@ -39,7 +39,7 @@
         "Assessment Sort"
       ],
       "export_rows": 8,
-      "sha256": "a4c4f08000c75df31be2c6cd459987fab172090fc3949dbff081d79b52466300",
+      "sha256": "b997429b87b8dc33771546ca4f2057daa229d80aecf07aaa9da529c74b9d2fc4",
       "source_rows": 8
     },
     "DimAssessmentWorkspace": {
@@ -74,9 +74,9 @@
         "Model Key",
         "Endorsement"
       ],
-      "export_rows": 48,
-      "sha256": "d7696a5d6306feb9b90a871af78f4e6a733e067379e4fa98962cf0afde0d5bb7",
-      "source_rows": 48
+      "export_rows": 46,
+      "sha256": "d8953f4bbc1aeb21d5d9b0fd3c157968063fff78b3d7bc657ff1b88b033212d4",
+      "source_rows": 46
     },
     "DimCriticalCondition": {
       "columns": [
@@ -186,6 +186,19 @@
       "sha256": "2d41bcabc31bf3e57af41bf0b0c0ae255e4d4d34b6a8cce090fdf2ed7ddc48a4",
       "source_rows": 22
     },
+    "DimModelWorkspace": {
+      "columns": [
+        "Assessment Workspace Key",
+        "Assessment Key",
+        "Workspace Key",
+        "Workspace",
+        "Workspace Type",
+        "Workspace State"
+      ],
+      "export_rows": 192,
+      "sha256": "c30f757d5d4f50a303f8882d9e8b6c94058434609779cd2014268c4dfe73e151",
+      "source_rows": 192
+    },
     "DimOwnershipClassification": {
       "columns": [
         "Ownership Classification Key",
@@ -286,7 +299,7 @@
         "Explanation"
       ],
       "export_rows": 176,
-      "sha256": "4a65c807c162ae3cc2ba8adb4b4da7797d61f709f1704955493063419042b4dd",
+      "sha256": "09c8c827544f247207f2773a7425fd48252ee888c0d665f2c2920476d52e6b9b",
       "source_rows": 176
     },
     "FactAssessmentKPIScore": {
@@ -307,7 +320,7 @@
         "Scoring Configuration"
       ],
       "export_rows": 176,
-      "sha256": "c3ae2ef6bf596b21df00ae5eee5aecace6c4b7c3599d19d428d8bbbe92f314e8",
+      "sha256": "e1d52bf65126ef257a4d6cbe36457cd8b7a57f81fcfd0d44c56b1bbe6c3884cf",
       "source_rows": 176
     },
     "FactAssessmentPlatform": {
@@ -328,7 +341,7 @@
         "Unevaluated Critical Conditions"
       ],
       "export_rows": 8,
-      "sha256": "835115f98ef08ae5d825770388ff28ead5e01b738b57712194423c1b89e28db7",
+      "sha256": "c389afa106a952b063d6b3ac307955c2649bc123f5dca5763f54c9673d91972d",
       "source_rows": 8
     },
     "FactAssessmentSubject": {
@@ -348,7 +361,7 @@
         "Effective Relative Weight"
       ],
       "export_rows": 48,
-      "sha256": "1ebe900a8aca78a95157b43b8b430a7da42e9ad1f5fdd4fe06ba070c3e55d6f1",
+      "sha256": "de16542659ae2ddc3e31c11a9a6d5520928d389c2b2ccffef0306e333b8886e0",
       "source_rows": 48
     },
     "FactCriticalCondition": {
@@ -389,7 +402,7 @@
         "Explanation"
       ],
       "export_rows": 171,
-      "sha256": "41875b3ebf03866b68771345462c7eb397dde3dc5f5d46c526ccf52e7edc6baa",
+      "sha256": "e06614bb0838ddb746445def7e1b5d1316b87392fc7a1f8c16e44992a03a7d2b",
       "source_rows": 171
     },
     "FactInventoryItem": {
@@ -438,15 +451,16 @@
         "Evidence Completeness",
         "Snapshot Date"
       ],
-      "export_rows": 594,
-      "sha256": "66e1a7ff21da58b62693a73251f56ac08409ffdee5d5b152e0c43aae35062abc",
-      "source_rows": 594
+      "export_rows": 462,
+      "sha256": "684574b478e5151431c10f06259a047c3a6c08a612c5e17fd3cba1b82dc3131a",
+      "source_rows": 462
     },
     "FactItemOwner": {
       "columns": [
         "Assessment Key",
         "Item Key",
         "Item Type Key",
+        "Assessment Workspace Key",
         "Owner Principal Key",
         "Owner Kind",
         "Owner Status",
@@ -457,9 +471,9 @@
         "Is Active Employee Owner",
         "Is Approved Non Person Owner"
       ],
-      "export_rows": 594,
-      "sha256": "23e9b072aa38abc391241c76f77210a3f394f2d337505baf6dedfc26d5556dcf",
-      "source_rows": 594
+      "export_rows": 462,
+      "sha256": "6250720868d5e01bddc824bdc3b5a7e1693027df28021d33ea1a54f3b1112f4c",
+      "source_rows": 462
     },
     "FactKPIContribution": {
       "columns": [
@@ -471,9 +485,9 @@
         "Contribution Role",
         "Reason Code"
       ],
-      "export_rows": 24352,
-      "sha256": "f5f7c4a350905827f0188a4ceea3797bc7f7a83a35444d5ce91f16207033b9a5",
-      "source_rows": 24352
+      "export_rows": 23707,
+      "sha256": "463d3169580999236bcc43b3e93bdb08dcb160b0b6181334fa329fac0b2b0255",
+      "source_rows": 23707
     },
     "FactModelFreshness": {
       "columns": [
@@ -498,9 +512,9 @@
         "Refresh KPI Eligible",
         "Last Refresh Status"
       ],
-      "export_rows": 224,
-      "sha256": "c32fd49a803829e20d41d24849a3d5ba0b0843462795068685f2f68430e861f5",
-      "source_rows": 224
+      "export_rows": 193,
+      "sha256": "1c2dcb92d3901af18ed3d1e74d53c440acc1467e32edfde6afb003aaaf084e73",
+      "source_rows": 193
     },
     "FactReportModelBinding": {
       "columns": [
@@ -516,6 +530,7 @@
         "Semantic Model",
         "Model Workspace Key",
         "Model Workspace Name",
+        "Model Assessment Workspace Key",
         "Has Associated Report",
         "Binding Evidence Status",
         "Last Successful Refresh At",
@@ -529,9 +544,9 @@
         "Stale Status",
         "Refresh Evidence Status"
       ],
-      "export_rows": 421,
-      "sha256": "4ebf8edc0e7db8378e8fb8e9074a46fa30965192ccdf719cb80df1c1bb917487",
-      "source_rows": 421
+      "export_rows": 322,
+      "sha256": "8717c9fab8fd6cdbc4b74a07c928cc3ec1c6c524120373f87cc5db446390d03e",
+      "source_rows": 322
     },
     "FactScoringCurvePoint": {
       "columns": [

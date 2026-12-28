@@ -237,7 +237,7 @@
     "original_august_cutoff": "2026-09-01T00:00:00Z",
     "restated_august_cutoff": "2026-09-16T00:00:00Z"
   },
-  "refresh_attempts": 3085,
+  "refresh_attempts": 2881,
   "skipped_access": [
     {
       "date": "2026-08-31",

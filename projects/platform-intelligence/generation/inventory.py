@@ -198,7 +198,7 @@ def build_snapshot(world: dict, day: date) -> dict:
             dataset["gatewayId"] = eid(model["gateway"])
         datasets_by_workspace[model["workspace"]].append(dataset)
     for report in world["reports"]:
-        if not visible(report["created"], day):
+        if not visible(report["created"], day, report.get("deleted_on")):
             continue
         model_key = binding_on(report, day)
         model = models[model_key]

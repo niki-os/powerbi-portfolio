@@ -5,7 +5,7 @@ from __future__ import annotations
 import random
 from datetime import date, timedelta
 
-from generation.calendar import ACTIVITY_GAP, END, START, each_day
+from generation.calendar import ACTIVITY_GAP, END, START, each_day, snapshot_dates
 from generation.inventory import parse_day, workspace_state
 from generation.population import eid
 
@@ -33,6 +33,17 @@ def _lookup(world: dict):
     }
 
 
+def first_observable(created: str) -> date:
+    created_day = parse_day(created)
+    snaps = snapshot_dates()
+    if created_day <= snaps[0]:
+        return created_day
+    for snap in snaps:
+        if snap >= created_day:
+            return snap
+    return created_day
+
+
 def _binding(report: dict, day: date) -> str:
     current = report["bindings"][0]["model"]
     for row in report["bindings"]:
@@ -47,7 +58,16 @@ def explicit_events(world: dict) -> list[dict]:
 
     def add(identifier, day, hour, minute, activity, user_key, report_key):
         report = found["reports"][report_key]
+        if parse_day(report["created"]) > day:
+            return
+        if activity == "ViewReport" and day < first_observable(report["created"]):
+            return
+        deleted_on = report.get("deleted_on")
+        if deleted_on and day >= parse_day(deleted_on):
+            return
         model = found["models"][_binding(report, day)]
+        if parse_day(model["created"]) > day:
+            return
         workspace = found["workspaces"][report["workspace"]]
         user = found["people"][user_key]
         rows.append(
@@ -130,8 +150,16 @@ def _candidates(world: dict, day: date, month: int) -> list[tuple[dict, dict, di
             continue
         if parse_day(report["created"]) > day:
             continue
+        if day < first_observable(report["created"]):
+            continue
+        deleted_on = report.get("deleted_on")
+        if deleted_on and day >= parse_day(deleted_on):
+            continue
         workspace = found["workspaces"][report["workspace"]]
         if workspace_state(workspace, day) == "Deleted":
+            continue
+        model_key = _binding(report, day)
+        if parse_day(found["models"][model_key]["created"]) > day:
             continue
         if month == 4 and workspace["key"] == "ws-operations-sandbox":
             continue

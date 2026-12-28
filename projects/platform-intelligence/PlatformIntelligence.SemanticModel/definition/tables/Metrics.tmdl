@@ -2217,32 +2217,33 @@ table Metrics
 			    )
 		formatString: #,0
 		displayFolder: Inventory Diagnostics\Inventory
+		lineageTag: 0c8d92ee-65cb-44cc-8722-8f9f8b0589f5
 
 	/// Distinct unused-KPI eligible items aged at least 90 days with complete activity evidence.
-	measure 'Eligible Item Count' =
-			CALCULATE ( [Inventory Item Count], KEEPFILTERS ( 'FactInventoryItem'[Unused KPI Eligible] = TRUE () ) )
+	measure 'Eligible Item Count' = CALCULATE ( [Inventory Item Count], KEEPFILTERS ( 'FactInventoryItem'[Unused KPI Eligible] = TRUE () ) )
 		formatString: #,0
 		displayFolder: Inventory Diagnostics\Unused Content
+		lineageTag: d537e823-bcb7-4787-811c-f9b3c14745af
 
-	measure 'Used Eligible Item Count' =
-			CALCULATE ( [Inventory Item Count], KEEPFILTERS ( 'DimUsageClassification'[Usage Classification Key] = "eligible_used" ) )
+	measure 'Used Eligible Item Count' = CALCULATE ( [Inventory Item Count], KEEPFILTERS ( 'DimUsageClassification'[Usage Classification Key] = "eligible_used" ) )
 		formatString: #,0
 		displayFolder: Inventory Diagnostics\Unused Content
+		lineageTag: dadd49cf-fbcc-4322-ace3-38de7018bd06
 
-	measure 'Unused Eligible Item Count' =
-			CALCULATE ( [Inventory Item Count], KEEPFILTERS ( 'DimUsageClassification'[Usage Classification Key] = "eligible_unused" ) )
+	measure 'Unused Eligible Item Count' = CALCULATE ( [Inventory Item Count], KEEPFILTERS ( 'DimUsageClassification'[Usage Classification Key] = "eligible_unused" ) )
 		formatString: #,0
 		displayFolder: Inventory Diagnostics\Unused Content
+		lineageTag: 4f3fd48c-2b10-4233-8186-3a7d0d21e0ac
 
-	measure 'Newly Created Item Count' =
-			CALCULATE ( [Inventory Item Count], KEEPFILTERS ( 'DimUsageClassification'[Usage Classification Key] = "new_content" ) )
+	measure 'Newly Created Item Count' = CALCULATE ( [Inventory Item Count], KEEPFILTERS ( 'DimUsageClassification'[Usage Classification Key] = "new_content" ) )
 		formatString: #,0
 		displayFolder: Inventory Diagnostics\Unused Content
+		lineageTag: 9c5395da-12c8-4507-8d81-7bf5a6d31d57
 
-	measure 'Insufficient Evidence Item Count' =
-			CALCULATE ( [Inventory Item Count], KEEPFILTERS ( 'DimUsageClassification'[Usage Classification Key] = "insufficient_evidence" ) )
+	measure 'Insufficient Evidence Item Count' = CALCULATE ( [Inventory Item Count], KEEPFILTERS ( 'DimUsageClassification'[Usage Classification Key] = "insufficient_evidence" ) )
 		formatString: #,0
 		displayFolder: Inventory Diagnostics\Unused Content
+		lineageTag: ea69ed98-ac51-4028-8e1b-b65a3eb6b044
 
 	/// Distinct item count as a percentage of the selected diagnostic population. Matrix row and column grouping are removed from the denominator.
 	measure 'Inventory Item Count % of Grand Total' =
@@ -2262,11 +2263,13 @@ table Metrics
 			    DIVIDE ( _Count, _Total )
 		formatString: 0.0%
 		displayFolder: Inventory Diagnostics\Unused Content
+		lineageTag: dc8e038e-3007-4bcc-adda-9e36eec572ac
 
 	/// Diagnostic unused-content rate for the current filter context. This can differ from the official stored actual when diagnostic filters are applied.
 	measure 'Unused Content Rate Diagnostic' = DIVIDE ( [Unused Eligible Item Count], [Eligible Item Count] )
 		formatString: 0.0%
 		displayFolder: Inventory Diagnostics\Unused Content
+		lineageTag: 1fd98c1c-00cc-4696-a86e-dfe406f49718
 
 	/// Stored official unused-content actual. Diagnostic filters do not change this value.
 	measure 'Official Unused Content Actual' =
@@ -2283,6 +2286,7 @@ table Metrics
 			    )
 		formatString: 0.0%
 		displayFolder: Inventory Diagnostics\Reconciliation
+		lineageTag: aa4d07e9-d9b2-4043-8bd7-decb3b9721b1
 
 	measure 'Refresh Dependent Model Count' =
 			VAR _Key = [Assessment In Scope]
@@ -2298,16 +2302,17 @@ table Metrics
 			    )
 		formatString: #,0
 		displayFolder: Inventory Diagnostics\Stale Content
+		lineageTag: 9ae1154a-4439-4951-878a-420eb4b29551
 
-	measure 'Stale Semantic Model Count' =
-			CALCULATE ( [Refresh Dependent Model Count], KEEPFILTERS ( 'DimFreshnessClassification'[Freshness Classification Key] = "stale" ) )
+	measure 'Stale Semantic Model Count' = CALCULATE ( [Refresh Dependent Model Count], KEEPFILTERS ( 'DimFreshnessClassification'[Freshness Classification Key] = "stale" ) )
 		formatString: #,0
 		displayFolder: Inventory Diagnostics\Stale Content
+		lineageTag: a29299c2-d7a1-4fc1-9b72-5bc97123fe1d
 
-	measure 'Fresh Semantic Model Count' =
-			CALCULATE ( [Refresh Dependent Model Count], KEEPFILTERS ( 'DimFreshnessClassification'[Freshness Classification Key] = "fresh" ) )
+	measure 'Fresh Semantic Model Count' = CALCULATE ( [Refresh Dependent Model Count], KEEPFILTERS ( 'DimFreshnessClassification'[Freshness Classification Key] = "fresh" ) )
 		formatString: #,0
 		displayFolder: Inventory Diagnostics\Stale Content
+		lineageTag: 010a24fc-29a4-401c-a374-7ef37e7a74b9
 
 	measure 'Insufficient Refresh Evidence Model Count' =
 			VAR _Key = [Assessment In Scope]
@@ -2324,6 +2329,7 @@ table Metrics
 			    )
 		formatString: #,0
 		displayFolder: Inventory Diagnostics\Stale Content
+		lineageTag: 69af757e-9f79-423b-9488-c4577721775d
 
 	/// Distinct reports associated with a stale semantic model. This is not the stale-model count.
 	measure 'Reports Affected By Stale Models' =
@@ -2341,10 +2347,12 @@ table Metrics
 			    )
 		formatString: #,0
 		displayFolder: Inventory Diagnostics\Stale Content
+		lineageTag: 5be368e0-fea4-4af0-aaa1-f23d346675d7
 
 	measure 'Stale Content Rate Diagnostic' = DIVIDE ( [Stale Semantic Model Count], [Refresh Dependent Model Count] )
 		formatString: 0.0%
 		displayFolder: Inventory Diagnostics\Stale Content
+		lineageTag: 10691f5f-b26d-4e31-afca-280b2c25d280
 
 	measure 'Official Stale Content Actual' =
 			VAR _Key = [Assessment In Scope]
@@ -2360,16 +2368,17 @@ table Metrics
 			    )
 		formatString: 0.0%
 		displayFolder: Inventory Diagnostics\Reconciliation
+		lineageTag: b84f2d24-411d-4b88-8055-3c9e3599cf76
 
-	measure 'Ownership Assessed Item Count' =
-			CALCULATE ( [Inventory Item Count], KEEPFILTERS ( 'FactInventoryItem'[Ownership Assessed] = TRUE () ) )
+	measure 'Ownership Assessed Item Count' = CALCULATE ( [Inventory Item Count], KEEPFILTERS ( 'FactInventoryItem'[Ownership Assessed] = TRUE () ) )
 		formatString: #,0
 		displayFolder: Inventory Diagnostics\Orphaned Content
+		lineageTag: 98418779-59f3-424f-a28f-02abfeb3b7e2
 
-	measure 'Orphaned Item Count' =
-			CALCULATE ( [Inventory Item Count], KEEPFILTERS ( 'FactInventoryItem'[Official Orphan] = TRUE () ) )
+	measure 'Orphaned Item Count' = CALCULATE ( [Inventory Item Count], KEEPFILTERS ( 'FactInventoryItem'[Official Orphan] = TRUE () ) )
 		formatString: #,0
 		displayFolder: Inventory Diagnostics\Orphaned Content
+		lineageTag: c0cf37d0-ae6e-4112-bb9f-4169820d26b1
 
 	measure 'Valid Ownership Item Count' =
 			CALCULATE (
@@ -2381,25 +2390,27 @@ table Metrics
 			)
 		formatString: #,0
 		displayFolder: Inventory Diagnostics\Orphaned Content
+		lineageTag: 67cd6382-59c6-4758-aa32-be17958cc7be
 
-	measure 'Items Without Active Employee Owner' =
-			CALCULATE ( [Inventory Item Count], KEEPFILTERS ( 'FactInventoryItem'[No Active Employee Owner] = TRUE () ) )
+	measure 'Items Without Active Employee Owner' = CALCULATE ( [Inventory Item Count], KEEPFILTERS ( 'FactInventoryItem'[No Active Employee Owner] = TRUE () ) )
 		formatString: #,0
 		displayFolder: Inventory Diagnostics\Orphaned Content
+		lineageTag: f36709f6-1ca6-4985-8053-81d30279a942
 
-	measure 'Approved Non Person Ownership Item Count' =
-			CALCULATE ( [Inventory Item Count], KEEPFILTERS ( 'DimOwnershipClassification'[Ownership Classification Key] = "valid_approved_non_person" ) )
+	measure 'Approved Non Person Ownership Item Count' = CALCULATE ( [Inventory Item Count], KEEPFILTERS ( 'DimOwnershipClassification'[Ownership Classification Key] = "valid_approved_non_person" ) )
 		formatString: #,0
 		displayFolder: Inventory Diagnostics\Orphaned Content
+		lineageTag: cf5fd3a7-6f9a-4d5b-8d3a-7dea176f27ec
 
-	measure 'Insufficient Ownership Evidence Item Count' =
-			CALCULATE ( [Inventory Item Count], KEEPFILTERS ( 'DimOwnershipClassification'[Ownership Classification Key] = "insufficient_evidence" ) )
+	measure 'Insufficient Ownership Evidence Item Count' = CALCULATE ( [Inventory Item Count], KEEPFILTERS ( 'DimOwnershipClassification'[Ownership Classification Key] = "insufficient_evidence" ) )
 		formatString: #,0
 		displayFolder: Inventory Diagnostics\Orphaned Content
+		lineageTag: 3cd45f16-7124-4f05-b3f0-27ff09b2f2ec
 
 	measure 'Orphaned Content Rate Diagnostic' = DIVIDE ( [Orphaned Item Count], [Ownership Assessed Item Count] )
 		formatString: 0.0%
 		displayFolder: Inventory Diagnostics\Orphaned Content
+		lineageTag: 1959308c-3017-474d-b5f5-1866119251c7
 
 	measure 'Official Orphaned Content Actual' =
 			VAR _Key = [Assessment In Scope]
@@ -2415,6 +2426,7 @@ table Metrics
 			    )
 		formatString: 0.0%
 		displayFolder: Inventory Diagnostics\Reconciliation
+		lineageTag: fcbd9e7d-7a1a-48ec-8ff5-8f8d32271769
 
 	column Metrics
 		isHidden

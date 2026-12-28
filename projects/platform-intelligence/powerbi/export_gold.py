@@ -610,6 +610,20 @@ def export(analytics_dir: Path, export_dir: Path) -> dict:
             ],
             ["Assessment Workspace Key", "Assessment Key", "Workspace Key", "Workspace", "Workspace Type", "Workspace State"],
         ),
+        "DimModelWorkspace": (
+            [
+                {
+                    "Assessment Workspace Key": row["assessment_workspace_key"],
+                    "Assessment Key": row["assessment_key"],
+                    "Workspace Key": row["workspace_id"],
+                    "Workspace": row.get("workspace_name"),
+                    "Workspace Type": row.get("workspace_type"),
+                    "Workspace State": row.get("workspace_state"),
+                }
+                for row in _rows(gold / "DimAssessmentWorkspace.parquet")
+            ],
+            ["Assessment Workspace Key", "Assessment Key", "Workspace Key", "Workspace", "Workspace Type", "Workspace State"],
+        ),
         "FactInventoryItem": (
             [
                 {
@@ -711,6 +725,7 @@ def export(analytics_dir: Path, export_dir: Path) -> dict:
                     "Assessment Key": row["assessment_key"],
                     "Item Key": row["item_id"],
                     "Item Type Key": row.get("item_type_key"),
+                    "Assessment Workspace Key": row.get("assessment_workspace_key"),
                     "Owner Principal Key": row.get("owner_principal_id"),
                     "Owner Kind": row.get("owner_kind"),
                     "Owner Status": row.get("owner_status"),
@@ -727,6 +742,7 @@ def export(analytics_dir: Path, export_dir: Path) -> dict:
                 "Assessment Key",
                 "Item Key",
                 "Item Type Key",
+                "Assessment Workspace Key",
                 "Owner Principal Key",
                 "Owner Kind",
                 "Owner Status",
@@ -802,6 +818,7 @@ def export(analytics_dir: Path, export_dir: Path) -> dict:
                     "Semantic Model": row.get("model_name"),
                     "Model Workspace Key": row.get("model_workspace_id"),
                     "Model Workspace Name": row.get("model_workspace_name"),
+                    "Model Assessment Workspace Key": row.get("model_assessment_workspace_key"),
                     "Has Associated Report": row.get("has_associated_report"),
                     "Binding Evidence Status": row.get("binding_evidence_status"),
                     "Last Successful Refresh At": row.get("last_successful_refresh_at"),
@@ -830,6 +847,7 @@ def export(analytics_dir: Path, export_dir: Path) -> dict:
                 "Semantic Model",
                 "Model Workspace Key",
                 "Model Workspace Name",
+                "Model Assessment Workspace Key",
                 "Has Associated Report",
                 "Binding Evidence Status",
                 "Last Successful Refresh At",

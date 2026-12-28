@@ -40,7 +40,8 @@ def main(argv: list[str] | None = None) -> int:
     check("models", len(coverage["models"]) == 28, str(len(coverage["models"])))
     check("gap-absent", not (kinfield / "api" / "activity" / "2026-08-15.json").is_file(), "gap day was generated")
     check("recovery-present", (kinfield / "recovery" / "api" / "activity" / "2026-08-15.json").is_file(), "recovered August 15 activity is missing")
-    check("generator-version", manifest.get("generator_version") == "kinfield-evidence-2", str(manifest.get("generator_version")))
+    check("generator-version", manifest.get("generator_version") == "kinfield-evidence-3", str(manifest.get("generator_version")))
+    check("previous-generator-version", manifest.get("previous_generator_version") == "kinfield-evidence-2", str(manifest.get("previous_generator_version")))
     recovered_ids = []
     for page in load(kinfield / "recovery" / "api" / "activity" / "2026-08-15.json")["pages"]:
         for event in page["activityEventEntities"]:
@@ -66,7 +67,7 @@ def main(argv: list[str] | None = None) -> int:
     scan = load(kinfield / "api" / "scanner" / "2026-12-15.json")["result"]["workspaces"]
     report_ids = {report["id"] for workspace in scan for report in workspace["reports"]}
     model_ids = {dataset["id"] for workspace in scan for dataset in workspace["datasets"]}
-    check("report-inventory", len(report_ids) == 48, str(len(report_ids)))
+    check("report-inventory", len(report_ids) == 46, str(len(report_ids)))
     check("model-inventory", len(model_ids) == 28, str(len(model_ids)))
     june = load(kinfield / "api" / "scanner" / "2026-06-30.json")["result"]["workspaces"]
     created = {}
@@ -144,8 +145,51 @@ def main(argv: list[str] | None = None) -> int:
     check("reassignment", sum(1 for row in ownership if row["item_id"] == entities["report-old-used"]) >= 2, "ownership was not reassigned")
     lifecycle = load(kinfield / "supplementary" / "content_lifecycle.json")["records"]
     life_ids = {row["content_id"] for row in lifecycle}
+    created_at = {row["content_id"]: row["created_at"][:10] for row in lifecycle}
     check("lifecycle-reports", report_ids <= life_ids, "a report is missing lifecycle evidence")
     check("lifecycle-models", model_ids <= life_ids, "a model is missing lifecycle evidence")
+    early_activity = 0
+    for path in sorted((kinfield / "api" / "activity").glob("*.json")):
+        for page in load(path)["pages"]:
+            for event in page["activityEventEntities"]:
+                created = created_at.get(event.get("ReportId"))
+                if created and event["CreationTime"][:10] < created:
+                    early_activity += 1
+                if event["Activity"] == "ViewReport" and created:
+                    if created > coverage["snapshot_dates"][0]:
+                        observable = next((snap for snap in coverage["snapshot_dates"] if snap >= created), created)
+                        check("view-after-snapshot", event["CreationTime"][:10] >= observable, event["Id"])
+    check("activity-after-creation", early_activity == 0, str(early_activity))
+    early_refresh = 0
+    for model_id, rows in refreshes.items():
+        created = created_at.get(model_id)
+        if not created:
+            continue
+        early_refresh += sum(1 for row in rows if row["startTime"][:10] < created)
+    check("refresh-after-creation", early_refresh == 0, str(early_refresh))
+    december_created = {}
+    for workspace in scan:
+        for report in workspace["reports"]:
+            december_created[report["id"]] = report["createdDateTime"][:10]
+        for dataset in workspace["datasets"]:
+            december_created[dataset["id"]] = created_at[dataset["id"]]
+    buckets = set()
+    assessment = date(2026, 12, 15)
+    for created in december_created.values():
+        age = (assessment - date.fromisoformat(created)).days
+        if age <= 30:
+            buckets.add("le_30")
+        elif age <= 60:
+            buckets.add("d31_60")
+        elif age <= 90:
+            buckets.add("d61_90")
+        elif age <= 180:
+            buckets.add("d91_180")
+        elif age <= 365:
+            buckets.add("d181_365")
+        else:
+            buckets.add("gt_365")
+    check("december-age-buckets", buckets == {"le_30", "d31_60", "d61_90", "d91_180", "d181_365", "gt_365"}, str(sorted(buckets)))
     permissions = load(kinfield / "supplementary" / "item_permissions.json")["records"]
     check("empty-permission", any(row.get("observation_kind") == "empty" for row in permissions), "empty permission observation missing")
     licenses = load(kinfield / "api" / "licenses.json")

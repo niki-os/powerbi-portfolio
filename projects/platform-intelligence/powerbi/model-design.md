@@ -11,7 +11,7 @@ Import model. Automatic date/time is off. `DimDate` is the date table and covers
 | DimSubject | One administration subject | 6 |
 | DimKPI | One approved KPI | 22 |
 | DimWorkspace | One workspace | 24 |
-| DimContent | One report | 48 |
+| DimContent | One report | 46 |
 | DimSemanticModel | One semantic model | 28 |
 | DimUser | One user | 18 |
 | DimCapacity | One capacity | 4 |
@@ -28,17 +28,18 @@ Import model. Automatic date/time is off. `DimDate` is the date table and covers
 | FactAssessmentPlatform | Assessment version | 8 |
 | FactCriticalCondition | Assessment version and condition | 32 |
 | FactImprovementOpportunity | One stored independent opportunity | 171 |
-| FactKPIContribution | Assessment, KPI, and contributing entity | 24,352 |
+| FactKPIContribution | Assessment, KPI, and contributing entity | 23,707 |
 | DimAgeBucket | Age bucket, including Unknown | 7 |
 | DimUsageClassification | Usage classification | 5 |
 | DimOwnershipClassification | Ownership classification | 5 |
 | DimFreshnessClassification | Freshness classification | 5 |
 | DimItemType | Item type | 2 |
-| DimAssessmentWorkspace | Assessment version and workspace | 192 |
-| FactInventoryItem | Assessment version and content item | 594 |
-| FactItemOwner | Assessment version, item, and owner observation | 594 |
-| FactModelFreshness | Assessment version and semantic model | 224 |
-| FactReportModelBinding | Assessment version and report, plus unbound models | 421 |
+| DimAssessmentWorkspace | Assessment version and item or report workspace | 192 |
+| DimModelWorkspace | Assessment version and semantic-model workspace | 192 |
+| FactInventoryItem | Assessment version and content item | 462 |
+| FactItemOwner | Assessment version, item, and owner observation | 462 |
+| FactModelFreshness | Assessment version and semantic model | 193 |
+| FactReportModelBinding | Assessment version and report, plus unbound models | 322 |
 
 Operational event facts such as activity, refresh, capacity hours, and gateway intervals are not imported. Official contribution audit rows remain on `FactKPIContribution`. Inventory Hygiene diagnostics use the assessment-relative facts above.
 
@@ -56,7 +57,9 @@ Scenario weight, input, policy, remediation, and subject tables have no relation
 
 `FactKPIContribution` is related to assessment and KPI only. Entity names are stored on the contribution rows so a diagnostic selection does not filter official scores.
 
-Inventory diagnostic facts relate to `DimAssessment` and to their classification dimensions. They do not relate to official score facts. `FactReportModelBinding` is not related to `FactModelFreshness`. `DimAssessmentWorkspace` relates to `DimAssessment` so the assessment selector can list historical workspace names. Diagnostic facts store historical workspace names on the fact rows and are not related to the 15 December identity dimensions.
+Inventory diagnostic facts relate to `DimAssessment` and to their classification dimensions. They do not relate to official score facts. `FactReportModelBinding` is not related to `FactModelFreshness`.
+
+`DimAssessmentWorkspace` is the item and report workspace role. `DimModelWorkspace` is the semantic-model workspace role. Both contain the assessment-relative workspace snapshot. Neither relates to `DimAssessment`. Assessment filters reach facts directly. Workspace filters reach the matching role. Historical names also remain on the fact rows. Diagnostic facts are not related to the 15 December identity dimensions.
 
 `Inventory Item Count % of Grand Total` removes item-type and age-bucket grouping from the denominator and keeps the selected diagnostic population.
 

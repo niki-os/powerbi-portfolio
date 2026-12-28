@@ -60,11 +60,13 @@ Activity events use documented fields `Id`, `CreationTime`, `Operation`, `Activi
 
 Capacity hours, gateway intervals, incidents, ownership, item permissions, content lifecycle, expenditure, and policy files are original demonstration contracts. Amounts are whole demonstration dollars. They are not Microsoft prices and not employer figures.
 
-`kinfield-evidence-2` keeps the evidence-1 seeds and entity identifiers. It adds a lifecycle contract because scan results do not provide a reliable model created date. Governance exceptions and approved external administrators are effective-dated. Empty Graph license-details responses are generated only for users whose fictional population record is unlicensed. Recovered 15 Aug activity is generated from the same activity method and stored separately from the original missing extract. The evidence-1 manifests remain under `fixtures/kinfield/history/`.
+`kinfield-evidence-2` keeps the evidence-1 seeds and entity identifiers. It adds a lifecycle contract because scan results do not provide a reliable model created date. Governance exceptions and approved external administrators are effective-dated. Empty Graph license-details responses are generated only for users whose fictional population record is unlicensed. Recovered 15 Aug activity is generated from the same activity method and stored separately from the original missing extract.
+
+`kinfield-evidence-3` keeps those identifiers and seeds. It assigns deterministic creation dates across the content lifecycle, including content older than one year, and records two background-report deletions. The evidence-1 and evidence-2 manifests remain under `fixtures/kinfield/history/`. The evidence-2 generator snapshot remains under `generation/history/kinfield-evidence-2/`.
 
 Prompt 26B received implementation authorization for the independently designed Platform Scoring Engine. That authorization is not an independent legal determination and is not legal clearance.
 
-`kinfield-score-1` is original illustrative demonstration policy. Curves, weights, grade boundaries, and critical caps were taken from the approved Prompts 23B and 23C. They were not copied from an employer scoring implementation. Scoring reads Gold actuals and does not change `kinfield-evidence-2`.
+`kinfield-score-1` is original illustrative demonstration policy. Curves, weights, grade boundaries, and critical caps were taken from the approved Prompts 23B and 23C. They were not copied from an employer scoring implementation. Scoring reads Gold actuals and does not change the evidence generator.
 
 ## Analytical dependencies
 

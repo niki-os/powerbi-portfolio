@@ -92,6 +92,13 @@ def test_canonical_diagnostics_reconcile(analytics_output) -> None:
     assert all(row["usage_classification_key"] != "eligible_unused" for row in original)
     assert any(row["usage_classification_key"] == "eligible_unused" for row in restated)
     assert {row["age_bucket_key"] for row in december} <= {"le_30", "d31_60", "d61_90", "d91_180", "d181_365", "gt_365", "unknown"}
+    populated = {row["age_bucket_key"] for row in december}
+    assert {"le_30", "d31_60", "d61_90", "d91_180", "d181_365", "gt_365"} <= populated
+    counts = {}
+    for row in december:
+        counts[row["age_bucket_key"]] = counts.get(row["age_bucket_key"], 0) + 1
+    assert min(counts[key] for key in ("le_30", "d31_60", "d61_90", "d91_180", "d181_365", "gt_365")) >= 3
+    assert len(set(counts[key] for key in ("le_30", "d31_60", "d61_90", "d91_180", "d181_365", "gt_365"))) > 1
     assert date.fromisoformat("2026-12-15")
 
 
@@ -104,6 +111,7 @@ def test_export_inventory_tables_exist() -> None:
         "DimFreshnessClassification",
         "DimItemType",
         "DimAssessmentWorkspace",
+        "DimModelWorkspace",
         "FactInventoryItem",
         "FactItemOwner",
         "FactModelFreshness",

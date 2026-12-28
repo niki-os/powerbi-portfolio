@@ -50,7 +50,8 @@ Timestamps are stored as source UTC strings. Snapshot dates are the observation 
 | FactItemOwner | Assessment version, item, and current owner observation |
 | FactModelFreshness | Assessment version and semantic model |
 | FactReportModelBinding | Assessment version and report, plus unbound models |
-| DimAssessmentWorkspace | Assessment version and workspace |
+| DimAssessmentWorkspace | Assessment version and item or report workspace |
+| DimModelWorkspace | Assessment version and semantic-model workspace |
 | DimAgeBucket, DimUsageClassification, DimOwnershipClassification, DimFreshnessClassification, DimItemType | Diagnostic classification |
 
 `FactAssessmentKPI` stores actual, unit, numerator, denominator, populations, coverage, evidence status, official eligibility, policy version, and explanation. Scores live on `FactAssessmentKPIScore` so the independently validated actuals stay unchanged.

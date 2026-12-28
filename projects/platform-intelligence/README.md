@@ -57,7 +57,7 @@ python -m platform_intelligence export-scoring --output <analytics-output> --exp
 python powerbi/export_gold.py --analytics <analytics-output> --export sample-data
 ```
 
-`generate` writes `fixtures/kinfield/` as `kinfield-evidence-2`. The large fixture files are gitignored and are reproduced from `generation/` plus `config/demonstration.json`. The evidence-1 manifests remain in `fixtures/kinfield/history/`. `replay` sends those fixtures through the simulator. It is a full-history walk: every snapshot date is requested on its own, and activity is requested in monthly windows with 15 Aug left as a gap. `recover-activity` then ingests the recovered 15 Aug extract. An incremental rerun is different. It continues from the committed watermark and re-reads the overlap day.
+`generate` writes `fixtures/kinfield/` as `kinfield-evidence-3`. The large fixture files are gitignored and are reproduced from `generation/` plus `config/demonstration.json`. Evidence-1 and evidence-2 manifests remain in `fixtures/kinfield/history/`. The evidence-2 generator snapshot remains in `generation/history/kinfield-evidence-2/`. `replay` sends those fixtures through the simulator. It is a full-history walk: every snapshot date is requested on its own, and activity is requested in monthly windows with 15 Aug left as a gap. `recover-activity` then ingests the recovered 15 Aug extract. An incremental rerun is different. It continues from the committed watermark and re-reads the overlap day.
 
 Smoke commands continue to use `fixtures/smoke/` and do not require the Kinfield fixtures.
 

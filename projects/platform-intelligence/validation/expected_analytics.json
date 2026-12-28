@@ -25,11 +25,11 @@
       "official_eligible": true
     },
     "concentration_of_attention": {
-      "actual_value": 0.5965141612200435,
+      "actual_value": 0.4047930283224401,
       "denominator": 2295.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
-      "numerator": 1369.0,
+      "numerator": 929.0,
       "official_eligible": true
     },
     "consumption_to_creation_ratio": {
@@ -57,11 +57,11 @@
       "official_eligible": true
     },
     "endorsed_content_consumption": {
-      "actual_value": 0.030065359477124184,
+      "actual_value": 0.0840958605664488,
       "denominator": 2295.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
-      "numerator": 69.0,
+      "numerator": 193.0,
       "official_eligible": true
     },
     "gateway_availability": {
@@ -73,8 +73,8 @@
       "official_eligible": true
     },
     "gateway_dependency_rate": {
-      "actual_value": 0.09090909090909091,
-      "denominator": 11.0,
+      "actual_value": 0.1111111111111111,
+      "denominator": 9.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 1.0,
@@ -97,19 +97,19 @@
       "official_eligible": true
     },
     "long_running_refresh_rate": {
-      "actual_value": 0.0821917808219178,
-      "denominator": 365.0,
+      "actual_value": 0.09316770186335403,
+      "denominator": 322.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 30.0,
       "official_eligible": true
     },
     "model_reuse_rate": {
-      "actual_value": 0.7368421052631579,
-      "denominator": 19.0,
+      "actual_value": 0.35714285714285715,
+      "denominator": 14.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
-      "numerator": 14.0,
+      "numerator": 5.0,
       "official_eligible": true
     },
     "non_compliant_workspace_rate": {
@@ -121,8 +121,8 @@
       "official_eligible": true
     },
     "orphaned_content_rate": {
-      "actual_value": 0.07352941176470588,
-      "denominator": 68.0,
+      "actual_value": 0.11627906976744186,
+      "denominator": 43.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 5.0,
@@ -138,15 +138,15 @@
     },
     "refresh_failure_rate": {
       "actual_value": 0.0,
-      "denominator": 365.0,
+      "denominator": 322.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 0.0,
       "official_eligible": true
     },
     "stale_content_rate": {
-      "actual_value": 0.18518518518518517,
-      "denominator": 27.0,
+      "actual_value": 0.2631578947368421,
+      "denominator": 19.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 5.0,
@@ -161,11 +161,11 @@
       "official_eligible": true
     },
     "unused_content_rate": {
-      "actual_value": 0.1791044776119403,
-      "denominator": 67.0,
+      "actual_value": 0.425,
+      "denominator": 40.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
-      "numerator": 12.0,
+      "numerator": 17.0,
       "official_eligible": true
     },
     "workload_to_license_alignment": {
@@ -203,11 +203,11 @@
       "official_eligible": true
     },
     "concentration_of_attention": {
-      "actual_value": 0.6021052631578947,
+      "actual_value": 0.8088421052631579,
       "denominator": 2375.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
-      "numerator": 1430.0,
+      "numerator": 1921.0,
       "official_eligible": true
     },
     "consumption_to_creation_ratio": {
@@ -235,11 +235,11 @@
       "official_eligible": true
     },
     "endorsed_content_consumption": {
-      "actual_value": 0.026105263157894736,
+      "actual_value": 0.03452631578947368,
       "denominator": 2375.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
-      "numerator": 62.0,
+      "numerator": 82.0,
       "official_eligible": true
     },
     "gateway_availability": {
@@ -251,8 +251,8 @@
       "official_eligible": true
     },
     "gateway_dependency_rate": {
-      "actual_value": 0.09090909090909091,
-      "denominator": 11.0,
+      "actual_value": 0.1,
+      "denominator": 10.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 1.0,
@@ -275,19 +275,19 @@
       "official_eligible": true
     },
     "long_running_refresh_rate": {
-      "actual_value": 0.09171597633136094,
-      "denominator": 338.0,
+      "actual_value": 0.09967845659163987,
+      "denominator": 311.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 31.0,
       "official_eligible": true
     },
     "model_reuse_rate": {
-      "actual_value": 0.7368421052631579,
-      "denominator": 19.0,
+      "actual_value": 0.42857142857142855,
+      "denominator": 14.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
-      "numerator": 14.0,
+      "numerator": 6.0,
       "official_eligible": true
     },
     "non_compliant_workspace_rate": {
@@ -299,8 +299,8 @@
       "official_eligible": true
     },
     "orphaned_content_rate": {
-      "actual_value": 0.07352941176470588,
-      "denominator": 68.0,
+      "actual_value": 0.10869565217391304,
+      "denominator": 46.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 5.0,
@@ -316,15 +316,15 @@
     },
     "refresh_failure_rate": {
       "actual_value": 0.0,
-      "denominator": 338.0,
+      "denominator": 311.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 0.0,
       "official_eligible": true
     },
     "stale_content_rate": {
-      "actual_value": 0.2222222222222222,
-      "denominator": 27.0,
+      "actual_value": 0.3,
+      "denominator": 20.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 6.0,
@@ -339,11 +339,11 @@
       "official_eligible": true
     },
     "unused_content_rate": {
-      "actual_value": 0.19117647058823528,
-      "denominator": 68.0,
+      "actual_value": 0.4146341463414634,
+      "denominator": 41.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
-      "numerator": 13.0,
+      "numerator": 17.0,
       "official_eligible": true
     },
     "workload_to_license_alignment": {
@@ -453,19 +453,19 @@
       "official_eligible": true
     },
     "long_running_refresh_rate": {
-      "actual_value": 0.09037900874635568,
-      "denominator": 343.0,
+      "actual_value": 0.09872611464968153,
+      "denominator": 314.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 31.0,
       "official_eligible": true
     },
     "model_reuse_rate": {
-      "actual_value": 0.7368421052631579,
-      "denominator": 19.0,
+      "actual_value": 0.42857142857142855,
+      "denominator": 14.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
-      "numerator": 14.0,
+      "numerator": 6.0,
       "official_eligible": true
     },
     "non_compliant_workspace_rate": {
@@ -477,8 +477,8 @@
       "official_eligible": false
     },
     "orphaned_content_rate": {
-      "actual_value": 0.07462686567164178,
-      "denominator": 67.0,
+      "actual_value": 0.10416666666666667,
+      "denominator": 48.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 5.0,
@@ -493,16 +493,16 @@
       "official_eligible": true
     },
     "refresh_failure_rate": {
-      "actual_value": 0.011527377521613832,
-      "denominator": 347.0,
+      "actual_value": 0.012578616352201259,
+      "denominator": 318.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 4.0,
       "official_eligible": true
     },
     "stale_content_rate": {
-      "actual_value": 0.037037037037037035,
-      "denominator": 27.0,
+      "actual_value": 0.045454545454545456,
+      "denominator": 22.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 1.0,
@@ -559,11 +559,11 @@
       "official_eligible": true
     },
     "concentration_of_attention": {
-      "actual_value": 0.5719047619047619,
+      "actual_value": 0.32571428571428573,
       "denominator": 2100.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
-      "numerator": 1201.0,
+      "numerator": 684.0,
       "official_eligible": true
     },
     "consumption_to_creation_ratio": {
@@ -591,11 +591,11 @@
       "official_eligible": false
     },
     "endorsed_content_consumption": {
-      "actual_value": 0.07047619047619047,
+      "actual_value": 0.1438095238095238,
       "denominator": 2100.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
-      "numerator": 148.0,
+      "numerator": 302.0,
       "official_eligible": true
     },
     "gateway_availability": {
@@ -631,19 +631,19 @@
       "official_eligible": true
     },
     "long_running_refresh_rate": {
-      "actual_value": 0.09037900874635568,
-      "denominator": 343.0,
+      "actual_value": 0.09872611464968153,
+      "denominator": 314.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 31.0,
       "official_eligible": true
     },
     "model_reuse_rate": {
-      "actual_value": 0.7368421052631579,
-      "denominator": 19.0,
+      "actual_value": 0.42857142857142855,
+      "denominator": 14.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
-      "numerator": 14.0,
+      "numerator": 6.0,
       "official_eligible": true
     },
     "non_compliant_workspace_rate": {
@@ -655,8 +655,8 @@
       "official_eligible": false
     },
     "orphaned_content_rate": {
-      "actual_value": 0.07462686567164178,
-      "denominator": 67.0,
+      "actual_value": 0.10416666666666667,
+      "denominator": 48.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 5.0,
@@ -671,16 +671,16 @@
       "official_eligible": true
     },
     "refresh_failure_rate": {
-      "actual_value": 0.011527377521613832,
-      "denominator": 347.0,
+      "actual_value": 0.012578616352201259,
+      "denominator": 318.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 4.0,
       "official_eligible": true
     },
     "stale_content_rate": {
-      "actual_value": 0.037037037037037035,
-      "denominator": 27.0,
+      "actual_value": 0.045454545454545456,
+      "denominator": 22.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 1.0,
@@ -695,11 +695,11 @@
       "official_eligible": true
     },
     "unused_content_rate": {
-      "actual_value": 0.22388059701492538,
-      "denominator": 67.0,
+      "actual_value": 0.4358974358974359,
+      "denominator": 39.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
-      "numerator": 15.0,
+      "numerator": 17.0,
       "official_eligible": true
     },
     "workload_to_license_alignment": {
@@ -737,11 +737,11 @@
       "official_eligible": true
     },
     "concentration_of_attention": {
-      "actual_value": 0.6021739130434782,
+      "actual_value": 0.30869565217391304,
       "denominator": 2300.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
-      "numerator": 1385.0,
+      "numerator": 710.0,
       "official_eligible": true
     },
     "consumption_to_creation_ratio": {
@@ -769,11 +769,11 @@
       "official_eligible": true
     },
     "endorsed_content_consumption": {
-      "actual_value": 0.07043478260869565,
+      "actual_value": 0.13043478260869565,
       "denominator": 2300.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
-      "numerator": 162.0,
+      "numerator": 300.0,
       "official_eligible": true
     },
     "gateway_availability": {
@@ -809,19 +809,19 @@
       "official_eligible": true
     },
     "long_running_refresh_rate": {
-      "actual_value": 0.06944444444444445,
-      "denominator": 432.0,
+      "actual_value": 0.07211538461538461,
+      "denominator": 416.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 30.0,
       "official_eligible": true
     },
     "model_reuse_rate": {
-      "actual_value": 0.7368421052631579,
-      "denominator": 19.0,
+      "actual_value": 0.4375,
+      "denominator": 16.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
-      "numerator": 14.0,
+      "numerator": 7.0,
       "official_eligible": true
     },
     "non_compliant_workspace_rate": {
@@ -833,8 +833,8 @@
       "official_eligible": true
     },
     "orphaned_content_rate": {
-      "actual_value": 0.07462686567164178,
-      "denominator": 67.0,
+      "actual_value": 0.09259259259259259,
+      "denominator": 54.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 5.0,
@@ -850,15 +850,15 @@
     },
     "refresh_failure_rate": {
       "actual_value": 0.0,
-      "denominator": 432.0,
+      "denominator": 416.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 0.0,
       "official_eligible": true
     },
     "stale_content_rate": {
-      "actual_value": 0.14814814814814814,
-      "denominator": 27.0,
+      "actual_value": 0.16666666666666666,
+      "denominator": 24.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 4.0,
@@ -873,11 +873,11 @@
       "official_eligible": true
     },
     "unused_content_rate": {
-      "actual_value": 0.22388059701492538,
-      "denominator": 67.0,
+      "actual_value": 0.38095238095238093,
+      "denominator": 42.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
-      "numerator": 15.0,
+      "numerator": 16.0,
       "official_eligible": true
     },
     "workload_to_license_alignment": {
@@ -915,11 +915,11 @@
       "official_eligible": true
     },
     "concentration_of_attention": {
-      "actual_value": 0.6136975759907657,
+      "actual_value": 0.40746440938822626,
       "denominator": 2599.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
-      "numerator": 1595.0,
+      "numerator": 1059.0,
       "official_eligible": true
     },
     "consumption_to_creation_ratio": {
@@ -947,11 +947,11 @@
       "official_eligible": true
     },
     "endorsed_content_consumption": {
-      "actual_value": 0.08926510196229319,
+      "actual_value": 0.1385148133897653,
       "denominator": 2599.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
-      "numerator": 232.0,
+      "numerator": 360.0,
       "official_eligible": true
     },
     "gateway_availability": {
@@ -987,19 +987,19 @@
       "official_eligible": true
     },
     "long_running_refresh_rate": {
-      "actual_value": 0.08732394366197183,
-      "denominator": 355.0,
+      "actual_value": 0.09011627906976744,
+      "denominator": 344.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 31.0,
       "official_eligible": true
     },
     "model_reuse_rate": {
-      "actual_value": 0.7368421052631579,
-      "denominator": 19.0,
+      "actual_value": 0.5625,
+      "denominator": 16.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
-      "numerator": 14.0,
+      "numerator": 9.0,
       "official_eligible": true
     },
     "non_compliant_workspace_rate": {
@@ -1011,8 +1011,8 @@
       "official_eligible": true
     },
     "orphaned_content_rate": {
-      "actual_value": 0.05970149253731343,
-      "denominator": 67.0,
+      "actual_value": 0.07017543859649122,
+      "denominator": 57.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 4.0,
@@ -1028,15 +1028,15 @@
     },
     "refresh_failure_rate": {
       "actual_value": 0.0,
-      "denominator": 355.0,
+      "denominator": 344.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 0.0,
       "official_eligible": true
     },
     "stale_content_rate": {
-      "actual_value": 0.18518518518518517,
-      "denominator": 27.0,
+      "actual_value": 0.2,
+      "denominator": 25.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 5.0,
@@ -1051,11 +1051,11 @@
       "official_eligible": true
     },
     "unused_content_rate": {
-      "actual_value": 0.208955223880597,
-      "denominator": 67.0,
+      "actual_value": 0.3409090909090909,
+      "denominator": 44.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
-      "numerator": 14.0,
+      "numerator": 15.0,
       "official_eligible": true
     },
     "workload_to_license_alignment": {
@@ -1093,11 +1093,11 @@
       "official_eligible": true
     },
     "concentration_of_attention": {
-      "actual_value": 0.5987852804573062,
+      "actual_value": 0.4451589853519114,
       "denominator": 2799.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
-      "numerator": 1676.0,
+      "numerator": 1246.0,
       "official_eligible": true
     },
     "consumption_to_creation_ratio": {
@@ -1125,11 +1125,11 @@
       "official_eligible": true
     },
     "endorsed_content_consumption": {
-      "actual_value": 0.08288674526616649,
+      "actual_value": 0.12147195426938193,
       "denominator": 2799.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
-      "numerator": 232.0,
+      "numerator": 340.0,
       "official_eligible": true
     },
     "gateway_availability": {
@@ -1165,19 +1165,19 @@
       "official_eligible": true
     },
     "long_running_refresh_rate": {
-      "actual_value": 0.0821917808219178,
-      "denominator": 365.0,
+      "actual_value": 0.08379888268156424,
+      "denominator": 358.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 30.0,
       "official_eligible": true
     },
     "model_reuse_rate": {
-      "actual_value": 0.7368421052631579,
-      "denominator": 19.0,
+      "actual_value": 0.6111111111111112,
+      "denominator": 18.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
-      "numerator": 14.0,
+      "numerator": 11.0,
       "official_eligible": true
     },
     "non_compliant_workspace_rate": {
@@ -1189,8 +1189,8 @@
       "official_eligible": true
     },
     "orphaned_content_rate": {
-      "actual_value": 0.07462686567164178,
-      "denominator": 67.0,
+      "actual_value": 0.08064516129032258,
+      "denominator": 62.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 5.0,
@@ -1205,8 +1205,8 @@
       "official_eligible": true
     },
     "refresh_failure_rate": {
-      "actual_value": 0.005449591280653951,
-      "denominator": 367.0,
+      "actual_value": 0.005555555555555556,
+      "denominator": 360.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 2.0,
@@ -1214,7 +1214,7 @@
     },
     "stale_content_rate": {
       "actual_value": 0.0,
-      "denominator": 27.0,
+      "denominator": 26.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 0.0,
@@ -1229,8 +1229,8 @@
       "official_eligible": true
     },
     "unused_content_rate": {
-      "actual_value": 0.208955223880597,
-      "denominator": 67.0,
+      "actual_value": 0.2978723404255319,
+      "denominator": 47.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 14.0,
@@ -1271,11 +1271,11 @@
       "official_eligible": true
     },
     "concentration_of_attention": {
-      "actual_value": 0.6181496758986447,
+      "actual_value": 0.516205067766647,
       "denominator": 1697.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
-      "numerator": 1049.0,
+      "numerator": 876.0,
       "official_eligible": true
     },
     "consumption_to_creation_ratio": {
@@ -1303,11 +1303,11 @@
       "official_eligible": true
     },
     "endorsed_content_consumption": {
-      "actual_value": 0.09369475545079552,
+      "actual_value": 0.12905126694166175,
       "denominator": 1697.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
-      "numerator": 159.0,
+      "numerator": 219.0,
       "official_eligible": true
     },
     "gateway_availability": {
@@ -1343,19 +1343,19 @@
       "official_eligible": true
     },
     "long_running_refresh_rate": {
-      "actual_value": 0.08670520231213873,
-      "denominator": 173.0,
+      "actual_value": 0.08620689655172414,
+      "denominator": 174.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 15.0,
       "official_eligible": true
     },
     "model_reuse_rate": {
-      "actual_value": 0.7368421052631579,
+      "actual_value": 0.631578947368421,
       "denominator": 19.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
-      "numerator": 14.0,
+      "numerator": 12.0,
       "official_eligible": true
     },
     "non_compliant_workspace_rate": {
@@ -1367,8 +1367,8 @@
       "official_eligible": true
     },
     "orphaned_content_rate": {
-      "actual_value": 0.07246376811594203,
-      "denominator": 69.0,
+      "actual_value": 0.07462686567164178,
+      "denominator": 67.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 5.0,
@@ -1384,7 +1384,7 @@
     },
     "refresh_failure_rate": {
       "actual_value": 0.0,
-      "denominator": 173.0,
+      "denominator": 174.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 0.0,
@@ -1407,8 +1407,8 @@
       "official_eligible": true
     },
     "unused_content_rate": {
-      "actual_value": 0.19402985074626866,
-      "denominator": 67.0,
+      "actual_value": 0.2708333333333333,
+      "denominator": 48.0,
       "evidence_coverage": 1.0,
       "evidence_status": "available",
       "numerator": 13.0,

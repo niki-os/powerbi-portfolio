@@ -57,7 +57,8 @@ Official KPI actuals and scores stay on the existing assessment facts.
 | FactItemOwner | Assessment version, item, and current owner row | Owner-level investigation without duplicating item counts |
 | FactModelFreshness | Assessment version and semantic model | Stale-content KPI grain |
 | FactReportModelBinding | Assessment version and report, plus one row for each model with no report | Future stale-content table grain |
-| DimAssessmentWorkspace | Assessment version and workspace | Historical workspace name, type, and state |
+| DimAssessmentWorkspace | Assessment version and workspace | Item and report workspace role |
+| DimModelWorkspace | Assessment version and workspace | Semantic-model workspace role |
 | DimAgeBucket | Age bucket | Chronological matrix columns, including Unknown |
 | DimUsageClassification | Usage classification | Unused-content population filter |
 | DimOwnershipClassification | Ownership classification | Orphaned-content population filter |
@@ -80,11 +81,26 @@ They do not relate to `FactAssessmentKPI`, score facts, or `FactKPIContribution`
 
 `FactReportModelBinding` is not related to `FactModelFreshness`. Model-level measures count `FactModelFreshness`. Report-level measures count binding rows. Both facts share `DimAssessment` and `DimFreshnessClassification`, so a freshness filter reaches both grains without a fact-to-fact path.
 
-`FactItemOwner` relates to `DimAssessment` only. Item counts come from `FactInventoryItem`. Owner rows are for investigation.
+`FactItemOwner` relates to `DimAssessment` and to the item workspace role. Item counts still come from `FactInventoryItem`.
 
 No bidirectional relationships are added.
 
-Current `DimWorkspace`, `DimContent`, and `DimSemanticModel` stay unrelated to the diagnostic facts. Historical workspace filtering uses `DimAssessmentWorkspace`.
+Current `DimWorkspace`, `DimContent`, and `DimSemanticModel` stay unrelated to the diagnostic facts.
+
+### Assessment-relative workspace filtering
+
+`DimAssessmentWorkspace` cannot filter diagnostic facts if it relates only to `DimAssessment`. Relating it to both `DimAssessment` and a diagnostic fact would also create two paths from the assessment selector to that fact.
+
+The selected design uses two role-playing dimensions and does not relate either one to `DimAssessment`:
+
+| Role | Table | Active relationships |
+| --- | --- | --- |
+| Item and report workspace | `DimAssessmentWorkspace` | `FactInventoryItem`, `FactItemOwner`, and `FactReportModelBinding[Report Assessment Workspace Key]` |
+| Semantic-model workspace | `DimModelWorkspace` | `FactModelFreshness` and `FactReportModelBinding[Model Assessment Workspace Key]` |
+
+Both tables contain the same assessment-relative workspace snapshot. Assessment filtering stays on the direct fact-to-`DimAssessment` relationships. A workspace slicer filters the role that owns the visual. Selecting an assessment and a historical workspace intersects on the fact, so a workspace row from another assessment does not change the selected assessment's rows.
+
+Unbound semantic models have a blank report workspace key. A report-workspace filter leaves those rows unmatched. A model-workspace filter still includes them. Official score facts do not relate to either workspace role, so diagnostic workspace filters cannot change official scores.
 
 ### Official versus diagnostic populations
 
@@ -106,9 +122,11 @@ Orphaned-content continues to use the ownership registry. Workspace administrato
 
 ## Demonstration evidence
 
-Canonical Kinfield evidence already covers new items, old items, a deleted item, sequential ownership changes, departed/disabled/absent owners, approved service and group owners, failed refreshes, truncated extracts, cross-workspace bindings, models without reports, and original versus restated August.
+`kinfield-evidence-3` keeps the evidence-1 and evidence-2 entity identifiers and seeds. Creation dates now span recent content, intermediate ages, content older than one year, and content several years old. Two background reports are deleted before later assessments. Views do not occur before an item exists or, for content created after scanning starts, before the first scanner snapshot that can observe it. Import models created during the evidence window receive a completed refresh on their creation day when the regular schedule would not yet have run.
 
-It does not cover every age-bucket boundary, items older than 365 days, or concurrent mixed owners. Those cases are covered by isolated validation fixtures and unit tests. Canonical evidence is not changed, so official assessments stay reproducible.
+The previous generator and its manifests remain under `generation/history/kinfield-evidence-2/` and `fixtures/kinfield/history/`. KPI definitions and scoring methodology are unchanged. Official actuals can change because eligibility depends on age, usage, and refresh evidence.
+
+Concurrent mixed owners remain covered by isolated validation fixtures. Canonical evidence still has at most one current owner per item.
 
 ## Relationship diagram
 
@@ -118,7 +136,11 @@ flowchart LR
     DimAssessment --> FactItemOwner
     DimAssessment --> FactModelFreshness
     DimAssessment --> FactReportModelBinding
-    DimAssessment --> DimAssessmentWorkspace
+    DimAssessmentWorkspace --> FactInventoryItem
+    DimAssessmentWorkspace --> FactItemOwner
+    DimAssessmentWorkspace --> FactReportModelBinding
+    DimModelWorkspace --> FactModelFreshness
+    DimModelWorkspace --> FactReportModelBinding
     DimAgeBucket --> FactInventoryItem
     DimUsageClassification --> FactInventoryItem
     DimOwnershipClassification --> FactInventoryItem
@@ -134,7 +156,7 @@ Official score facts remain on their existing paths. Diagnostic filters do not r
 
 ## Future subject reuse
 
-Later subjects can reuse `FactInventoryItem`, `DimAssessmentWorkspace`, `DimItemType`, and the assessment-key pattern. Governance can add access classifications to the same item snapshot. Semantic-model health can reuse `FactModelFreshness` and `FactReportModelBinding`. Usage and FinOps should keep event scans upstream and import curated assessment facts.
+Later subjects can reuse `FactInventoryItem`, `DimAssessmentWorkspace`, `DimModelWorkspace`, `DimItemType`, and the assessment-key pattern. A new subject that needs both item and model workspace filters should keep the two roles separate. Governance can add access classifications to the same item snapshot. Semantic-model health can reuse `FactModelFreshness` and `FactReportModelBinding`. Usage and FinOps should keep event scans upstream and import curated assessment facts.
 
 ## Performance path
 

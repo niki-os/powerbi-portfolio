@@ -1,15 +1,18 @@
 /// Mutually exclusive item-age buckets. Unknown is reserved for missing, invalid, or negative ages.
 table DimAgeBucket
+	lineageTag: 0521592e-155b-4ffe-8902-577c17fccf2d
 
 	column 'Age Bucket Key'
 		dataType: string
 		isHidden
 		isUnique
+		lineageTag: c6b3dd8d-1a0d-490e-b698-a841f8bfa11c
 		summarizeBy: none
 		sourceColumn: Age Bucket Key
 
 	column 'Age Bucket'
 		dataType: string
+		lineageTag: 02ebfdc0-84d8-43e8-914d-3d5144425c37
 		isDefaultLabel
 		summarizeBy: none
 		sourceColumn: Age Bucket
@@ -18,18 +21,21 @@ table DimAgeBucket
 	column 'Age Bucket Sort'
 		dataType: int64
 		isHidden
+		lineageTag: 86ca4bbb-bff6-474e-adb1-d66fd3ebc8ac
 		summarizeBy: none
 		sourceColumn: Age Bucket Sort
 
 	column 'Minimum Days'
 		dataType: int64
 		isHidden
+		lineageTag: 67bd98c1-4460-4c65-b02a-1238a1f29945
 		summarizeBy: none
 		sourceColumn: Minimum Days
 
 	column 'Maximum Days'
 		dataType: int64
 		isHidden
+		lineageTag: 691466ac-44f9-4c62-b924-7fe2418c4030
 		summarizeBy: none
 		sourceColumn: Maximum Days
 
@@ -42,3 +48,4 @@ table DimAgeBucket
 				    Typed = Table.TransformColumnTypes(Promoted, {{"Age Bucket Key", type text}, {"Age Bucket", type text}, {"Age Bucket Sort", Int64.Type}, {"Minimum Days", Int64.Type}, {"Maximum Days", Int64.Type}}, "en-US")
 				in
 				    Typed
+
