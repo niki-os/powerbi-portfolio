@@ -4,7 +4,7 @@ Audit date: 29 December 2026. HEAD: `438e578b502a259618787f12241e5b65162293dd`.
 
 DE-04 captured sanitized ingestion evidence under `docs/engineering/de04-evidence/`, including a catalog-driven plan, Core acquisition summary, full versus incremental activity request counts, sequential versus concurrent timings, and interrupted pagination recovery.
 
-The public showcase should demonstrate the engineering framework itself. Report screenshots are supporting evidence, not the engineering story. This phase does not modify the public website.
+The public showcase demonstrates the engineering framework itself. DE-04P published the initial case study at `docs/platform-intelligence.html`. Later publication milestones can extend that page. Report screenshots are not the engineering story of this release.
 
 Related documents: [target architecture](target-architecture.md), [roadmap](engineering-roadmap.md), [simulator fidelity](api-simulator-fidelity-assessment.md).
 

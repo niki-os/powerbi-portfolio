@@ -87,6 +87,10 @@ The Power BI model imports CSV exports generated from the Gold analytical and sc
 
 The public `DataFolder` placeholder is `C:/path/to/powerbi-portfolio/projects/platform-intelligence/sample-data/`. Independent development does not establish legal clearance.
 
+## Public portfolio assets
+
+DE-04P public demonstration assets are generated from this repository's catalog, coverage matrix, and local simulator executions. They use fictional tenant identifiers and do not include credentials or live Microsoft responses.
+
 ## Original design choices
 
 - JSON configuration instead of YAML, so the project does not add a parser dependency.

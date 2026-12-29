@@ -3,7 +3,8 @@
 Audit date: 29 December 2026. HEAD at DE-01: `438e578b502a259618787f12241e5b65162293dd`.  
 DE-02 update: 29 December 2026.  
 DE-03 update: 29 December 2026.  
-DE-04 update: 29 December 2026.
+DE-04 update: 29 December 2026.  
+DE-04P update: 29 December 2026.
 
 This roadmap revises the starting DE-02 through DE-13 workstreams from the audit findings. It does not authorize implementation. Report work, including Prompt 28H, remains suspended until the data engineering workstream is complete.
 
@@ -24,14 +25,16 @@ Related documents: [gap register](engineering-gap-register.md), [target architec
 | DE-10 Enterprise-scale performance testing | Keep. Benchmark before any distributed-processing decision |
 | DE-11 Deployment portability and configuration | Keep. Overlays, packaging, and secret references |
 | DE-12 Independent end-to-end engineering validation | Keep |
-| DE-13 Engineering portfolio showcase | Keep. Do not modify the public website until this phase is approved |
+| DE-04P Initial engineering portfolio publication | Added. Publish the completed DE-01 through DE-04 foundation before Bronze work |
+| DE-07P Medallion architecture portfolio update | Added. Update the public case study after Gold |
+| DE-13 Engineering portfolio showcase | Keep as the final showcase after independent validation |
 
 No starting workstream is removed. DE-04 is narrowed because retry, daily activity incrementality, and scanner polling already exist.
 
 ## Critical path
 
 ```text
-DE-02 -> DE-03 -> DE-04 -> DE-05 -> DE-06 -> DE-07 -> DE-12
+DE-02 -> DE-03 -> DE-04 -> DE-04P -> DE-05 -> DE-06 -> DE-07 -> DE-07P -> DE-12
 ```
 
 DE-08 can start after DE-04. DE-09 should start with DE-03 and continue through DE-07. DE-10 needs DE-05 and DE-06. DE-11 can start after DE-03. DE-13 is last.
@@ -290,8 +293,24 @@ After DE-02:
 
 **Approvals.** Any later public website change.
 
+## Approved publication sequence
+
+- DE-01 through DE-04: completed engineering foundation.
+- DE-04P: initial engineering portfolio publication.
+- DE-05: Bronze architecture.
+- DE-06: Silver architecture.
+- DE-07: Gold architecture.
+- DE-07P: medallion architecture portfolio update.
+- DE-08: orchestration and monitoring.
+- DE-09: testing and fault injection.
+- DE-10: enterprise-scale performance testing.
+- DE-11: deployment portability.
+- DE-12: independent end-to-end engineering validation.
+- DE-13: final engineering showcase.
+- Resume Platform Observability report development after the engineering workstream.
+
 ## Recommended next implementation phase
 
-DE-03 — Transport abstraction, authentication, and API simulation.
+DE-05 — Bronze architecture.
 
-Do not begin DE-03 until DE-02 is reviewed and approved. Report development, including Prompt 28H, remains suspended.
+Do not begin DE-05 until DE-04P is reviewed and approved. Report development, including Prompt 28H, remains suspended.

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Case study: Power BI and Fabric Platform Intelligence, a Python ingestion framework for tenant discovery, API evidence, incremental acquisition, and recovery.">
+<title>Power BI &amp; Fabric Platform Intelligence | Niki Bird-Keith</title>
+<link rel="stylesheet" href="platform-intelligence.css">
+</head>
+<body>
+<a class="skip" href="#overview">Skip to case study</a>
+<header>
+<nav class="wrap" aria-label="Primary">
+<a class="mark" href="./">NBK.</a>
+<div class="links">
+<a href="./">Portfolio</a>
+<a href="#architecture">Architecture</a>
+<a href="#catalog">Catalog</a>
+<a href="#reproduce">Reproduce</a>
+<a href="https://github.com/niki-os/powerbi-portfolio/tree/main/projects/platform-intelligence">Source</a>
+</div>
+</nav>
+</header>
+<main class="wrap">
+<section class="hero" id="overview">
+<p class="eyebrow">Data Engineering &amp; Automation</p>
+<h1>Power BI &amp; Fabric Platform Intelligence</h1>
+<p class="lead">A Python-based data engineering framework that discovers Power BI and Fabric tenant resources, collects evidence through Microsoft API contracts, and manages incremental acquisition, asynchronous operations, failures, and recovery. A contract-faithful simulation environment enables reproducible local demonstrations without requiring access to a real enterprise tenant.</p>
+<p class="note">Demonstrations use a deterministic fictional tenant and simulated Microsoft API responses. Enterprise authentication and HTTP transport have been locally or mock validated; live Microsoft tenant integration has not been performed.</p>
+<ul class="stack">
+<li>Python</li><li>REST APIs</li><li>Power BI, Fabric, and Graph contracts</li><li>HTTPX</li><li>Azure Identity</li><li>pytest</li>
+</ul>
+<p><a href="#simulator">Open the demonstrations</a> · <a href="https://github.com/niki-os/powerbi-portfolio/tree/main/projects/platform-intelligence">View source</a></p>
+</section>
+
+<nav class="section-nav" aria-label="Case study sections">
+<a href="#highlights">Highlights</a>
+<a href="#problem">Problem</a>
+<a href="#architecture">Architecture</a>
+<a href="#catalog">Catalog</a>
+<a href="#simulator">Simulator</a>
+<a href="#ingestion">Ingestion</a>
+<a href="#incremental">Incremental</a>
+<a href="#recovery">Recovery</a>
+<a href="#validation">Validation</a>
+<a href="#enterprise">Enterprise</a>
+<a href="#decisions">Decisions</a>
+<a href="#reproduce">Reproduce</a>
+<a href="#scope">Scope</a>
+</nav>
+
+<section class="section" id="highlights">
+<h2>Engineering capabilities</h2>
+<div class="highlights">
+<div class="card"><strong>49</strong> source contracts in the executable catalog. This is not 49 completed API integrations.</div>
+<div class="card"><strong>19 of 19</strong> DE-04 demonstration scenarios passed.</div>
+<div class="card"><strong>51</strong> tasks in a representative Core ingestion run.</div>
+<div class="card"><strong>Recoverable</strong> paginated and asynchronous extraction.</div>
+</div>
+<p>The representative Core scenario discovered 6 workspaces, 8 users, 2 groups, 6 datasets, and 6 reports. That recorded run used a demonstration scanner batch size of 2, issued 66 API requests in 2.875 seconds, and finished as <span class="status-text">partial_success</span> because 10 restricted tasks were unauthorized. Unauthorized evidence is not treated as an empty inventory. The published <code>demo-ingest</code> command uses the catalog batch size of 100, so a fresh local run can produce a different request count while discovering the same tenant.</p>
+</section>
+
+<section class="section" id="problem">
+<h2>Business problem and solution</h2>
+<p>A large Power BI and Fabric environment spreads operational information across APIs, administrative endpoints, identities, resources, permissions, and supplementary evidence. Reliable collection requires more than issuing requests. The framework discovers resources dynamically, follows different API contracts, coordinates asynchronous operations, manages pagination, respects authorization boundaries, handles throttling, collects incremental changes, recovers interrupted acquisition, and preserves evidence.</p>
+<p>This foundation can later support platform observability, content discovery, governance analysis, operational intelligence, capacity review, and automation. Those consumers are future work. The current release implements acquisition, simulation, and recovery.</p>
+</section>
+
+<section class="section" id="architecture">
+<h2>System architecture</h2>
+<p>Select a component to inspect its purpose, inputs, outputs, and status. Implemented demonstration components are locally validated. The enterprise communication path is mock validated. Historical Silver, Gold, and scoring remain tied to the earlier evidence-4 baseline.</p>
+<div class="arch" data-arch-buttons></div>
+<div class="panel" data-arch-detail>
+<p>The catalog drives planning. The planner discovers resources through APIs, generates dependent tasks, and extracts evidence through a shared client. Demonstration runs use simulated authentication and an in-process simulator. Enterprise authentication and HTTP transport are isolated behind the same interfaces and have not been exercised against a live Microsoft tenant. Bronze evidence and completeness are written by the ingestion engine. Historical analytical scoring is a separate baseline.</p>
+</div>
+</section>
+
+<section class="section" id="catalog">
+<h2>API source catalog</h2>
+<p>The catalog centralizes acquisition contracts and constraints so the framework can determine how to collect information without embedding tenant-specific assumptions throughout the code. The explorer uses a sanitized export of the authoritative catalog and the acquisition coverage matrix.</p>
+<p data-catalog-count>49 source contracts</p>
+<div class="filters">
+<label>Search<input id="catalog-search" type="search"></label>
+<label>API family<select id="filter-family"></select></label>
+<label>Domain<select id="filter-domain"></select></label>
+<label>Importance<select id="filter-importance"></select></label>
+<label>Viability<select id="filter-viability"></select></label>
+<label>Implementation<select id="filter-status"></select></label>
+<label>Lifecycle<select id="filter-lifecycle"></select></label>
+<label>Profile<select id="filter-profile"><option value="">All</option><option value="core">core</option><option value="extended">extended</option></select></label>
+<label>Authentication<select id="filter-auth"><option value="">All</option><option value="unattended">Unattended supported</option><option value="delegated">Delegated required</option><option value="not-unattended">Unattended not supported</option></select></label>
+</div>
+<div data-catalog-list>
+<p>Catalog details load with JavaScript. The public export is <a href="assets/platform-intelligence/source-catalog.json">source-catalog.json</a>.</p>
+</div>
+</section>
+
+<section class="section" id="simulator">
+<h2>API simulator playground</h2>
+<p>These demonstrations replay sanitized records from actual Python simulator executions. The browser does not run the Python ingestion engine.</p>
+<div class="cards">
+<article class="panel">
+<h3>Workspace scanner</h3>
+<p>Recorded evidence. Submission, polling, and result retrieval are separate steps. The completed result contains only the requested workspaces.</p>
+<div data-workspaces></div>
+<p><button type="button" data-scanner-next>Advance scanner demonstration</button></p>
+<div data-scanner-output><p>The recorded scanner request used two fictional workspaces.</p></div>
+</article>
+<article class="panel">
+<h3>Activity pagination</h3>
+<p>Recorded evidence. Pagination completeness matters because a first page is not the full activity window. The new simulator path does not use an undocumented last-result marker.</p>
+<p><button type="button" data-activity-next>Show next activity page</button></p>
+<div data-activity><p>The recorded activity window is 2026-12-15.</p></div>
+</article>
+</div>
+<article class="panel" style="margin-top:16px">
+<h3>Authentication and authorization</h3>
+<label>Scenario<select id="auth-scenario">
+<option value="valid">Valid authentication</option>
+<option value="wrong_audience">Incorrect token audience</option>
+<option value="expired_token">Expired token</option>
+<option value="missing_permission">Missing permission</option>
+<option value="restricted">Restricted resource access</option>
+<option value="preview_disabled">Disabled optional Preview source</option>
+</select></label>
+<div data-auth-output><p>Authorization outcomes load with JavaScript.</p></div>
+</article>
+</section>
+
+<section class="section" id="ingestion">
+<h2>Automated tenant discovery and ingestion</h2>
+<p>The ingestion engine discovers resource identifiers through API responses. It does not read fictional tenant-state files to decide what to extract. The figures below come from the committed Core scenario, which used demonstration scanner batch size 2.</p>
+<div class="highlights" data-run-metrics></div>
+<p data-run-outcome>Run outcome: partial_success.</p>
+<div class="filters">
+<label>Source<select id="task-source"></select></label>
+<label>Status<select id="task-status"></select></label>
+</div>
+<table>
+<thead><tr><th>Source</th><th>Resource</th><th>Status</th><th>Requests</th></tr></thead>
+<tbody data-task-body><tr><td colspan="4">Task results load with JavaScript. The summary is available as <a href="assets/platform-intelligence/core-run-summary.json">core-run-summary.json</a>.</td></tr></tbody>
+</table>
+<h3>Plan before discovery</h3>
+<ol data-plan><li>Dependent sources wait until parent discovery returns resource identifiers.</li></ol>
+<p>Progression: root discovery, dependent task generation, API execution, evidence commitment, checkpoint advancement, and completeness reporting.</p>
+</section>
+
+<section class="section" id="incremental">
+<h2>Incremental processing</h2>
+<p>The comparison below covers workspace discovery and scanning only. It uses a deterministic fictional tenant with 6 workspaces and a demonstration batch size of 2. The documented scanner batch limit remains 100. This is a local demonstration, not an enterprise benchmark.</p>
+<div data-comparison><p>Comparison results load with JavaScript. The recorded file is <a href="assets/platform-intelligence/workspace-incremental-comparison.json">workspace-incremental-comparison.json</a>.</p></div>
+<p>In the recorded full scan, 6 workspaces required 13 requests: 1 discovery request, 3 scanner submissions, 6 polls, and 3 result retrievals. After one workspace changed, the incremental scan used 5 requests and rescanned only that workspace.</p>
+<p>Incremental processing does not always reduce requests. A full activity acquisition used 6 requests. A later incremental acquisition with a one-day overlap used 7 requests so a late-arriving event could still be collected. Overlap trades some extra requests for late-event coverage. Unrelated sources are not skipped merely because a workspace is unchanged.</p>
+</section>
+
+<section class="section" id="recovery">
+<h2>Resilience and recovery</h2>
+<div class="cards">
+<article class="card"><h3>Interrupted pagination</h3><p>Graph user acquisition stopped after the first committed page. The checkpoint remained unset. Resume completed the acquisition and advanced the checkpoint to 2026-12-15T12:00:00Z.</p></article>
+<article class="card"><h3>Interrupted scanner</h3><p>The first scanner batch was submitted once. After interruption, resume polled the persisted scan and submitted only the remaining batches. Blindly repeating a non-idempotent submission can create a second job.</p></article>
+<article class="card"><h3>Throttling</h3><p>A recorded HTTP 429 response included Retry-After 2. The framework recorded two waits of 2.0 seconds, then completed capacity acquisition.</p></article>
+<article class="card"><h3>Failure isolation</h3><p>Group discovery failed. Membership acquisition was blocked. Capacity inventory completed. The group checkpoint did not advance. The run finished as partial_success.</p></article>
+</div>
+<h3>Evidence completeness</h3>
+<p>Complete, complete and empty, partial, failed, blocked, unauthorized, unavailable, unsupported, and disabled are distinct outcomes. A missing or restricted response is not a valid zero or an empty inventory.</p>
+<h3>Core and Extended profiles</h3>
+<p>Core is the default foundation. It uses supported unattended sources and applicable supplementary evidence, with no mandatory Preview dependency. Extended uses the same fictional tenant and adds optional Preview Fabric Admin Items and Preview Unused Artifacts. Failure of an optional source does not stop independent core acquisition. Unused Artifacts does not replace the consumption-based inactivity methodology, and the profiles are not compared by analytical score.</p>
+</section>
+
+<section class="section" id="validation">
+<h2>Validation and engineering results</h2>
+<ul>
+<li>19 of 19 DE-04 demonstration scenarios passed.</li>
+<li>21 focused ingestion tests passed.</li>
+<li>101 unit and integration tests passed.</li>
+<li>50 analytics, scoring, and Power BI export tests passed.</li>
+<li>The historical evidence-4 baseline was reproduced in an isolated run.</li>
+<li>Source catalog cutover, interruption recovery, and failure isolation passed.</li>
+</ul>
+<p>These counts describe separate suites and are not added together. A small local concurrency demonstration collected the same 8 users in 0.379 seconds sequentially and 0.197 seconds with three workers. That measurement is not an enterprise performance benchmark.</p>
+<p>Validation covers functional behavior, contract behavior, simulated API execution, local HTTP testing, mock authentication, and historical analytical reproducibility. Enterprise-scale testing and authorized live integration remain future work. The framework is not presented as production ready or Microsoft-certified.</p>
+</section>
+
+<section class="section" id="enterprise">
+<h2>Enterprise transferability</h2>
+<div class="split">
+<div class="card"><h3>Demonstration</h3><p>Fictional tenant state, simulated authentication, simulated transport, contract-faithful responses, and local evidence storage.</p></div>
+<div class="card"><h3>Enterprise</h3><p>An authorized service principal, Azure Identity, HTTP transport, Microsoft API endpoints, tenant settings, application permissions, resource access, and deployment-specific evidence storage.</p></div>
+</div>
+<p>The source catalog, API client, planner, extraction strategies, dependency handling, retry policies, rate limiting, checkpoints, and completeness tracking are shared. Environment-specific communication is isolated from acquisition logic. Live Microsoft integration has not been performed. A real deployment would still require authorized tenant access, identity configuration, security review, endpoint permissions, infrastructure, and live operational validation. Not every cataloged endpoint supports unattended service principal acquisition. Gateway inventory, licensing details, refresh history, membership visibility, and Preview sources retain documented limitations.</p>
+</section>
+
+<section class="section" id="decisions">
+<h2>Technology and engineering decisions</h2>
+<ul>
+<li>Metadata-driven acquisition keeps endpoint contracts, prerequisites, and dependencies in the catalog. The trade-off is that catalog accuracy becomes an operational responsibility.</li>
+<li>Transport abstraction lets simulated and enterprise environments share ingestion logic. The trade-off is an extra interface to test.</li>
+<li>Stateful simulation generates responses from fictional tenant state. The trade-off is that the simulator must stay aligned with documented contracts.</li>
+<li>Explicit completeness distinguishes missing evidence from a successful empty response. The trade-off is more status values for consumers to handle.</li>
+<li>Safe recovery uses checkpoints, persisted execution state, and idempotent logical commitment. External APIs are not assumed to provide exactly-once execution.</li>
+<li>Optional Preview capabilities extend coverage without becoming mandatory dependencies. Additional evidence does not automatically replace existing analytical definitions.</li>
+</ul>
+<p>The public showcase uses HTML, CSS, and JavaScript. Databricks, OneLake, Fabric Spark, and distributed orchestration are not implemented components of this release.</p>
+</section>
+
+<section class="section" id="reproduce">
+<h2>Source code and local reproduction</h2>
+<p>Public links: <a href="https://github.com/niki-os/powerbi-portfolio/blob/main/projects/platform-intelligence/README.md">project README</a>, <a href="https://github.com/niki-os/powerbi-portfolio/blob/main/projects/platform-intelligence/docs/engineering/ingestion-engine-architecture.md">ingestion architecture</a>, <a href="https://github.com/niki-os/powerbi-portfolio/blob/main/projects/platform-intelligence/config/contracts/source-catalog-2.json">source catalog</a>, <a href="https://github.com/niki-os/powerbi-portfolio/blob/main/projects/platform-intelligence/src/platform_intelligence/client.py">API client</a>, <a href="https://github.com/niki-os/powerbi-portfolio/blob/main/projects/platform-intelligence/src/platform_intelligence/auth.py">authentication</a>, <a href="https://github.com/niki-os/powerbi-portfolio/blob/main/projects/platform-intelligence/src/platform_intelligence/endpoint_simulator.py">simulator</a>, <a href="https://github.com/niki-os/powerbi-portfolio/blob/main/projects/platform-intelligence/src/platform_intelligence/ingest.py">ingestion engine</a>, <a href="https://github.com/niki-os/powerbi-portfolio/blob/main/projects/platform-intelligence/tests/unit/test_ingestion.py">ingestion tests</a>, and <a href="https://github.com/niki-os/powerbi-portfolio/blob/main/projects/platform-intelligence/docs/engineering/DE-04-demonstration-guide.md">demonstration guide</a>.</p>
+<pre>git clone https://github.com/niki-os/powerbi-portfolio.git
+cd powerbi-portfolio/projects/platform-intelligence
+python -m venv .venv
+.venv\Scripts\activate
+python -m pip install -e ".[dev]"
+python -m platform_intelligence validate-catalog
+python -m platform_intelligence generate-tenant-state --size demo
+python -m platform_intelligence plan-ingest --profile core --size demo
+python -m platform_intelligence demo-ingest --profile core --size demo --runtime %TEMP%\de04-core
+python -m platform_intelligence inspect-completeness --runtime %TEMP%\de04-core
+python -m platform_intelligence run-de04-scenarios</pre>
+<p>Enterprise packages are optional: <code>python -m pip install -e ".[enterprise]"</code>. The demonstration does not require a Microsoft tenant, service principal, paid cloud service, database server, or Fabric capacity.</p>
+<h3>Downloadable evidence</h3>
+<ul>
+<li><a href="assets/platform-intelligence/source-catalog.json">Sanitized source catalog export</a></li>
+<li><a href="assets/platform-intelligence/simulator-playground.json">Recorded simulator requests and responses</a></li>
+<li><a href="assets/platform-intelligence/core-run-plan.json">Core ingestion plan</a></li>
+<li><a href="assets/platform-intelligence/core-run-summary.json">Core run summary</a></li>
+<li><a href="assets/platform-intelligence/interrupted-pagination-recovery.json">Interrupted pagination recovery</a></li>
+<li><a href="assets/platform-intelligence/scenario-results.json">Validation scenario summary</a></li>
+<li><a href="assets/platform-intelligence/workspace-incremental-comparison.json">Workspace scanner comparison</a></li>
+</ul>
+</section>
+
+<section class="section" id="scope">
+<h2>Current scope and roadmap</h2>
+<p>This publication covers API contracts, shared communication, authentication and transport, stateful simulation, catalog-driven ingestion, incremental processing, resilience, and evidence acquisition. Later work will enhance Bronze evidence storage, build the Silver operational model and Gold analytical domains, add orchestration and monitoring, expand fault injection, measure enterprise-scale performance, validate deployment portability, and complete independent end-to-end validation. Platform Observability reporting resumes after the engineering workstream.</p>
+<p>Earlier evidence-4 analytics remain the historical analytical baseline. They are not an output of the new tenant-state ingestion engine.</p>
+</section>
+<p data-load-error hidden>An interactive data file could not be loaded. The written case study and downloadable evidence remain available.</p>
+</main>
+<footer><div class="wrap">Niki Bird-Keith · Public demonstrations use fictional data.</div></footer>
+<noscript><p class="wrap">Interactive explorers need JavaScript. The case study text, architecture summary, and downloadable evidence remain available.</p></noscript>
+<script src="platform-intelligence.js"></script>
+</body>
+</html>

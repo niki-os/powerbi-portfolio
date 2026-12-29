@@ -1,0 +1,326 @@
+{
+  "activity": {
+    "page_count": 6,
+    "pages": [
+      {
+        "body": {
+          "activityEventEntities": [
+            {
+              "Activity": "ViewReport",
+              "CreationTime": "2026-12-15T01:15:00",
+              "DatasetId": "a16f2a97-234f-0c76-a330-baca31659b4d",
+              "Id": "1842327a-6713-6e4d-e397-b03423bb1fcd",
+              "Operation": "ViewReport",
+              "ReportId": "0692b304-977c-03e5-40ba-71e6d9b1c399",
+              "UserId": "user1@kinfield.example",
+              "WorkspaceId": "3152c861-3637-3245-b441-7dcc35ff534e"
+            },
+            {
+              "Activity": "CreateReport",
+              "CreationTime": "2026-12-15T10:05:00",
+              "Id": "30890d35-1a3e-544a-1800-d2c2ee91fce8",
+              "Operation": "CreateReport",
+              "ReportId": "0692b304-977c-03e5-40ba-71e6d9b1c399",
+              "UserId": "user1@kinfield.example",
+              "WorkspaceId": "3152c861-3637-3245-b441-7dcc35ff534e"
+            }
+          ],
+          "continuationToken": "cont-1",
+          "continuationUri": "https://api.powerbi.com/v1.0/myorg/admin/activityevents?continuationToken=cont-1"
+        },
+        "continuationUri": "https://api.powerbi.com/v1.0/myorg/admin/activityevents?continuationToken=cont-1",
+        "event_count": 2,
+        "has_lastResultSet": false,
+        "status_code": 200
+      },
+      {
+        "body": {
+          "activityEventEntities": [
+            {
+              "Activity": "ViewReport",
+              "CreationTime": "2026-12-15T02:15:00",
+              "DatasetId": "7d80da8d-051b-e529-b637-796328910224",
+              "Id": "347f205d-a476-7b68-6ac0-55827499e9fa",
+              "Operation": "ViewReport",
+              "ReportId": "e4e25f9b-c66e-4139-5b2f-880e560ba2bd",
+              "UserId": "user2@kinfield.example",
+              "WorkspaceId": "c7b24231-a67a-37f8-b7ae-73792043a613"
+            },
+            {
+              "Activity": "CreateReport",
+              "CreationTime": "2026-12-15T11:05:00",
+              "Id": "f5a82349-c9dc-c25e-9f7e-cae3f4a8eb55",
+              "Operation": "CreateReport",
+              "ReportId": "e4e25f9b-c66e-4139-5b2f-880e560ba2bd",
+              "UserId": "user1@kinfield.example",
+              "WorkspaceId": "c7b24231-a67a-37f8-b7ae-73792043a613"
+            }
+          ],
+          "continuationToken": "cont-2",
+          "continuationUri": "https://api.powerbi.com/v1.0/myorg/admin/activityevents?continuationToken=cont-2"
+        },
+        "continuationUri": "https://api.powerbi.com/v1.0/myorg/admin/activityevents?continuationToken=cont-2",
+        "event_count": 2,
+        "has_lastResultSet": false,
+        "status_code": 200
+      },
+      {
+        "body": {
+          "activityEventEntities": [
+            {
+              "Activity": "ViewReport",
+              "CreationTime": "2026-12-15T03:15:00",
+              "DatasetId": "e4c060c4-0d70-24b4-2b1a-f979b4ad1ebd",
+              "Id": "f91dd3fd-6d00-60d9-4ad5-b255784bbe51",
+              "Operation": "ViewReport",
+              "ReportId": "1bca0e88-af40-b0f1-31ac-91a88deed5f0",
+              "UserId": "user3@kinfield.example",
+              "WorkspaceId": "7930c796-dbd1-71c8-1adf-e1bce68539ca"
+            },
+            {
+              "Activity": "CreateReport",
+              "CreationTime": "2026-12-15T12:05:00",
+              "Id": "381788db-1c65-4659-1d2f-27ffc7362a62",
+              "Operation": "CreateReport",
+              "ReportId": "1bca0e88-af40-b0f1-31ac-91a88deed5f0",
+              "UserId": "user1@kinfield.example",
+              "WorkspaceId": "7930c796-dbd1-71c8-1adf-e1bce68539ca"
+            }
+          ],
+          "continuationToken": "cont-3",
+          "continuationUri": "https://api.powerbi.com/v1.0/myorg/admin/activityevents?continuationToken=cont-3"
+        },
+        "continuationUri": "https://api.powerbi.com/v1.0/myorg/admin/activityevents?continuationToken=cont-3",
+        "event_count": 2,
+        "has_lastResultSet": false,
+        "status_code": 200
+      },
+      {
+        "body": {
+          "activityEventEntities": [
+            {
+              "Activity": "ViewReport",
+              "CreationTime": "2026-12-15T04:15:00",
+              "DatasetId": "b6472fc4-6d04-fc90-f451-b90db13c5d1b",
+              "Id": "f2fb66a8-394c-b40e-1e95-4896305cd92f",
+              "Operation": "ViewReport",
+              "ReportId": "904116f7-600a-92f9-2a1f-a916f41cecea",
+              "UserId": "user4@kinfield.example",
+              "WorkspaceId": "362455c4-bf06-f27c-9d3f-8c192604ab4e"
+            },
+            {
+              "Activity": "CreateReport",
+              "CreationTime": "2026-12-15T13:05:00",
+              "Id": "564a7927-bebb-7918-7e96-1598c2c6e691",
+              "Operation": "CreateReport",
+              "ReportId": "904116f7-600a-92f9-2a1f-a916f41cecea",
+              "UserId": "user1@kinfield.example",
+              "WorkspaceId": "362455c4-bf06-f27c-9d3f-8c192604ab4e"
+            }
+          ],
+          "continuationToken": "cont-4",
+          "continuationUri": "https://api.powerbi.com/v1.0/myorg/admin/activityevents?continuationToken=cont-4"
+        },
+        "continuationUri": "https://api.powerbi.com/v1.0/myorg/admin/activityevents?continuationToken=cont-4",
+        "event_count": 2,
+        "has_lastResultSet": false,
+        "status_code": 200
+      },
+      {
+        "body": {
+          "activityEventEntities": [
+            {
+              "Activity": "ViewReport",
+              "CreationTime": "2026-12-15T05:15:00",
+              "DatasetId": "afaa2903-3f86-d7e0-36f1-0110bcc4f943",
+              "Id": "62db27f4-a81a-9b11-d0e4-da13b49df64f",
+              "Operation": "ViewReport",
+              "ReportId": "97af60a1-1a9b-1f70-58ce-f63a12084ee5",
+              "UserId": "user5@kinfield.example",
+              "WorkspaceId": "57cb2fda-a1c5-2591-5944-edacc827e7d5"
+            },
+            {
+              "Activity": "CreateReport",
+              "CreationTime": "2026-12-15T14:05:00",
+              "Id": "851adcc8-04dd-2eb7-dbd3-559428bbeccd",
+              "Operation": "CreateReport",
+              "ReportId": "97af60a1-1a9b-1f70-58ce-f63a12084ee5",
+              "UserId": "user1@kinfield.example",
+              "WorkspaceId": "57cb2fda-a1c5-2591-5944-edacc827e7d5"
+            }
+          ],
+          "continuationToken": "cont-5",
+          "continuationUri": "https://api.powerbi.com/v1.0/myorg/admin/activityevents?continuationToken=cont-5"
+        },
+        "continuationUri": "https://api.powerbi.com/v1.0/myorg/admin/activityevents?continuationToken=cont-5",
+        "event_count": 2,
+        "has_lastResultSet": false,
+        "status_code": 200
+      },
+      {
+        "body": {
+          "activityEventEntities": [
+            {
+              "Activity": "ViewReport",
+              "CreationTime": "2026-12-15T06:15:00",
+              "DatasetId": "b25a3c69-3cef-7306-fb31-bd386a20283f",
+              "Id": "e9bb6859-e787-64f9-69fa-d61c329104ad",
+              "Operation": "ViewReport",
+              "ReportId": "763d4342-90f3-8bed-02d7-c769f2e9332a",
+              "UserId": "user6@kinfield.example",
+              "WorkspaceId": "53d8f9c3-641c-605c-414e-3ce03250a024"
+            },
+            {
+              "Activity": "CreateReport",
+              "CreationTime": "2026-12-15T15:05:00",
+              "Id": "3aead17a-785d-4052-03da-16dbd575fdc7",
+              "Operation": "CreateReport",
+              "ReportId": "763d4342-90f3-8bed-02d7-c769f2e9332a",
+              "UserId": "user1@kinfield.example",
+              "WorkspaceId": "53d8f9c3-641c-605c-414e-3ce03250a024"
+            }
+          ],
+          "continuationToken": null,
+          "continuationUri": null
+        },
+        "continuationUri": null,
+        "event_count": 2,
+        "has_lastResultSet": false,
+        "status_code": 200
+      }
+    ],
+    "window": {
+      "endDateTime": "2026-12-15T23:59:59Z",
+      "startDateTime": "2026-12-15T00:00:00Z"
+    }
+  },
+  "authorization": {
+    "expired_then_client_renewal": {
+      "status_code": 200
+    },
+    "expired_token": {
+      "body": {
+        "error": {
+          "code": "TokenExpired",
+          "message": "The access token has expired."
+        }
+      },
+      "status_code": 401
+    },
+    "missing_permission": {
+      "body": {
+        "error": {
+          "code": "Authorization_RequestDenied",
+          "message": "The application is missing User.Read.All."
+        }
+      },
+      "status_code": 403
+    },
+    "preview_disabled": {
+      "detail": "Source fabric.admin_items is not eligible for unattended execution: preview_disabled",
+      "status": "preview_disabled"
+    },
+    "preview_enabled": {
+      "status_code": 200
+    },
+    "restricted_workspace_items": {
+      "body": {
+        "error": {
+          "code": "Forbidden",
+          "message": "Workspace item inventory requires workspace access."
+        }
+      },
+      "status_code": 403
+    },
+    "valid": {
+      "status_code": 200
+    },
+    "wrong_audience": {
+      "status_code": 401
+    }
+  },
+  "label": "Recorded Python simulator execution. The browser replays these sanitized records; it does not run the Python engine.",
+  "scanner": {
+    "polls": [
+      {
+        "body": {
+          "createdDateTime": "2026-12-15T12:00:00Z",
+          "id": "scan-20261229-1",
+          "status": "Running"
+        },
+        "status_code": 200
+      },
+      {
+        "body": {
+          "createdDateTime": "2026-12-15T12:00:00Z",
+          "id": "scan-20261229-1",
+          "status": "Succeeded"
+        },
+        "status_code": 200
+      }
+    ],
+    "request": {
+      "body": {
+        "workspaces": [
+          "3152c861-3637-3245-b441-7dcc35ff534e",
+          "c7b24231-a67a-37f8-b7ae-73792043a613"
+        ]
+      },
+      "method": "POST",
+      "path": "/v1.0/myorg/admin/workspaces/getInfo"
+    },
+    "result": {
+      "body": {
+        "workspaces": [
+          {
+            "id": "3152c861-3637-3245-b441-7dcc35ff534e",
+            "name": "Kinfield Workspace 1",
+            "state": "Active"
+          },
+          {
+            "id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+            "name": "Kinfield Workspace 2",
+            "state": "Active"
+          }
+        ]
+      },
+      "returned_workspace_ids": [
+        "3152c861-3637-3245-b441-7dcc35ff534e",
+        "c7b24231-a67a-37f8-b7ae-73792043a613"
+      ],
+      "status_code": 200
+    },
+    "submission": {
+      "body": {
+        "id": "scan-20261229-1"
+      },
+      "status_code": 202
+    }
+  },
+  "workspaces": [
+    {
+      "id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "name": "Kinfield Workspace 1"
+    },
+    {
+      "id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+      "name": "Kinfield Workspace 2"
+    },
+    {
+      "id": "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+      "name": "Kinfield Workspace 3"
+    },
+    {
+      "id": "362455c4-bf06-f27c-9d3f-8c192604ab4e",
+      "name": "Kinfield Workspace 4"
+    },
+    {
+      "id": "57cb2fda-a1c5-2591-5944-edacc827e7d5",
+      "name": "Kinfield Workspace 5"
+    },
+    {
+      "id": "53d8f9c3-641c-605c-414e-3ce03250a024",
+      "name": "Kinfield Workspace 6"
+    }
+  ]
+}

@@ -4,7 +4,7 @@ Public technology portfolio for business intelligence, automation, systems engin
 
 **Portfolio website:** https://niki-os.github.io/powerbi-portfolio/
 
-The published URL stays on this repository. The site documents finished work in detail. Coming soon names are roadmap entries.
+The published URL stays on this repository. The site documents published work in detail.
 
 ## Homepage data
 
@@ -28,15 +28,10 @@ Set `featuredId` to the `id` of the project that should appear in the featured s
 | --- | --- | --- | --- |
 | Analytics & BI | [Trading Performance Intelligence](projects/trading-intelligence/README.md) | | [Case study](docs/trading-intelligence.html) |
 | Analytics & BI | [Executive Sales & Profitability Intelligence](projects/executive-sales-profitability/README.md) | | [Case study](docs/executive-sales-profitability.html) |
-| Analytics & BI | Fabric Analytics Platform | Coming soon! | Folder remains `projects/fabric-data-platform/` |
-| Automation | Automated Cleanup | Coming soon! | Homepage description only |
-| Automation | Automated Provisioning | Coming soon! | Homepage roadmap only |
-| Architecture & Engineering | [Platform Observability](projects/platform-observability/README.md) | Coming soon! | `projects/platform-observability/` |
-| Architecture & Engineering | AI Report Authoring Agent | Coming soon! | Homepage roadmap only |
+| Data Engineering & Automation | [Power BI & Fabric Platform Intelligence](projects/platform-intelligence/README.md) | Active Development | [Case study](docs/platform-intelligence.html) |
 | Personal Projects | [AI-Powered Chief of Staff](docs/chief-of-staff.html) | | Case study |
-| Personal Projects | Intelligent Household Management | Coming soon! | Public description only |
 
-Trading Performance Intelligence is the featured project. [Executive Sales & Profitability Intelligence](docs/executive-sales-profitability.html) is the second Power BI case study. [AI-Powered Chief of Staff](docs/chief-of-staff.html) is the personal-systems case study. Each Power BI case study embeds its published report. The public `DataFolder` parameter remains a placeholder that must be set to a local `sample-data` path before refresh.
+The homepage Selected Work section lists Trading Performance Intelligence, Executive Sales & Profitability Intelligence, Power BI & Fabric Platform Intelligence, and AI-Powered Chief of Staff. Each Power BI case study embeds its published report. The public `DataFolder` parameter remains a placeholder that must be set to a local `sample-data` path before refresh.
 
 ## Development tools
 

@@ -1,0 +1,47 @@
+{
+  "batch_size": 2,
+  "documented_batch_limit": 100,
+  "eligible_workspaces": 6,
+  "full": {
+    "batches": 3,
+    "duration_seconds": 0.19,
+    "requests": {
+      "discovery": 1,
+      "other": 0,
+      "poll": 6,
+      "result": 3,
+      "submit": 3,
+      "total": 13
+    },
+    "run_status": "complete",
+    "status": "complete",
+    "workspaces_scanned": 6
+  },
+  "incremental": {
+    "batches": 1,
+    "duration_seconds": 0.107,
+    "modified_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+    "requests": {
+      "discovery": 1,
+      "other": 0,
+      "poll": 2,
+      "result": 1,
+      "submit": 1,
+      "total": 5
+    },
+    "run_status": "complete",
+    "scanned_ids": [
+      "3152c861-3637-3245-b441-7dcc35ff534e"
+    ],
+    "status": "complete",
+    "workspaces_scanned": 1
+  },
+  "limitations": [
+    "This comparison covers workspace discovery and scanning only.",
+    "Unrelated sources are not assumed skippable merely because a workspace is unchanged.",
+    "Durations describe a small local demonstration, not enterprise performance."
+  ],
+  "modified_workspaces": 1,
+  "scope": "workspace discovery and scanning only",
+  "tenant_size": "demo"
+}

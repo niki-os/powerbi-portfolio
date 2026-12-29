@@ -2,7 +2,7 @@
 
 Demonstration ingestion and analytical framework for a fictional platform-operations case study. Demonstration mode can use fixture replay or the tenant-state API simulator. New ingestion is catalog-driven and discovers tenant resources through simulated API calls. It does not connect to a Microsoft tenant, Fabric, Azure, or Databricks.
 
-The framework persists original payloads in local Bronze storage, writes execution manifests, and keeps logical checkpoints. A deterministic generator produces the fictional Kinfield evidence set, and `replay` ingests that history through the same simulator. Silver and Gold rebuild KPI actuals from that Bronze history. The scoring engine then evaluates those actuals with `kinfield-score-1`. The Power BI semantic model imports those Gold results. Report pages are not authored yet.
+The framework persists original payloads in local Bronze storage, writes execution manifests, and keeps logical checkpoints. A deterministic generator produces the fictional Kinfield evidence set, and `replay` ingests that history through the same simulator. Silver and Gold rebuild KPI actuals from that Bronze history. The scoring engine then evaluates those actuals with `kinfield-score-1`. The public case study is [docs/platform-intelligence.html](../../docs/platform-intelligence.html). Platform Observability report pages are not part of this publication.
 
 ## Install
 

@@ -1,0 +1,531 @@
+{
+  "artifacts": 81,
+  "catalog_version": "source-catalog-2",
+  "discovered": {
+    "fabric.admin_workspaces": 6,
+    "graph.groups": 2,
+    "graph.users": 8,
+    "powerbi.admin_datasets": 6,
+    "powerbi.admin_reports": 6,
+    "powerbi.capacities": 1,
+    "powerbi.modified_workspaces": 6
+  },
+  "evaluation_time": "2026-12-15T12:00:00Z",
+  "mode": "full",
+  "profile": "core",
+  "rate_limit_waits": 0,
+  "requests": 66,
+  "run_id": "20261215T120000Z-ingest",
+  "status": "partial_success",
+  "status_counts": {
+    "complete": 35,
+    "complete_empty": 6,
+    "unauthorized": 10
+  },
+  "statuses": {
+    "blocked": "A required parent did not provide a usable inventory.",
+    "complete": "Required evidence for the declared scope was committed.",
+    "complete_empty": "The API returned a successful empty collection and paging finished.",
+    "disabled": "An optional source is disabled for this profile.",
+    "duplicate": "The logical acquisition scope was already committed.",
+    "failed": "The task failed and no complete evidence was committed.",
+    "not_due": "The scheduling policy did not select the source for this evaluation time.",
+    "partial": "Some evidence was committed, but the declared scope is incomplete.",
+    "unauthorized": "Authorization or resource visibility prevented acquisition. This is not an empty success.",
+    "unavailable": "The endpoint or evidence window is unavailable. This is not an empty success.",
+    "unsupported": "The source is not supported for unattended acquisition."
+  },
+  "tasks": [
+    {
+      "detail": "",
+      "limitations": [],
+      "logical_id": "106172832f9e288f61f295b1",
+      "requests": 1,
+      "resource_id": "",
+      "source_id": "powerbi.modified_workspaces",
+      "status": "complete"
+    },
+    {
+      "detail": "",
+      "limitations": [],
+      "logical_id": "c009c6ca8541848c7289ddc9",
+      "requests": 6,
+      "resource_id": "",
+      "source_id": "powerbi.activity_events",
+      "status": "complete"
+    },
+    {
+      "detail": "",
+      "limitations": [
+        "Refreshables are not complete individual refresh execution history."
+      ],
+      "logical_id": "2a55d8536a3a6011efaf29c8",
+      "requests": 1,
+      "resource_id": "",
+      "source_id": "powerbi.refreshables",
+      "status": "complete"
+    },
+    {
+      "detail": "",
+      "limitations": [],
+      "logical_id": "edd34047637753b014076c74",
+      "requests": 1,
+      "resource_id": "",
+      "source_id": "powerbi.capacities",
+      "status": "complete"
+    },
+    {
+      "detail": "",
+      "limitations": [],
+      "logical_id": "8e7c4144781572035e9f0736",
+      "requests": 3,
+      "resource_id": "",
+      "source_id": "powerbi.admin_datasets",
+      "status": "complete"
+    },
+    {
+      "detail": "",
+      "limitations": [],
+      "logical_id": "4659e2b3c920c2467ac2764c",
+      "requests": 3,
+      "resource_id": "",
+      "source_id": "powerbi.admin_reports",
+      "status": "complete"
+    },
+    {
+      "detail": "",
+      "limitations": [],
+      "logical_id": "6637ec4238d7e88e532beeda",
+      "requests": 3,
+      "resource_id": "",
+      "source_id": "fabric.admin_workspaces",
+      "status": "complete"
+    },
+    {
+      "detail": "",
+      "limitations": [],
+      "logical_id": "05f45fa1f0ec9746d2a1b31d",
+      "requests": 1,
+      "resource_id": "",
+      "source_id": "fabric.tenant_settings",
+      "status": "complete"
+    },
+    {
+      "detail": "",
+      "limitations": [],
+      "logical_id": "9665a84901516aadf4c1702e",
+      "requests": 4,
+      "resource_id": "",
+      "source_id": "graph.users",
+      "status": "complete"
+    },
+    {
+      "detail": "",
+      "limitations": [],
+      "logical_id": "fd4d8f0f7ebb157b71015796",
+      "requests": 1,
+      "resource_id": "",
+      "source_id": "graph.subscribed_skus",
+      "status": "complete"
+    },
+    {
+      "detail": "",
+      "limitations": [],
+      "logical_id": "46cca47c0b84a3f4dc52dd36",
+      "requests": 1,
+      "resource_id": "",
+      "source_id": "graph.groups",
+      "status": "complete"
+    },
+    {
+      "detail": "",
+      "limitations": [],
+      "logical_id": "d64d5ff82a805049e21ea5bf",
+      "requests": 1,
+      "resource_id": "",
+      "source_id": "graph.service_principals",
+      "status": "complete"
+    },
+    {
+      "detail": "Supplementary intake is not a Microsoft API response.",
+      "limitations": [],
+      "logical_id": "0203612a1b37c0746ecfecc2",
+      "requests": 0,
+      "resource_id": "",
+      "source_id": "supplementary.ownership_registry",
+      "status": "complete"
+    },
+    {
+      "detail": "Supplementary intake is not a Microsoft API response.",
+      "limitations": [],
+      "logical_id": "5a8604693f9a4fb74a0335b9",
+      "requests": 0,
+      "resource_id": "",
+      "source_id": "supplementary.item_permissions",
+      "status": "complete"
+    },
+    {
+      "detail": "Supplementary intake is not a Microsoft API response.",
+      "limitations": [],
+      "logical_id": "39b5fbfe1b756fc5b3809a69",
+      "requests": 0,
+      "resource_id": "",
+      "source_id": "supplementary.freshness_requirements",
+      "status": "complete"
+    },
+    {
+      "detail": "Supplementary intake is not a Microsoft API response.",
+      "limitations": [],
+      "logical_id": "e372c66ccc46190254fcc85f",
+      "requests": 0,
+      "resource_id": "",
+      "source_id": "supplementary.gateway_architecture",
+      "status": "complete"
+    },
+    {
+      "detail": "Supplementary intake is not a Microsoft API response.",
+      "limitations": [],
+      "logical_id": "a1250c0d238b6b4b326a1c6f",
+      "requests": 0,
+      "resource_id": "",
+      "source_id": "supplementary.gateway_availability",
+      "status": "complete"
+    },
+    {
+      "detail": "Supplementary intake is not a Microsoft API response.",
+      "limitations": [],
+      "logical_id": "8f4480567146fe98f3071431",
+      "requests": 0,
+      "resource_id": "",
+      "source_id": "supplementary.incidents",
+      "status": "complete"
+    },
+    {
+      "detail": "Supplementary intake is not a Microsoft API response.",
+      "limitations": [],
+      "logical_id": "5c2351d95031e21abc934b1f",
+      "requests": 0,
+      "resource_id": "",
+      "source_id": "supplementary.capacity_performance",
+      "status": "complete"
+    },
+    {
+      "detail": "Supplementary intake is not a Microsoft API response.",
+      "limitations": [],
+      "logical_id": "793f6367ab288bbbbf40381d",
+      "requests": 0,
+      "resource_id": "",
+      "source_id": "supplementary.license_expenditure",
+      "status": "complete"
+    },
+    {
+      "detail": "Supplementary intake is not a Microsoft API response.",
+      "limitations": [],
+      "logical_id": "ce24bc0945074e81f6b11dfe",
+      "requests": 0,
+      "resource_id": "",
+      "source_id": "supplementary.capacity_expenditure",
+      "status": "complete"
+    },
+    {
+      "detail": "Supplementary intake is not a Microsoft API response.",
+      "limitations": [],
+      "logical_id": "7ae22b521913765c71f93c99",
+      "requests": 0,
+      "resource_id": "",
+      "source_id": "supplementary.workload_requirements",
+      "status": "complete"
+    },
+    {
+      "detail": "Supplementary intake is not a Microsoft API response.",
+      "limitations": [],
+      "logical_id": "e6d2564ca28cf5c6707d7211",
+      "requests": 0,
+      "resource_id": "",
+      "source_id": "supplementary.governance_policy",
+      "status": "complete"
+    },
+    {
+      "detail": "Supplementary intake is not a Microsoft API response.",
+      "limitations": [],
+      "logical_id": "3707bde7e459cf889242e03a",
+      "requests": 0,
+      "resource_id": "",
+      "source_id": "supplementary.governance_exceptions",
+      "status": "complete"
+    },
+    {
+      "detail": "Supplementary intake is not a Microsoft API response.",
+      "limitations": [],
+      "logical_id": "4691ab5f7587ceee90e6d283",
+      "requests": 0,
+      "resource_id": "",
+      "source_id": "supplementary.approved_external_admins",
+      "status": "complete"
+    },
+    {
+      "detail": "Supplementary intake is not a Microsoft API response.",
+      "limitations": [],
+      "logical_id": "599ea1b7fd2d47d79dbec3e0",
+      "requests": 0,
+      "resource_id": "",
+      "source_id": "supplementary.adoption_targets",
+      "status": "complete"
+    },
+    {
+      "detail": "Supplementary intake is not a Microsoft API response.",
+      "limitations": [],
+      "logical_id": "452d68549f10efe560f17c44",
+      "requests": 0,
+      "resource_id": "",
+      "source_id": "supplementary.content_lifecycle",
+      "status": "complete"
+    },
+    {
+      "detail": "",
+      "limitations": [],
+      "logical_id": "1e034e13cff457a525f12df0",
+      "requests": 12,
+      "resource_id": "",
+      "source_id": "powerbi.workspace_scanner",
+      "status": "complete"
+    },
+    {
+      "detail": "HTTP 403",
+      "limitations": [
+        "Workspace-scoped refresh history is not universally accessible."
+      ],
+      "logical_id": "ab157ce7c54f1bd0aa83b576",
+      "requests": 1,
+      "resource_id": "7d80da8d-051b-e529-b637-796328910224",
+      "source_id": "powerbi.refresh_history",
+      "status": "unauthorized"
+    },
+    {
+      "detail": "",
+      "limitations": [
+        "Workspace-scoped refresh history is not universally accessible."
+      ],
+      "logical_id": "d3ec20a5028f0497e6683231",
+      "requests": 1,
+      "resource_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+      "source_id": "powerbi.refresh_history",
+      "status": "complete"
+    },
+    {
+      "detail": "HTTP 403",
+      "limitations": [
+        "Workspace-scoped refresh history is not universally accessible."
+      ],
+      "logical_id": "9988bda7362d6895cf1ffc51",
+      "requests": 1,
+      "resource_id": "afaa2903-3f86-d7e0-36f1-0110bcc4f943",
+      "source_id": "powerbi.refresh_history",
+      "status": "unauthorized"
+    },
+    {
+      "detail": "HTTP 403",
+      "limitations": [
+        "Workspace-scoped refresh history is not universally accessible."
+      ],
+      "logical_id": "8ca15eedaabf583078c126b8",
+      "requests": 1,
+      "resource_id": "b25a3c69-3cef-7306-fb31-bd386a20283f",
+      "source_id": "powerbi.refresh_history",
+      "status": "unauthorized"
+    },
+    {
+      "detail": "HTTP 403",
+      "limitations": [
+        "Workspace-scoped refresh history is not universally accessible."
+      ],
+      "logical_id": "a37d9b307439dff515af3aa3",
+      "requests": 1,
+      "resource_id": "b6472fc4-6d04-fc90-f451-b90db13c5d1b",
+      "source_id": "powerbi.refresh_history",
+      "status": "unauthorized"
+    },
+    {
+      "detail": "HTTP 403",
+      "limitations": [
+        "Workspace-scoped refresh history is not universally accessible."
+      ],
+      "logical_id": "98b8233ce27eced6d9b4d32b",
+      "requests": 1,
+      "resource_id": "e4c060c4-0d70-24b4-2b1a-f979b4ad1ebd",
+      "source_id": "powerbi.refresh_history",
+      "status": "unauthorized"
+    },
+    {
+      "detail": "",
+      "limitations": [],
+      "logical_id": "734b394c1b5617f1bed5aedd",
+      "requests": 1,
+      "resource_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "source_id": "powerbi.workspace_access",
+      "status": "complete_empty"
+    },
+    {
+      "detail": "",
+      "limitations": [],
+      "logical_id": "4ca5d1c01c512a86bd0c8fdf",
+      "requests": 1,
+      "resource_id": "362455c4-bf06-f27c-9d3f-8c192604ab4e",
+      "source_id": "powerbi.workspace_access",
+      "status": "complete_empty"
+    },
+    {
+      "detail": "",
+      "limitations": [],
+      "logical_id": "ac617acc30e71d70dc4dea08",
+      "requests": 1,
+      "resource_id": "53d8f9c3-641c-605c-414e-3ce03250a024",
+      "source_id": "powerbi.workspace_access",
+      "status": "complete_empty"
+    },
+    {
+      "detail": "",
+      "limitations": [],
+      "logical_id": "dc89ec0928401d40171f7ee0",
+      "requests": 1,
+      "resource_id": "57cb2fda-a1c5-2591-5944-edacc827e7d5",
+      "source_id": "powerbi.workspace_access",
+      "status": "complete_empty"
+    },
+    {
+      "detail": "",
+      "limitations": [],
+      "logical_id": "add463fd6ee1055b5b2bae9b",
+      "requests": 1,
+      "resource_id": "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+      "source_id": "powerbi.workspace_access",
+      "status": "complete_empty"
+    },
+    {
+      "detail": "",
+      "limitations": [],
+      "logical_id": "cec712eeb6b1095addd09ae6",
+      "requests": 1,
+      "resource_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+      "source_id": "powerbi.workspace_access",
+      "status": "complete_empty"
+    },
+    {
+      "detail": "",
+      "limitations": [
+        "Workspace item inventory is not complete Fabric tenant inventory."
+      ],
+      "logical_id": "600e87dc476a9746b53938e4",
+      "requests": 1,
+      "resource_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "source_id": "fabric.items",
+      "status": "complete"
+    },
+    {
+      "detail": "HTTP 403",
+      "limitations": [
+        "Workspace item inventory is not complete Fabric tenant inventory."
+      ],
+      "logical_id": "a38674a37d101ae937a1ca30",
+      "requests": 1,
+      "resource_id": "362455c4-bf06-f27c-9d3f-8c192604ab4e",
+      "source_id": "fabric.items",
+      "status": "unauthorized"
+    },
+    {
+      "detail": "HTTP 403",
+      "limitations": [
+        "Workspace item inventory is not complete Fabric tenant inventory."
+      ],
+      "logical_id": "ffc14cf37d979a83e5bb8e61",
+      "requests": 1,
+      "resource_id": "53d8f9c3-641c-605c-414e-3ce03250a024",
+      "source_id": "fabric.items",
+      "status": "unauthorized"
+    },
+    {
+      "detail": "HTTP 403",
+      "limitations": [
+        "Workspace item inventory is not complete Fabric tenant inventory."
+      ],
+      "logical_id": "395eee6016b0ac663bd0861e",
+      "requests": 1,
+      "resource_id": "57cb2fda-a1c5-2591-5944-edacc827e7d5",
+      "source_id": "fabric.items",
+      "status": "unauthorized"
+    },
+    {
+      "detail": "HTTP 403",
+      "limitations": [
+        "Workspace item inventory is not complete Fabric tenant inventory."
+      ],
+      "logical_id": "9e0bf36447724f03b7abc0de",
+      "requests": 1,
+      "resource_id": "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+      "source_id": "fabric.items",
+      "status": "unauthorized"
+    },
+    {
+      "detail": "HTTP 403",
+      "limitations": [
+        "Workspace item inventory is not complete Fabric tenant inventory."
+      ],
+      "logical_id": "06a93a2ec37caa76cf656b1d",
+      "requests": 1,
+      "resource_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+      "source_id": "fabric.items",
+      "status": "unauthorized"
+    },
+    {
+      "detail": "",
+      "limitations": [],
+      "logical_id": "7c65172340d38e134eedc467",
+      "requests": 4,
+      "resource_id": "",
+      "source_id": "graph.user_license_assignments",
+      "status": "complete"
+    },
+    {
+      "detail": "",
+      "limitations": [
+        "Graph v1.0 direct members omit service principals."
+      ],
+      "logical_id": "d98a5ba344d8612b99c8ffcb",
+      "requests": 1,
+      "resource_id": "61effb86-7cd4-e562-a50d-8d237cef3f77",
+      "source_id": "graph.group_members",
+      "status": "complete"
+    },
+    {
+      "detail": "",
+      "limitations": [
+        "Graph v1.0 direct members omit service principals."
+      ],
+      "logical_id": "775deae99a6a9af61a06c46e",
+      "requests": 2,
+      "resource_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+      "source_id": "graph.group_members",
+      "status": "complete"
+    },
+    {
+      "detail": "",
+      "limitations": [],
+      "logical_id": "f3b1ac9eaadf6a7584eadbf1",
+      "requests": 1,
+      "resource_id": "61effb86-7cd4-e562-a50d-8d237cef3f77",
+      "source_id": "graph.group_transitive_members",
+      "status": "complete"
+    },
+    {
+      "detail": "",
+      "limitations": [],
+      "logical_id": "9c59752c9d25c003b637fda9",
+      "requests": 2,
+      "resource_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+      "source_id": "graph.group_transitive_members",
+      "status": "complete"
+    }
+  ],
+  "uses_legacy_registry": false,
+  "workers": 1
+}

@@ -1,103 +1,44 @@
 {
-  "featuredId": "trading-performance-intelligence",
-  "categories": [
+  "selectedWork": [
     {
-      "id": "analytics",
-      "name": "Analytics & BI",
-      "tagline": "Turning data into decisions.",
-      "accent": "teal",
-      "projects": [
-        {
-          "id": "trading-performance-intelligence",
-          "name": "Trading Performance Intelligence",
-          "summary": "A three-page Power BI report and import star schema for a futures trading journal, covering profitability, drivers, and risk.",
-          "tags": ["Power BI", "DAX", "Power Query", "Python", "Dimensional modeling"],
-          "image": "assets/trading-intelligence/performance-overview.png",
-          "imageAlt": "Performance Overview page showing net profit, win rate, profit factor, trade count, expectancy, and maximum drawdown for the 2025 trading journal.",
-          "links": {
-            "caseStudy": "trading-intelligence.html",
-            "source": "https://github.com/niki-os/powerbi-portfolio/tree/main/projects/trading-intelligence"
-          }
-        },
-        {
-          "id": "financial-intelligence",
-          "name": "Executive Sales & Profitability Intelligence",
-          "summary": "A two-page Power BI report connecting revenue growth with gross profit, margin, and the regional, product, and channel drivers.",
-          "links": {
-            "caseStudy": "executive-sales-profitability.html",
-            "source": "https://github.com/niki-os/powerbi-portfolio/tree/main/projects/executive-sales-profitability"
-          }
-        },
-        {
-          "id": "fabric-analytics-platform",
-          "name": "Fabric Analytics Platform",
-          "status": "Coming soon!",
-          "summary": "An ingestion-to-reporting workflow with a documented semantic layer."
-        }
-      ]
+      "id": "trading-performance-intelligence",
+      "name": "Trading Performance Intelligence",
+      "category": "Analytics & BI",
+      "summary": "A three-page Power BI report and import star schema for a futures trading journal, covering profitability, drivers, and risk.",
+      "links": {
+        "caseStudy": "trading-intelligence.html",
+        "source": "https://github.com/niki-os/powerbi-portfolio/tree/main/projects/trading-intelligence"
+      }
     },
     {
-      "id": "automation",
-      "name": "Automation",
-      "tagline": "Making repetitive work disappear.",
-      "accent": "amber",
-      "projects": [
-        {
-          "id": "automated-cleanup",
-          "name": "Automated Cleanup",
-          "status": "Coming soon!",
-          "summary": "Identifies low-activity items, sends a notification, keeps exceptions, and deletes the stale items that remain."
-        },
-        {
-          "id": "automated-provisioning",
-          "name": "Automated Provisioning",
-          "status": "Coming soon!",
-          "summary": "Repeatable setup of environments and access."
-        }
-      ]
+      "id": "financial-intelligence",
+      "name": "Executive Sales & Profitability Intelligence",
+      "category": "Analytics & BI",
+      "summary": "A two-page Power BI report connecting revenue growth with gross profit, margin, and the regional, product, and channel drivers.",
+      "links": {
+        "caseStudy": "executive-sales-profitability.html",
+        "source": "https://github.com/niki-os/powerbi-portfolio/tree/main/projects/executive-sales-profitability"
+      }
     },
     {
-      "id": "architecture",
-      "name": "Architecture & Engineering",
-      "tagline": "Building systems that last.",
-      "accent": "indigo",
-      "projects": [
-        {
-          "id": "platform-observability",
-          "name": "Platform Observability",
-          "status": "Coming soon!",
-          "summary": "Operational health and usage analytics on synthetic telemetry."
-        },
-        {
-          "id": "ai-report-authoring-agent",
-          "name": "AI Report Authoring Agent",
-          "status": "Coming soon!",
-          "summary": "Authors a report only after checking whether a tenant already has one with the same data and insights."
-        }
-      ]
+      "id": "platform-intelligence",
+      "name": "Power BI & Fabric Platform Intelligence",
+      "category": "Data Engineering & Automation",
+      "status": "Active Development",
+      "summary": "A Python ingestion framework that discovers tenant resources, collects Microsoft API evidence, and recovers interrupted acquisition. The public demonstration uses a fictional tenant and a contract-faithful simulator.",
+      "links": {
+        "caseStudy": "platform-intelligence.html",
+        "source": "https://github.com/niki-os/powerbi-portfolio/tree/main/projects/platform-intelligence"
+      }
     },
     {
-      "id": "personal",
-      "name": "Personal Projects",
-      "tagline": "Solving real-life problems with technology.",
-      "accent": "rose",
-      "projects": [
-        {
-          "id": "chief-of-staff",
-          "name": "AI-Powered Chief of Staff",
-          "summary": "Turns mental clutter into a clear plan for the week, the menu, and the day.",
-          "tags": ["ChatGPT", "Markdown", "YAML", "Calendars"],
-          "links": {
-            "caseStudy": "chief-of-staff.html"
-          }
-        },
-        {
-          "id": "intelligent-household-management",
-          "name": "Intelligent Household Management",
-          "status": "Coming soon!",
-          "summary": "A future demonstration of automation, scheduling, and intelligent workflows for recurring household operations."
-        }
-      ]
+      "id": "chief-of-staff",
+      "name": "AI-Powered Chief of Staff",
+      "category": "Personal Projects",
+      "summary": "Turns mental clutter into a clear plan for the week, the menu, and the day.",
+      "links": {
+        "caseStudy": "chief-of-staff.html"
+      }
     }
   ]
 }
