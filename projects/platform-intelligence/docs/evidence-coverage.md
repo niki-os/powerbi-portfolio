@@ -4,7 +4,7 @@ This review uses the refined Kinfield Bronze history after activity recovery. It
 
 ## Why the evidence was refined
 
-`kinfield-evidence-1` left every assessment incomplete because ownership, personal-permission, and license extracts were missing on every date, and because August activity, November gateway intervals, and December endorsement history were incomplete. `kinfield-evidence-2` fills those canonical gaps from original fictional evidence. `kinfield-evidence-3` keeps that coverage and spreads content creation dates across a longer lifecycle. Missing-evidence cases remain in validation fixtures.
+`kinfield-evidence-1` left every assessment incomplete because ownership, personal-permission, and license extracts were missing on every date, and because August activity, November gateway intervals, and December endorsement history were incomplete. `kinfield-evidence-2` fills those canonical gaps from original fictional evidence. `kinfield-evidence-3` keeps that coverage and spreads content creation dates across a longer lifecycle. `kinfield-evidence-4` keeps those creation dates and adds consumption, maintenance, authoring, and administrative activity needed for inactivity analysis. Missing-evidence cases remain in validation fixtures.
 
 ## Assessment completeness
 

@@ -1,5 +1,5 @@
 Assessment Key,KPI Key,Subject Key,Actual Value,KPI Score,Scoring Eligibility,Scoring Input Value,Curve Id,Effective KPI Weight,Weighted Contribution,Applicable Target,Display Status,Estimated Unused Cost,Scoring Configuration
-2026-06-30|kinfield-assessment-1,unused_content_rate,inventory_content_hygiene,0.425,22.5,scored,0.425,unused_content_rate,0.3333333333333333,7.5,,,,kinfield-score-1
+2026-06-30|kinfield-assessment-1,unused_content_rate,inventory_content_hygiene,0.475,7.500000000000007,scored,0.475,unused_content_rate,0.3333333333333333,2.500000000000002,,,,kinfield-score-1
 2026-06-30|kinfield-assessment-1,stale_content_rate,inventory_content_hygiene,0.2631578947368421,14.736842105263158,scored,0.2631578947368421,stale_content_rate,0.3333333333333333,4.912280701754385,,,,kinfield-score-1
 2026-06-30|kinfield-assessment-1,orphaned_content_rate,inventory_content_hygiene,0.11627906976744186,16.860465116279073,scored,0.11627906976744186,orphaned_content_rate,0.3333333333333333,5.620155038759691,,,,kinfield-score-1
 2026-06-30|kinfield-assessment-1,individual_access_policy_violation_rate,governance_security,0.0,100.0,scored,0.0,individual_access_policy_violation_rate,0.25,25.0,,,,kinfield-score-1
@@ -14,14 +14,14 @@ Assessment Key,KPI Key,Subject Key,Actual Value,KPI Score,Scoring Eligibility,Sc
 2026-06-30|kinfield-assessment-1,gateway_availability,reliability_operations,1.0,100.0,scored,1.0,gateway_availability,0.3333333333333333,33.33333333333333,,,,kinfield-score-1
 2026-06-30|kinfield-assessment-1,capacity_throttling_rate,reliability_operations,0.0,100.0,scored,0.0,capacity_throttling_rate,0.3333333333333333,33.33333333333333,,,,kinfield-score-1
 2026-06-30|kinfield-assessment-1,active_monthly_users,usage_adoption,13.0,100.0,scored,1.0833333333333333,active_monthly_users,0.25,25.0,12.0,,,kinfield-score-1
-2026-06-30|kinfield-assessment-1,endorsed_content_consumption,usage_adoption,0.0840958605664488,20.18300653594771,scored,0.0840958605664488,endorsed_content_consumption,0.25,5.045751633986928,,,,kinfield-score-1
+2026-06-30|kinfield-assessment-1,endorsed_content_consumption,usage_adoption,0.08888888888888889,21.333333333333336,scored,0.08888888888888889,endorsed_content_consumption,0.25,5.333333333333334,,,,kinfield-score-1
 2026-06-30|kinfield-assessment-1,consumption_to_creation_ratio,usage_adoption,573.75,100.0,scored,573.75,consumption_to_creation_ratio,0.25,25.0,,,,kinfield-score-1
-2026-06-30|kinfield-assessment-1,concentration_of_attention,usage_adoption,0.4047930283224401,100.0,scored,0.4047930283224401,concentration_of_attention,0.25,25.0,,,,kinfield-score-1
+2026-06-30|kinfield-assessment-1,concentration_of_attention,usage_adoption,0.4418300653594771,100.0,scored,0.4418300653594771,concentration_of_attention,0.25,25.0,,,,kinfield-score-1
 2026-06-30|kinfield-assessment-1,cost_per_active_user,finops_capacity,342.3076923076923,0.0,scored,342.3076923076923,cost_per_active_user,0.25,0.0,,,,kinfield-score-1
 2026-06-30|kinfield-assessment-1,unused_capacity_cost,finops_capacity,0.27282029716848893,54.52312867956265,scored,0.27282029716848893,unused_capacity_cost,0.25,13.630782169890663,,,559.2816091954023,kinfield-score-1
 2026-06-30|kinfield-assessment-1,capacity_utilization_efficiency,finops_capacity,0.5040280210157618,60.537069468768244,scored,0.5040280210157618,capacity_utilization_efficiency,0.25,15.134267367192061,,,,kinfield-score-1
 2026-06-30|kinfield-assessment-1,workload_to_license_alignment,finops_capacity,0.6875,0.0,scored,0.6875,workload_to_license_alignment,0.25,0.0,,,,kinfield-score-1
-2026-07-31|kinfield-assessment-1,unused_content_rate,inventory_content_hygiene,0.4146341463414634,25.609756097560975,scored,0.4146341463414634,unused_content_rate,0.3333333333333333,8.536585365853657,,,,kinfield-score-1
+2026-07-31|kinfield-assessment-1,unused_content_rate,inventory_content_hygiene,0.4634146341463415,10.975609756097548,scored,0.4634146341463415,unused_content_rate,0.3333333333333333,3.658536585365849,,,,kinfield-score-1
 2026-07-31|kinfield-assessment-1,stale_content_rate,inventory_content_hygiene,0.3,0.0,scored,0.3,stale_content_rate,0.3333333333333333,0.0,,,,kinfield-score-1
 2026-07-31|kinfield-assessment-1,orphaned_content_rate,inventory_content_hygiene,0.10869565217391304,20.65217391304348,scored,0.10869565217391304,orphaned_content_rate,0.3333333333333333,6.884057971014493,,,,kinfield-score-1
 2026-07-31|kinfield-assessment-1,individual_access_policy_violation_rate,governance_security,0.058823529411764705,76.47058823529412,scored,0.058823529411764705,individual_access_policy_violation_rate,0.25,19.11764705882353,,,,kinfield-score-1
@@ -36,9 +36,9 @@ Assessment Key,KPI Key,Subject Key,Actual Value,KPI Score,Scoring Eligibility,Sc
 2026-07-31|kinfield-assessment-1,gateway_availability,reliability_operations,1.0,100.0,scored,1.0,gateway_availability,0.3333333333333333,33.33333333333333,,,,kinfield-score-1
 2026-07-31|kinfield-assessment-1,capacity_throttling_rate,reliability_operations,0.0,100.0,scored,0.0,capacity_throttling_rate,0.3333333333333333,33.33333333333333,,,,kinfield-score-1
 2026-07-31|kinfield-assessment-1,active_monthly_users,usage_adoption,15.0,100.0,scored,1.25,active_monthly_users,0.25,25.0,12.0,,,kinfield-score-1
-2026-07-31|kinfield-assessment-1,endorsed_content_consumption,usage_adoption,0.03452631578947368,8.286315789473683,scored,0.03452631578947368,endorsed_content_consumption,0.25,2.0715789473684207,,,,kinfield-score-1
+2026-07-31|kinfield-assessment-1,endorsed_content_consumption,usage_adoption,0.032842105263157895,7.882105263157895,scored,0.032842105263157895,endorsed_content_consumption,0.25,1.9705263157894737,,,,kinfield-score-1
 2026-07-31|kinfield-assessment-1,consumption_to_creation_ratio,usage_adoption,95.0,100.0,scored,95.0,consumption_to_creation_ratio,0.25,25.0,,,,kinfield-score-1
-2026-07-31|kinfield-assessment-1,concentration_of_attention,usage_adoption,0.8088421052631579,70.57894736842104,scored,0.8088421052631579,concentration_of_attention,0.25,17.64473684210526,,,,kinfield-score-1
+2026-07-31|kinfield-assessment-1,concentration_of_attention,usage_adoption,0.8261052631578948,61.947368421052595,scored,0.8261052631578948,concentration_of_attention,0.25,15.486842105263149,,,,kinfield-score-1
 2026-07-31|kinfield-assessment-1,cost_per_active_user,finops_capacity,296.6666666666667,0.0,scored,296.6666666666667,cost_per_active_user,0.25,0.0,,,,kinfield-score-1
 2026-07-31|kinfield-assessment-1,unused_capacity_cost,finops_capacity,0.2731707317073171,54.4390243902439,scored,0.2731707317073171,unused_capacity_cost,0.25,13.609756097560975,,,560.0,kinfield-score-1
 2026-07-31|kinfield-assessment-1,capacity_utilization_efficiency,finops_capacity,0.5,60.0,scored,0.5,capacity_utilization_efficiency,0.25,15.0,,,,kinfield-score-1
@@ -80,14 +80,14 @@ Assessment Key,KPI Key,Subject Key,Actual Value,KPI Score,Scoring Eligibility,Sc
 2026-08-31|kinfield-assessment-1-restated,gateway_availability,reliability_operations,0.9892470709469298,76.98828378771908,scored,0.9892470709469298,gateway_availability,0.3333333333333333,25.662761262573028,,,,kinfield-score-1
 2026-08-31|kinfield-assessment-1-restated,capacity_throttling_rate,reliability_operations,0.0,100.0,scored,0.0,capacity_throttling_rate,0.3333333333333333,33.33333333333333,,,,kinfield-score-1
 2026-08-31|kinfield-assessment-1-restated,active_monthly_users,usage_adoption,12.0,100.0,scored,1.0,active_monthly_users,0.25,25.0,12.0,,,kinfield-score-1
-2026-08-31|kinfield-assessment-1-restated,endorsed_content_consumption,usage_adoption,0.1438095238095238,34.51428571428571,scored,0.1438095238095238,endorsed_content_consumption,0.25,8.628571428571428,,,,kinfield-score-1
+2026-08-31|kinfield-assessment-1-restated,endorsed_content_consumption,usage_adoption,0.14476190476190476,34.74285714285714,scored,0.14476190476190476,endorsed_content_consumption,0.25,8.685714285714285,,,,kinfield-score-1
 2026-08-31|kinfield-assessment-1-restated,consumption_to_creation_ratio,usage_adoption,,100.0,scored,42.0,consumption_without_creation,0.25,25.0,50.0,No creation,,kinfield-score-1
-2026-08-31|kinfield-assessment-1-restated,concentration_of_attention,usage_adoption,0.32571428571428573,62.857142857142854,scored,0.32571428571428573,concentration_of_attention,0.25,15.714285714285714,,,,kinfield-score-1
+2026-08-31|kinfield-assessment-1-restated,concentration_of_attention,usage_adoption,0.34714285714285714,73.57142857142857,scored,0.34714285714285714,concentration_of_attention,0.25,18.392857142857142,,,,kinfield-score-1
 2026-08-31|kinfield-assessment-1-restated,cost_per_active_user,finops_capacity,370.8333333333333,0.0,scored,370.8333333333333,cost_per_active_user,0.25,0.0,,,,kinfield-score-1
 2026-08-31|kinfield-assessment-1-restated,unused_capacity_cost,finops_capacity,0.2731707317073171,54.4390243902439,scored,0.2731707317073171,unused_capacity_cost,0.25,13.609756097560975,,,560.0,kinfield-score-1
 2026-08-31|kinfield-assessment-1-restated,capacity_utilization_efficiency,finops_capacity,0.5,60.0,scored,0.5,capacity_utilization_efficiency,0.25,15.0,,,,kinfield-score-1
 2026-08-31|kinfield-assessment-1-restated,workload_to_license_alignment,finops_capacity,0.5714285714285714,,insufficient_evidence,,workload_to_license_alignment,0.25,,,,,kinfield-score-1
-2026-09-30|kinfield-assessment-1,unused_content_rate,inventory_content_hygiene,0.38095238095238093,35.71428571428572,scored,0.38095238095238093,unused_content_rate,0.3333333333333333,11.904761904761907,,,,kinfield-score-1
+2026-09-30|kinfield-assessment-1,unused_content_rate,inventory_content_hygiene,0.4523809523809524,14.285714285714285,scored,0.4523809523809524,unused_content_rate,0.3333333333333333,4.761904761904761,,,,kinfield-score-1
 2026-09-30|kinfield-assessment-1,stale_content_rate,inventory_content_hygiene,0.16666666666666666,53.333333333333336,scored,0.16666666666666666,stale_content_rate,0.3333333333333333,17.77777777777778,,,,kinfield-score-1
 2026-09-30|kinfield-assessment-1,orphaned_content_rate,inventory_content_hygiene,0.09259259259259259,28.703703703703706,scored,0.09259259259259259,orphaned_content_rate,0.3333333333333333,9.567901234567902,,,,kinfield-score-1
 2026-09-30|kinfield-assessment-1,individual_access_policy_violation_rate,governance_security,0.0,100.0,scored,0.0,individual_access_policy_violation_rate,0.25,25.0,,,,kinfield-score-1
@@ -102,14 +102,14 @@ Assessment Key,KPI Key,Subject Key,Actual Value,KPI Score,Scoring Eligibility,Sc
 2026-09-30|kinfield-assessment-1,gateway_availability,reliability_operations,1.0,100.0,scored,1.0,gateway_availability,0.3333333333333333,33.33333333333333,,,,kinfield-score-1
 2026-09-30|kinfield-assessment-1,capacity_throttling_rate,reliability_operations,0.0,100.0,scored,0.0,capacity_throttling_rate,0.3333333333333333,33.33333333333333,,,,kinfield-score-1
 2026-09-30|kinfield-assessment-1,active_monthly_users,usage_adoption,14.0,100.0,scored,1.1666666666666667,active_monthly_users,0.25,25.0,12.0,,,kinfield-score-1
-2026-09-30|kinfield-assessment-1,endorsed_content_consumption,usage_adoption,0.13043478260869565,31.304347826086957,scored,0.13043478260869565,endorsed_content_consumption,0.25,7.826086956521739,,,,kinfield-score-1
+2026-09-30|kinfield-assessment-1,endorsed_content_consumption,usage_adoption,0.13869565217391305,33.286956521739135,scored,0.13869565217391305,endorsed_content_consumption,0.25,8.321739130434784,,,,kinfield-score-1
 2026-09-30|kinfield-assessment-1,consumption_to_creation_ratio,usage_adoption,,100.0,scored,46.0,consumption_without_creation,0.25,25.0,50.0,No creation,,kinfield-score-1
-2026-09-30|kinfield-assessment-1,concentration_of_attention,usage_adoption,0.30869565217391304,54.34782608695651,scored,0.30869565217391304,concentration_of_attention,0.25,13.586956521739127,,,,kinfield-score-1
+2026-09-30|kinfield-assessment-1,concentration_of_attention,usage_adoption,0.3269565217391304,63.478260869565204,scored,0.3269565217391304,concentration_of_attention,0.25,15.869565217391301,,,,kinfield-score-1
 2026-09-30|kinfield-assessment-1,cost_per_active_user,finops_capacity,317.85714285714283,0.0,scored,317.85714285714283,cost_per_active_user,0.25,0.0,,,,kinfield-score-1
 2026-09-30|kinfield-assessment-1,unused_capacity_cost,finops_capacity,0.2731707317073171,54.4390243902439,scored,0.2731707317073171,unused_capacity_cost,0.25,13.609756097560975,,,560.0,kinfield-score-1
 2026-09-30|kinfield-assessment-1,capacity_utilization_efficiency,finops_capacity,0.5,60.0,scored,0.5,capacity_utilization_efficiency,0.25,15.0,,,,kinfield-score-1
 2026-09-30|kinfield-assessment-1,workload_to_license_alignment,finops_capacity,0.6666666666666666,0.0,scored,0.6666666666666666,workload_to_license_alignment,0.25,0.0,,,,kinfield-score-1
-2026-10-31|kinfield-assessment-1,unused_content_rate,inventory_content_hygiene,0.3409090909090909,47.727272727272734,scored,0.3409090909090909,unused_content_rate,0.3333333333333333,15.90909090909091,,,,kinfield-score-1
+2026-10-31|kinfield-assessment-1,unused_content_rate,inventory_content_hygiene,0.4090909090909091,27.27272727272726,scored,0.4090909090909091,unused_content_rate,0.3333333333333333,9.090909090909086,,,,kinfield-score-1
 2026-10-31|kinfield-assessment-1,stale_content_rate,inventory_content_hygiene,0.2,39.99999999999999,scored,0.2,stale_content_rate,0.3333333333333333,13.33333333333333,,,,kinfield-score-1
 2026-10-31|kinfield-assessment-1,orphaned_content_rate,inventory_content_hygiene,0.07017543859649122,39.91228070175438,scored,0.07017543859649122,orphaned_content_rate,0.3333333333333333,13.30409356725146,,,,kinfield-score-1
 2026-10-31|kinfield-assessment-1,individual_access_policy_violation_rate,governance_security,0.0,100.0,scored,0.0,individual_access_policy_violation_rate,0.25,25.0,,,,kinfield-score-1
@@ -124,14 +124,14 @@ Assessment Key,KPI Key,Subject Key,Actual Value,KPI Score,Scoring Eligibility,Sc
 2026-10-31|kinfield-assessment-1,gateway_availability,reliability_operations,1.0,100.0,scored,1.0,gateway_availability,0.3333333333333333,33.33333333333333,,,,kinfield-score-1
 2026-10-31|kinfield-assessment-1,capacity_throttling_rate,reliability_operations,0.0015625,100.0,scored,0.0015625,capacity_throttling_rate,0.3333333333333333,33.33333333333333,,,,kinfield-score-1
 2026-10-31|kinfield-assessment-1,active_monthly_users,usage_adoption,15.0,100.0,scored,1.25,active_monthly_users,0.25,25.0,12.0,,,kinfield-score-1
-2026-10-31|kinfield-assessment-1,endorsed_content_consumption,usage_adoption,0.1385148133897653,33.24355521354367,scored,0.1385148133897653,endorsed_content_consumption,0.25,8.310888803385918,,,,kinfield-score-1
-2026-10-31|kinfield-assessment-1,consumption_to_creation_ratio,usage_adoption,2599.0,100.0,scored,2599.0,consumption_to_creation_ratio,0.25,25.0,,,,kinfield-score-1
-2026-10-31|kinfield-assessment-1,concentration_of_attention,usage_adoption,0.40746440938822626,100.0,scored,0.40746440938822626,concentration_of_attention,0.25,25.0,,,,kinfield-score-1
+2026-10-31|kinfield-assessment-1,endorsed_content_consumption,usage_adoption,0.15325375433192145,36.780901039661146,scored,0.15325375433192145,endorsed_content_consumption,0.25,9.195225259915286,,,,kinfield-score-1
+2026-10-31|kinfield-assessment-1,consumption_to_creation_ratio,usage_adoption,2597.0,100.0,scored,2597.0,consumption_to_creation_ratio,0.25,25.0,,,,kinfield-score-1
+2026-10-31|kinfield-assessment-1,concentration_of_attention,usage_adoption,0.32845591066615326,64.22795533307662,scored,0.32845591066615326,concentration_of_attention,0.25,16.056988833269155,,,,kinfield-score-1
 2026-10-31|kinfield-assessment-1,cost_per_active_user,finops_capacity,296.6666666666667,0.0,scored,296.6666666666667,cost_per_active_user,0.25,0.0,,,,kinfield-score-1
 2026-10-31|kinfield-assessment-1,unused_capacity_cost,finops_capacity,0.2731707317073171,54.4390243902439,scored,0.2731707317073171,unused_capacity_cost,0.25,13.609756097560975,,,560.0,kinfield-score-1
 2026-10-31|kinfield-assessment-1,capacity_utilization_efficiency,finops_capacity,0.5,60.0,scored,0.5,capacity_utilization_efficiency,0.25,15.0,,,,kinfield-score-1
 2026-10-31|kinfield-assessment-1,workload_to_license_alignment,finops_capacity,0.6666666666666666,0.0,scored,0.6666666666666666,workload_to_license_alignment,0.25,0.0,,,,kinfield-score-1
-2026-11-30|kinfield-assessment-1,unused_content_rate,inventory_content_hygiene,0.2978723404255319,60.42553191489362,scored,0.2978723404255319,unused_content_rate,0.3333333333333333,20.141843971631204,,,,kinfield-score-1
+2026-11-30|kinfield-assessment-1,unused_content_rate,inventory_content_hygiene,0.3404255319148936,47.87234042553192,scored,0.3404255319148936,unused_content_rate,0.3333333333333333,15.957446808510639,,,,kinfield-score-1
 2026-11-30|kinfield-assessment-1,stale_content_rate,inventory_content_hygiene,0.0,100.0,scored,0.0,stale_content_rate,0.3333333333333333,33.33333333333333,,,,kinfield-score-1
 2026-11-30|kinfield-assessment-1,orphaned_content_rate,inventory_content_hygiene,0.08064516129032258,34.67741935483871,scored,0.08064516129032258,orphaned_content_rate,0.3333333333333333,11.559139784946236,,,,kinfield-score-1
 2026-11-30|kinfield-assessment-1,individual_access_policy_violation_rate,governance_security,0.0,100.0,scored,0.0,individual_access_policy_violation_rate,0.25,25.0,,,,kinfield-score-1
@@ -146,9 +146,9 @@ Assessment Key,KPI Key,Subject Key,Actual Value,KPI Score,Scoring Eligibility,Sc
 2026-11-30|kinfield-assessment-1,gateway_availability,reliability_operations,0.9958274415262292,100.0,scored,0.9958274415262292,gateway_availability,0.3333333333333333,33.33333333333333,,,,kinfield-score-1
 2026-11-30|kinfield-assessment-1,capacity_throttling_rate,reliability_operations,0.003125,100.0,scored,0.003125,capacity_throttling_rate,0.3333333333333333,33.33333333333333,,,,kinfield-score-1
 2026-11-30|kinfield-assessment-1,active_monthly_users,usage_adoption,15.0,100.0,scored,1.25,active_monthly_users,0.25,25.0,12.0,,,kinfield-score-1
-2026-11-30|kinfield-assessment-1,endorsed_content_consumption,usage_adoption,0.12147195426938193,29.153269024651664,scored,0.12147195426938193,endorsed_content_consumption,0.25,7.288317256162916,,,,kinfield-score-1
-2026-11-30|kinfield-assessment-1,consumption_to_creation_ratio,usage_adoption,,100.0,scored,55.98,consumption_without_creation,0.25,25.0,50.0,No creation,,kinfield-score-1
-2026-11-30|kinfield-assessment-1,concentration_of_attention,usage_adoption,0.4451589853519114,100.0,scored,0.4451589853519114,concentration_of_attention,0.25,25.0,,,,kinfield-score-1
+2026-11-30|kinfield-assessment-1,endorsed_content_consumption,usage_adoption,0.1394351090454058,33.46442617089739,scored,0.1394351090454058,endorsed_content_consumption,0.25,8.366106542724348,,,,kinfield-score-1
+2026-11-30|kinfield-assessment-1,consumption_to_creation_ratio,usage_adoption,,100.0,scored,55.94,consumption_without_creation,0.25,25.0,50.0,No creation,,kinfield-score-1
+2026-11-30|kinfield-assessment-1,concentration_of_attention,usage_adoption,0.3746871648194494,87.34358240972469,scored,0.3746871648194494,concentration_of_attention,0.25,21.835895602431172,,,,kinfield-score-1
 2026-11-30|kinfield-assessment-1,cost_per_active_user,finops_capacity,296.6666666666667,0.0,scored,296.6666666666667,cost_per_active_user,0.25,0.0,,,,kinfield-score-1
 2026-11-30|kinfield-assessment-1,unused_capacity_cost,finops_capacity,0.2731707317073171,54.4390243902439,scored,0.2731707317073171,unused_capacity_cost,0.25,13.609756097560975,,,560.0,kinfield-score-1
 2026-11-30|kinfield-assessment-1,capacity_utilization_efficiency,finops_capacity,0.46875,53.75,scored,0.46875,capacity_utilization_efficiency,0.25,13.4375,,,,kinfield-score-1
@@ -168,9 +168,9 @@ Assessment Key,KPI Key,Subject Key,Actual Value,KPI Score,Scoring Eligibility,Sc
 2026-12-15|kinfield-assessment-1,gateway_availability,reliability_operations,1.0,100.0,scored,1.0,gateway_availability,0.3333333333333333,33.33333333333333,,,,kinfield-score-1
 2026-12-15|kinfield-assessment-1,capacity_throttling_rate,reliability_operations,0.0,100.0,scored,0.0,capacity_throttling_rate,0.3333333333333333,33.33333333333333,,,,kinfield-score-1
 2026-12-15|kinfield-assessment-1,active_monthly_users,usage_adoption,15.0,100.0,scored,2.583333333333333,active_monthly_users,0.25,25.0,5.806451612903226,,,kinfield-score-1
-2026-12-15|kinfield-assessment-1,endorsed_content_consumption,usage_adoption,0.12905126694166175,30.97230406599882,scored,0.12905126694166175,endorsed_content_consumption,0.25,7.743076016499705,,,,kinfield-score-1
-2026-12-15|kinfield-assessment-1,consumption_to_creation_ratio,usage_adoption,848.5,100.0,scored,848.5,consumption_to_creation_ratio,0.25,25.0,,,,kinfield-score-1
-2026-12-15|kinfield-assessment-1,concentration_of_attention,usage_adoption,0.516205067766647,100.0,scored,0.516205067766647,concentration_of_attention,0.25,25.0,,,,kinfield-score-1
+2026-12-15|kinfield-assessment-1,endorsed_content_consumption,usage_adoption,0.1414141414141414,33.93939393939394,scored,0.1414141414141414,endorsed_content_consumption,0.25,8.484848484848484,,,,kinfield-score-1
+2026-12-15|kinfield-assessment-1,consumption_to_creation_ratio,usage_adoption,841.5,100.0,scored,841.5,consumption_to_creation_ratio,0.25,25.0,,,,kinfield-score-1
+2026-12-15|kinfield-assessment-1,concentration_of_attention,usage_adoption,0.45513963161021986,100.0,scored,0.45513963161021986,concentration_of_attention,0.25,25.0,,,,kinfield-score-1
 2026-12-15|kinfield-assessment-1,cost_per_active_user,finops_capacity,133.73333333333332,0.0,scored,133.73333333333332,cost_per_active_user,0.25,0.0,,,,kinfield-score-1
 2026-12-15|kinfield-assessment-1,unused_capacity_cost,finops_capacity,0.19964497041420118,73.42800788954635,scored,0.19964497041420118,unused_capacity_cost,0.25,18.357001972386588,,,168.7,kinfield-score-1
 2026-12-15|kinfield-assessment-1,capacity_utilization_efficiency,finops_capacity,0.6666666666666666,82.22222222222221,scored,0.6666666666666666,capacity_utilization_efficiency,0.25,20.555555555555554,,,,kinfield-score-1

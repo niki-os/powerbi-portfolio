@@ -277,26 +277,15 @@ def _lifecycle_on(silver: Silver, content_id: str, assessment: date) -> dict | N
 
 def unused_content(silver, config, assessment, snap):
     kpi = "unused_content_rate"
+    from platform_intelligence.gold.consumption import attributed_consumption, window_consumed_items
+
     window_start = assessment - timedelta(days=config["unused_observation_days"] - 1)
     complete = _activity_complete(silver, window_start, assessment, config)
     shared = {row["workspace_id"] for row in _shared_workspaces(silver, snap)}
     reports = [row for row in silver.reports if row.get("snapshot_date") == snap and row.get("workspace_id") in shared]
     models = [row for row in silver.models if row.get("snapshot_date") == snap and row.get("workspace_id") in shared]
-    views = _views(silver, window_start, assessment, config)
-    viewed_reports = {row.get("report_id") for row in views}
-    binding_by_report = {}
-    for report in silver.reports:
-        if report.get("snapshot_date") and report["snapshot_date"] <= assessment.isoformat():
-            binding_by_report.setdefault(report["report_id"], []).append(report)
-    used_models = set()
-    for event in views:
-        if event.get("dataset_id"):
-            used_models.add(event["dataset_id"])
-        history = [row for row in binding_by_report.get(event.get("report_id"), []) if row["snapshot_date"] <= (_date(event["creation_time"]) or assessment).isoformat()]
-        if history:
-            latest = sorted(history, key=lambda row: row["snapshot_date"])[-1]
-            if latest.get("dataset_id"):
-                used_models.add(latest["dataset_id"])
+    attributions = attributed_consumption(silver, assessment, config)
+    viewed_reports, used_models = window_consumed_items(attributions, window_start, assessment)
     contribs = []
     unused = eligible = new = insufficient = 0
     for item, item_id, kind in (
@@ -330,17 +319,18 @@ def unused_content(silver, config, assessment, snap):
         used = item_id in viewed_reports if kind == "report" else item_id in used_models
         if not used:
             unused += 1
-            contribs.append(_contrib(config, assessment, kpi, item_id, kind, "numerator", "no_qualifying_usage"))
+            contribs.append(_contrib(config, assessment, kpi, item_id, kind, "numerator", "no_qualifying_consumption"))
         else:
-            contribs.append(_contrib(config, assessment, kpi, item_id, kind, "denominator", "qualifying_usage"))
+            contribs.append(_contrib(config, assessment, kpi, item_id, kind, "denominator", "qualifying_consumption"))
+    definition = config.get("unused_definition_version") or "kinfield-unused-2"
     if not complete:
-        return _pack(config, assessment, kpi, "ratio", "insufficient", None, unused, eligible, eligible, new, insufficient, 0.0, "The 90-day activity window is incomplete, so unused status is not assigned.", False, contribs, "missing activity day in the 90-day window")
+        return _pack(config, assessment, kpi, "ratio", "insufficient", None, unused, eligible, eligible, new, insufficient, 0.0, "The 90-day activity window is incomplete, so unused status is not assigned.", False, contribs, f"{definition}; missing activity day in the 90-day window")
     if insufficient:
         coverage = _ratio(eligible, eligible + insufficient) or 0.0
-        return _pack(config, assessment, kpi, "ratio", "insufficient", None, unused, eligible, eligible, new, insufficient, coverage, "Missing lifecycle evidence is not treated as a confirmed creation date.", False, contribs, "lifecycle coverage")
+        return _pack(config, assessment, kpi, "ratio", "insufficient", None, unused, eligible, eligible, new, insufficient, coverage, "Missing lifecycle evidence is not treated as a confirmed creation date.", False, contribs, f"{definition}; lifecycle coverage")
     actual = _ratio(unused, eligible)
     status = "not_applicable" if eligible == 0 else "available"
-    return _pack(config, assessment, kpi, "ratio", status, actual, unused, eligible, eligible, new, insufficient, 1.0, "Unused eligible items divided by eligible items aged at least 90 days.", status == "available", contribs, "complete 90-day activity window")
+    return _pack(config, assessment, kpi, "ratio", status, actual, unused, eligible, eligible, new, insufficient, 1.0, "Unused eligible items divided by eligible items aged at least 90 days. Qualifying use is classified consumption.", status == "available", contribs, f"{definition}; complete 90-day activity window")
 
 
 def stale_content(silver, config, assessment, snap):

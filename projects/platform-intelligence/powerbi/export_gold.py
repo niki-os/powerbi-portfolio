@@ -537,6 +537,35 @@ def export(analytics_dir: Path, export_dir: Path) -> dict:
             ],
         ),
         "FactKPIContribution": (contributions, ["Assessment Key", "KPI Key", "Entity Id", "Entity Type", "Entity Name", "Contribution Role", "Reason Code"]),
+        "DimInactivityClassification": (
+            [
+                {
+                    "Inactivity Classification Key": row["inactivity_classification_key"],
+                    "Inactivity Classification": row["inactivity_classification"],
+                    "Inactivity Classification Sort": row["inactivity_classification_sort"],
+                    "Assignment": row.get("assignment"),
+                    "Minimum Days": row.get("min_days"),
+                    "Maximum Days": row.get("max_days"),
+                }
+                for row in _rows(gold / "DimInactivityClassification.parquet")
+            ],
+            ["Inactivity Classification Key", "Inactivity Classification", "Inactivity Classification Sort", "Assignment", "Minimum Days", "Maximum Days"],
+        ),
+        "DimActivityOperation": (
+            [
+                {
+                    "Classification Version": row.get("classification_version"),
+                    "Operation": row.get("operation"),
+                    "Display Name": row.get("display_name"),
+                    "Category": row.get("category"),
+                    "Item Attribution": row.get("item_attribution"),
+                    "Rationale": row.get("rationale"),
+                    "Limitations": row.get("limitations"),
+                }
+                for row in _rows(gold / "DimActivityOperation.parquet")
+            ],
+            ["Classification Version", "Operation", "Display Name", "Category", "Item Attribution", "Rationale", "Limitations"],
+        ),
         "DimAgeBucket": (
             [
                 {
@@ -656,6 +685,20 @@ def export(analytics_dir: Path, export_dir: Path) -> dict:
                     "Last Qualifying Usage At": row.get("last_qualifying_usage_at"),
                     "Days Since Last Qualifying Usage": row.get("days_since_last_qualifying_usage"),
                     "Never Used Claim Supported": row.get("never_used_claim_supported"),
+                    "Last Qualifying Consumption At": row.get("last_qualifying_consumption_at"),
+                    "Last Qualifying Consumption Operation": row.get("last_qualifying_consumption_operation"),
+                    "Consumption Attribution Method": row.get("consumption_attribution_method"),
+                    "Last Maintenance Activity At": row.get("last_maintenance_activity_at"),
+                    "Exact Inactivity Age Days": row.get("exact_inactivity_age_days"),
+                    "Minimum Confirmed Inactivity Age Days": row.get("minimum_confirmed_inactivity_age_days"),
+                    "Inactivity Classification Key": row.get("inactivity_classification_key"),
+                    "Inactivity Classification": row.get("inactivity_classification"),
+                    "Inactivity Classification Sort": row.get("inactivity_classification_sort"),
+                    "Inactivity Evidence Classification": row.get("inactivity_evidence_classification"),
+                    "Never Consumed": row.get("never_consumed"),
+                    "Consumption Observation Coverage": row.get("consumption_observation_coverage"),
+                    "Unused Definition Version": row.get("unused_definition_version"),
+                    "Activity Classification Version": row.get("activity_classification_version"),
                     "Ownership Classification Key": row.get("ownership_classification_key"),
                     "Ownership Classification": row.get("ownership_classification"),
                     "Ownership Evidence Status": row.get("ownership_evidence_status"),
@@ -703,6 +746,20 @@ def export(analytics_dir: Path, export_dir: Path) -> dict:
                 "Last Qualifying Usage At",
                 "Days Since Last Qualifying Usage",
                 "Never Used Claim Supported",
+                "Last Qualifying Consumption At",
+                "Last Qualifying Consumption Operation",
+                "Consumption Attribution Method",
+                "Last Maintenance Activity At",
+                "Exact Inactivity Age Days",
+                "Minimum Confirmed Inactivity Age Days",
+                "Inactivity Classification Key",
+                "Inactivity Classification",
+                "Inactivity Classification Sort",
+                "Inactivity Evidence Classification",
+                "Never Consumed",
+                "Consumption Observation Coverage",
+                "Unused Definition Version",
+                "Activity Classification Version",
                 "Ownership Classification Key",
                 "Ownership Classification",
                 "Ownership Evidence Status",

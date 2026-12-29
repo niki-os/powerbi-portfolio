@@ -191,6 +191,87 @@ table FactInventoryItem
 		summarizeBy: none
 		sourceColumn: Never Used Claim Supported
 
+	/// Timestamp of the last qualifying consumption event attributed to this item.
+	column 'Last Qualifying Consumption At'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		summarizeBy: none
+		sourceColumn: Last Qualifying Consumption At
+
+	column 'Last Qualifying Consumption Operation'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Last Qualifying Consumption Operation
+
+	column 'Consumption Attribution Method'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Consumption Attribution Method
+
+	/// Latest maintenance operation attributed to this item. Refresh and similar upkeep do not reset inactivity.
+	column 'Last Maintenance Activity At'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		summarizeBy: none
+		sourceColumn: Last Maintenance Activity At
+
+	/// Exact inactivity age in days. Blank when only a minimum or unknown inactivity can be established.
+	column 'Exact Inactivity Age Days'
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Exact Inactivity Age Days
+
+	column 'Minimum Confirmed Inactivity Age Days'
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Minimum Confirmed Inactivity Age Days
+
+	column 'Inactivity Classification Key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Inactivity Classification Key
+
+	column 'Inactivity Classification'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Inactivity Classification
+
+	column 'Inactivity Classification Sort'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Inactivity Classification Sort
+
+	column 'Inactivity Evidence Classification'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Inactivity Evidence Classification
+
+	column 'Never Consumed'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: Never Consumed
+
+	column 'Consumption Observation Coverage'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Consumption Observation Coverage
+
+	column 'Unused Definition Version'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Unused Definition Version
+
+	column 'Activity Classification Version'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Activity Classification Version
+
 	column 'Ownership Classification Key'
 		dataType: string
 		isHidden
@@ -285,7 +366,7 @@ table FactInventoryItem
 				let
 				    Source = Csv.Document(File.Contents(DataFolder & "FactInventoryItem.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-				    Typed = Table.TransformColumnTypes(Promoted, {{"Assessment Key", type text}, {"Assessment Item Key", type text}, {"Evidence Cutoff", type text}, {"Item Key", type text}, {"Item Name", type text}, {"Item Type Key", type text}, {"Item Type", type text}, {"Workspace Key", type text}, {"Workspace Name", type text}, {"Workspace Type", type text}, {"Workspace State", type text}, {"Assessment Workspace Key", type text}, {"Created At", type datetime}, {"Deleted At", type datetime}, {"Lifecycle Status", type text}, {"Item Age Days", Int64.Type}, {"Age Bucket Key", type text}, {"Age Bucket", type text}, {"Age Bucket Sort", Int64.Type}, {"Unused KPI In Scope", type logical}, {"Unused KPI Eligible", type logical}, {"Usage Classification Key", type text}, {"Usage Classification", type text}, {"Usage Reason", type text}, {"Qualifying Usage In Window", type logical}, {"Activity Window Complete", type logical}, {"Last Qualifying Usage At", type datetime}, {"Days Since Last Qualifying Usage", Int64.Type}, {"Never Used Claim Supported", type logical}, {"Ownership Classification Key", type text}, {"Ownership Classification", type text}, {"Ownership Evidence Status", type text}, {"Orphan Classification", type text}, {"Orphan Reason", type text}, {"Valid Owner Count", Int64.Type}, {"Active Employee Owner Count", Int64.Type}, {"Approved Non Person Owner Count", Int64.Type}, {"Invalid Owner Count", Int64.Type}, {"No Active Employee Owner", type logical}, {"Official Orphan", type logical}, {"Ownership Assessed", type logical}, {"Evidence Completeness", type text}, {"Snapshot Date", type date}}, "en-US")
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Assessment Key", type text}, {"Assessment Item Key", type text}, {"Evidence Cutoff", type text}, {"Item Key", type text}, {"Item Name", type text}, {"Item Type Key", type text}, {"Item Type", type text}, {"Workspace Key", type text}, {"Workspace Name", type text}, {"Workspace Type", type text}, {"Workspace State", type text}, {"Assessment Workspace Key", type text}, {"Created At", type datetime}, {"Deleted At", type datetime}, {"Lifecycle Status", type text}, {"Item Age Days", Int64.Type}, {"Age Bucket Key", type text}, {"Age Bucket", type text}, {"Age Bucket Sort", Int64.Type}, {"Unused KPI In Scope", type logical}, {"Unused KPI Eligible", type logical}, {"Usage Classification Key", type text}, {"Usage Classification", type text}, {"Usage Reason", type text}, {"Qualifying Usage In Window", type logical}, {"Activity Window Complete", type logical}, {"Last Qualifying Usage At", type datetime}, {"Days Since Last Qualifying Usage", Int64.Type}, {"Never Used Claim Supported", type logical}, {"Last Qualifying Consumption At", type datetime}, {"Last Qualifying Consumption Operation", type text}, {"Consumption Attribution Method", type text}, {"Last Maintenance Activity At", type datetime}, {"Exact Inactivity Age Days", Int64.Type}, {"Minimum Confirmed Inactivity Age Days", Int64.Type}, {"Inactivity Classification Key", type text}, {"Inactivity Classification", type text}, {"Inactivity Classification Sort", Int64.Type}, {"Inactivity Evidence Classification", type text}, {"Never Consumed", type logical}, {"Consumption Observation Coverage", type text}, {"Unused Definition Version", type text}, {"Activity Classification Version", type text}, {"Ownership Classification Key", type text}, {"Ownership Classification", type text}, {"Ownership Evidence Status", type text}, {"Orphan Classification", type text}, {"Orphan Reason", type text}, {"Valid Owner Count", Int64.Type}, {"Active Employee Owner Count", Int64.Type}, {"Approved Non Person Owner Count", Int64.Type}, {"Invalid Owner Count", Int64.Type}, {"No Active Employee Owner", type logical}, {"Official Orphan", type logical}, {"Ownership Assessed", type logical}, {"Evidence Completeness", type text}, {"Snapshot Date", type date}}, "en-US")
 				in
 				    Typed
 

@@ -2,7 +2,10 @@
   "assessment_version": "kinfield-assessment-1",
   "policy_version": "kinfield-policy-1",
   "publication_time": "2026-12-16T00:00:00Z",
-  "evidence_generation_version": "kinfield-evidence-3",
+  "evidence_generation_version": "kinfield-evidence-4",
+  "activity_classification_version": "kinfield-activity-ops-1",
+  "unused_definition_version": "kinfield-unused-2",
+  "previous_unused_definition_version": "kinfield-unused-1",
   "evidence_start": "2026-04-01",
   "evidence_end": "2026-12-15",
   "assessment_dates": [

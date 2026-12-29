@@ -1,40 +1,61 @@
 # Prompt 28H field and measure mapping
 
-These objects are ready for visual authoring. Do not bind official score measures to diagnostic filters.
+These objects are ready for visual authoring after Prompt 28G.2. Do not bind official score measures to diagnostic filters. Diagnostic visuals are not implemented in this correction.
 
-## Unused content matrix
+## Content Inactivity Distribution
+
+Title: Content Inactivity Distribution
+
+Rows: Item Type
+
+Columns: Inactivity Age Bucket or evidence-aware inactivity classification
+
+Values: Distinct item count as a percentage of grand total
 
 | Role | Object |
 | --- | --- |
 | Row field | `DimItemType[Item Type]` |
-| Column field | `DimAgeBucket[Age Bucket]` |
-| Column sort | `DimAgeBucket[Age Bucket Sort]` |
+| Column field | `DimInactivityClassification[Inactivity Classification]` |
+| Column sort | `DimInactivityClassification[Inactivity Classification Sort]` |
 | Value measure | `[Inventory Item Count % of Grand Total]` |
 | Supporting count | `[Inventory Item Count]` |
 | Usage classification filter | `DimUsageClassification[Usage Classification]` |
-| Evidence status filter | `FactInventoryItem[Evidence Completeness]` or `FactInventoryItem[Activity Window Complete]` |
+| Evidence classification | `FactInventoryItem[Inactivity Evidence Classification]` |
+| Never-consumed indicator | `FactInventoryItem[Never Consumed]` |
+| Exact inactivity age | `FactInventoryItem[Exact Inactivity Age Days]` |
+| Minimum confirmed inactivity age | `FactInventoryItem[Minimum Confirmed Inactivity Age Days]` |
+| Last qualifying consumption | `FactInventoryItem[Last Qualifying Consumption At]` |
+| Last maintenance activity | `FactInventoryItem[Last Maintenance Activity At]` |
+| Creation age, retained for lifecycle analysis | `FactInventoryItem[Item Age Days]` and `DimAgeBucket[Age Bucket]` |
 | Inventory eligibility filters | `FactInventoryItem[Unused KPI In Scope]`, `FactInventoryItem[Unused KPI Eligible]`, `FactInventoryItem[Lifecycle Status]` |
 | Item or report workspace filter | `DimAssessmentWorkspace[Workspace]` |
 
-Default population is not hardcoded. 28H still needs to choose whether the matrix opens on all relevant inventory, unused eligible items, or another classification.
+Support two populations:
 
-December all-inventory matrix from live DAX against `kinfield-evidence-3`:
+- All inventory: no usage-classification filter.
+- Eligible unused: `DimUsageClassification[Usage Classification]` = Eligible and unused.
 
-| Item type | ≤30 days | 31–60 days | 61–90 days | 91–180 days | 181–365 days | >365 days | Total |
+`[Inventory Item Count % of Grand Total]` removes item-type, creation-age, and inactivity-classification filters from the denominator. It keeps the usage-classification filter, so the unused population percentage is of unused items.
+
+Creation age is not the matrix grouping.
+
+December all-inventory inactivity matrix from Gold against `kinfield-evidence-4`:
+
+| Item type | ≤30 days | 31–60 days | 61–90 days | 91–180 days | 181–365 days | At least 180 days | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Report | 7 (9.5%) | 6 (8.1%) | 4 (5.4%) | 7 (9.5%) | 19 (25.7%) | 3 (4.1%) | 46 (62.2%) |
-| Semantic model | 2 (2.7%) | 1 (1.4%) | 2 (2.7%) | 4 (5.4%) | 5 (6.8%) | 14 (18.9%) | 28 (37.8%) |
-| Grand total | 9 (12.2%) | 7 (9.5%) | 6 (8.1%) | 11 (14.9%) | 24 (32.4%) | 17 (23.0%) | 74 (100%) |
+| Report | 30 | 5 | 2 | 2 | 2 | 5 | 46 |
+| Semantic model | 18 | 0 | 2 | 1 | 0 | 7 | 28 |
+| Grand total | 48 (64.9%) | 5 (6.8%) | 4 (5.4%) | 3 (4.1%) | 2 (2.7%) | 12 (16.2%) | 74 (100%) |
 
-December unused-eligible matrix:
+The retained activity window starts on 1 April 2026. Exact `>365 days` inactivity cannot be established from that window. Items with no observed consumption and incomplete lifetime evidence appear as `At least 180 days`. `At least 90 days`, `>365 days`, and `Unknown` remain available classifications.
 
-| Item type | 181–365 days | >365 days | Total |
-| --- | ---: | ---: | ---: |
-| Report | 5 (38.5%) | 1 (7.7%) | 6 (46.2%) |
-| Semantic model | 2 (15.4%) | 5 (38.5%) | 7 (53.8%) |
-| Grand total | 7 (53.8%) | 6 (46.2%) | 13 (100%) |
+December unused-eligible inactivity matrix:
 
-All six age buckets contain inventory in the latest assessment. Unknown remains available for missing or invalid creation dates. The unused-eligible population is concentrated in the two oldest buckets because unused eligibility requires age of at least 90 days.
+| Item type | 91–180 days | 181–365 days | At least 180 days | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Report | 1 | 2 | 2 | 5 |
+| Semantic model | 1 | 0 | 7 | 8 |
+| Grand total | 2 | 2 | 9 | 13 |
 
 ## Stale-content table
 
@@ -55,8 +76,6 @@ All six age buckets contain inventory in the latest assessment. Unknown remains 
 
 Report counts must not be used as the stale-content KPI numerator. Unbound models have a blank report workspace and remain visible under a model-workspace filter.
 
-December stale rows: 7, including 5 reports and 2 models with `No associated report`. Distinct stale models: 5. Distinct affected reports: 5.
-
 ## Orphaned-content table
 
 | Role | Object |
@@ -71,12 +90,8 @@ December stale rows: 7, including 5 reports and 2 models with `No associated rep
 | Evidence status | `FactInventoryItem[Ownership Evidence Status]` |
 | Item workspace filter | `DimAssessmentWorkspace[Workspace]` |
 
-December official orphans: 5 items. Items without an active employee owner: 10. Approved non-person ownership: 5 items. These populations are not the same.
-
 ## Remaining 28H decisions
 
-- Default unused-content matrix population.
+- Default inactivity-matrix population.
 - Whether the stale table shows only stale models or also fresh and insufficient-evidence rows.
 - Whether the orphaned table uses official orphans or items without an active employee owner.
-- Display precision for days since last successful refresh. Classification continues to use hours.
-- Which workspace role a page-level slicer uses when a visual mixes report and model grains.

@@ -198,15 +198,15 @@ def _item(status, actual):
 def _unused(data, config, day, snap, shared, complete, cutoff):
     if not complete:
         return _item("insufficient", None)
+    try:
+        from validation.reference_consumption import attributed_events, window_sets
+    except ImportError:
+        from reference_consumption import attributed_events, window_sets
+
     window_start = day - timedelta(days=config["unused_observation_days"] - 1)
-    views = [row for row in data["activity"] if row.get("operation") == "ViewReport" and window_start.isoformat() <= _day(row.get("creation_time")) <= day.isoformat() and _day_available(data["coverage"], date.fromisoformat(_day(row.get("creation_time"))), cutoff)]
-    viewed = {row.get("report_id") for row in views}
-    used_models = {row.get("dataset_id") for row in views if row.get("dataset_id")}
+    attributions = attributed_events(data["activity"], data["reports"], day, data["coverage"], cutoff, _day_available)
+    viewed, used_models = window_sets(attributions, window_start, day)
     reports = [row for row in data["reports"] if row.get("snapshot_date") == snap]
-    for event in views:
-        history = [row for row in data["reports"] if row.get("report_id") == event.get("report_id") and row.get("snapshot_date") <= _day(event.get("creation_time"))]
-        if history:
-            used_models.add(sorted(history, key=lambda row: row["snapshot_date"])[-1].get("dataset_id"))
     unused = eligible = unknown = 0
     for row in reports:
         if row.get("workspace_id") not in shared:

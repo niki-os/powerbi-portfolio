@@ -59,7 +59,23 @@ def main(argv: list[str] | None = None) -> int:
             "insufficient_refresh": sum(1 for row in models if row.get("refresh_dependent") and row.get("freshness_classification_key") == "insufficient_evidence"),
             "affected_reports": len(affected),
             "unbound_stale_models": sum(1 for row in binds if row.get("stale_status") and not row.get("has_associated_report")),
+            "never_consumed": sum(1 for row in items if row.get("never_consumed")),
+            "exact_inactivity": sum(1 for row in items if row.get("inactivity_evidence_classification") in {"exact", "never_consumed"}),
+            "bounded_inactivity": sum(1 for row in items if row.get("inactivity_evidence_classification") == "bounded"),
+            "unknown_inactivity": sum(1 for row in items if row.get("inactivity_evidence_classification") not in {"exact", "never_consumed", "bounded"}),
         }
+        got_inactivity = {}
+        for row in items:
+            key_name = row.get("inactivity_classification_key") or "unknown"
+            got_inactivity[key_name] = got_inactivity.get(key_name, 0) + 1
+        if got_inactivity != want.get("inactivity_buckets"):
+            failures.append(f"{key} inactivity buckets {got_inactivity} != {want.get('inactivity_buckets')}")
+        if any(row.get("inactivity_evidence_classification") in {"bounded", "unknown", "insufficient_evidence"} and row.get("inactivity_classification_key") in {"le_30", "d31_60", "d61_90", "d91_180", "d181_365"} and (row.get("minimum_confirmed_inactivity_age_days") or 0) < 366 for row in items):
+            failures.append(f"{key} bounded or unknown inactivity was assigned an exact bucket without unambiguous evidence")
+        if any(row.get("never_consumed") and row.get("inactivity_evidence_classification") != "never_consumed" for row in items):
+            failures.append(f"{key} never-consumed indicator does not match the evidence classification")
+        if any(row.get("last_maintenance_activity_at") and row.get("last_qualifying_consumption_at") == row.get("last_maintenance_activity_at") and row.get("last_qualifying_consumption_operation") in {"RefreshDataset", "EditReport", "CreateReport"} for row in items):
+            failures.append(f"{key} maintenance or authoring was treated as consumption")
         results[key] = got
         for field, value in got.items():
             if value != want[field]:

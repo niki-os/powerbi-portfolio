@@ -1,5 +1,5 @@
 Assessment Key,KPI Key,Actual Value,Unit,Numerator,Denominator,Evidence Status,Evidence Coverage,Official Eligible,Explanation
-2026-06-30|kinfield-assessment-1,unused_content_rate,0.425,ratio,17.0,40.0,available,1.0,True,Unused eligible items divided by eligible items aged at least 90 days.
+2026-06-30|kinfield-assessment-1,unused_content_rate,0.475,ratio,19.0,40.0,available,1.0,True,Unused eligible items divided by eligible items aged at least 90 days. Qualifying use is classified consumption.
 2026-06-30|kinfield-assessment-1,stale_content_rate,0.2631578947368421,ratio,5.0,19.0,available,1.0,True,Stale refresh-dependent models divided by models with complete refresh history.
 2026-06-30|kinfield-assessment-1,orphaned_content_rate,0.11627906976744186,ratio,5.0,43.0,available,1.0,True,Orphaned items divided by items with resolved ownership.
 2026-06-30|kinfield-assessment-1,individual_access_policy_violation_rate,0.0,ratio,0.0,16.0,available,1.0,True,Shared workspaces over the configured direct-user limit.
@@ -14,14 +14,14 @@ Assessment Key,KPI Key,Actual Value,Unit,Numerator,Denominator,Evidence Status,E
 2026-06-30|kinfield-assessment-1,gateway_availability,1.0,ratio,86398.0,86398.0,available,0.9999768518518518,True,Available minutes divided by observed minutes after maintenance is removed.
 2026-06-30|kinfield-assessment-1,capacity_throttling_rate,0.0,ratio,0.0,57100.0,available,0.9996498599439776,True,Delayed and rejected operations divided by eligible operations.
 2026-06-30|kinfield-assessment-1,active_monthly_users,13.0,users,13.0,,available,1.0,True,Distinct users with a report view in the assessment month.
-2026-06-30|kinfield-assessment-1,endorsed_content_consumption,0.0840958605664488,ratio,193.0,2295.0,available,1.0,True,Endorsed views divided by views with endorsement history.
+2026-06-30|kinfield-assessment-1,endorsed_content_consumption,0.08888888888888889,ratio,204.0,2295.0,available,1.0,True,Endorsed views divided by views with endorsement history.
 2026-06-30|kinfield-assessment-1,consumption_to_creation_ratio,573.75,views_per_create,2295.0,4.0,available,1.0,True,Report views divided by report creations.
-2026-06-30|kinfield-assessment-1,concentration_of_attention,0.4047930283224401,ratio,929.0,2295.0,available,1.0,True,"Views in the top workspace set, including cutoff ties, divided by eligible workspace views."
+2026-06-30|kinfield-assessment-1,concentration_of_attention,0.4418300653594771,ratio,1014.0,2295.0,available,1.0,True,"Views in the top workspace set, including cutoff ties, divided by eligible workspace views."
 2026-06-30|kinfield-assessment-1,cost_per_active_user,342.3076923076923,demonstration_dollars_per_user,4450.0,13.0,available,1.0,True,Demonstration expenditure divided by active monthly users.
 2026-06-30|kinfield-assessment-1,unused_capacity_cost,0.27282029716848893,ratio,559.2816091954023,2050.0,available,0.9996498599439776,True,Estimated unused capacity cost divided by recorded capacity expenditure.
 2026-06-30|kinfield-assessment-1,capacity_utilization_efficiency,0.5040280210157618,ratio,86340.0,171300.0,available,0.9996498599439776,True,Healthy observed minutes divided by observed minutes.
 2026-06-30|kinfield-assessment-1,workload_to_license_alignment,0.6875,ratio,11.0,16.0,available,1.0,True,Workspaces meeting both the license requirement and the capacity placement requirement.
-2026-07-31|kinfield-assessment-1,unused_content_rate,0.4146341463414634,ratio,17.0,41.0,available,1.0,True,Unused eligible items divided by eligible items aged at least 90 days.
+2026-07-31|kinfield-assessment-1,unused_content_rate,0.4634146341463415,ratio,19.0,41.0,available,1.0,True,Unused eligible items divided by eligible items aged at least 90 days. Qualifying use is classified consumption.
 2026-07-31|kinfield-assessment-1,stale_content_rate,0.3,ratio,6.0,20.0,available,1.0,True,Stale refresh-dependent models divided by models with complete refresh history.
 2026-07-31|kinfield-assessment-1,orphaned_content_rate,0.10869565217391304,ratio,5.0,46.0,available,1.0,True,Orphaned items divided by items with resolved ownership.
 2026-07-31|kinfield-assessment-1,individual_access_policy_violation_rate,0.058823529411764705,ratio,1.0,17.0,available,1.0,True,Shared workspaces over the configured direct-user limit.
@@ -36,9 +36,9 @@ Assessment Key,KPI Key,Actual Value,Unit,Numerator,Denominator,Evidence Status,E
 2026-07-31|kinfield-assessment-1,gateway_availability,1.0,ratio,89278.0,89278.0,available,0.9999775985663082,True,Available minutes divided by observed minutes after maintenance is removed.
 2026-07-31|kinfield-assessment-1,capacity_throttling_rate,0.0,ratio,0.0,59520.0,available,1.0,True,Delayed and rejected operations divided by eligible operations.
 2026-07-31|kinfield-assessment-1,active_monthly_users,15.0,users,15.0,,available,1.0,True,Distinct users with a report view in the assessment month.
-2026-07-31|kinfield-assessment-1,endorsed_content_consumption,0.03452631578947368,ratio,82.0,2375.0,available,1.0,True,Endorsed views divided by views with endorsement history.
+2026-07-31|kinfield-assessment-1,endorsed_content_consumption,0.032842105263157895,ratio,78.0,2375.0,available,1.0,True,Endorsed views divided by views with endorsement history.
 2026-07-31|kinfield-assessment-1,consumption_to_creation_ratio,95.0,views_per_create,2375.0,25.0,available,1.0,True,Report views divided by report creations.
-2026-07-31|kinfield-assessment-1,concentration_of_attention,0.8088421052631579,ratio,1921.0,2375.0,available,1.0,True,"Views in the top workspace set, including cutoff ties, divided by eligible workspace views."
+2026-07-31|kinfield-assessment-1,concentration_of_attention,0.8261052631578948,ratio,1962.0,2375.0,available,1.0,True,"Views in the top workspace set, including cutoff ties, divided by eligible workspace views."
 2026-07-31|kinfield-assessment-1,cost_per_active_user,296.6666666666667,demonstration_dollars_per_user,4450.0,15.0,available,1.0,True,Demonstration expenditure divided by active monthly users.
 2026-07-31|kinfield-assessment-1,unused_capacity_cost,0.2731707317073171,ratio,560.0,2050.0,available,1.0,True,Estimated unused capacity cost divided by recorded capacity expenditure.
 2026-07-31|kinfield-assessment-1,capacity_utilization_efficiency,0.5,ratio,89280.0,178560.0,available,1.0,True,Healthy observed minutes divided by observed minutes.
@@ -65,7 +65,7 @@ Assessment Key,KPI Key,Actual Value,Unit,Numerator,Denominator,Evidence Status,E
 2026-08-31|kinfield-assessment-1,unused_capacity_cost,0.2731707317073171,ratio,560.0,2050.0,available,1.0,True,Estimated unused capacity cost divided by recorded capacity expenditure.
 2026-08-31|kinfield-assessment-1,capacity_utilization_efficiency,0.5,ratio,89280.0,178560.0,available,1.0,True,Healthy observed minutes divided by observed minutes.
 2026-08-31|kinfield-assessment-1,workload_to_license_alignment,0.5714285714285714,ratio,8.0,14.0,insufficient,0.9333333333333333,False,Missing license or access evidence is not treated as aligned.
-2026-08-31|kinfield-assessment-1-restated,unused_content_rate,0.4358974358974359,ratio,17.0,39.0,available,1.0,True,Unused eligible items divided by eligible items aged at least 90 days.
+2026-08-31|kinfield-assessment-1-restated,unused_content_rate,0.4358974358974359,ratio,17.0,39.0,available,1.0,True,Unused eligible items divided by eligible items aged at least 90 days. Qualifying use is classified consumption.
 2026-08-31|kinfield-assessment-1-restated,stale_content_rate,0.045454545454545456,ratio,1.0,22.0,available,1.0,True,Stale refresh-dependent models divided by models with complete refresh history.
 2026-08-31|kinfield-assessment-1-restated,orphaned_content_rate,0.10416666666666667,ratio,5.0,48.0,available,1.0,True,Orphaned items divided by items with resolved ownership.
 2026-08-31|kinfield-assessment-1-restated,individual_access_policy_violation_rate,0.0,ratio,0.0,15.0,available,0.9375,True,Shared workspaces over the configured direct-user limit.
@@ -80,14 +80,14 @@ Assessment Key,KPI Key,Actual Value,Unit,Numerator,Denominator,Evidence Status,E
 2026-08-31|kinfield-assessment-1-restated,gateway_availability,0.9892470709469298,ratio,88318.0,89278.0,available,0.9999775985663082,True,Available minutes divided by observed minutes after maintenance is removed.
 2026-08-31|kinfield-assessment-1-restated,capacity_throttling_rate,0.0,ratio,0.0,59520.0,available,1.0,True,Delayed and rejected operations divided by eligible operations.
 2026-08-31|kinfield-assessment-1-restated,active_monthly_users,12.0,users,12.0,,available,1.0,True,Distinct users with a report view in the assessment month.
-2026-08-31|kinfield-assessment-1-restated,endorsed_content_consumption,0.1438095238095238,ratio,302.0,2100.0,available,1.0,True,Endorsed views divided by views with endorsement history.
+2026-08-31|kinfield-assessment-1-restated,endorsed_content_consumption,0.14476190476190476,ratio,304.0,2100.0,available,1.0,True,Endorsed views divided by views with endorsement history.
 2026-08-31|kinfield-assessment-1-restated,consumption_to_creation_ratio,,views_per_create,2100.0,0.0,available,1.0,True,No creation. The ratio is undefined.
-2026-08-31|kinfield-assessment-1-restated,concentration_of_attention,0.32571428571428573,ratio,684.0,2100.0,available,1.0,True,"Views in the top workspace set, including cutoff ties, divided by eligible workspace views."
+2026-08-31|kinfield-assessment-1-restated,concentration_of_attention,0.34714285714285714,ratio,729.0,2100.0,available,1.0,True,"Views in the top workspace set, including cutoff ties, divided by eligible workspace views."
 2026-08-31|kinfield-assessment-1-restated,cost_per_active_user,370.8333333333333,demonstration_dollars_per_user,4450.0,12.0,available,1.0,True,Demonstration expenditure divided by active monthly users.
 2026-08-31|kinfield-assessment-1-restated,unused_capacity_cost,0.2731707317073171,ratio,560.0,2050.0,available,1.0,True,Estimated unused capacity cost divided by recorded capacity expenditure.
 2026-08-31|kinfield-assessment-1-restated,capacity_utilization_efficiency,0.5,ratio,89280.0,178560.0,available,1.0,True,Healthy observed minutes divided by observed minutes.
 2026-08-31|kinfield-assessment-1-restated,workload_to_license_alignment,0.5714285714285714,ratio,8.0,14.0,insufficient,0.9333333333333333,False,Missing license or access evidence is not treated as aligned.
-2026-09-30|kinfield-assessment-1,unused_content_rate,0.38095238095238093,ratio,16.0,42.0,available,1.0,True,Unused eligible items divided by eligible items aged at least 90 days.
+2026-09-30|kinfield-assessment-1,unused_content_rate,0.4523809523809524,ratio,19.0,42.0,available,1.0,True,Unused eligible items divided by eligible items aged at least 90 days. Qualifying use is classified consumption.
 2026-09-30|kinfield-assessment-1,stale_content_rate,0.16666666666666666,ratio,4.0,24.0,available,1.0,True,Stale refresh-dependent models divided by models with complete refresh history.
 2026-09-30|kinfield-assessment-1,orphaned_content_rate,0.09259259259259259,ratio,5.0,54.0,available,1.0,True,Orphaned items divided by items with resolved ownership.
 2026-09-30|kinfield-assessment-1,individual_access_policy_violation_rate,0.0,ratio,0.0,16.0,available,1.0,True,Shared workspaces over the configured direct-user limit.
@@ -102,14 +102,14 @@ Assessment Key,KPI Key,Actual Value,Unit,Numerator,Denominator,Evidence Status,E
 2026-09-30|kinfield-assessment-1,gateway_availability,1.0,ratio,86158.0,86158.0,available,0.9999767873723305,True,Available minutes divided by observed minutes after maintenance is removed.
 2026-09-30|kinfield-assessment-1,capacity_throttling_rate,0.0,ratio,0.0,57600.0,available,1.0,True,Delayed and rejected operations divided by eligible operations.
 2026-09-30|kinfield-assessment-1,active_monthly_users,14.0,users,14.0,,available,1.0,True,Distinct users with a report view in the assessment month.
-2026-09-30|kinfield-assessment-1,endorsed_content_consumption,0.13043478260869565,ratio,300.0,2300.0,available,1.0,True,Endorsed views divided by views with endorsement history.
+2026-09-30|kinfield-assessment-1,endorsed_content_consumption,0.13869565217391305,ratio,319.0,2300.0,available,1.0,True,Endorsed views divided by views with endorsement history.
 2026-09-30|kinfield-assessment-1,consumption_to_creation_ratio,,views_per_create,2300.0,0.0,available,1.0,True,No creation. The ratio is undefined.
-2026-09-30|kinfield-assessment-1,concentration_of_attention,0.30869565217391304,ratio,710.0,2300.0,available,1.0,True,"Views in the top workspace set, including cutoff ties, divided by eligible workspace views."
+2026-09-30|kinfield-assessment-1,concentration_of_attention,0.3269565217391304,ratio,752.0,2300.0,available,1.0,True,"Views in the top workspace set, including cutoff ties, divided by eligible workspace views."
 2026-09-30|kinfield-assessment-1,cost_per_active_user,317.85714285714283,demonstration_dollars_per_user,4450.0,14.0,available,1.0,True,Demonstration expenditure divided by active monthly users.
 2026-09-30|kinfield-assessment-1,unused_capacity_cost,0.2731707317073171,ratio,560.0,2050.0,available,1.0,True,Estimated unused capacity cost divided by recorded capacity expenditure.
 2026-09-30|kinfield-assessment-1,capacity_utilization_efficiency,0.5,ratio,86400.0,172800.0,available,1.0,True,Healthy observed minutes divided by observed minutes.
 2026-09-30|kinfield-assessment-1,workload_to_license_alignment,0.6666666666666666,ratio,10.0,15.0,available,1.0,True,Workspaces meeting both the license requirement and the capacity placement requirement.
-2026-10-31|kinfield-assessment-1,unused_content_rate,0.3409090909090909,ratio,15.0,44.0,available,1.0,True,Unused eligible items divided by eligible items aged at least 90 days.
+2026-10-31|kinfield-assessment-1,unused_content_rate,0.4090909090909091,ratio,18.0,44.0,available,1.0,True,Unused eligible items divided by eligible items aged at least 90 days. Qualifying use is classified consumption.
 2026-10-31|kinfield-assessment-1,stale_content_rate,0.2,ratio,5.0,25.0,available,1.0,True,Stale refresh-dependent models divided by models with complete refresh history.
 2026-10-31|kinfield-assessment-1,orphaned_content_rate,0.07017543859649122,ratio,4.0,57.0,available,1.0,True,Orphaned items divided by items with resolved ownership.
 2026-10-31|kinfield-assessment-1,individual_access_policy_violation_rate,0.0,ratio,0.0,15.0,available,1.0,True,Shared workspaces over the configured direct-user limit.
@@ -124,14 +124,14 @@ Assessment Key,KPI Key,Actual Value,Unit,Numerator,Denominator,Evidence Status,E
 2026-10-31|kinfield-assessment-1,gateway_availability,1.0,ratio,89278.0,89278.0,available,0.9999775985663082,True,Available minutes divided by observed minutes after maintenance is removed.
 2026-10-31|kinfield-assessment-1,capacity_throttling_rate,0.0015625,ratio,93.0,59520.0,available,1.0,True,Delayed and rejected operations divided by eligible operations.
 2026-10-31|kinfield-assessment-1,active_monthly_users,15.0,users,15.0,,available,1.0,True,Distinct users with a report view in the assessment month.
-2026-10-31|kinfield-assessment-1,endorsed_content_consumption,0.1385148133897653,ratio,360.0,2599.0,available,1.0,True,Endorsed views divided by views with endorsement history.
-2026-10-31|kinfield-assessment-1,consumption_to_creation_ratio,2599.0,views_per_create,2599.0,1.0,available,1.0,True,Report views divided by report creations.
-2026-10-31|kinfield-assessment-1,concentration_of_attention,0.40746440938822626,ratio,1059.0,2599.0,available,1.0,True,"Views in the top workspace set, including cutoff ties, divided by eligible workspace views."
+2026-10-31|kinfield-assessment-1,endorsed_content_consumption,0.15325375433192145,ratio,398.0,2597.0,available,1.0,True,Endorsed views divided by views with endorsement history.
+2026-10-31|kinfield-assessment-1,consumption_to_creation_ratio,2597.0,views_per_create,2597.0,1.0,available,1.0,True,Report views divided by report creations.
+2026-10-31|kinfield-assessment-1,concentration_of_attention,0.32845591066615326,ratio,853.0,2597.0,available,1.0,True,"Views in the top workspace set, including cutoff ties, divided by eligible workspace views."
 2026-10-31|kinfield-assessment-1,cost_per_active_user,296.6666666666667,demonstration_dollars_per_user,4450.0,15.0,available,1.0,True,Demonstration expenditure divided by active monthly users.
 2026-10-31|kinfield-assessment-1,unused_capacity_cost,0.2731707317073171,ratio,560.0,2050.0,available,1.0,True,Estimated unused capacity cost divided by recorded capacity expenditure.
 2026-10-31|kinfield-assessment-1,capacity_utilization_efficiency,0.5,ratio,89280.0,178560.0,available,1.0,True,Healthy observed minutes divided by observed minutes.
 2026-10-31|kinfield-assessment-1,workload_to_license_alignment,0.6666666666666666,ratio,10.0,15.0,available,1.0,True,Workspaces meeting both the license requirement and the capacity placement requirement.
-2026-11-30|kinfield-assessment-1,unused_content_rate,0.2978723404255319,ratio,14.0,47.0,available,1.0,True,Unused eligible items divided by eligible items aged at least 90 days.
+2026-11-30|kinfield-assessment-1,unused_content_rate,0.3404255319148936,ratio,16.0,47.0,available,1.0,True,Unused eligible items divided by eligible items aged at least 90 days. Qualifying use is classified consumption.
 2026-11-30|kinfield-assessment-1,stale_content_rate,0.0,ratio,0.0,26.0,available,1.0,True,Stale refresh-dependent models divided by models with complete refresh history.
 2026-11-30|kinfield-assessment-1,orphaned_content_rate,0.08064516129032258,ratio,5.0,62.0,available,1.0,True,Orphaned items divided by items with resolved ownership.
 2026-11-30|kinfield-assessment-1,individual_access_policy_violation_rate,0.0,ratio,0.0,16.0,available,1.0,True,Shared workspaces over the configured direct-user limit.
@@ -146,14 +146,14 @@ Assessment Key,KPI Key,Actual Value,Unit,Numerator,Denominator,Evidence Status,E
 2026-11-30|kinfield-assessment-1,gateway_availability,0.9958274415262292,ratio,85918.0,86278.0,available,0.9985879629629629,True,Available minutes divided by observed minutes after maintenance is removed.
 2026-11-30|kinfield-assessment-1,capacity_throttling_rate,0.003125,ratio,180.0,57600.0,available,1.0,True,Delayed and rejected operations divided by eligible operations.
 2026-11-30|kinfield-assessment-1,active_monthly_users,15.0,users,15.0,,available,1.0,True,Distinct users with a report view in the assessment month.
-2026-11-30|kinfield-assessment-1,endorsed_content_consumption,0.12147195426938193,ratio,340.0,2799.0,available,1.0,True,Endorsed views divided by views with endorsement history.
-2026-11-30|kinfield-assessment-1,consumption_to_creation_ratio,,views_per_create,2799.0,0.0,available,1.0,True,No creation. The ratio is undefined.
-2026-11-30|kinfield-assessment-1,concentration_of_attention,0.4451589853519114,ratio,1246.0,2799.0,available,1.0,True,"Views in the top workspace set, including cutoff ties, divided by eligible workspace views."
+2026-11-30|kinfield-assessment-1,endorsed_content_consumption,0.1394351090454058,ratio,390.0,2797.0,available,1.0,True,Endorsed views divided by views with endorsement history.
+2026-11-30|kinfield-assessment-1,consumption_to_creation_ratio,,views_per_create,2797.0,0.0,available,1.0,True,No creation. The ratio is undefined.
+2026-11-30|kinfield-assessment-1,concentration_of_attention,0.3746871648194494,ratio,1048.0,2797.0,available,1.0,True,"Views in the top workspace set, including cutoff ties, divided by eligible workspace views."
 2026-11-30|kinfield-assessment-1,cost_per_active_user,296.6666666666667,demonstration_dollars_per_user,4450.0,15.0,available,1.0,True,Demonstration expenditure divided by active monthly users.
 2026-11-30|kinfield-assessment-1,unused_capacity_cost,0.2731707317073171,ratio,560.0,2050.0,available,1.0,True,Estimated unused capacity cost divided by recorded capacity expenditure.
 2026-11-30|kinfield-assessment-1,capacity_utilization_efficiency,0.46875,ratio,81000.0,172800.0,available,1.0,True,Healthy observed minutes divided by observed minutes.
 2026-11-30|kinfield-assessment-1,workload_to_license_alignment,0.6666666666666666,ratio,10.0,15.0,available,1.0,True,Workspaces meeting both the license requirement and the capacity placement requirement.
-2026-12-15|kinfield-assessment-1,unused_content_rate,0.2708333333333333,ratio,13.0,48.0,available,1.0,True,Unused eligible items divided by eligible items aged at least 90 days.
+2026-12-15|kinfield-assessment-1,unused_content_rate,0.2708333333333333,ratio,13.0,48.0,available,1.0,True,Unused eligible items divided by eligible items aged at least 90 days. Qualifying use is classified consumption.
 2026-12-15|kinfield-assessment-1,stale_content_rate,0.18518518518518517,ratio,5.0,27.0,available,1.0,True,Stale refresh-dependent models divided by models with complete refresh history.
 2026-12-15|kinfield-assessment-1,orphaned_content_rate,0.07462686567164178,ratio,5.0,67.0,available,1.0,True,Orphaned items divided by items with resolved ownership.
 2026-12-15|kinfield-assessment-1,individual_access_policy_violation_rate,0.0,ratio,0.0,15.0,available,1.0,True,Shared workspaces over the configured direct-user limit.
@@ -168,9 +168,9 @@ Assessment Key,KPI Key,Actual Value,Unit,Numerator,Denominator,Evidence Status,E
 2026-12-15|kinfield-assessment-1,gateway_availability,1.0,ratio,43198.0,43198.0,available,0.9999537037037037,True,Available minutes divided by observed minutes after maintenance is removed.
 2026-12-15|kinfield-assessment-1,capacity_throttling_rate,0.0,ratio,0.0,21600.0,available,1.0,True,Delayed and rejected operations divided by eligible operations.
 2026-12-15|kinfield-assessment-1,active_monthly_users,15.0,users,15.0,,available,1.0,True,Distinct users with a report view in the assessment month.
-2026-12-15|kinfield-assessment-1,endorsed_content_consumption,0.12905126694166175,ratio,219.0,1697.0,available,1.0,True,Endorsed views divided by views with endorsement history.
-2026-12-15|kinfield-assessment-1,consumption_to_creation_ratio,848.5,views_per_create,1697.0,2.0,available,1.0,True,Report views divided by report creations.
-2026-12-15|kinfield-assessment-1,concentration_of_attention,0.516205067766647,ratio,876.0,1697.0,available,1.0,True,"Views in the top workspace set, including cutoff ties, divided by eligible workspace views."
+2026-12-15|kinfield-assessment-1,endorsed_content_consumption,0.1414141414141414,ratio,238.0,1683.0,available,1.0,True,Endorsed views divided by views with endorsement history.
+2026-12-15|kinfield-assessment-1,consumption_to_creation_ratio,841.5,views_per_create,1683.0,2.0,available,1.0,True,Report views divided by report creations.
+2026-12-15|kinfield-assessment-1,concentration_of_attention,0.45513963161021986,ratio,766.0,1683.0,available,1.0,True,"Views in the top workspace set, including cutoff ties, divided by eligible workspace views."
 2026-12-15|kinfield-assessment-1,cost_per_active_user,133.73333333333332,demonstration_dollars_per_user,2006.0,15.0,available,1.0,True,Demonstration expenditure divided by active monthly users.
 2026-12-15|kinfield-assessment-1,unused_capacity_cost,0.19964497041420118,ratio,168.7,845.0,available,1.0,True,Estimated unused capacity cost divided by recorded capacity expenditure.
 2026-12-15|kinfield-assessment-1,capacity_utilization_efficiency,0.6666666666666666,ratio,43200.0,64800.0,available,1.0,True,Healthy observed minutes divided by observed minutes.

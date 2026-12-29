@@ -8,11 +8,32 @@ from pathlib import Path
 
 import pyarrow.parquet as pq
 
+from platform_intelligence.gold.consumption import classify_operation, exact_bucket
 from platform_intelligence.gold.inventory_diagnostics import age_bucket_for, evaluate_ownership
 from validation.reference_inventory import age_bucket
 
 
 PROJECT = Path(__file__).resolve().parents[2]
+
+
+def test_consumption_classification_and_inactivity_boundaries() -> None:
+    assert classify_operation("ViewReport")["category"] == "consumption"
+    assert classify_operation("DownloadReport")["category"] == "consumption"
+    assert classify_operation("ExportReport")["category"] == "consumption"
+    assert classify_operation("RefreshDataset")["category"] == "maintenance_and_upkeep"
+    assert classify_operation("EditReport")["category"] == "creation_and_authoring"
+    assert classify_operation("CreateReport")["category"] == "creation_and_authoring"
+    assert classify_operation("PublishToWebReport")["category"] == "administration_and_governance"
+    assert classify_operation("GetReportsAsAdmin")["category"] == "administration_and_governance"
+    assert classify_operation("AnalyzedByExternalApplication")["category"] == "unclassified"
+    assert classify_operation("NotARealOperation")["category"] == "unclassified"
+    assert exact_bucket(0)["inactivity_classification_key"] == "le_30"
+    assert exact_bucket(30)["inactivity_classification_key"] == "le_30"
+    assert exact_bucket(31)["inactivity_classification_key"] == "d31_60"
+    assert exact_bucket(90)["inactivity_classification_key"] == "d61_90"
+    assert exact_bucket(91)["inactivity_classification_key"] == "d91_180"
+    assert exact_bucket(365)["inactivity_classification_key"] == "d181_365"
+    assert exact_bucket(366)["inactivity_classification_key"] == "gt_365"
 
 
 def test_age_bucket_boundaries() -> None:
@@ -92,6 +113,12 @@ def test_canonical_diagnostics_reconcile(analytics_output) -> None:
     assert all(row["usage_classification_key"] != "eligible_unused" for row in original)
     assert any(row["usage_classification_key"] == "eligible_unused" for row in restated)
     assert {row["age_bucket_key"] for row in december} <= {"le_30", "d31_60", "d61_90", "d91_180", "d181_365", "gt_365", "unknown"}
+    assert {row["inactivity_classification_key"] for row in december} <= {"le_30", "d31_60", "d61_90", "d91_180", "d181_365", "gt_365", "at_least_90", "at_least_180", "unknown"}
+    assert all(row.get("unused_definition_version") == "kinfield-unused-2" for row in december)
+    assert any(row.get("never_consumed") for row in december)
+    assert any(row.get("inactivity_evidence_classification") == "exact" for row in december)
+    assert any(row.get("inactivity_evidence_classification") == "bounded" for row in december)
+    assert any(row.get("last_qualifying_consumption_operation") in {"DownloadReport", "ExportReport", "AnalyzeInExcelDataset", "AnalyzeInExcelReport"} for row in december)
     populated = {row["age_bucket_key"] for row in december}
     assert {"le_30", "d31_60", "d61_90", "d91_180", "d181_365", "gt_365"} <= populated
     counts = {}
@@ -106,6 +133,8 @@ def test_export_inventory_tables_exist() -> None:
     sample = PROJECT / "sample-data"
     for name in [
         "DimAgeBucket",
+        "DimInactivityClassification",
+        "DimActivityOperation",
         "DimUsageClassification",
         "DimOwnershipClassification",
         "DimFreshnessClassification",

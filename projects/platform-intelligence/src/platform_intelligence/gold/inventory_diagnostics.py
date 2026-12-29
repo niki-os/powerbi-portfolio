@@ -9,6 +9,15 @@ from __future__ import annotations
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
+from platform_intelligence.gold.consumption import (
+    INACTIVITY_CLASSIFICATIONS,
+    attributed_consumption,
+    classification_rows,
+    consumption_index,
+    inactivity_for_item,
+    last_maintenance,
+    window_consumed_items,
+)
 from platform_intelligence.gold.kpis import (
     Silver,
     _activity_complete,
@@ -18,7 +27,6 @@ from platform_intelligence.gold.kpis import (
     _lifecycle_on,
     _shared_workspaces,
     _truncated_models,
-    _views,
 )
 
 
@@ -421,6 +429,7 @@ def build_inventory_diagnostics(silver_dir: Path, config: dict) -> dict[str, lis
     freshness_rows: list[dict] = []
     bindings: list[dict] = []
     workspaces_out: list[dict] = []
+    attribution_rows: list[dict] = []
     observation_days = int(config["unused_observation_days"])
 
     for run in _runs(config):
@@ -435,13 +444,28 @@ def build_inventory_diagnostics(silver_dir: Path, config: dict) -> dict[str, lis
         shared = {row["workspace_id"] for row in _shared_workspaces(silver, snap)}
         window_start = assessment - timedelta(days=observation_days - 1)
         complete = _activity_complete(silver, window_start, assessment, scoped)
-        window_views = _views(silver, window_start, assessment, scoped)
-        viewed_reports = {row.get("report_id") for row in window_views}
-        history = _binding_history(silver, assessment)
-        used_models = _used_models(window_views, history, assessment)
-        prior_views = _available_views_through(silver, assessment, scoped)
-        last_report_usage, last_model_usage = _last_usage_maps(prior_views, history, assessment)
+        attributions = attributed_consumption(silver, assessment, scoped)
+        viewed_reports, used_models = window_consumed_items(attributions, window_start, assessment)
+        consumption_by_item = consumption_index(attributions)
         truncated = _truncated_models(silver, assessment)
+        for row in attributions:
+            attribution_rows.append(
+                {
+                    "assessment_date": assessment.isoformat(),
+                    "assessment_version": version,
+                    "assessment_key": key,
+                    "evidence_cutoff": run.get("evidence_cutoff"),
+                    "event_id": row.get("event_id"),
+                    "creation_time": row.get("creation_time"),
+                    "operation": row.get("operation"),
+                    "item_id": row.get("item_id"),
+                    "item_type": row.get("item_type"),
+                    "attribution_method": row.get("attribution_method"),
+                    "report_id": row.get("report_id"),
+                    "dataset_id": row.get("dataset_id"),
+                    "classification_version": scoped.get("activity_classification_version") or "kinfield-activity-ops-1",
+                }
+            )
 
         for workspace in workspace_map.values():
             workspaces_out.append(
@@ -589,10 +613,17 @@ def build_inventory_diagnostics(silver_dir: Path, config: dict) -> dict[str, lis
                 used=used,
                 observation_days=observation_days,
             )
-            last_usage = last_report_usage.get(item_id) if kind == "report" else last_model_usage.get(item_id)
-            days_since_usage = None
-            if last_usage and _date(last_usage):
-                days_since_usage = (assessment - _date(last_usage)).days
+            inactivity = inactivity_for_item(
+                silver=silver,
+                config=scoped,
+                assessment=assessment,
+                item_id=item_id,
+                created_day=created_day,
+                attributions=consumption_by_item.get(item_id, []),
+            )
+            last_usage = inactivity["last_qualifying_consumption_at"]
+            days_since_usage = inactivity["exact_inactivity_age_days"]
+            maintenance_at = last_maintenance(silver, item_id, assessment, scoped)
             owner_rows = _owners_on(silver, item_id, assessment)
             ownership = evaluate_ownership(owner_rows, in_shared and not deleted)
             if deleted:
@@ -641,7 +672,21 @@ def build_inventory_diagnostics(silver_dir: Path, config: dict) -> dict[str, lis
                     "activity_window_complete": complete,
                     "last_qualifying_usage_at": last_usage,
                     "days_since_last_qualifying_usage": days_since_usage,
-                    "never_used_claim_supported": bool(complete and last_usage is None and created_day is not None),
+                    "never_used_claim_supported": inactivity["never_consumed"],
+                    "last_qualifying_consumption_at": inactivity["last_qualifying_consumption_at"],
+                    "last_qualifying_consumption_operation": inactivity["last_qualifying_consumption_operation"],
+                    "consumption_attribution_method": inactivity["consumption_attribution_method"],
+                    "last_maintenance_activity_at": maintenance_at,
+                    "exact_inactivity_age_days": inactivity["exact_inactivity_age_days"],
+                    "minimum_confirmed_inactivity_age_days": inactivity["minimum_confirmed_inactivity_age_days"],
+                    "inactivity_classification_key": inactivity["inactivity_classification_key"],
+                    "inactivity_classification": inactivity["inactivity_classification"],
+                    "inactivity_classification_sort": inactivity["inactivity_classification_sort"],
+                    "inactivity_evidence_classification": inactivity["inactivity_evidence_classification"],
+                    "never_consumed": inactivity["never_consumed"],
+                    "consumption_observation_coverage": inactivity["consumption_observation_coverage"],
+                    "unused_definition_version": scoped.get("unused_definition_version") or "kinfield-unused-2",
+                    "activity_classification_version": scoped.get("activity_classification_version") or "kinfield-activity-ops-1",
                     **ownership,
                     "evidence_completeness": "complete" if not evidence_parts else "insufficient_" + "_".join(evidence_parts),
                     "snapshot_date": snap,
@@ -704,6 +749,8 @@ def build_inventory_diagnostics(silver_dir: Path, config: dict) -> dict[str, lis
 
     return {
         "DimAgeBucket": AGE_BUCKETS,
+        "DimInactivityClassification": INACTIVITY_CLASSIFICATIONS,
+        "DimActivityOperation": classification_rows(),
         "DimUsageClassification": USAGE_CLASSIFICATIONS,
         "DimOwnershipClassification": OWNERSHIP_CLASSIFICATIONS,
         "DimFreshnessClassification": FRESHNESS_CLASSIFICATIONS,
@@ -713,4 +760,5 @@ def build_inventory_diagnostics(silver_dir: Path, config: dict) -> dict[str, lis
         "FactItemOwner": owners,
         "FactModelFreshness": freshness_rows,
         "FactReportModelBinding": bindings,
+        "FactConsumptionAttribution": attribution_rows,
     }

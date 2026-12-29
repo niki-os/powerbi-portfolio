@@ -18,7 +18,7 @@ def _rows(name: str) -> list[dict[str, str]]:
 
 def test_export_manifest_matches_files() -> None:
     manifest = json.loads((SAMPLE / "export-manifest.json").read_text(encoding="utf-8"))
-    assert manifest["evidence_generation_version"] == "kinfield-evidence-3"
+    assert manifest["evidence_generation_version"] == "kinfield-evidence-4"
     assert manifest["scoring_configuration"] == "kinfield-score-1"
     assert manifest["data_folder_placeholder"].startswith("C:/path/to/")
     for name, info in manifest["tables"].items():

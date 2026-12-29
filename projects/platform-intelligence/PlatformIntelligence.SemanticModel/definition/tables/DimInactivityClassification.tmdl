@@ -1,0 +1,49 @@
+/// Mutually exclusive inactivity classifications. Exact buckets are used only when evidence establishes the age. Bounded and Unknown preserve incomplete evidence.
+table DimInactivityClassification
+
+	column 'Inactivity Classification Key'
+		dataType: string
+		isHidden
+		isUnique
+		summarizeBy: none
+		sourceColumn: Inactivity Classification Key
+
+	column 'Inactivity Classification'
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: Inactivity Classification
+		sortByColumn: 'Inactivity Classification Sort'
+
+	column 'Inactivity Classification Sort'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Inactivity Classification Sort
+
+	column Assignment
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Assignment
+
+	column 'Minimum Days'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Minimum Days
+
+	column 'Maximum Days'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Maximum Days
+
+	partition DimInactivityClassification = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimInactivityClassification.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Inactivity Classification Key", type text}, {"Inactivity Classification", type text}, {"Inactivity Classification Sort", Int64.Type}, {"Assignment", type text}, {"Minimum Days", Int64.Type}, {"Maximum Days", Int64.Type}}, "en-US")
+				in
+				    Typed

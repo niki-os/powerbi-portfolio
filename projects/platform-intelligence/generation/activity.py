@@ -106,6 +106,46 @@ def explicit_events(world: dict) -> list[dict]:
     for index in range(4):
         add(f"evt-june-create-{index}", date(2026, 6, 8), 8, index, "CreateReport", "hana", "report-old-used")
     add("evt-october-create", date(2026, 10, 8), 8, 0, "CreateReport", "ada", "report-certified")
+    add("evt-download-age-91", date(2026, 12, 10), 11, 0, "DownloadReport", "ada", "report-age-91")
+    add("evt-export-age-90", date(2026, 11, 20), 14, 0, "ExportReport", "priya", "report-age-90")
+    add("evt-analyze-report", date(2026, 12, 8), 10, 15, "AnalyzeInExcelReport", "lina", "report-old-used")
+    add("evt-print-late", date(2026, 10, 16), 9, 0, "PrintReport", "priya", "report-late-use")
+    add("evt-old-recent-view", date(2026, 12, 14), 16, 0, "ViewReport", "ada", "report-old-used")
+    add("evt-tied-a-last", date(2026, 5, 4), 18, 0, "ViewReport", "cora", "report-tied-a")
+    add("evt-tied-b-last", date(2026, 7, 1), 18, 0, "ViewReport", "ben", "report-tied-b")
+    add("evt-bg15-october", date(2026, 10, 10), 10, 0, "ViewReport", "hana", "report-bg-15")
+    add("evt-bg17-november", date(2026, 11, 10), 10, 0, "ViewReport", "dev", "report-bg-17")
+    add("evt-bg19-december", date(2026, 12, 12), 10, 0, "ExportReport", "cora", "report-bg-19")
+    for index, day in enumerate((date(2026, 10, 2), date(2026, 11, 6), date(2026, 12, 4), date(2026, 12, 11))):
+        add(f"evt-edit-unused-{index}", day, 8, 10 + index, "EditReport", "hana", "report-bg-03")
+    add("evt-share-unused", date(2026, 12, 3), 9, 0, "ShareReport", "ellie", "report-bg-03")
+    add("evt-admin-scan", date(2026, 12, 5), 7, 0, "GetReportsAsAdmin", "ellie", "report-bg-03")
+    add("evt-publish-web", date(2026, 12, 6), 7, 30, "PublishToWebReport", "ellie", "report-bg-14")
+    add("evt-unclassified-external", date(2026, 12, 7), 13, 0, "AnalyzedByExternalApplication", "owen", "report-plain")
+    model_events = [
+        ("evt-refresh-unused-1", date(2026, 12, 1), 6, 0, "RefreshDataset", "svc-refresh", "model-bg-03"),
+        ("evt-refresh-unused-2", date(2026, 12, 8), 6, 0, "RefreshDataset", "svc-refresh", "model-bg-03"),
+        ("evt-refresh-unused-3", date(2026, 12, 15), 6, 0, "RefreshDataset", "svc-refresh", "model-bg-03"),
+        ("evt-analyze-model", date(2026, 12, 9), 15, 0, "AnalyzeInExcelDataset", "lina", "model-bg-05"),
+        ("evt-update-model", date(2026, 12, 2), 11, 0, "UpdateDataset", "hana", "model-bg-03"),
+    ]
+    for identifier, day, hour, minute, activity, user_key, model_key in model_events:
+        model = found["models"][model_key]
+        if parse_day(model["created"]) > day:
+            continue
+        workspace = found["workspaces"][model["workspace"]]
+        user = found["people"].get(user_key) or next(row for row in world["services"] if row["key"] == user_key)
+        rows.append(
+            _event(
+                identifier,
+                f"{day.isoformat()}T{hour:02d}:{minute:02d}:00",
+                activity,
+                user["email"],
+                workspace["id"],
+                "",
+                model["id"],
+            )
+        )
     add("evt-duplicate-a", date(2026, 6, 16), 13, 0, "ViewReport", "ellie", "report-certified")
     rows.append(dict(rows[-1]))
     add("evt-late-arrival", date(2026, 11, 2), 16, 0, "ViewReport", "ellie", "report-certified")

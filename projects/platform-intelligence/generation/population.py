@@ -200,7 +200,7 @@ def _report(key, name, workspace, created, model, endorsements=None, binding_cha
     }
 
 
-# Deterministic creation dates for kinfield-evidence-3. Scenario reports that
+# Deterministic creation dates for kinfield-evidence-4. Scenario reports that
 # already have dated activity, ownership, or June age-boundary checks keep
 # their original created timestamps unless listed here.
 _CREATED = {
@@ -263,7 +263,18 @@ _CREATED = {
     "report-bg-20": "2026-11-10T00:00:00Z",
 }
 
-_UNUSED_FILL = {"report-bg-03", "report-bg-15", "report-bg-17", "report-bg-19"}
+_UNUSED_FILL = {
+    "report-bg-03",
+    "report-bg-05",
+    "report-bg-14",
+    "report-bg-15",
+    "report-bg-16",
+    "report-bg-17",
+    "report-bg-19",
+    "report-age-91",
+    "report-age-90",
+    "report-age-89",
+}
 _DELETED = {"report-bg-01": "2026-08-15", "report-bg-02": "2026-11-05"}
 
 

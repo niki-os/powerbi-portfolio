@@ -71,7 +71,9 @@ Official KPI actuals and scores stay on the existing assessment facts.
 
 Item name, workspace placement, workspace name, and report-to-model binding come from the latest snapshot on or before the assessment date. Missing historical values stay missing. The 15 December dimensions remain current identity tables and are not used as historical labels.
 
-Age uses the UTC date of `created_at` and the assessment date. Today's date is never used. Negative ages are invalid and are classified Unknown. Missing or invalid creation evidence is Unknown, not the youngest bucket.
+Creation age uses the UTC date of `created_at` and the assessment date. Today's date is never used. Negative ages are invalid and are classified Unknown. Missing or invalid creation evidence is Unknown, not the youngest bucket.
+
+Inactivity age uses classified consumption, not creation age. Exact inactivity is assessment date minus the last qualifying consumption date when subsequent activity evidence is complete. Confirmed never-consumed items use creation date only when lifetime activity evidence is complete. Limited history produces a bounded minimum or Unknown. Creation-age buckets remain available for lifecycle analysis and are not the primary inactivity grouping.
 
 ### Relationship design
 
@@ -114,7 +116,7 @@ Official diagnostic reconciliation measures read the stored KPI numerator, denom
 
 ## KPI contract handling
 
-Unused-content eligibility, qualifying `ViewReport` usage, historical report-to-model attribution, the 90-day observation window, shared-workspace scope, and lifecycle evidence stay unchanged.
+Unused-content eligibility, the 90-day observation window, shared-workspace scope, and lifecycle evidence stay unchanged. Qualifying use is now classified consumption under `kinfield-unused-2`. Historical report-to-model attribution still applies to report consumption. Refresh, authoring, publishing, and administrative operations do not count as use.
 
 Stale-content uses the latest `Completed` refresh whose end time is on or before the assessment day at 23:59:59 UTC. Classification uses elapsed hours against `max_age_hours`. A later failed refresh does not replace the last successful timestamp. Refresh evidence after the assessment is ignored.
 
@@ -122,9 +124,9 @@ Orphaned-content continues to use the ownership registry. Workspace administrato
 
 ## Demonstration evidence
 
-`kinfield-evidence-3` keeps the evidence-1 and evidence-2 entity identifiers and seeds. Creation dates now span recent content, intermediate ages, content older than one year, and content several years old. Two background reports are deleted before later assessments. Views do not occur before an item exists or, for content created after scanning starts, before the first scanner snapshot that can observe it. Import models created during the evidence window receive a completed refresh on their creation day when the regular schedule would not yet have run.
+`kinfield-evidence-4` keeps the evidence-3 identifiers, seeds, and creation dates. It adds documented consumption operations beyond report views, plus refresh, edit, publish, share, and administrative events that must not reset inactivity. Some background reports no longer receive fill views so prolonged inactivity, download or export consumption, and direct semantic-model analysis can be observed. Views and other consumption events do not occur before an item exists.
 
-The previous generator and its manifests remain under `generation/history/kinfield-evidence-2/` and `fixtures/kinfield/history/`. KPI definitions and scoring methodology are unchanged. Official actuals can change because eligibility depends on age, usage, and refresh evidence.
+The evidence-3 generator snapshot remains under `generation/history/kinfield-evidence-3/`. Unused-content definition `kinfield-unused-2` changes qualifying activity only. Scoring curves, weights, and grade boundaries are unchanged. Official unused actuals can change because the unused item set can change. Usage & Adoption actuals can also change because evidence-4 changes the ViewReport distribution while those KPI definitions remain ViewReport-based.
 
 Concurrent mixed owners remain covered by isolated validation fixtures. Canonical evidence still has at most one current owner per item.
 

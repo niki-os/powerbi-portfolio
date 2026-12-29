@@ -1,0 +1,48 @@
+/// Versioned activity-operation classification. Unknown operations remain Unclassified.
+table DimActivityOperation
+
+	column 'Classification Version'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Classification Version
+
+	column Operation
+		dataType: string
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: Operation
+
+	column 'Display Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Display Name
+
+	column Category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Category
+
+	column 'Item Attribution'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Item Attribution
+
+	column Rationale
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Rationale
+
+	column Limitations
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Limitations
+
+	partition DimActivityOperation = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimActivityOperation.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Classification Version", type text}, {"Operation", type text}, {"Display Name", type text}, {"Category", type text}, {"Item Attribution", type text}, {"Rationale", type text}, {"Limitations", type text}}, "en-US")
+				in
+				    Typed

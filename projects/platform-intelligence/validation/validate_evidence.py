@@ -40,8 +40,8 @@ def main(argv: list[str] | None = None) -> int:
     check("models", len(coverage["models"]) == 28, str(len(coverage["models"])))
     check("gap-absent", not (kinfield / "api" / "activity" / "2026-08-15.json").is_file(), "gap day was generated")
     check("recovery-present", (kinfield / "recovery" / "api" / "activity" / "2026-08-15.json").is_file(), "recovered August 15 activity is missing")
-    check("generator-version", manifest.get("generator_version") == "kinfield-evidence-3", str(manifest.get("generator_version")))
-    check("previous-generator-version", manifest.get("previous_generator_version") == "kinfield-evidence-2", str(manifest.get("previous_generator_version")))
+    check("generator-version", manifest.get("generator_version") == "kinfield-evidence-4", str(manifest.get("generator_version")))
+    check("previous-generator-version", manifest.get("previous_generator_version") == "kinfield-evidence-3", str(manifest.get("previous_generator_version")))
     recovered_ids = []
     for page in load(kinfield / "recovery" / "api" / "activity" / "2026-08-15.json")["pages"]:
         for event in page["activityEventEntities"]:

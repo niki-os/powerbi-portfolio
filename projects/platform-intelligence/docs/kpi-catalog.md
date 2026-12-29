@@ -6,7 +6,7 @@ The assessment date is the as-of date. Evidence after that date is excluded. A z
 
 | KPI | Actual | Official minimum |
 | --- | --- | --- |
-| Unused content rate | Unused eligible shared reports and models divided by eligible items aged at least 90 days. New items stay out. Model use includes views of historically bound reports. Age comes from the lifecycle contract. | Every day in the 90-day window has activity evidence available by the assessment cutoff, and every eligible item has lifecycle evidence. |
+| Unused content rate | Unused eligible shared reports and models divided by eligible items aged at least 90 days. New items stay out. Qualifying use is classified consumption under `kinfield-activity-ops-1` and unused definition `kinfield-unused-2`. Report consumption attributes the historically bound semantic model when the binding is known. Direct model analysis consumes the model only. Age comes from the lifecycle contract. | Every day in the 90-day window has activity evidence available by the assessment cutoff, and every eligible item has lifecycle evidence. |
 | Stale-content rate | Refresh-dependent models whose latest completed refresh is older than the freshness allowance. | A completed refresh with an end time. DirectQuery is excluded. |
 | Orphaned content rate | Departed, disabled, or confirmed-absent owners divided by items with an ownership row. | Every shared item has an ownership row. |
 | Individual access policy violation rate | Shared workspaces over `max_direct_users` for Member, Contributor, or Viewer users. | Access extracts exist. More than 10 percent missing makes the KPI unavailable. |

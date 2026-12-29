@@ -127,29 +127,23 @@ def recompute(silver_dir: Path, config: dict) -> dict:
         shared = _shared(data["workspaces"], data["fabric"], snap)
         window_start = assessment - timedelta(days=observation - 1)
         complete = all(_day_available(data["coverage"], window_start + timedelta(days=offset), cutoff) for offset in range(observation))
-        views = [
-            row
-            for row in data["activity"]
-            if row.get("operation") == "ViewReport"
-            and _day(row.get("creation_time"))
-            and window_start.isoformat() <= _day(row.get("creation_time")) <= assessment.isoformat()
-            and _day_available(data["coverage"], date.fromisoformat(_day(row.get("creation_time"))), cutoff)
-        ]
-        viewed = {row.get("report_id") for row in views}
-        used_models = {row.get("dataset_id") for row in views if row.get("dataset_id")}
-        for event in views:
-            history = [
-                row
-                for row in data["reports"]
-                if row.get("report_id") == event.get("report_id") and row.get("snapshot_date") and row["snapshot_date"] <= _day(event.get("creation_time"))
-            ]
-            if history:
-                used_models.add(sorted(history, key=lambda row: row["snapshot_date"])[-1].get("dataset_id"))
+        try:
+            from validation.reference_consumption import attributed_events, coverage_complete, inactivity_bucket, window_sets
+        except ImportError:
+            from reference_consumption import attributed_events, coverage_complete, inactivity_bucket, window_sets
+
+        attributions = attributed_events(data["activity"], data["reports"], assessment, data["coverage"], cutoff, _day_available)
+        viewed, used_models = window_sets(attributions, window_start, assessment)
+        by_item = {}
+        for row in attributions:
+            by_item.setdefault(row["item_id"], []).append(row)
         reports = [row for row in data["reports"] if row.get("snapshot_date") == snap]
         models = [row for row in data["models"] if row.get("snapshot_date") == snap]
         unused = eligible = new = insufficient = outside = 0
         orphans = assessed = no_employee = non_person = missing_owner = 0
         buckets = {}
+        inactivity_buckets = {}
+        never_consumed = exact_inactivity = bounded_inactivity = unknown_inactivity = 0
         for kind, item_id, workspace_id in (
             [("report", row["report_id"], row.get("workspace_id")) for row in reports]
             + [("semantic_model", row["model_id"], row.get("workspace_id")) for row in models]
@@ -158,6 +152,42 @@ def recompute(silver_dir: Path, config: dict) -> dict:
             created = _day(None if not life else life.get("created_at"))
             age = None if not created else (assessment - date.fromisoformat(created)).days
             buckets[age_bucket(age)] = buckets.get(age_bucket(age), 0) + 1
+            item_events = sorted(by_item.get(item_id, []), key=lambda row: row.get("creation_time") or "")
+            last_day = _day(item_events[-1]["creation_time"]) if item_events else None
+            created_date = None if not created else date.fromisoformat(created)
+            lifetime_complete = bool(created_date and coverage_complete(data["coverage"], created_date, assessment, cutoff, _day_available))
+            exact_days = None
+            minimum_days = None
+            evidence = "unknown"
+            if last_day and coverage_complete(data["coverage"], date.fromisoformat(last_day), assessment, cutoff, _day_available):
+                exact_days = (assessment - date.fromisoformat(last_day)).days
+                evidence = "exact"
+            elif not item_events and lifetime_complete:
+                exact_days = (assessment - created_date).days
+                evidence = "never_consumed"
+                never_consumed += 1
+            else:
+                trailing = assessment
+                while created_date and trailing >= created_date and _day_available(data["coverage"], trailing, cutoff):
+                    trailing -= timedelta(days=1)
+                trailing_start = trailing + timedelta(days=1)
+                if _day_available(data["coverage"], assessment, cutoff) and (created_date is None or trailing_start <= assessment):
+                    later = [row for row in item_events if _day(row.get("creation_time")) and _day(row.get("creation_time")) >= trailing_start.isoformat()]
+                    if not later and (created_date is None or trailing_start >= created_date):
+                        minimum_days = (assessment - trailing).days
+                        evidence = "bounded"
+                    else:
+                        evidence = "insufficient_evidence"
+                else:
+                    evidence = "insufficient_evidence"
+            bucket_key = inactivity_bucket(exact_days, minimum_days, evidence)
+            inactivity_buckets[bucket_key] = inactivity_buckets.get(bucket_key, 0) + 1
+            if evidence in {"exact", "never_consumed"}:
+                exact_inactivity += 1
+            elif evidence == "bounded":
+                bounded_inactivity += 1
+            else:
+                unknown_inactivity += 1
             deleted = bool(life and _day(life.get("deleted_at")) and _day(life.get("deleted_at")) <= assessment.isoformat())
             in_scope = workspace_id in shared and not deleted
             if not in_scope:
@@ -245,6 +275,11 @@ def recompute(silver_dir: Path, config: dict) -> dict:
             "affected_reports": len(affected),
             "unbound_stale_models": len(unbound_stale),
             "age_buckets": buckets,
+            "inactivity_buckets": inactivity_buckets,
+            "never_consumed": never_consumed,
+            "exact_inactivity": exact_inactivity,
+            "bounded_inactivity": bounded_inactivity,
+            "unknown_inactivity": unknown_inactivity,
             "activity_complete": complete,
         }
     return out

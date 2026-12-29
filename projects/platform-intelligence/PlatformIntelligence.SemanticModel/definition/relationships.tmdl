@@ -74,6 +74,10 @@ relationship InventoryAgeBucket
 	fromColumn: FactInventoryItem.'Age Bucket Key'
 	toColumn: DimAgeBucket.'Age Bucket Key'
 
+relationship InventoryInactivity
+	fromColumn: FactInventoryItem.'Inactivity Classification Key'
+	toColumn: DimInactivityClassification.'Inactivity Classification Key'
+
 relationship InventoryUsage
 	fromColumn: FactInventoryItem.'Usage Classification Key'
 	toColumn: DimUsageClassification.'Usage Classification Key'

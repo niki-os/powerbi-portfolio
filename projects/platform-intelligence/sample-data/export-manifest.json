@@ -1,9 +1,23 @@
 {
   "data_folder_placeholder": "C:/path/to/powerbi-portfolio/projects/platform-intelligence/sample-data/",
-  "evidence_generation_version": "kinfield-evidence-3",
+  "evidence_generation_version": "kinfield-evidence-4",
   "scoring_configuration": "kinfield-score-1",
-  "source_analytics": "kinfield-analytics-28g1",
+  "source_analytics": "kinfield-analytics-28g2",
   "tables": {
+    "DimActivityOperation": {
+      "columns": [
+        "Classification Version",
+        "Operation",
+        "Display Name",
+        "Category",
+        "Item Attribution",
+        "Rationale",
+        "Limitations"
+      ],
+      "export_rows": 31,
+      "sha256": "db6f1e23d4b4f4f79b35eaec4b92d74c9d65e090a9c255d4625c52c6f0fa8ed0",
+      "source_rows": 31
+    },
     "DimAgeBucket": {
       "columns": [
         "Age Bucket Key",
@@ -39,7 +53,7 @@
         "Assessment Sort"
       ],
       "export_rows": 8,
-      "sha256": "b997429b87b8dc33771546ca4f2057daa229d80aecf07aaa9da529c74b9d2fc4",
+      "sha256": "76720698f80dc4e8d77bec0f601b8815526aece8cc8d36525686607336d29af5",
       "source_rows": 8
     },
     "DimAssessmentWorkspace": {
@@ -136,6 +150,19 @@
       "export_rows": 5,
       "sha256": "a8cf4b12df297cc4238985008f24beb5e57a7381c52fd436f133c80a7c451e4b",
       "source_rows": 5
+    },
+    "DimInactivityClassification": {
+      "columns": [
+        "Inactivity Classification Key",
+        "Inactivity Classification",
+        "Inactivity Classification Sort",
+        "Assignment",
+        "Minimum Days",
+        "Maximum Days"
+      ],
+      "export_rows": 9,
+      "sha256": "3ad40394abe76661e6d116121f506cb49a9d4cfd7738d530cb3d5af213ba2817",
+      "source_rows": 9
     },
     "DimItemType": {
       "columns": [
@@ -299,7 +326,7 @@
         "Explanation"
       ],
       "export_rows": 176,
-      "sha256": "09c8c827544f247207f2773a7425fd48252ee888c0d665f2c2920476d52e6b9b",
+      "sha256": "9e5ea150053ab01ad1a553e77eacf0e257cdd124e897db09c5ca6873664d3652",
       "source_rows": 176
     },
     "FactAssessmentKPIScore": {
@@ -320,7 +347,7 @@
         "Scoring Configuration"
       ],
       "export_rows": 176,
-      "sha256": "e1d52bf65126ef257a4d6cbe36457cd8b7a57f81fcfd0d44c56b1bbe6c3884cf",
+      "sha256": "24cea71f134313506e9cf9916f95002dd4d91e5d0407e519fe42846b0affeffd",
       "source_rows": 176
     },
     "FactAssessmentPlatform": {
@@ -341,7 +368,7 @@
         "Unevaluated Critical Conditions"
       ],
       "export_rows": 8,
-      "sha256": "c389afa106a952b063d6b3ac307955c2649bc123f5dca5763f54c9673d91972d",
+      "sha256": "e202be2420fc1e565ea313fdc63f2973a23089b18ee61a8fbf03946974fc0aaf",
       "source_rows": 8
     },
     "FactAssessmentSubject": {
@@ -361,7 +388,7 @@
         "Effective Relative Weight"
       ],
       "export_rows": 48,
-      "sha256": "de16542659ae2ddc3e31c11a9a6d5520928d389c2b2ccffef0306e333b8886e0",
+      "sha256": "a7b4a90cd1373c2955e418205280dc6574d014674e9bb287655075cf555570b0",
       "source_rows": 48
     },
     "FactCriticalCondition": {
@@ -402,7 +429,7 @@
         "Explanation"
       ],
       "export_rows": 171,
-      "sha256": "e06614bb0838ddb746445def7e1b5d1316b87392fc7a1f8c16e44992a03a7d2b",
+      "sha256": "198fa5e7e588306028bb73203e0935fbf55d6850517d86fb54e549f7795898d6",
       "source_rows": 171
     },
     "FactInventoryItem": {
@@ -436,6 +463,20 @@
         "Last Qualifying Usage At",
         "Days Since Last Qualifying Usage",
         "Never Used Claim Supported",
+        "Last Qualifying Consumption At",
+        "Last Qualifying Consumption Operation",
+        "Consumption Attribution Method",
+        "Last Maintenance Activity At",
+        "Exact Inactivity Age Days",
+        "Minimum Confirmed Inactivity Age Days",
+        "Inactivity Classification Key",
+        "Inactivity Classification",
+        "Inactivity Classification Sort",
+        "Inactivity Evidence Classification",
+        "Never Consumed",
+        "Consumption Observation Coverage",
+        "Unused Definition Version",
+        "Activity Classification Version",
         "Ownership Classification Key",
         "Ownership Classification",
         "Ownership Evidence Status",
@@ -452,7 +493,7 @@
         "Snapshot Date"
       ],
       "export_rows": 462,
-      "sha256": "684574b478e5151431c10f06259a047c3a6c08a612c5e17fd3cba1b82dc3131a",
+      "sha256": "8a15d9b6504bc7e796c1748f5d8e04c4d318dddeb5df7b492a872ea56c1df1da",
       "source_rows": 462
     },
     "FactItemOwner": {
@@ -485,9 +526,9 @@
         "Contribution Role",
         "Reason Code"
       ],
-      "export_rows": 23707,
-      "sha256": "463d3169580999236bcc43b3e93bdb08dcb160b0b6181334fa329fac0b2b0255",
-      "source_rows": 23707
+      "export_rows": 23689,
+      "sha256": "b571d71aa9a7cff17eae099ab758d99ef7fae8e614b20bdd064e168bfe54b3e5",
+      "source_rows": 23689
     },
     "FactModelFreshness": {
       "columns": [

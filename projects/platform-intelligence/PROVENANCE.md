@@ -64,6 +64,8 @@ Capacity hours, gateway intervals, incidents, ownership, item permissions, conte
 
 `kinfield-evidence-3` keeps those identifiers and seeds. It assigns deterministic creation dates across the content lifecycle, including content older than one year, and records two background-report deletions. The evidence-1 and evidence-2 manifests remain under `fixtures/kinfield/history/`. The evidence-2 generator snapshot remains under `generation/history/kinfield-evidence-2/`.
 
+`kinfield-evidence-4` keeps the evidence-3 identifiers, seeds, and creation dates. It adds documented consumption operations beyond report views and records maintenance, authoring, publishing, and administrative events that do not reset inactivity. The evidence-3 generator snapshot remains under `generation/history/kinfield-evidence-3/`.
+
 Prompt 26B received implementation authorization for the independently designed Platform Scoring Engine. That authorization is not an independent legal determination and is not legal clearance.
 
 `kinfield-score-1` is original illustrative demonstration policy. Curves, weights, grade boundaries, and critical caps were taken from the approved Prompts 23B and 23C. They were not copied from an employer scoring implementation. Scoring reads Gold actuals and does not change the evidence generator.

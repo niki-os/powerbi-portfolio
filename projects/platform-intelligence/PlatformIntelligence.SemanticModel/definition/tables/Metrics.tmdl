@@ -2235,6 +2235,56 @@ table Metrics
 		displayFolder: Inventory Diagnostics\Unused Content
 		lineageTag: 4f3fd48c-2b10-4233-8186-3a7d0d21e0ac
 
+	/// Distinct items with qualifying consumption in the selected assessment. Diagnostic filters apply.
+	measure 'Consumed Item Count' =
+			CALCULATE (
+			    [Inventory Item Count],
+			    KEEPFILTERS ( NOT ISBLANK ( 'FactInventoryItem'[Last Qualifying Consumption At] ) )
+			)
+		formatString: #,0
+		displayFolder: Inventory Diagnostics\Inactivity
+
+	/// Distinct items confirmed never consumed from complete lifetime evidence.
+	measure 'Never Consumed Item Count' = CALCULATE ( [Inventory Item Count], KEEPFILTERS ( 'FactInventoryItem'[Never Consumed] = TRUE () ) )
+		formatString: #,0
+		displayFolder: Inventory Diagnostics\Inactivity
+
+	measure 'Exact Inactivity Item Count' =
+			CALCULATE (
+			    [Inventory Item Count],
+			    KEEPFILTERS ( 'FactInventoryItem'[Inactivity Evidence Classification] IN { "exact", "never_consumed" } )
+			)
+		formatString: #,0
+		displayFolder: Inventory Diagnostics\Inactivity
+
+	measure 'Bounded Inactivity Item Count' = CALCULATE ( [Inventory Item Count], KEEPFILTERS ( 'FactInventoryItem'[Inactivity Evidence Classification] = "bounded" ) )
+		formatString: #,0
+		displayFolder: Inventory Diagnostics\Inactivity
+
+	measure 'Unknown Inactivity Item Count' =
+			CALCULATE (
+			    [Inventory Item Count],
+			    KEEPFILTERS ( 'FactInventoryItem'[Inactivity Evidence Classification] IN { "unknown", "insufficient_evidence" } )
+			)
+		formatString: #,0
+		displayFolder: Inventory Diagnostics\Inactivity
+
+	/// Official unused numerator from stored diagnostics. Diagnostic filters do not change the official stored actual.
+	measure 'Official Unused Eligible Item Count' =
+			VAR _Key = [Assessment In Scope]
+			RETURN
+			    IF (
+			        ISBLANK ( _Key ),
+			        BLANK (),
+			        CALCULATE (
+			            DISTINCTCOUNT ( 'FactInventoryItem'[Item Key] ),
+			            TREATAS ( { _Key }, 'DimAssessment'[Assessment Key] ),
+			            'DimUsageClassification'[Usage Classification Key] = "eligible_unused"
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Inventory Diagnostics\Reconciliation
+
 	measure 'Newly Created Item Count' = CALCULATE ( [Inventory Item Count], KEEPFILTERS ( 'DimUsageClassification'[Usage Classification Key] = "new_content" ) )
 		formatString: #,0
 		displayFolder: Inventory Diagnostics\Unused Content
@@ -2257,7 +2307,11 @@ table Metrics
 			        REMOVEFILTERS ( 'FactInventoryItem'[Item Type Key] ),
 			        REMOVEFILTERS ( 'FactInventoryItem'[Age Bucket] ),
 			        REMOVEFILTERS ( 'FactInventoryItem'[Age Bucket Key] ),
-			        REMOVEFILTERS ( 'FactInventoryItem'[Age Bucket Sort] )
+			        REMOVEFILTERS ( 'FactInventoryItem'[Age Bucket Sort] ),
+			        REMOVEFILTERS ( 'DimInactivityClassification' ),
+			        REMOVEFILTERS ( 'FactInventoryItem'[Inactivity Classification] ),
+			        REMOVEFILTERS ( 'FactInventoryItem'[Inactivity Classification Key] ),
+			        REMOVEFILTERS ( 'FactInventoryItem'[Inactivity Classification Sort] )
 			    )
 			RETURN
 			    DIVIDE ( _Count, _Total )
