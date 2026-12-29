@@ -1,0 +1,288 @@
+# Engineering roadmap
+
+Audit date: 29 December 2026. HEAD: `438e578b502a259618787f12241e5b65162293dd`.
+
+This roadmap revises the starting DE-02 through DE-13 workstreams from the audit findings. It does not authorize implementation. Report work, including Prompt 28H, remains suspended until the data engineering workstream is complete.
+
+Related documents: [gap register](engineering-gap-register.md), [target architecture](target-architecture.md), [decision register](architecture-decision-register.md).
+
+## Roadmap changes from the starting list
+
+| Starting phase | Disposition |
+| --- | --- |
+| DE-02 API source coverage and extraction contracts | Keep. It is the critical first implementation phase |
+| DE-03 Transport abstraction, authentication, and API simulation | Keep. Depends on DE-02 contracts |
+| DE-04 Ingestion resilience and incremental processing | Keep, narrowed to shared fan-out, checkpoints, and recovery. Retry already exists |
+| DE-05 Bronze architecture and evidence management | Keep. Request metadata and storage contract are the main work |
+| DE-06 Silver architecture and operational data model | Keep. Includes activity classification placement |
+| DE-07 Gold architecture and analytical domains | Keep. Includes scoring publication split |
+| DE-08 Pipeline orchestration and monitoring | Keep, as a local runner. Do not add Airflow or Fabric pipelines for appearance |
+| DE-09 Contract testing, data quality, and fault injection | Keep. Expand after the simulator exists |
+| DE-10 Enterprise-scale performance testing | Keep. Benchmark before any distributed-processing decision |
+| DE-11 Deployment portability and configuration | Keep. Overlays, packaging, and secret references |
+| DE-12 Independent end-to-end engineering validation | Keep |
+| DE-13 Engineering portfolio showcase | Keep. Do not modify the public website until this phase is approved |
+
+No starting workstream is removed. DE-04 is narrowed because retry, daily activity incrementality, and scanner polling already exist.
+
+## Critical path
+
+```text
+DE-02 -> DE-03 -> DE-04 -> DE-05 -> DE-06 -> DE-07 -> DE-12
+```
+
+DE-08 can start after DE-04. DE-09 should start with DE-03 and continue through DE-07. DE-10 needs DE-05 and DE-06. DE-11 can start after DE-03. DE-13 is last.
+
+## Parallel work
+
+After DE-02:
+
+- DE-03 simulator and transport can proceed while DE-11 drafts configuration overlays.
+- After DE-05, DE-10 benchmark harness design can start while DE-06 continues.
+- DE-09 contract tests should be written with DE-03 rather than deferred to the end.
+
+## DE-02 — API source coverage and extraction contracts
+
+**Objective.** Freeze documented contracts for configured and proposed foundation sources, and decide authentication-incompatible sources.
+
+**Scope.** Endpoint register updates, permission matrix, token audiences, source classification, and extraction-contract specifications. No live calls.
+
+**Dependencies.** DE-01 approval of unresolved decisions 1, 2, and 6.
+
+**Expected changes.** Documentation and source-contract specifications. Source registry may gain contract metadata. No simulator rewrite yet.
+
+**Deliverables.** Updated contract register, source disposition list, extraction-contract specs for scanner, activity, Graph, Fabric, refresh, and supplementary sources.
+
+**Acceptance.** Every configured source has a documented contract or an explicit uncertainty. Incompatible sources have an approved alternative or limitation.
+
+**Validation.** Review against public Microsoft documentation. No live tenant calls.
+
+**Effort.** Medium.
+
+**Approvals.** Delegated licenseDetails, Preview Fabric admin items, Get Gateways limitation.
+
+## DE-03 — Transport abstraction, authentication, and API simulation
+
+**Objective.** Make demonstration extraction exercise documented API contracts against a tenant-state simulator, and introduce the HTTP and authentication abstractions.
+
+**Scope.** Simulated transport, simulated auth, HTTP transport tested against mocks, token-audience model, request validation, scanner workspace filtering, Fabric and Graph pagination, fault injection.
+
+**Dependencies.** DE-02.
+
+**Expected changes.** Replace fixture replay as the primary simulator. Keep fixtures for unit tests. Add headers to requests. Remove hardcoded simulator origin from shared processing.
+
+**Deliverables.** Simulator, transport implementations, auth providers, contract tests, new Kinfield evidence version if approved.
+
+**Acceptance.** Demonstration ingestion uses the same extractors and scanner sequence as enterprise ingestion. Scanner results reflect submitted workspace ids. No generated data is written directly to Bronze.
+
+**Validation.** Contract tests, scanner sequence tests, 401/403/429 tests. No live tenant.
+
+**Effort.** Large.
+
+**Approvals.** New Kinfield evidence version after simulator redesign.
+
+## DE-04 — Ingestion resilience and incremental processing
+
+**Objective.** Make shared ingestion independently runnable, recoverable, and incremental without Kinfield-only drivers.
+
+**Scope.** Shared fan-out, source isolation, checkpoint recovery, interrupted runs, watermark rules, per-source concurrency limits, historical backfill commands.
+
+**Dependencies.** DE-03.
+
+**Expected changes.** Move fan-out from `replay.py` into the shared runner. Keep existing retry policy. Add recovery tests.
+
+**Deliverables.** Shared runner, recovery procedures, incremental and backfill commands.
+
+**Acceptance.** A failed source does not advance its checkpoint. A completed sibling source remains committed. Interrupted extraction can resume without duplicating committed evidence.
+
+**Validation.** Failure injection and interrupted-run tests.
+
+**Effort.** Large.
+
+**Approvals.** None beyond DE-03.
+
+## DE-05 — Bronze architecture and evidence management
+
+**Objective.** Make Bronze a replayable raw evidence layer with request metadata, completeness, and a storage contract.
+
+**Scope.** Persist request URL, headers with redaction, response metadata, availability timestamps, storage interface, local implementation, retention notes.
+
+**Dependencies.** DE-04.
+
+**Expected changes.** Bronze envelope and store interface. Keep atomic writes and checksums.
+
+**Deliverables.** Bronze contract, local store, replay without log reconstruction.
+
+**Acceptance.** A historical extraction can be reconstructed from Bronze alone. Incomplete runs remain distinguishable from complete runs.
+
+**Validation.** Checksum, atomicity, incomplete-run, and replay tests.
+
+**Effort.** Medium.
+
+**Approvals.** None.
+
+## DE-06 — Silver architecture and operational data model
+
+**Objective.** Make Silver a reusable operational intelligence layer with stable identity, history, and coverage.
+
+**Scope.** Workspace identity from scanner and Fabric paths, item taxonomy, ownership and access, bindings, activity events, refresh history, coverage dates from configuration, quarantine, and classification placement.
+
+**Dependencies.** DE-05. Approval of activity classification placement.
+
+**Expected changes.** Silver schemas and builders. Remove hardcoded coverage window and Fabric `/groups/` assumption.
+
+**Deliverables.** Silver model documentation, rebuilt Silver from Bronze, coverage and quarantine outputs.
+
+**Acceptance.** Silver can support inventory, governance, operations, and adoption consumers without scorecard-specific grains. Historical relationships remain effective-dated.
+
+**Validation.** Independent Silver reconciliation and historical identity tests.
+
+**Effort.** Large.
+
+**Approvals.** Whether activity classification moves to Silver.
+
+## DE-07 — Gold architecture and analytical domains
+
+**Objective.** Organize Gold as reusable analytical domains and separate scoring publication if approved.
+
+**Scope.** Domain grouping, current-state versus historical facts, KPI actuals, scoring application outputs, export boundaries.
+
+**Dependencies.** DE-06. Approval of scoring split.
+
+**Expected changes.** Gold layout and publication. Do not change `kinfield-score-1` or approved KPI definitions unless an analytical defect is found.
+
+**Deliverables.** Domain Gold tables, KPI actuals, scoring outputs, export mapping.
+
+**Acceptance.** Scoring is a consumer of Gold. Inventory and governance consumers do not require scoring tables.
+
+**Validation.** Existing analytical validators plus export reconciliation.
+
+**Effort.** Large.
+
+**Approvals.** Scoring publication split. Gold domain organization.
+
+## DE-08 — Pipeline orchestration and monitoring
+
+**Objective.** Provide local orchestration and a pipeline observability dataset.
+
+**Scope.** Source schedules, dependency order, selective rebuilds, run status, freshness, retries, throttles, checkpoints, and structured logs.
+
+**Dependencies.** DE-04. Can overlap DE-05 through DE-07.
+
+**Expected changes.** Local runner and observability outputs. No new orchestration platform.
+
+**Deliverables.** Runner commands, pipeline health dataset, run summaries.
+
+**Acceptance.** A failed source can be recovered without rebuilding unrelated sources. Pipeline health is visible without the scorecard.
+
+**Validation.** Failed-source recovery and selective rebuild tests.
+
+**Effort.** Medium.
+
+**Approvals.** Local orchestration first.
+
+## DE-09 — Contract testing, data quality, and fault injection
+
+**Objective.** Establish independent correctness tests for contracts, failures, and analytical outputs.
+
+**Scope.** Contract tests, transport tests, auth tests, simulated integration tests, data quality tests, historical reproducibility, and independent reconciliation.
+
+**Dependencies.** Starts with DE-03 and continues through DE-07.
+
+**Expected changes.** Test suite expansion. Fixtures remain for unit tests.
+
+**Deliverables.** Test catalog, fault-injection cases, validation reports.
+
+**Acceptance.** Tests cover invalid requests, auth failures, throttling, pagination failures, partial extraction, checkpoint errors, missing evidence, and late evidence. Analytical assertions are not generated by the implementation under test. Tests bind to a declared evidence version and do not rewrite committed expected contracts.
+
+**Validation.** Pytest and independent validators.
+
+**Effort.** Large.
+
+**Approvals.** None.
+
+## DE-10 — Enterprise-scale performance testing
+
+**Objective.** Measure local and moderate-scale behavior before any distributed-processing decision.
+
+**Scope.** Synthetic scale fixtures, request volume, memory, file counts, transform duration, and recovery duration.
+
+**Dependencies.** DE-05 and DE-06.
+
+**Expected changes.** Benchmark harness and scale fixtures. No production infrastructure.
+
+**Deliverables.** Benchmark methodology, measured results, acceptance criteria.
+
+**Acceptance.** Results distinguish measured performance from estimates. Distributed processing is recommended only if measurements require it.
+
+**Validation.** Repeatable local benchmarks.
+
+**Effort.** Medium.
+
+**Approvals.** Technology stack decision after measurements.
+
+## DE-11 — Deployment portability and configuration
+
+**Objective.** Make environment transfer a configuration, credential, and infrastructure task wherever the code allows.
+
+**Scope.** Environment overlays, secret references, endpoint configuration, packaging, install procedure, config validation, logging redaction.
+
+**Dependencies.** DE-03. Can overlap later phases.
+
+**Expected changes.** Configuration and packaging. No live tenant connection.
+
+**Deliverables.** Overlay examples, install notes, transfer checklist.
+
+**Acceptance.** Kinfield-to-enterprise differences are listed as configuration, credentials, infrastructure, permissions, tenant administration, policy, validation, or code. Remaining code changes are explicit.
+
+**Validation.** Config validation and overlay tests.
+
+**Effort.** Medium.
+
+**Approvals.** None beyond earlier auth decisions.
+
+## DE-12 — Independent end-to-end engineering validation
+
+**Objective.** Prove the demonstration path from tenant state through scoring without bypasses.
+
+**Scope.** Full pipeline, incremental pipeline, historical replay, restatement, data quality, and independent reconciliation.
+
+**Dependencies.** DE-07, DE-08, DE-09.
+
+**Expected changes.** Validation scripts and reports. No report redesign.
+
+**Deliverables.** End-to-end validation report and reproduction instructions.
+
+**Acceptance.** Demonstration ingestion exercises documented contracts. Historical assessments reproduce from retained evidence and configuration. Claims remain limited to simulated integration.
+
+**Validation.** Independent validators and pytest.
+
+**Effort.** Medium.
+
+**Approvals.** None.
+
+## DE-13 — Engineering portfolio showcase
+
+**Objective.** Demonstrate the engineering framework publicly without live tenant connectivity.
+
+**Scope.** Architecture diagrams, contract examples, extraction summaries, Bronze/Silver/Gold samples, lineage, replay, quality, observability, and reproduction instructions.
+
+**Dependencies.** DE-12.
+
+**Expected changes.** Showcase artifacts generated from pipeline executions. Public website changes only if later approved.
+
+**Deliverables.** Showcase plan execution and generated artifacts.
+
+**Acceptance.** The showcase demonstrates the framework itself. It does not claim live tenant validation.
+
+**Validation.** Artifact regeneration from a clean local run.
+
+**Effort.** Medium.
+
+**Approvals.** Any later public website change.
+
+## Recommended next implementation phase
+
+DE-02 — API source coverage and extraction contracts.
+
+Do not begin DE-02 until this audit is reviewed and the unresolved architectural decisions are approved or explicitly deferred.

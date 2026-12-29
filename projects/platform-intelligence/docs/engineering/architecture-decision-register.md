@@ -1,0 +1,212 @@
+# Architecture decision register
+
+Audit date: 29 December 2026.
+
+These decisions are recommendations for approval. They are not implemented in DE-01. Approved KPI definitions and `kinfield-score-1` remain unchanged unless a later decision explicitly revises them.
+
+Related documents: [target architecture](target-architecture.md), [gap register](engineering-gap-register.md), [roadmap](engineering-roadmap.md).
+
+## ADR-01 — Keep the `send(request) -> response` transport boundary
+
+| Item | Decision |
+| --- | --- |
+| Current approach | Extractors call `transport.send`. Demonstration transports return fixture bytes |
+| Problem | The boundary exists, but request objects have no headers and origin is hardcoded as simulator |
+| Alternatives | Replace with a full HTTP client inside each extractor. Or keep `send` and add headers, auth, and origin metadata |
+| Recommendation | Keep `send`. Extend `ApiRequest` / `ApiResponse`. Add HTTP and simulator implementations |
+| Rationale | The current extractor already depends on this boundary. Replacing it would discard working pagination and scanner code |
+| Trade-offs | The in-process path is not a byte-level HTTP test |
+| Migration | Additive. Existing tests keep using the simulator |
+| Validation | Shared extractor tests against both transports |
+| Status | Recommended, awaiting approval |
+
+## ADR-02 — Default simulator remains in-process
+
+| Item | Decision |
+| --- | --- |
+| Current approach | In-process fixture transports |
+| Problem | Fixture replay is not contract-faithful tenant simulation |
+| Alternatives | Mandatory local HTTP mock server. Recorded Microsoft responses. In-process stateful simulator. Hybrid |
+| Recommendation | Hybrid: tenant state + in-process contract simulator as default. Optional loopback HTTP adapter. Small fixtures for unit tests |
+| Rationale | Demonstration must stay credential-free and simple. HTTP is useful later for client tests, not for ordinary Bronze production |
+| Trade-offs | Header and TLS behavior remain unproven until the HTTP adapter or live tests |
+| Migration | Replace Kinfield URL-file lookup with state projection. Preserve evidence versions |
+| Validation | Contract tests listed in the simulator assessment |
+| Status | Recommended, awaiting approval |
+
+## ADR-03 — Separate fictional tenant state from API responses
+
+| Item | Decision |
+| --- | --- |
+| Current approach | Generator writes API-shaped files. Transports serve those files |
+| Problem | The generator already decides response shape, paging, and scan ids. The simulator does not project state |
+| Alternatives | Keep generating response files. Generate only tenant state and let the simulator emit responses |
+| Recommendation | Generator writes tenant state. Simulator emits API responses. Response fixtures may still be materialized for inspection |
+| Rationale | This is the required demonstration architecture |
+| Trade-offs | Larger simulator. Existing fixture checksums will change and need a new evidence version |
+| Migration | New evidence generation version. Do not rewrite `kinfield-evidence-4` in place |
+| Validation | Deterministic regeneration and replay |
+| Status | Recommended, awaiting approval |
+
+## ADR-04 — Authentication is audience-specific
+
+| Item | Decision |
+| --- | --- |
+| Current approach | No authentication |
+| Problem | Power BI, Fabric, and Graph do not share one token audience |
+| Alternatives | One token for all calls. Per-family providers. Interactive user auth |
+| Recommendation | Per-family token providers. Demonstration uses a simulated provider. Enterprise uses service principal credentials |
+| Rationale | Documented resources differ. One token is not valid across families |
+| Trade-offs | More configuration |
+| Migration | New auth package. Extractors remain unaware of secrets |
+| Validation | Unit tests for audience, cache, expiry, and redaction |
+| Status | Recommended, awaiting approval |
+
+## ADR-05 — Prefer certificate or federated credentials over client secrets
+
+| Item | Decision |
+| --- | --- |
+| Current approach | No credentials |
+| Problem | Enterprise transfer needs a supported unattended credential |
+| Alternatives | Client secret. Certificate. Federated credential. Managed identity |
+| Recommendation | Support client secret for lab use. Prefer certificate or federated credentials for enterprise. Support managed identity where the host provides it |
+| Rationale | Microsoft recommends certificates over secrets for service principal embedding. Admin API guidance also mentions federated credentials |
+| Trade-offs | Certificate handling is more work locally |
+| Migration | Configuration only after the provider exists |
+| Validation | Provider unit tests. Live tests later |
+| Status | Recommended, awaiting approval |
+
+## ADR-06 — Replace service-principal-incompatible sources
+
+| Item | Decision |
+| --- | --- |
+| Current approach | Graph licenseDetails, Get Gateways, per-dataset refresh history, Core Fabric items |
+| Problem | These sources do not match unattended tenant admin collection |
+| Alternatives | Keep them and require extra permissions. Replace them. Dual-source |
+| Recommendation | Replace licenseDetails with Graph `assignedLicenses` unless delegated auth is approved. Add Admin Get Refreshables. Treat Get Gateways as limited. Prefer Fabric admin items if preview risk is accepted |
+| Rationale | The stated transfer model is service principal authentication |
+| Trade-offs | KPI evidence contracts may need a documented mapping change. Preview APIs can change |
+| Migration | New source ids. Do not silently rewrite historical Bronze |
+| Validation | Contract register update and KPI evidence review |
+| Status | Requires user approval |
+
+## ADR-07 — Fan-out belongs in the shared engine
+
+| Item | Decision |
+| --- | --- |
+| Current approach | `replay.py` iterates workspaces, models, and users |
+| Problem | The reusable runner cannot inventory a tenant |
+| Alternatives | Keep replay-specific orchestration. Generate a static parameter list. Discover from prior extracts |
+| Recommendation | Discovery strategies in the shared engine. Replay becomes a dated driver over that engine |
+| Rationale | Enterprise transfer cannot depend on Kinfield coverage files |
+| Trade-offs | More engine complexity |
+| Migration | Move loops out of `replay.py` without changing Bronze contracts more than necessary |
+| Validation | Multi-workspace simulated run through the CLI |
+| Status | Recommended, awaiting approval |
+
+## ADR-08 — Bronze remains immutable raw evidence
+
+| Item | Decision |
+| --- | --- |
+| Current approach | Original response bytes, checksums, manifests, logical commits |
+| Problem | Request metadata is missing. Origin is hardcoded. Storage is local only |
+| Alternatives | Normalize in Bronze. Store only parsed tables. Keep raw payloads |
+| Recommendation | Keep raw payloads. Add request metadata, origin, and a storage interface |
+| Rationale | Historical replay and independent validation depend on original bytes |
+| Trade-offs | More files |
+| Migration | Additive sidecar fields |
+| Validation | Checksum and rebuild tests |
+| Status | Recommended, awaiting approval |
+
+## ADR-09 — Silver is the reusable operational model
+
+| Item | Decision |
+| --- | --- |
+| Current approach | Silver normalizes Bronze for KPI calculation |
+| Problem | Classification, coverage dates, and some identities are coupled to Kinfield or Gold |
+| Alternatives | Keep Silver as a KPI staging area. Expand Silver into a reusable operational model |
+| Recommendation | Expand Silver. Move activity classification into Silver. Remove hardcoded Kinfield dates. Fix Fabric item workspace identity |
+| Rationale | Future consumers should not import Gold KPI modules |
+| Trade-offs | Silver grows. 28G.2 currently classifies in Gold |
+| Migration | Additive tables first. Then switch Gold diagnostics to Silver classifications |
+| Validation | Existing inactivity validators plus Silver contract tests |
+| Status | Requires user approval for the classification move |
+
+## ADR-10 — Assessment and scoring are a downstream application
+
+| Item | Decision |
+| --- | --- |
+| Current approach | Scoring reads Gold actuals and writes assessment facts beside Gold tables |
+| Problem | Gold is currently justified mainly by the scorecard |
+| Alternatives | Keep scoring inside Gold. Split scoring into a downstream application |
+| Recommendation | Keep approved KPI actuals in Gold. Treat assessment, scoring, critical conditions, and opportunities as a downstream application with its own outputs |
+| Rationale | Inventory, governance, and operations consumers should not depend on scoring |
+| Trade-offs | More output directories and export steps |
+| Migration | Do not change `kinfield-score-1`. Change publication boundaries only |
+| Validation | Existing scoring validators |
+| Status | Requires user approval |
+
+## ADR-11 — Gold is organized by analytical domain
+
+| Item | Decision |
+| --- | --- |
+| Current approach | One Gold directory of dimensions, facts, KPI actuals, and Inventory Hygiene diagnostics |
+| Problem | Later subjects will continue to accrete tables without domain ownership |
+| Alternatives | Keep one Gold folder. Split by domain. Move all analytics into the semantic model |
+| Recommendation | Organize Gold into Inventory, Governance, Semantic Model, Operational, Adoption, and Capacity/FinOps domains. Keep a thin shared publication layer |
+| Rationale | Matches the intended consumers and the existing subject model |
+| Trade-offs | More folders. Semantic model import lists must stay explicit |
+| Migration | Logical grouping first. Physical split when tables move |
+| Validation | Export and semantic model reconciliation |
+| Status | Recommended, awaiting approval |
+
+## ADR-12 — Local orchestration first
+
+| Item | Decision |
+| --- | --- |
+| Current approach | CLI commands and Kinfield replay |
+| Problem | No independent schedules or pipeline health dataset |
+| Alternatives | Airflow, Fabric pipelines, Prefect, or a small local runner |
+| Recommendation | A local runner with source isolation and manifests. Add an enterprise scheduler adapter later |
+| Rationale | Portfolio appearance is not a reason to add an orchestration platform |
+| Trade-offs | Enterprise scheduling remains an adapter task |
+| Migration | Wrap existing commands |
+| Validation | Failed-source recovery and selective rebuild tests |
+| Status | Recommended, awaiting approval |
+
+## ADR-13 — Python, JSON, Parquet, and DuckDB remain the default stack
+
+| Item | Decision |
+| --- | --- |
+| Current approach | Standard-library ingestion. PyArrow Parquet. DuckDB for validation |
+| Problem | In-memory Python will not be the long-term enterprise execution engine for very large tenants |
+| Alternatives | Spark, Fabric notebooks, a warehouse, or continued local Python/DuckDB |
+| Recommendation | Keep the current stack for demonstration and moderate volumes. Measure before introducing distributed processing. Use DuckDB for set-based transforms where Python loops become the bottleneck |
+| Rationale | The demonstration tenant is small. Distributed infrastructure is not justified by illustrative enterprise size alone |
+| Trade-offs | A later scale phase may still replace hot paths |
+| Migration | Benchmark first |
+| Validation | DE-10 methodology |
+| Status | Recommended, awaiting approval |
+
+## ADR-14 — JSON configuration remains
+
+| Item | Decision |
+| --- | --- |
+| Current approach | JSON source registry and settings |
+| Problem | Enterprise overlays will add environments, secrets references, and schedules |
+| Alternatives | YAML, TOML, Python config objects |
+| Recommendation | Keep JSON. Add environment overlays and secret references. Do not add a parser dependency without need |
+| Rationale | Current validation is simple and already tested |
+| Trade-offs | JSON is verbose |
+| Migration | Additive files |
+| Validation | `validate-config` |
+| Status | Recommended, awaiting approval |
+
+## Unresolved decisions requiring user approval
+
+1. Whether delegated authentication is allowed for any source, especially Graph licenseDetails.
+2. Whether Preview Fabric admin item APIs are acceptable for the foundation.
+3. Whether activity classification moves from Gold to Silver in the next Silver phase.
+4. Whether scoring publication is split from Gold in DE-07.
+5. Whether a new Kinfield evidence version may be generated after the simulator redesign.
+6. Whether Get Gateways remains a configured source with an explicit limitation.
