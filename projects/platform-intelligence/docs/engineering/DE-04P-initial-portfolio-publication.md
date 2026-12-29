@@ -20,4 +20,6 @@ The release excludes the unfinished Power BI report, semantic model, and PBIP fr
 
 ## Results
 
-Local website validation passed for the homepage, case study interactions, catalog filtering, and existing case studies. DE-04 scenarios A-S passed again in the release worktree. Live publication depends on repository authentication and GitHub Pages deployment.
+Local website validation passed for the homepage, case study interactions, catalog filtering, and existing case studies. DE-04 scenarios A-S passed again in the release worktree.
+
+DE-04P is complete. PR #14 published the approved release to `main`. PR #15 retargeted the six Platform Intelligence GitHub links from the deleted release branch to `main`. GitHub Pages deployed `c84d9e3c362a0ead83567640724e3b98cad7d432`. The live homepage, Platform Intelligence case study, and the other three case studies loaded. The six corrected source and documentation links resolved on `main`. DE-04.1 and DE-05 were not started.
