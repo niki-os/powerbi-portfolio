@@ -4,7 +4,8 @@ Audit date: 29 December 2026. HEAD at DE-01: `438e578b502a259618787f12241e5b6516
 DE-02 update: 29 December 2026.  
 DE-03 update: 29 December 2026.  
 DE-04 update: 29 December 2026.  
-DE-04P update: 29 December 2026.
+DE-04P update: 29 December 2026.  
+DE-04P.3 update: 29 December 2026.
 
 This roadmap revises the starting DE-02 through DE-13 workstreams from the audit findings. It does not authorize implementation. Report work, including Prompt 28H, remains suspended until the data engineering workstream is complete.
 
@@ -26,7 +27,7 @@ Related documents: [gap register](engineering-gap-register.md), [target architec
 | DE-11 Deployment portability and configuration | Keep. Overlays, packaging, and secret references |
 | DE-12 Independent end-to-end engineering validation | Keep |
 | DE-04P Initial engineering portfolio publication | Added. Publish the completed DE-01 through DE-04 foundation before Bronze work |
-| DE-07P Medallion architecture portfolio update | Added. Update the public case study after Gold |
+| DE-07P Medallion architecture portfolio update | Added. Add the Transform showcase after Gold, using actual Bronze-to-Silver-to-Gold evidence |
 | DE-13 Engineering portfolio showcase | Keep as the final showcase after independent validation |
 
 No starting workstream is removed. DE-04 is narrowed because retry, daily activity incrementality, and scanner polling already exist.
@@ -237,13 +238,13 @@ After DE-02:
 
 **Objective.** Make environment transfer a configuration, credential, and infrastructure task wherever the code allows.
 
-**Scope.** Environment overlays, secret references, endpoint configuration, packaging, install procedure, config validation, logging redaction.
+**Scope.** Environment overlays, secret references, endpoint configuration, packaging, install procedure, config validation, logging redaction. Include Python package structure, build configuration, wheel generation, dependency management, installation validation, clean-environment execution, and notebook-environment compatibility assessment. Do not advertise a wheel until one has been built and validated.
 
 **Dependencies.** DE-03. Can overlap later phases.
 
 **Expected changes.** Configuration and packaging. No live tenant connection.
 
-**Deliverables.** Overlay examples, install notes, transfer checklist.
+**Deliverables.** Overlay examples, install notes, transfer checklist, and a validated installable wheel if packaging succeeds.
 
 **Acceptance.** Kinfield-to-enterprise differences are listed as configuration, credentials, infrastructure, permissions, tenant administration, policy, validation, or code. Remaining code changes are explicit.
 
@@ -277,7 +278,7 @@ After DE-02:
 
 **Objective.** Demonstrate the engineering framework publicly without live tenant connectivity.
 
-**Scope.** Architecture diagrams, contract examples, extraction summaries, Bronze/Silver/Gold samples, lineage, replay, quality, observability, and reproduction instructions.
+**Scope.** Architecture diagrams, contract examples, extraction summaries, Bronze/Silver/Gold samples, lineage, replay, quality, observability, and reproduction instructions. Include practical demonstration notebooks, API ingestion examples, incremental acquisition examples, medallion pipeline examples, reproducible execution instructions, and links to validated package artifacts. Do not advertise executable notebooks until they exist and have been tested.
 
 **Dependencies.** DE-12.
 
@@ -293,21 +294,33 @@ After DE-02:
 
 **Approvals.** Any later public website change.
 
+## Public presentation sequence
+
+The public project communicates one journey: Collect, Transform, Understand.
+
+- Current release, DE-04P.3: Collect. Show API sources, the Python ingestion framework, representative recorded execution, and a small set of verified engineering results.
+- DE-05 through DE-07: complete the enhanced Bronze, Silver, and Gold architecture.
+- DE-07P: add Transform. Show the medallion architecture, an actual Bronze-to-Silver-to-Gold data walkthrough, lineage, and representative analytical datasets.
+- DE-08 through DE-12: continue the approved engineering roadmap. Python wheel packaging and installation validation belong to DE-11.
+- DE-13: complete practical notebooks, package demonstrations, and the final engineering showcase.
+- Platform Observability report completion: add Understand. Show the actual Power BI report, platform health insights, improvement opportunities, and an interactive report experience where appropriate.
+
 ## Approved publication sequence
 
 - DE-01 through DE-04: completed engineering foundation.
 - DE-04P: initial engineering portfolio publication.
+- DE-04P.3: simplified end-to-end portfolio showcase focused on Collect.
 - DE-05: Bronze architecture.
 - DE-06: Silver architecture.
 - DE-07: Gold architecture.
-- DE-07P: medallion architecture portfolio update.
+- DE-07P: Transform showcase with the medallion walkthrough.
 - DE-08: orchestration and monitoring.
 - DE-09: testing and fault injection.
 - DE-10: enterprise-scale performance testing.
-- DE-11: deployment portability.
+- DE-11: deployment portability, including wheel packaging and installation validation.
 - DE-12: independent end-to-end engineering validation.
-- DE-13: final engineering showcase.
-- Resume Platform Observability report development after the engineering workstream.
+- DE-13: final engineering showcase, including practical notebooks.
+- Resume Platform Observability report development after the engineering workstream, then add Understand.
 
 ## Recommended next implementation phase
 

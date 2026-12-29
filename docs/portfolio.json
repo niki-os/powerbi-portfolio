@@ -25,7 +25,7 @@
       "name": "Power BI & Fabric Platform Intelligence",
       "category": "Data Engineering & Automation",
       "status": "Active Development",
-      "summary": "An automated data acquisition framework that discovers platform resources, handles API complexity, and recovers from failures.",
+      "summary": "A Python-based data engineering framework for collecting Microsoft platform data and building the foundation for actionable Power BI insights.",
       "links": {
         "caseStudy": "platform-intelligence.html",
         "source": "https://github.com/niki-os/powerbi-portfolio/tree/main/projects/platform-intelligence"

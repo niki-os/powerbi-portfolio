@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Power BI and Fabric Platform Intelligence discovers platform resources, collects API evidence, and recovers from interrupted acquisition.">
+<meta name="description" content="Power BI and Fabric Platform Intelligence is an end-to-end data solution. This release implements collection from Microsoft APIs with a reusable Python framework.">
 <title>Power BI &amp; Fabric Platform Intelligence | Niki Bird-Keith</title>
-<link rel="stylesheet" href="platform-intelligence.css?v=de04p2">
+<link rel="stylesheet" href="platform-intelligence.css?v=de04p3">
 </head>
 <body>
 <a class="skip" href="#top">Skip to showcase</a>
@@ -14,160 +14,123 @@
 <a class="mark" href="./">NBK.</a>
 <div class="links">
 <a href="./">Portfolio</a>
-<a href="#demos">Demos</a>
-<a href="#results">Results</a>
+<a href="#collect">Collect</a>
 <a href="#source">Source</a>
 </div>
 </nav>
 </header>
 <main id="top">
 <section class="hero wrap">
-<p class="kicker">POWER BI &amp; FABRIC PLATFORM INTELLIGENCE</p>
-<h1>Complex platforms. Simplified.</h1>
-<p class="support">Discover. Collect. Recover. Repeat.</p>
-<p class="hero-copy">One intelligent framework for automated platform data acquisition.</p>
-<div class="metrics">
-<div class="metric"><strong>49</strong><span>Source contracts</span><small>Cataloged contracts, not 49 finished integrations.</small></div>
-<div class="metric"><strong>62%</strong><span>Fewer workspace scan requests</span><small>Local demo: 13 requests full, 5 incremental.</small></div>
-<div class="metric"><strong>19/19</strong><span>Validation scenarios passed</span></div>
-</div>
-<p class="actions">
-<a class="button" href="#demos">Explore the framework</a>
-<a class="button secondary" href="https://github.com/niki-os/powerbi-portfolio/tree/main/projects/platform-intelligence">View source code</a>
-</p>
+<p class="kicker">Power BI &amp; Fabric Platform Intelligence</p>
+<h1>From raw API data to actionable platform insights.</h1>
+<p class="hero-copy">An end-to-end data solution designed to collect, transform, and analyze Microsoft platform data. This release implements collection.</p>
+<ol class="pipeline" aria-label="Intended end-to-end architecture">
+<li class="done"><strong>Microsoft APIs</strong><span>Implemented</span></li>
+<li class="done"><strong>Python</strong><span>Implemented</span></li>
+<li class="done"><strong>Bronze</strong><span>Collected evidence</span></li>
+<li class="later"><strong>Silver</strong><span>Intended</span></li>
+<li class="later"><strong>Gold</strong><span>Intended</span></li>
+<li class="later"><strong>Power BI</strong><span>Intended</span></li>
+</ol>
+<p class="qualify">Collection is implemented. Silver, Gold, and Power BI remain intended stages and are not yet connected to this ingestion evidence.</p>
 </section>
 
-<section class="section alt" id="capabilities">
+<section class="section alt" id="collect">
 <div class="wrap">
-<h2>Built for the hard parts.</h2>
-<div class="caps">
-<article class="cap">
-<div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-3.5-3.5"/></svg></div>
-<h3>Discover automatically.</h3>
-<p>No hardcoded resource lists.</p>
-</article>
-<article class="cap">
-<div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h13"/></svg></div>
-<h3>Collect intelligently.</h3>
-<p>Incremental, dependency-aware extraction.</p>
-</article>
-<article class="cap">
-<div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.3"/><path d="M4 4v5h5"/></svg></div>
-<h3>Recover gracefully.</h3>
-<p>Failures don't have to stop the pipeline.</p>
-</article>
-<article class="cap">
-<div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></div>
-<h3>Trust the evidence.</h3>
-<p>Know what was collected, and what wasn't.</p>
-</article>
-</div>
-</div>
-</section>
+<h2>Collect.</h2>
+<p class="section-copy">Automatically discover and collect platform data from Microsoft APIs.</p>
 
-<section class="section" id="architecture">
-<div class="wrap">
-<h2>One engine. Two environments.</h2>
-<p class="section-copy">Same acquisition logic. Interchangeable authentication and transport.</p>
-<div class="flow" data-simple-arch>
-<button type="button" data-node="catalog" aria-pressed="true">Source catalog</button>
-<span class="arrow" aria-hidden="true">→</span>
-<button type="button" data-node="engine" aria-pressed="false">Ingestion engine</button>
-<span class="arrow" aria-hidden="true">→</span>
-<button type="button" data-node="client" aria-pressed="false">API client</button>
-<span class="arrow" aria-hidden="true">→</span>
-<button type="button" data-node="sim" aria-pressed="false">Simulated environment</button>
-<button type="button" data-node="enterprise" aria-pressed="false">Enterprise environment</button>
-<span class="arrow" aria-hidden="true">→</span>
-<button type="button" data-node="evidence" aria-pressed="false">Evidence</button>
-</div>
-<div class="panel" data-simple-detail></div>
-<p><button class="button secondary" type="button" data-open="dialog-architecture">Component details</button></p>
-</div>
-</section>
-
-<section class="section alt" id="demos">
-<div class="wrap">
-<h2>Don't take my word for it.</h2>
-<p class="section-copy">Explore the engineering in action.</p>
-<div class="demos">
-<article class="demo">
-<h3>API Playground</h3>
-<p>Inspect simulated requests and responses.</p>
-<button class="button" type="button" data-open="dialog-playground">Launch Demo</button>
+<div class="sources" aria-label="Microsoft API sources">
+<article>
+<h3>Power BI</h3>
+<ul>
+<li>Workspaces and reports</li>
+<li>Semantic models</li>
+<li>User activity</li>
+<li>Permissions</li>
+<li>Capacities</li>
+<li>Refresh information</li>
+</ul>
 </article>
-<article class="demo">
-<h3>Source Explorer</h3>
-<p>Browse 49 acquisition contracts.</p>
-<button class="button" type="button" data-open="dialog-catalog">Explore</button>
+<article>
+<h3>Microsoft Fabric</h3>
+<ul>
+<li>Workspace inventory</li>
+</ul>
 </article>
-<article class="demo">
-<h3>Ingestion Explorer</h3>
-<p>Follow discovery to evidence.</p>
-<button class="button" type="button" data-open="dialog-ingestion">Launch Demo</button>
-</article>
-<article class="demo">
-<h3>Failure Lab</h3>
-<p>See what happens when things break.</p>
-<button class="button" type="button" data-open="dialog-failure">Launch Demo</button>
+<article>
+<h3>Microsoft Graph</h3>
+<ul>
+<li>Users and groups</li>
+<li>Licensing information</li>
+</ul>
 </article>
 </div>
-</div>
-</section>
+<p class="qualify">Representative categories only. Some sources need extra access.</p>
 
-<section class="section" id="results">
-<div class="wrap">
-<h2>Less work. Same coverage of changes.</h2>
-<div class="bars" aria-label="Workspace scan request comparison">
-<div class="bar-row"><span>Full acquisition</span><div class="track"><div class="fill" style="width:100%"></div></div><strong>13</strong></div>
-<div class="bar-row"><span>Incremental acquisition</span><div class="track"><div class="fill short" style="width:38.5%"></div></div><strong>5</strong></div>
-</div>
-<p class="qualify">Measured local demonstration: six workspaces, one modified, scanner batch size two. 61.5% fewer requests, shown as 62%.</p>
-<details>
-<summary>Measurement details</summary>
-<div data-comparison></div>
-<p>Activity overlap can increase requests. A full activity run used 6 requests; an incremental overlap run used 7.</p>
-</details>
-</div>
-</section>
-
-<section class="section alt" id="validation">
-<div class="wrap">
-<h2>Built to be tested.</h2>
-<div class="stats">
-<div><strong>19/19</strong><span>Validation scenarios</span></div>
-<div><strong>101</strong><span>Unit and integration tests</span></div>
-<div><strong>50</strong><span>Analytics, scoring, and export tests</span></div>
-</div>
-<details>
-<summary>View validation results</summary>
-<p>These suites are separate and are not added together. 21 focused ingestion tests also passed.</p>
-<p>A small local concurrency check collected the same 8 users in 0.379 seconds sequentially and 0.197 seconds with three workers. That is not an enterprise benchmark.</p>
-<p>Validation used simulated APIs, local HTTP, and mock authentication. The framework is not presented as production ready.</p>
-<p><a href="assets/platform-intelligence/scenario-results.json">Scenario results</a></p>
-</details>
-</div>
-</section>
-
-<section class="section" id="stack">
-<div class="wrap">
-<h2>Technology</h2>
-<ul class="stack">
-<li>Python</li><li>REST APIs</li><li>Power BI</li><li>Microsoft Fabric</li><li>Microsoft Graph</li><li>Azure Identity</li><li>HTTPX</li><li>JSON Schema</li><li>pytest</li>
+<div class="framework">
+<h3>Reusable Python framework</h3>
+<ul class="capabilities">
+<li>Finds resources automatically</li>
+<li>Collects data from multiple APIs</li>
+<li>Processes new and changed data</li>
+<li>Handles API limits and interruptions</li>
+<li>Resumes incomplete work</li>
+<li>Identifies missing or inaccessible data</li>
 </ul>
 </div>
+
+<div class="notebook" id="python-demo">
+<div class="notebook-head">
+<h3>Python example</h3>
+<p>View a recorded example. This page does not run Python.</p>
+</div>
+<div class="example-switch" role="tablist" aria-label="Recorded Python examples">
+<button type="button" role="tab" id="tab-workspaces" aria-controls="demo-panel" aria-selected="true" data-example="workspaces">Workspace inventory</button>
+<button type="button" role="tab" id="tab-activity" aria-controls="demo-panel" aria-selected="false" data-example="activity">Report activity</button>
+<button type="button" role="tab" id="tab-users" aria-controls="demo-panel" aria-selected="false" data-example="users">Users</button>
+</div>
+<div class="notebook-body" id="demo-panel" role="tabpanel" aria-labelledby="tab-workspaces" data-demo>
+<p>Loading the recorded example.</p>
+</div>
+<p class="qualify">Recorded fictional-tenant demonstration. Microsoft responses are simulated.</p>
+</div>
+
+<div class="results" id="results">
+<h3>Measured results</h3>
+<div class="metrics">
+<div class="metric"><strong>49</strong><span>Defined data sources</span></div>
+<div class="metric"><strong>62%</strong><span>Fewer workspace scan requests</span></div>
+<div class="metric"><strong>19/19</strong><span>Ingestion scenarios passed</span></div>
+</div>
+<p class="qualify">49 includes API sources, supplementary evidence, external sources, and sources with access or implementation limits.</p>
+<div class="bars" aria-label="Workspace scan request comparison">
+<div class="bar-row"><span>Full scan</span><div class="track"><div class="fill" style="width:100%"></div></div><strong>13</strong></div>
+<div class="bar-row"><span>Incremental scan</span><div class="track"><div class="fill short" style="width:38.5%"></div></div><strong>5</strong></div>
+</div>
+<p class="qualify">Local demonstration: six fictional workspaces, one modified workspace, scanner batch size two. Incremental processing does not always reduce requests.</p>
+</div>
+</div>
 </section>
 
-<section class="section alt" id="source">
+<section class="section" id="source">
 <div class="wrap">
-<h2>Explore the source.</h2>
-<p class="section-copy">Clone it. Run it. Inspect the results.</p>
-<p class="actions">
-<a class="button" href="https://github.com/niki-os/powerbi-portfolio/tree/main/projects/platform-intelligence">GitHub repository</a>
-<a class="button secondary" href="https://github.com/niki-os/powerbi-portfolio/blob/main/projects/platform-intelligence/docs/engineering/DE-04-demonstration-guide.md">Technical documentation</a>
-</p>
-<details>
-<summary>Quick-start guide</summary>
+<h2>Explore the implementation.</h2>
+<p class="section-copy">Source code and recorded evidence.</p>
+<details class="resources">
+<summary>Technical resources</summary>
+<ul>
+<li><a href="https://github.com/niki-os/powerbi-portfolio/tree/release/de-04p-portfolio/projects/platform-intelligence">GitHub project</a></li>
+<li><a href="https://github.com/niki-os/powerbi-portfolio/tree/release/de-04p-portfolio/projects/platform-intelligence/src/platform_intelligence">Python source code</a></li>
+<li><a href="https://github.com/niki-os/powerbi-portfolio/blob/release/de-04p-portfolio/projects/platform-intelligence/docs/engineering/acquisition-coverage-matrix.md">Source catalog</a></li>
+<li><a href="https://github.com/niki-os/powerbi-portfolio/blob/release/de-04p-portfolio/projects/platform-intelligence/docs/engineering/DE-04-demonstration-guide.md">Quick-start instructions</a></li>
+<li><a href="https://github.com/niki-os/powerbi-portfolio/blob/release/de-04p-portfolio/projects/platform-intelligence/docs/engineering/ingestion-engine-architecture.md">Architecture documentation</a></li>
+<li><a href="https://github.com/niki-os/powerbi-portfolio/blob/release/de-04p-portfolio/projects/platform-intelligence/docs/engineering/DE-04-validation-results.md">Validation results</a></li>
+<li><a href="assets/platform-intelligence/python-demo.json">Recorded Python examples</a></li>
+<li><a href="assets/platform-intelligence/core-run-summary.json">Recorded ingestion run</a></li>
+<li><a href="assets/platform-intelligence/interrupted-pagination-recovery.json">Recorded recovery evidence</a></li>
+<li><a href="assets/platform-intelligence/workspace-incremental-comparison.json">Workspace scan comparison</a></li>
+</ul>
 <pre>git clone https://github.com/niki-os/powerbi-portfolio.git
 cd powerbi-portfolio/projects/platform-intelligence
 python -m venv .venv
@@ -175,116 +138,15 @@ python -m venv .venv
 python -m pip install -e ".[dev]"
 python -m platform_intelligence validate-catalog
 python -m platform_intelligence generate-tenant-state --size demo
-python -m platform_intelligence plan-ingest --profile core --size demo
-python -m platform_intelligence demo-ingest --profile core --size demo --runtime %TEMP%\de04-core
-python -m platform_intelligence inspect-completeness --runtime %TEMP%\de04-core
-python -m platform_intelligence run-de04-scenarios</pre>
-<p>No Microsoft tenant, service principal, or Fabric capacity is required.</p>
-</details>
-<details>
-<summary>Downloadable evidence</summary>
-<ul>
-<li><a href="assets/platform-intelligence/source-catalog.json">Source catalog export</a></li>
-<li><a href="assets/platform-intelligence/simulator-playground.json">Simulator records</a></li>
-<li><a href="assets/platform-intelligence/core-run-summary.json">Core run summary</a></li>
-<li><a href="assets/platform-intelligence/interrupted-pagination-recovery.json">Recovery evidence</a></li>
-<li><a href="assets/platform-intelligence/workspace-incremental-comparison.json">Workspace comparison</a></li>
-</ul>
-</details>
-<details>
-<summary>Scope and methodology</summary>
-<p>Demonstrations use a fictional tenant and simulated Microsoft API responses. Browser demos replay recorded results. Enterprise authentication and HTTP transport are mock validated. Live Microsoft tenant integration has not been performed.</p>
-<p>The new ingestion evidence is not yet the analytical baseline. Historical evidence-4 analytics remain separate.</p>
-<p>Core is the default profile. Extended adds two optional Preview sources on the same fictional tenant.</p>
+python -m platform_intelligence demo-ingest --profile core --size demo --runtime %TEMP%\de04-core</pre>
+<p>The framework separates simulated and enterprise communication from shared ingestion logic. Enterprise authentication and HTTP communication have been locally or mock validated. Live Microsoft tenant integration has not been performed.</p>
 </details>
 </div>
 </section>
-<p class="wrap" data-load-error hidden>A demonstration file could not be loaded. Downloadable evidence remains available.</p>
+<p class="wrap" data-load-error hidden>The recorded Python example could not be loaded. The source links remain available.</p>
 </main>
-
-<dialog id="dialog-architecture" aria-labelledby="arch-title">
-<div class="dialog-head"><h2 id="arch-title">Component details</h2><button type="button" data-close>Close</button></div>
-<div class="dialog-body">
-<div class="arch" data-arch-buttons></div>
-<div class="panel" data-arch-detail></div>
-</div>
-</dialog>
-
-<dialog id="dialog-playground" aria-labelledby="play-title">
-<div class="dialog-head"><h2 id="play-title">API Playground</h2><button type="button" data-close>Close</button></div>
-<div class="dialog-body">
-<p>Recorded Python simulator results. The browser does not run the ingestion engine.</p>
-<h3>Workspace scanner</h3>
-<div data-workspaces></div>
-<p><button type="button" data-scanner-next>Advance scanner demonstration</button></p>
-<div data-scanner-output></div>
-<h3>Activity pagination</h3>
-<p><button type="button" data-activity-next>Show next activity page</button></p>
-<div data-activity></div>
-<h3>Authentication and authorization</h3>
-<label>Scenario<select id="auth-scenario">
-<option value="valid">Valid authentication</option>
-<option value="wrong_audience">Incorrect token audience</option>
-<option value="expired_token">Expired token</option>
-<option value="missing_permission">Missing permission</option>
-<option value="restricted">Restricted resource access</option>
-<option value="preview_disabled">Disabled optional Preview source</option>
-</select></label>
-<div data-auth-output></div>
-</div>
-</dialog>
-
-<dialog id="dialog-catalog" aria-labelledby="catalog-title">
-<div class="dialog-head"><h2 id="catalog-title">Source Explorer</h2><button type="button" data-close>Close</button></div>
-<div class="dialog-body">
-<p data-catalog-count>49 source contracts</p>
-<div class="filters">
-<label>Search<input id="catalog-search" type="search"></label>
-<label>API family<select id="filter-family"></select></label>
-<label>Domain<select id="filter-domain"></select></label>
-<label>Importance<select id="filter-importance"></select></label>
-<label>Viability<select id="filter-viability"></select></label>
-<label>Implementation<select id="filter-status"></select></label>
-<label>Lifecycle<select id="filter-lifecycle"></select></label>
-<label>Profile<select id="filter-profile"><option value="">All</option><option value="core">core</option><option value="extended">extended</option></select></label>
-<label>Authentication<select id="filter-auth"><option value="">All</option><option value="unattended">Unattended supported</option><option value="delegated">Delegated required</option><option value="not-unattended">Unattended not supported</option></select></label>
-</div>
-<div data-catalog-list></div>
-</div>
-</dialog>
-
-<dialog id="dialog-ingestion" aria-labelledby="ingest-title">
-<div class="dialog-head"><h2 id="ingest-title">Ingestion Explorer</h2><button type="button" data-close>Close</button></div>
-<div class="dialog-body">
-<p>Recorded Core scenario. Demonstration scanner batch size 2.</p>
-<div class="highlights" data-run-metrics></div>
-<p data-run-outcome></p>
-<div class="filters">
-<label>Source<select id="task-source"></select></label>
-<label>Status<select id="task-status"></select></label>
-</div>
-<table>
-<thead><tr><th>Source</th><th>Resource</th><th>Status</th><th>Requests</th></tr></thead>
-<tbody data-task-body></tbody>
-</table>
-<h3>Plan before discovery</h3>
-<ol data-plan></ol>
-</div>
-</dialog>
-
-<dialog id="dialog-failure" aria-labelledby="failure-title">
-<div class="dialog-head"><h2 id="failure-title">Failure Lab</h2><button type="button" data-close>Close</button></div>
-<div class="dialog-body">
-<article><h3>Interrupted pagination</h3><p>The checkpoint stayed unset until resume completed Graph users.</p></article>
-<article><h3>Interrupted scanner</h3><p>Resume polled the persisted scan. The first batch was not submitted again.</p></article>
-<article><h3>Throttling</h3><p>HTTP 429 included Retry-After 2. Two waits of 2.0 seconds were recorded.</p></article>
-<article><h3>Dependency failure</h3><p>Groups failed, membership was blocked, and capacities completed. The run ended partial_success.</p></article>
-<article><h3>Completeness</h3><p>Unauthorized or missing evidence is not an empty inventory.</p></article>
-</div>
-</dialog>
-
-<footer><div class="wrap">Niki Bird-Keith · Fictional demonstration data.</div></footer>
-<noscript><p class="wrap">Interactive demonstrations need JavaScript. Source links and downloadable evidence remain available.</p></noscript>
-<script src="platform-intelligence.js?v=de04p2"></script>
+<footer><div class="wrap">Niki Bird-Keith · Simplifier | Builder | Optimizer | Teacher · Fictional demonstration data.</div></footer>
+<noscript><p class="wrap">The Python example needs JavaScript. Source links and recorded evidence remain available.</p></noscript>
+<script src="platform-intelligence.js?v=de04p3"></script>
 </body>
 </html>
