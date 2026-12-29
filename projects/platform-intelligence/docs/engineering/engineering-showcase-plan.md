@@ -4,7 +4,7 @@ Audit date: 29 December 2026. HEAD: `438e578b502a259618787f12241e5b65162293dd`.
 
 DE-04 captured sanitized ingestion evidence under `docs/engineering/de04-evidence/`, including a catalog-driven plan, Core acquisition summary, full versus incremental activity request counts, sequential versus concurrent timings, and interrupted pagination recovery.
 
-The public showcase presents one end-to-end data solution at `docs/platform-intelligence.html`. The current DE-04P.3 publication focuses on Collect: Microsoft API sources, the Python ingestion framework, one recorded Python demonstration, and a small set of verified results. Transform and Understand remain intended later stages. Do not add empty future sections or Coming Soon placeholders. Report screenshots are not the engineering story of this release.
+The public showcase presents one end-to-end data solution at `docs/platform-intelligence.html`. The current DE-04P.4 publication focuses on Collect: Microsoft API sources, the Python ingestion framework, one recorded Python demonstration, and the 49 defined data sources count. Incremental comparison, validation scenarios, and methodology remain in technical documentation rather than the primary page. Transform and Understand remain intended later stages. Do not add empty future sections or Coming Soon placeholders. Report screenshots are not the engineering story of this release.
 
 DE-07P will add Transform with an actual Bronze-to-Silver-to-Gold walkthrough. Understand will be added only after the Platform Observability report is complete. DE-11 covers wheel packaging. DE-13 covers practical notebooks and the final engineering showcase. Neither a downloadable wheel nor executable notebooks should be advertised until they exist and have been validated.
 

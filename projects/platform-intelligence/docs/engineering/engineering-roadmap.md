@@ -298,7 +298,7 @@ After DE-02:
 
 The public project communicates one journey: Collect, Transform, Understand.
 
-- Current release, DE-04P.3: Collect. Show API sources, the Python ingestion framework, representative recorded execution, and a small set of verified engineering results.
+- Current release, DE-04P.4: Collect. Show API sources, the Python ingestion framework, representative recorded execution, and the defined data source count. Keep detailed measurements in technical documentation.
 - DE-05 through DE-07: complete the enhanced Bronze, Silver, and Gold architecture.
 - DE-07P: add Transform. Show the medallion architecture, an actual Bronze-to-Silver-to-Gold data walkthrough, lineage, and representative analytical datasets.
 - DE-08 through DE-12: continue the approved engineering roadmap. Python wheel packaging and installation validation belong to DE-11.
@@ -310,6 +310,7 @@ The public project communicates one journey: Collect, Transform, Understand.
 - DE-01 through DE-04: completed engineering foundation.
 - DE-04P: initial engineering portfolio publication.
 - DE-04P.3: simplified end-to-end portfolio showcase focused on Collect.
+- DE-04P.4: final visual refinement of the Collect showcase.
 - DE-05: Bronze architecture.
 - DE-06: Silver architecture.
 - DE-07: Gold architecture.

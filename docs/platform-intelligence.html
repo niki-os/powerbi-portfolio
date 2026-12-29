@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Power BI and Fabric Platform Intelligence is an end-to-end data solution. This release implements collection from Microsoft APIs with a reusable Python framework.">
+<meta name="description" content="Power BI and Fabric Platform Intelligence is one solution from data collection to business intelligence. This release implements the ingestion framework and raw data collection.">
 <title>Power BI &amp; Fabric Platform Intelligence | Niki Bird-Keith</title>
-<link rel="stylesheet" href="platform-intelligence.css?v=de04p3">
+<link rel="stylesheet" href="platform-intelligence.css?v=de04p4d">
 </head>
 <body>
 <a class="skip" href="#top">Skip to showcase</a>
@@ -23,67 +23,97 @@
 <section class="hero wrap">
 <p class="kicker">Power BI &amp; Fabric Platform Intelligence</p>
 <h1>From raw API data to actionable platform insights.</h1>
-<p class="hero-copy">An end-to-end data solution designed to collect, transform, and analyze Microsoft platform data. This release implements collection.</p>
-<ol class="pipeline" aria-label="Intended end-to-end architecture">
-<li class="done"><strong>Microsoft APIs</strong><span>Implemented</span></li>
-<li class="done"><strong>Python</strong><span>Implemented</span></li>
-<li class="done"><strong>Bronze</strong><span>Collected evidence</span></li>
-<li class="later"><strong>Silver</strong><span>Intended</span></li>
-<li class="later"><strong>Gold</strong><span>Intended</span></li>
-<li class="later"><strong>Power BI</strong><span>Intended</span></li>
+<p class="hero-copy">One solution. From data collection to business intelligence.</p>
+<ol class="stages" aria-label="Overall project architecture">
+<li>
+<span class="stage-icon" aria-hidden="true">
+<svg viewBox="0 0 48 48"><path d="M14 30h20a8 8 0 0 0 1.2-15.9A11 11 0 0 0 14.4 18 7 7 0 0 0 14 30z"/><path d="M24 22v14"/><path d="M18 30l6 6 6-6"/></svg>
+</span>
+<strong>Ingestion</strong>
+<span>APIs &amp; Python</span>
+</li>
+<li class="stage-arrow" aria-hidden="true">→</li>
+<li>
+<span class="stage-icon" aria-hidden="true">
+<svg viewBox="0 0 48 48"><path d="M8 18l16-8 16 8-16 8z"/><path d="M8 24l16 8 16-8"/><path d="M8 30l16 8 16-8"/></svg>
+</span>
+<strong>Medallion Architecture</strong>
+<span>Bronze · Silver · Gold</span>
+</li>
+<li class="stage-arrow" aria-hidden="true">→</li>
+<li>
+<span class="stage-icon" aria-hidden="true">
+<svg viewBox="0 0 48 48"><path d="M10 36V22"/><path d="M20 36V14"/><path d="M30 36V26"/><path d="M40 36V18"/><path d="M8 38h34"/></svg>
+</span>
+<strong>Insights</strong>
+<span>Power BI</span>
+</li>
 </ol>
-<p class="qualify">Collection is implemented. Silver, Gold, and Power BI remain intended stages and are not yet connected to this ingestion evidence.</p>
+<p class="scope">Current release: ingestion framework and raw data collection. Transformation and reporting are the intended next stages.</p>
 </section>
 
 <section class="section alt" id="collect">
 <div class="wrap">
+<div class="collect-head">
+<div>
 <h2>Collect.</h2>
 <p class="section-copy">Automatically discover and collect platform data from Microsoft APIs.</p>
+</div>
+<p class="source-count"><strong>49</strong><span>Defined data sources</span></p>
+</div>
+<p class="qualify">The count includes API sources, supplementary evidence, external sources, and sources with access or implementation limitations.</p>
 
 <div class="sources" aria-label="Microsoft API sources">
 <article>
+<img src="assets/platform-intelligence/icons/power-bi.svg" alt="" width="48" height="48">
 <h3>Power BI</h3>
-<ul>
-<li>Workspaces and reports</li>
-<li>Semantic models</li>
-<li>User activity</li>
-<li>Permissions</li>
-<li>Capacities</li>
-<li>Refresh information</li>
-</ul>
+<p>Content, activity, permissions, refreshes and capacities.</p>
 </article>
 <article>
+<img src="assets/platform-intelligence/icons/fabric.svg" alt="" width="48" height="48">
 <h3>Microsoft Fabric</h3>
-<ul>
-<li>Workspace inventory</li>
-</ul>
+<p>Workspace inventory.</p>
 </article>
 <article>
+<img src="assets/platform-intelligence/icons/microsoft-graph.svg" alt="" width="48" height="48">
 <h3>Microsoft Graph</h3>
-<ul>
-<li>Users and groups</li>
-<li>Licensing information</li>
-</ul>
+<p>Users, groups and licensing.</p>
 </article>
 </div>
-<p class="qualify">Representative categories only. Some sources need extra access.</p>
 
 <div class="framework">
 <h3>Reusable Python framework</h3>
 <ul class="capabilities">
-<li>Finds resources automatically</li>
-<li>Collects data from multiple APIs</li>
-<li>Processes new and changed data</li>
-<li>Handles API limits and interruptions</li>
-<li>Resumes incomplete work</li>
-<li>Identifies missing or inaccessible data</li>
+<li>
+<span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M12 5a7 7 0 0 1 7 7"/><path d="M12 2a10 10 0 0 1 10 10"/><path d="M5 12a7 7 0 0 1 2-5"/><path d="M2 12A10 10 0 0 1 6 4"/></svg></span>
+<span>Automatic discovery</span>
+</li>
+<li>
+<span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .6-8A6 6 0 0 0 6.2 9 3.5 3.5 0 0 0 7 18z"/><path d="M12 11v7"/><path d="M9 15l3 3 3-3"/></svg></span>
+<span>Multi-source collection</span>
+</li>
+<li>
+<span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></span>
+<span>Incremental processing</span>
+</li>
+<li>
+<span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.4 8.4-8 9-4.6-.6-8-4-8-9V6z"/></svg></span>
+<span>API limit handling</span>
+</li>
+<li>
+<span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg></span>
+<span>Interruption recovery</span>
+</li>
+<li>
+<span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><circle cx="11" cy="14" r="2.5"/><path d="M13 16l2.5 2.5"/></svg></span>
+<span>Data completeness</span>
+</li>
 </ul>
 </div>
 
 <div class="notebook" id="python-demo">
 <div class="notebook-head">
-<h3>Python example</h3>
-<p>View a recorded example. This page does not run Python.</p>
+<h3>Python in action</h3>
 </div>
 <div class="example-switch" role="tablist" aria-label="Recorded Python examples">
 <button type="button" role="tab" id="tab-workspaces" aria-controls="demo-panel" aria-selected="true" data-example="workspaces">Workspace inventory</button>
@@ -93,34 +123,24 @@
 <div class="notebook-body" id="demo-panel" role="tabpanel" aria-labelledby="tab-workspaces" data-demo>
 <p>Loading the recorded example.</p>
 </div>
-<p class="qualify">Recorded fictional-tenant demonstration. Microsoft responses are simulated.</p>
-</div>
-
-<div class="results" id="results">
-<h3>Measured results</h3>
-<div class="metrics">
-<div class="metric"><strong>49</strong><span>Defined data sources</span></div>
-<div class="metric"><strong>62%</strong><span>Fewer workspace scan requests</span></div>
-<div class="metric"><strong>19/19</strong><span>Ingestion scenarios passed</span></div>
-</div>
-<p class="qualify">49 includes API sources, supplementary evidence, external sources, and sources with access or implementation limits.</p>
-<div class="bars" aria-label="Workspace scan request comparison">
-<div class="bar-row"><span>Full scan</span><div class="track"><div class="fill" style="width:100%"></div></div><strong>13</strong></div>
-<div class="bar-row"><span>Incremental scan</span><div class="track"><div class="fill short" style="width:38.5%"></div></div><strong>5</strong></div>
-</div>
-<p class="qualify">Local demonstration: six fictional workspaces, one modified workspace, scanner batch size two. Incremental processing does not always reduce requests.</p>
+<p class="qualify">Recorded Python execution using simulated Microsoft API responses. This website does not execute Python.</p>
 </div>
 </div>
 </section>
 
-<section class="section" id="source">
+<section class="section source-cta" id="source">
 <div class="wrap">
+<span class="github-mark" aria-hidden="true">
+<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c2-1.3 2.8-1 2.8-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
+</span>
 <h2>Explore the implementation.</h2>
-<p class="section-copy">Source code and recorded evidence.</p>
+<p class="section-copy">Source code, architecture and reproducible examples.</p>
+<p class="actions">
+<a class="button" href="https://github.com/niki-os/powerbi-portfolio/tree/release/de-04p-portfolio/projects/platform-intelligence">View on GitHub</a>
+</p>
 <details class="resources">
-<summary>Technical resources</summary>
+<summary>Technical documentation &amp; validation evidence</summary>
 <ul>
-<li><a href="https://github.com/niki-os/powerbi-portfolio/tree/release/de-04p-portfolio/projects/platform-intelligence">GitHub project</a></li>
 <li><a href="https://github.com/niki-os/powerbi-portfolio/tree/release/de-04p-portfolio/projects/platform-intelligence/src/platform_intelligence">Python source code</a></li>
 <li><a href="https://github.com/niki-os/powerbi-portfolio/blob/release/de-04p-portfolio/projects/platform-intelligence/docs/engineering/acquisition-coverage-matrix.md">Source catalog</a></li>
 <li><a href="https://github.com/niki-os/powerbi-portfolio/blob/release/de-04p-portfolio/projects/platform-intelligence/docs/engineering/DE-04-demonstration-guide.md">Quick-start instructions</a></li>
@@ -130,6 +150,7 @@
 <li><a href="assets/platform-intelligence/core-run-summary.json">Recorded ingestion run</a></li>
 <li><a href="assets/platform-intelligence/interrupted-pagination-recovery.json">Recorded recovery evidence</a></li>
 <li><a href="assets/platform-intelligence/workspace-incremental-comparison.json">Workspace scan comparison</a></li>
+<li><a href="assets/platform-intelligence/scenario-results.json">Scenario results</a></li>
 </ul>
 <pre>git clone https://github.com/niki-os/powerbi-portfolio.git
 cd powerbi-portfolio/projects/platform-intelligence
@@ -147,6 +168,6 @@ python -m platform_intelligence demo-ingest --profile core --size demo --runtime
 </main>
 <footer><div class="wrap">Niki Bird-Keith · Simplifier | Builder | Optimizer | Teacher · Fictional demonstration data.</div></footer>
 <noscript><p class="wrap">The Python example needs JavaScript. Source links and recorded evidence remain available.</p></noscript>
-<script src="platform-intelligence.js?v=de04p3"></script>
+<script src="platform-intelligence.js?v=de04p4d"></script>
 </body>
 </html>

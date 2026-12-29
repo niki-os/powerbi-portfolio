@@ -6,84 +6,203 @@
     "workspaces": {
       "title": "Workspace inventory",
       "family": "Microsoft Fabric",
+      "display_name": "Microsoft Fabric \u2014 List Workspaces",
       "source_id": "fabric.admin_workspaces",
-      "cli": "python -m platform_intelligence simulate-endpoint --source fabric.admin_workspaces",
+      "method": "GET",
+      "path": "/v1/admin/workspaces",
+      "endpoint": "https://api.fabric.microsoft.com/v1/admin/workspaces",
+      "preview_fields": [
+        {
+          "key": "displayName",
+          "label": "Workspace name"
+        },
+        {
+          "key": "state",
+          "label": "State"
+        },
+        {
+          "key": "type",
+          "label": "Type"
+        }
+      ],
+      "excerpt": "response = client.execute_source(\"fabric.admin_workspaces\")\nprint(response.json_body())",
       "python": "from pathlib import Path\nfrom platform_intelligence.execution import build_client\nfrom platform_intelligence.tenant_state import generate_tenant_state\n\nstate = generate_tenant_state(size=\"demo\")\nclient = build_client(Path(\".\"), tenant_state=state, executable=True)\nresponse = client.execute_source(\"fabric.admin_workspaces\")\nprint(response.status_code)\nprint(response.json_body())",
       "result": {
         "status": 200,
         "origin": "simulated_api",
         "count": 2,
+        "continuation": false,
         "sample": [
           {
             "id": "3152c861-3637-3245-b441-7dcc35ff534e",
             "displayName": "Kinfield Workspace 1",
-            "state": "Active",
-            "type": "Workspace"
+            "type": "Workspace",
+            "state": "Active"
           },
           {
             "id": "c7b24231-a67a-37f8-b7ae-73792043a613",
             "displayName": "Kinfield Workspace 2",
-            "state": "Active",
-            "type": "Workspace"
+            "type": "Workspace",
+            "state": "Active"
           }
         ],
-        "continuation": false
+        "raw": {
+          "workspaces": [
+            {
+              "id": "3152c861-3637-3245-b441-7dcc35ff534e",
+              "displayName": "Kinfield Workspace 1",
+              "type": "Workspace",
+              "state": "Active"
+            },
+            {
+              "id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+              "displayName": "Kinfield Workspace 2",
+              "type": "Workspace",
+              "state": "Active"
+            }
+          ],
+          "continuationToken": "cont-1",
+          "continuationUri": null
+        }
       }
     },
     "activity": {
       "title": "Report activity",
       "family": "Power BI",
+      "display_name": "Power BI \u2014 Get Activity Events",
       "source_id": "powerbi.activity_events",
-      "cli": "python -m platform_intelligence simulate-endpoint --source powerbi.activity_events --query \"startDateTime='2026-12-15T00:00:00Z'\" --query \"endDateTime='2026-12-15T23:59:59Z'\"",
+      "method": "GET",
+      "path": "/v1.0/myorg/admin/activityevents",
+      "endpoint": "https://api.powerbi.com/v1.0/myorg/admin/activityevents",
+      "preview_fields": [
+        {
+          "key": "Activity",
+          "label": "Activity"
+        },
+        {
+          "key": "UserId",
+          "label": "User"
+        },
+        {
+          "key": "CreationTime",
+          "label": "Time"
+        }
+      ],
+      "excerpt": "response = client.execute_source(\n    \"powerbi.activity_events\",\n    query=(\n        (\"startDateTime\", \"'2026-12-15T00:00:00Z'\"),\n        (\"endDateTime\", \"'2026-12-15T23:59:59Z'\"),\n    ),\n)\nprint(response.json_body())",
       "python": "from pathlib import Path\nfrom platform_intelligence.execution import build_client\nfrom platform_intelligence.tenant_state import generate_tenant_state\n\nstate = generate_tenant_state(size=\"demo\")\nclient = build_client(Path(\".\"), tenant_state=state, executable=True)\nresponse = client.execute_source(\n    \"powerbi.activity_events\",\n    query=(\n        (\"startDateTime\", \"'2026-12-15T00:00:00Z'\"),\n        (\"endDateTime\", \"'2026-12-15T23:59:59Z'\"),\n    ),\n)\nprint(response.status_code)\nprint(response.json_body())",
       "result": {
         "status": 200,
         "origin": "simulated_api",
         "count": 2,
+        "continuation": true,
         "sample": [
           {
             "Id": "1842327a-6713-6e4d-e397-b03423bb1fcd",
-            "Activity": "ViewReport",
             "CreationTime": "2026-12-15T01:15:00",
+            "Activity": "ViewReport",
+            "Operation": "ViewReport",
             "UserId": "user1@kinfield.example",
+            "WorkspaceId": "3152c861-3637-3245-b441-7dcc35ff534e",
             "ReportId": "0692b304-977c-03e5-40ba-71e6d9b1c399",
-            "WorkspaceId": "3152c861-3637-3245-b441-7dcc35ff534e"
+            "DatasetId": "a16f2a97-234f-0c76-a330-baca31659b4d"
           },
           {
             "Id": "30890d35-1a3e-544a-1800-d2c2ee91fce8",
-            "Activity": "CreateReport",
             "CreationTime": "2026-12-15T10:05:00",
+            "Activity": "CreateReport",
+            "Operation": "CreateReport",
             "UserId": "user1@kinfield.example",
-            "ReportId": "0692b304-977c-03e5-40ba-71e6d9b1c399",
-            "WorkspaceId": "3152c861-3637-3245-b441-7dcc35ff534e"
+            "WorkspaceId": "3152c861-3637-3245-b441-7dcc35ff534e",
+            "ReportId": "0692b304-977c-03e5-40ba-71e6d9b1c399"
           }
         ],
-        "continuation": true
+        "raw": {
+          "activityEventEntities": [
+            {
+              "Id": "1842327a-6713-6e4d-e397-b03423bb1fcd",
+              "CreationTime": "2026-12-15T01:15:00",
+              "Activity": "ViewReport",
+              "Operation": "ViewReport",
+              "UserId": "user1@kinfield.example",
+              "WorkspaceId": "3152c861-3637-3245-b441-7dcc35ff534e",
+              "ReportId": "0692b304-977c-03e5-40ba-71e6d9b1c399",
+              "DatasetId": "a16f2a97-234f-0c76-a330-baca31659b4d"
+            },
+            {
+              "Id": "30890d35-1a3e-544a-1800-d2c2ee91fce8",
+              "CreationTime": "2026-12-15T10:05:00",
+              "Activity": "CreateReport",
+              "Operation": "CreateReport",
+              "UserId": "user1@kinfield.example",
+              "WorkspaceId": "3152c861-3637-3245-b441-7dcc35ff534e",
+              "ReportId": "0692b304-977c-03e5-40ba-71e6d9b1c399"
+            }
+          ],
+          "continuationToken": "cont-2",
+          "continuationUri": "https://api.powerbi.com/v1.0/myorg/admin/activityevents?continuationToken=cont-2"
+        }
       }
     },
     "users": {
       "title": "Users",
       "family": "Microsoft Graph",
+      "display_name": "Microsoft Graph \u2014 List Users",
       "source_id": "graph.users",
-      "cli": "python -m platform_intelligence simulate-endpoint --source graph.users",
+      "method": "GET",
+      "path": "/v1.0/users",
+      "endpoint": "https://graph.microsoft.com/v1.0/users",
+      "preview_fields": [
+        {
+          "key": "displayName",
+          "label": "Name"
+        },
+        {
+          "key": "userPrincipalName",
+          "label": "User principal name"
+        }
+      ],
+      "excerpt": "response = client.execute_source(\"graph.users\")\nprint(response.json_body())",
       "python": "from pathlib import Path\nfrom platform_intelligence.execution import build_client\nfrom platform_intelligence.tenant_state import generate_tenant_state\n\nstate = generate_tenant_state(size=\"demo\")\nclient = build_client(Path(\".\"), tenant_state=state, executable=True)\nresponse = client.execute_source(\"graph.users\")\nprint(response.status_code)\nprint(response.json_body())",
       "result": {
         "status": 200,
         "origin": "simulated_api",
         "count": 2,
+        "continuation": true,
         "sample": [
           {
             "id": "038842ac-7c48-4806-bf99-2708636921b9",
             "displayName": "Kinfield User 1",
-            "userPrincipalName": "user1@kinfield.example"
+            "userPrincipalName": "user1@kinfield.example",
+            "mail": "user1@kinfield.example",
+            "accountEnabled": true
           },
           {
             "id": "a90508f0-a332-b28b-71cb-f64f29905a46",
             "displayName": "Kinfield User 2",
-            "userPrincipalName": "user2@kinfield.example"
+            "userPrincipalName": "user2@kinfield.example",
+            "mail": "user2@kinfield.example",
+            "accountEnabled": true
           }
         ],
-        "continuation": true
+        "raw": {
+          "value": [
+            {
+              "id": "038842ac-7c48-4806-bf99-2708636921b9",
+              "displayName": "Kinfield User 1",
+              "userPrincipalName": "user1@kinfield.example",
+              "mail": "user1@kinfield.example",
+              "accountEnabled": true
+            },
+            {
+              "id": "a90508f0-a332-b28b-71cb-f64f29905a46",
+              "displayName": "Kinfield User 2",
+              "userPrincipalName": "user2@kinfield.example",
+              "mail": "user2@kinfield.example",
+              "accountEnabled": true
+            }
+          ],
+          "@odata.nextLink": "https://graph.microsoft.com/v1.0/users?$skiptoken=cont-3"
+        }
       }
     }
   }

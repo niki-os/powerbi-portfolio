@@ -8,32 +8,45 @@ function escapeHtml(value) {
     .replaceAll('"', "&quot;");
 }
 
-function tableFromSample(rows) {
+function highlight(code) {
+  return escapeHtml(code)
+    .replace(/(&quot;.*?&quot;|&#39;.*?&#39;)/g, '<span class="tok-str">$1</span>')
+    .replace(/\b(from|import|print)\b/g, '<span class="tok-kw">$1</span>')
+    .replace(/\b(execute_source|generate_tenant_state|build_client|json_body|status_code)\b/g, '<span class="tok-fn">$1</span>');
+}
+
+function previewTable(example) {
+  const rows = example.result.sample || [];
   if (!rows.length) return "<p>No records were returned on this page.</p>";
-  const fields = Object.keys(rows[0]);
-  const head = fields.map((field) => `<th>${escapeHtml(field)}</th>`).join("");
-  const body = rows.map((row) => `<tr>${fields.map((field) => `<td>${escapeHtml(row[field])}</td>`).join("")}</tr>`).join("");
+  const fields = example.preview_fields;
+  const head = fields.map((field) => `<th>${escapeHtml(field.label)}</th>`).join("");
+  const body = rows.map((row) => `<tr>${fields.map((field) => `<td>${escapeHtml(row[field.key])}</td>`).join("")}</tr>`).join("");
   return `<div class="table-wrap"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
 function renderExample(example) {
   const result = example.result;
-  const continuation = result.continuation ? "More pages were available." : "This page completed the source.";
+  const pageNote = result.continuation
+    ? "This is the first recorded page, not the complete source count."
+    : "This page completed the source.";
   return `
-    <div class="demo-grid">
-      <div class="demo-block">
-        <h4>Source</h4>
-        <p>${escapeHtml(example.family)} · ${escapeHtml(example.source_id)}</p>
-        <h4>Python</h4>
-        <pre>${escapeHtml(example.python)}</pre>
-        <p>Recorded from this Python call.</p>
-      </div>
-      <div class="demo-block">
-        <h4>Recorded output</h4>
-        ${tableFromSample(result.sample)}
-        <p class="result-line">HTTP ${escapeHtml(result.status)} · ${escapeHtml(result.count)} records on this page. ${continuation}</p>
-      </div>
-    </div>`;
+    <p class="api-source"><strong>${escapeHtml(example.display_name)}</strong><code>${escapeHtml(example.method)} ${escapeHtml(example.path)}</code></p>
+    <p class="code-label">Python</p>
+    <pre>${highlight(example.excerpt)}</pre>
+    <p class="excerpt-note">Excerpt. The complete setup is in the technical details below.</p>
+    <p class="output-label">Recorded output</p>
+    ${previewTable(example)}
+    <p class="preview-note">Selected-field preview of the recorded response.</p>
+    <p class="result-line">HTTP ${escapeHtml(result.status)} · ${escapeHtml(result.count)} records returned. ${pageNote}</p>
+    <details>
+      <summary>Full setup code and raw response</summary>
+      <p class="tech-meta">Endpoint: <code>${escapeHtml(example.method)} ${escapeHtml(example.endpoint)}</code></p>
+      <p class="tech-meta">Source identifier: <code>${escapeHtml(example.source_id)}</code></p>
+      <p class="code-label">Complete Python example</p>
+      <pre>${highlight(example.python)}</pre>
+      <p class="code-label">Original recorded response</p>
+      <pre>${escapeHtml(JSON.stringify(result.raw, null, 2))}</pre>
+    </details>`;
 }
 
 async function startDemo() {
