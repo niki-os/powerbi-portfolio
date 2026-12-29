@@ -50,6 +50,12 @@ class CatalogRuntime:
             raise ContractError("; ".join(errors))
         return cls(load_catalog(project_root), preview_enabled=preview_enabled)
 
+    @classmethod
+    def load_executable(cls, project_root: Path, *, preview_enabled: set[str] | None = None) -> "CatalogRuntime":
+        from platform_intelligence.catalog_execution import load_executable_catalog
+
+        return cls(load_executable_catalog(project_root), preview_enabled=preview_enabled)
+
     def get(self, source_id: str) -> CatalogSource:
         raw = self.sources.get(source_id)
         if raw is None:

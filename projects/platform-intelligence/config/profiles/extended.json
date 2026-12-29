@@ -1,0 +1,7 @@
+{
+  "profile_id": "extended",
+  "profile_version": "demonstration-extended-1",
+  "preview_sources_enabled": ["fabric.admin_items", "powerbi.admin_unused_artifacts"],
+  "include_supplementary": true,
+  "notes": "Enables supported optional Preview sources. Does not change analytical definitions."
+}

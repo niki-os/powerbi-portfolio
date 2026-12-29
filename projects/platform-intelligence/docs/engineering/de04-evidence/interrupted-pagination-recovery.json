@@ -1,0 +1,49 @@
+{
+  "checkpoint_after": "2026-12-15T12:00:00Z",
+  "checkpoint_before_resume": null,
+  "initial": "partial",
+  "interruption": "after first committed page",
+  "resume": {
+    "artifacts": 4,
+    "catalog_version": "source-catalog-2",
+    "discovered": {
+      "graph.users": 8
+    },
+    "evaluation_time": "2026-12-15T12:00:00Z",
+    "mode": "resume",
+    "profile": "core",
+    "rate_limit_waits": 0,
+    "requests": 4,
+    "run_id": "20261215T120000Z-ingest",
+    "status": "complete",
+    "status_counts": {
+      "complete": 1
+    },
+    "statuses": {
+      "blocked": "A required parent did not provide a usable inventory.",
+      "complete": "Required evidence for the declared scope was committed.",
+      "complete_empty": "The API returned a successful empty collection and paging finished.",
+      "disabled": "An optional source is disabled for this profile.",
+      "duplicate": "The logical acquisition scope was already committed.",
+      "failed": "The task failed and no complete evidence was committed.",
+      "not_due": "The scheduling policy did not select the source for this evaluation time.",
+      "partial": "Some evidence was committed, but the declared scope is incomplete.",
+      "unauthorized": "Authorization or resource visibility prevented acquisition. This is not an empty success.",
+      "unavailable": "The endpoint or evidence window is unavailable. This is not an empty success.",
+      "unsupported": "The source is not supported for unattended acquisition."
+    },
+    "tasks": [
+      {
+        "detail": "",
+        "limitations": [],
+        "logical_id": "9665a84901516aadf4c1702e",
+        "requests": 4,
+        "resource_id": "",
+        "source_id": "graph.users",
+        "status": "complete"
+      }
+    ],
+    "uses_legacy_registry": false,
+    "workers": 1
+  }
+}

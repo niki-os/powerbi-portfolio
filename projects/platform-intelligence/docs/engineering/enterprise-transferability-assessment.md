@@ -1,7 +1,8 @@
 # Enterprise transferability assessment
 
 Audit date: 29 December 2026. HEAD at DE-01: `438e578b502a259618787f12241e5b65162293dd`.  
-DE-02 update: 29 December 2026.
+DE-02 update: 29 December 2026.  
+DE-04 update: 29 December 2026.
 
 This assessment describes what would have to change to run the framework in an authorized enterprise tenant. It does not claim that the current implementation is configuration-only transferable. Live tenant integration testing is outside the current project scope.
 
@@ -11,7 +12,7 @@ Related documents: [API source contract register](api-source-contract-register.m
 
 The current framework can run locally against Kinfield fixtures without a service principal, Azure application registration, live tenant, extra licenses, or paid cloud infrastructure. That demonstration independence is a strength.
 
-DE-03 added an HTTP transport, authentication providers, token-audience handling, and placeholder enterprise configuration. The framework still cannot be described as live-transferable. Enterprise authentication and HTTP were mock-tested only. Several sources still have documented service principal limitations, and discovery/fan-out remains DE-04.
+DE-03 added an HTTP transport, authentication providers, token-audience handling, and placeholder enterprise configuration. DE-04 added catalog-driven discovery, fan-out, incremental ingestion, recovery, rate limiting, and bounded concurrency on the shared client. The framework still cannot be described as live-transferable. Enterprise authentication and HTTP were mock-tested only. Several sources still have documented service principal limitations. Live Microsoft execution remains outside the current project scope.
 
 ## What must change for an enterprise tenant
 

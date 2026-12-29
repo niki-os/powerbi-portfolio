@@ -50,7 +50,9 @@ Supplementary files are original demonstration contracts. Their `contract` field
 | Python 3.11+ standard library | Ingestion, JSON, hashing, CLI | Python Software Foundation License |
 | pytest 8.3 or newer | Automated tests, optional extra | MIT |
 
-Demonstration ingestion still runs from the Python standard library. Pytest is installed for development. Enterprise HTTP and authentication extras are `httpx` and `azure-identity`. DE-03 tests those extras with local endpoints and mocked credentials.
+Demonstration ingestion still runs from the Python standard library. Pytest is installed for development. Enterprise HTTP and authentication extras are `httpx` and `azure-identity`. DE-03 tests those extras with local endpoints and mocked credentials. DE-04 reuses those extras for catalog-driven loopback HTTP execution. No live Microsoft endpoint was contacted.
+
+Documented request limits used by the DE-04 rate limiter were reviewed on 29 December 2026 from the public Power BI and Fabric REST pages listed above and in `config/rate-limits.json`. Graph throttling uses a framework safety default because a single universal Graph limit is not published.
 
 ## Kinfield evidence
 

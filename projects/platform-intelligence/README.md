@@ -1,6 +1,6 @@
 # Power BI & Fabric Platform Intelligence
 
-Demonstration ingestion and analytical framework for a fictional platform-operations case study. Demonstration mode can use fixture replay or the tenant-state API simulator. It does not connect to a Microsoft tenant, Fabric, Azure, or Databricks.
+Demonstration ingestion and analytical framework for a fictional platform-operations case study. Demonstration mode can use fixture replay or the tenant-state API simulator. New ingestion is catalog-driven and discovers tenant resources through simulated API calls. It does not connect to a Microsoft tenant, Fabric, Azure, or Databricks.
 
 The framework persists original payloads in local Bronze storage, writes execution manifests, and keeps logical checkpoints. A deterministic generator produces the fictional Kinfield evidence set, and `replay` ingests that history through the same simulator. Silver and Gold rebuild KPI actuals from that Bronze history. The scoring engine then evaluates those actuals with `kinfield-score-1`. The Power BI semantic model imports those Gold results. Report pages are not authored yet.
 
@@ -26,6 +26,10 @@ python -m platform_intelligence validate-catalog
 python -m platform_intelligence generate-tenant-state
 python -m platform_intelligence simulate-endpoint --source powerbi.capacities
 python -m platform_intelligence run-demo-scenarios
+python -m platform_intelligence plan-ingest --profile core --size demo
+python -m platform_intelligence demo-ingest --profile core --size demo
+python -m platform_intelligence ingest --mode incremental --profile core
+python -m platform_intelligence run-de04-scenarios
 python -m platform_intelligence sources
 python -m platform_intelligence run --source powerbi.activity_events --window 2026-04-02:2026-04-03
 python -m platform_intelligence run --group smoke
@@ -97,6 +101,8 @@ runtime/            generated Bronze, checkpoints, and logs
 ## Scope of this phase
 
 Included: source registry, simulated API extraction, supplementary file intake, Bronze persistence, manifests, checkpoints, logs, and tests.
+
+Included in DE-04: catalog-driven ingestion, tenant discovery, fan-out, incremental processing, recovery, rate limiting, bounded concurrency, and Core and Extended demonstration profiles.
 
 Included in the analytical phase: Silver tables, Gold actuals for the 22 KPIs, historical recovery and restatement, and independent actual validation.
 

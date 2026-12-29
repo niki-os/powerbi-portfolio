@@ -1,0 +1,22 @@
+{
+  "config_version": "rate-limits-1",
+  "notes": [
+    "Documented Microsoft limits are recorded separately from framework safety defaults.",
+    "Unresolved Graph throttling uses a conservative framework default, not an invented universal Microsoft limit."
+  ],
+  "policies": {
+    "powerbi.modified_workspaces": {"limit": 30, "window_seconds": 3600, "documented": true, "source": "https://learn.microsoft.com/en-us/rest/api/power-bi/admin/workspace-info-get-modified-workspaces", "access_date": "2026-12-29"},
+    "powerbi.activity_events": {"limit": 200, "window_seconds": 3600, "documented": true, "source": "https://learn.microsoft.com/en-us/rest/api/power-bi/admin/get-activity-events", "access_date": "2026-12-29"},
+    "powerbi.scanner": {"limit": 500, "window_seconds": 3600, "documented": true, "source": "https://learn.microsoft.com/en-us/rest/api/power-bi/admin/workspace-info-post-workspace-info", "access_date": "2026-12-29"},
+    "powerbi.admin_group_users": {"limit": 200, "window_seconds": 3600, "documented": true, "source": "https://learn.microsoft.com/en-us/rest/api/power-bi/admin/groups-get-group-users-as-admin", "access_date": "2026-12-29"},
+    "fabric.admin_workspaces": {"limit": 200, "window_seconds": 3600, "documented": true, "source": "https://learn.microsoft.com/en-us/rest/api/fabric/admin/workspaces/list-workspaces", "access_date": "2026-12-29"},
+    "fabric.items": {"limit": 500, "window_seconds": 60, "documented": true, "source": "https://learn.microsoft.com/en-us/rest/api/fabric/core/items/list-items", "access_date": "2026-12-29"},
+    "fabric.tenant_settings": {"limit": 25, "window_seconds": 60, "documented": true, "source": "https://learn.microsoft.com/en-us/rest/api/fabric/admin/tenants/list-tenant-settings", "access_date": "2026-12-29"},
+    "powerbi.default": {"limit": 120, "window_seconds": 60, "documented": false, "source": "framework safety default"},
+    "fabric.default": {"limit": 120, "window_seconds": 60, "documented": false, "source": "framework safety default"},
+    "graph.default": {"limit": 60, "window_seconds": 60, "documented": false, "source": "framework safety default; Graph throttling is not a single published universal limit"},
+    "supplementary.default": {"limit": 1000, "window_seconds": 60, "documented": false, "source": "local file intake"},
+    "telemetry.default": {"limit": 60, "window_seconds": 60, "documented": false, "source": "framework safety default"},
+    "framework.default": {"limit": 60, "window_seconds": 60, "documented": false, "source": "framework safety default"}
+  }
+}

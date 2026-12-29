@@ -22,6 +22,17 @@ def _project_root(explicit: str | None) -> Path:
     raise ConfigError("Run this command from projects/platform-intelligence or pass --project.")
 
 
+def _add_ingest_args(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--mode", default="full", choices=["full", "incremental", "backfill", "reconciliation", "targeted"])
+    parser.add_argument("--profile", default="core", choices=["core", "extended"])
+    parser.add_argument("--source", action="append", default=[], help="Optional source identifier. Repeatable.")
+    parser.add_argument("--window", help="Inclusive observation window, for example 2026-12-14:2026-12-15.")
+    parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--batch-size", type=int, help="Scanner batch size for this run. Documented API limit remains 100.")
+    parser.add_argument("--size", default="small", choices=["small", "demo"])
+    parser.add_argument("--evaluation-time", default="2026-12-15T12:00:00Z")
+
+
 def _print_manifests(manifests: list[dict]) -> int:
     for manifest in manifests:
         print(manifest.get("summary", manifest["source_id"]))
@@ -161,6 +172,26 @@ def main(argv: list[str] | None = None) -> int:
     export_scoring = sub.add_parser("export-scoring", help="Copy Power BI-ready scoring tables to an export directory.")
     export_scoring.add_argument("--output", help="Analytical output directory. Defaults to <runtime>/analytics.")
     export_scoring.add_argument("--export", required=True, help="Directory that receives the scoring CSV files.")
+    sub.add_parser("inspect-sources", help="List executable catalog sources and profile eligibility.")
+    inspect_deps = sub.add_parser("inspect-dependencies", help="Print catalog source dependencies.")
+    inspect_deps.add_argument("--source", help="Optional source identifier.")
+    plan_ingest = sub.add_parser("plan-ingest", help="Produce a catalog-driven ingestion plan without committing evidence.")
+    _add_ingest_args(plan_ingest)
+    ingest = sub.add_parser("ingest", help="Execute catalog-driven tenant-state ingestion.")
+    _add_ingest_args(ingest)
+    ingest.add_argument("--resource", action="append", default=[], help="Optional discovered resource identifier.")
+    sub.add_parser("resume-ingest", help="Resume an interrupted catalog-driven ingestion run.")
+    sub.add_parser("retry-failed", help="Retry failed catalog-driven ingestion tasks.")
+    sub.add_parser("inspect-run", help="Print the latest ingestion run summary.")
+    inspect_task = sub.add_parser("inspect-task", help="Print one ingestion task record.")
+    inspect_task.add_argument("--logical-id", required=True)
+    sub.add_parser("inspect-checkpoints", help="Print catalog-driven checkpoints.")
+    sub.add_parser("inspect-completeness", help="Print acquisition completeness for the latest run.")
+    demo_ingest = sub.add_parser("demo-ingest", help="Generate fictional tenant state and run Core discovery and acquisition.")
+    demo_ingest.add_argument("--profile", default="core", choices=["core", "extended"])
+    demo_ingest.add_argument("--size", default="small", choices=["small", "demo"])
+    de04 = sub.add_parser("run-de04-scenarios", help="Execute DE-04 validation scenarios A-S.")
+    de04.add_argument("--output", help="Directory for sanitized scenario evidence.")
 
     args = parser.parse_args(_hoist_globals(list(argv) if argv is not None else sys.argv[1:]))
     if args.version:
@@ -193,7 +224,11 @@ def main(argv: list[str] | None = None) -> int:
             for item in findings:
                 print(item, file=sys.stderr)
             return 1
+        from platform_intelligence.catalog_execution import load_executable_catalog
+
+        executable = load_executable_catalog(root)
         print(f"Catalog {catalog.catalog.get('catalog_version')} is valid. {len(catalog.sources)} sources.")
+        print(f"Executable catalog {executable.get('catalog_version')} is valid. {len(executable.get('sources', []))} sources.")
         return 0
     if args.command == "generate-tenant-state":
         from platform_intelligence.tenant_state import generate_tenant_state
@@ -242,6 +277,21 @@ def main(argv: list[str] | None = None) -> int:
 
         return validate_main(["validate-evidence", str(root)])
     runtime = Path(args.runtime).resolve() if args.runtime else root / config.runtime_dir_name
+    if args.command in {
+        "inspect-sources",
+        "inspect-dependencies",
+        "plan-ingest",
+        "ingest",
+        "resume-ingest",
+        "retry-failed",
+        "inspect-run",
+        "inspect-task",
+        "inspect-checkpoints",
+        "inspect-completeness",
+        "demo-ingest",
+        "run-de04-scenarios",
+    }:
+        return _handle_ingest_command(args, root, runtime)
     output = Path(args.output).resolve() if getattr(args, "output", None) else runtime / "analytics"
     if args.command == "validate-analytics":
         sys.path.insert(0, str(root))
@@ -443,3 +493,121 @@ def main(argv: list[str] | None = None) -> int:
         return _print_manifests([manifest])
     manifests = execute_many(config, source_ids, runtime, scenario=args.scenario, window=window, transport_mode=args.transport)
     return _print_manifests(manifests)
+
+
+def _handle_ingest_command(args, root: Path, runtime: Path) -> int:
+    from datetime import datetime, timezone
+
+    from platform_intelligence.auth import SimulatedAuthProvider
+    from platform_intelligence.catalog_execution import load_executable_catalog
+    from platform_intelligence.clock import FixedClock, RecordingSleeper
+    from platform_intelligence.execution import build_client
+    from platform_intelligence.ingest import IngestionEngine
+    from platform_intelligence.tenant_state import generate_tenant_state
+
+    if args.command == "inspect-sources":
+        catalog = load_executable_catalog(root)
+        profile = getattr(args, "profile", "core")
+        for source in catalog["sources"]:
+            execution = source["execution"]
+            enabled = profile in execution.get("profiles", []) or (
+                source.get("classification") == "supplementary" and source.get("lifecycle_status") == "current_executable"
+            )
+            print(f"{source['id']}\t{execution['strategy']}\t{execution['discovery_role']}\t{'enabled' if enabled else 'disabled'}")
+        return 0
+    if args.command == "inspect-dependencies":
+        catalog = load_executable_catalog(root)
+        for source in catalog["sources"]:
+            if args.source and source["id"] != args.source:
+                continue
+            parents = ",".join((source.get("dependencies") or {}).get("depends_on") or []) or "-"
+            print(f"{source['id']}\t{parents}\t{source['execution'].get('fanout')}")
+        return 0
+    if args.command == "run-de04-scenarios":
+        sys.path.insert(0, str(root))
+        from validation.run_de04_scenarios import main as scenario_main
+
+        output = Path(args.output).resolve() if args.output else root / "runtime" / "de04-scenarios"
+        return scenario_main([str(root), str(output)])
+    if args.command in {"inspect-run", "inspect-completeness"}:
+        path = runtime / "execution-state.json"
+        if not path.is_file():
+            print("No ingestion run state is available.", file=sys.stderr)
+            return 2
+        state = json.loads(path.read_text(encoding="utf-8"))
+        payload = state.get("summary") or state
+        if args.command == "inspect-completeness":
+            payload = {"status": payload.get("status"), "status_counts": payload.get("status_counts"), "tasks": payload.get("tasks")}
+        print(json.dumps(payload, indent=2, sort_keys=True))
+        return 0
+    if args.command == "inspect-task":
+        path = runtime / "bronze" / "manifests" / f"{args.logical_id}.json"
+        if not path.is_file():
+            print("Task manifest is missing.", file=sys.stderr)
+            return 2
+        print(path.read_text(encoding="utf-8"))
+        return 0
+    if args.command == "inspect-checkpoints":
+        folder = runtime / "checkpoints"
+        if not folder.is_dir():
+            print("No checkpoints are available.", file=sys.stderr)
+            return 2
+        for path in sorted(folder.glob("*.json")):
+            print(path.read_text(encoding="utf-8"))
+        return 0
+
+    evaluation = datetime.fromisoformat(getattr(args, "evaluation_time", "2026-12-15T12:00:00Z").replace("Z", "+00:00"))
+    if evaluation.tzinfo is None:
+        evaluation = evaluation.replace(tzinfo=timezone.utc)
+    clock = FixedClock(evaluation)
+    profile = getattr(args, "profile", "core")
+    preview = {"fabric.admin_items", "powerbi.admin_unused_artifacts"} if profile == "extended" else set()
+    state_path = runtime / "tenant-state.json"
+    if args.command == "demo-ingest" or not state_path.is_file():
+        state = generate_tenant_state(size=getattr(args, "size", "small"), simulation_time=evaluation.strftime("%Y-%m-%dT%H:%M:%SZ"))
+        runtime.mkdir(parents=True, exist_ok=True)
+        state.save(state_path)
+    else:
+        from platform_intelligence.tenant_state import TenantState
+
+        state = TenantState.load(state_path)
+    auth = SimulatedAuthProvider(clock)
+    client = build_client(root, tenant_state=state, auth=auth, preview_enabled=preview, executable=True)
+    engine = IngestionEngine(
+        root,
+        runtime,
+        client,
+        profile=profile,
+        clock=clock,
+        sleeper=RecordingSleeper(),
+        workers=getattr(args, "workers", 1),
+        batch_size=getattr(args, "batch_size", None),
+        evaluation_time=evaluation,
+    )
+    if args.command == "resume-ingest":
+        result = engine.resume()
+    elif args.command == "retry-failed":
+        result = engine.retry_failed()
+    else:
+        window = None
+        if getattr(args, "window", None):
+            start_text, end_text = args.window.split(":", 1)
+            window = (datetime.fromisoformat(start_text).date(), datetime.fromisoformat(end_text).date())
+        source_ids = list(getattr(args, "source", []) or []) or None
+        mode = getattr(args, "mode", "full")
+        if args.command == "demo-ingest":
+            mode = "full"
+            source_ids = None
+        dry_run = args.command == "plan-ingest"
+        result = engine.execute(
+            mode=mode if mode != "targeted" else "full",
+            source_ids=source_ids,
+            resource_ids=list(getattr(args, "resource", []) or []) or None,
+            window=window,
+            dry_run=dry_run,
+        )
+        if dry_run:
+            print(json.dumps(result.summary, indent=2, sort_keys=True))
+            return 0
+    print(json.dumps({key: result.summary[key] for key in result.summary if key != "tasks"}, indent=2, sort_keys=True))
+    return 0 if result.status in {"complete", "partial_success", "planned"} else 1

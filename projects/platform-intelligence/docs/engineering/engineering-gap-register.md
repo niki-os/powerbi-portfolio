@@ -2,7 +2,8 @@
 
 Audit date: 29 December 2026. HEAD at DE-01: `438e578b502a259618787f12241e5b65162293dd`.  
 DE-02 update: 29 December 2026. Starting commit `d7b73ef13177adc2af6bf177d39ccb9f7f1b652c`.  
-DE-03 update: 29 December 2026. Starting commit `a28af00c2b58c22d1c5a2263103128b9de331ca1`.
+DE-03 update: 29 December 2026. Starting commit `a28af00c2b58c22d1c5a2263103128b9de331ca1`.  
+DE-04 update: 29 December 2026. Starting commit `8c5992c683c0cd398a0dd7923761284948b23340`.
 
 Priorities:
 
@@ -19,13 +20,13 @@ Related documents: [DE-01 architecture audit](DE-01-architecture-audit.md), [roa
 
 DE-01 counts are preserved below. DE-02 does not close transport, simulator, extraction, or deployment gaps merely because the intended design is documented.
 
-| Priority | DE-01 | DE-02 | DE-03 remaining |
-| --- | --- | --- | --- |
-| P0 | 8 | 8 | 5 |
-| P1 | 17 | 21 | 20 |
-| P2 | 13 | 16 | 18 |
-| P3 | 6 | 6 | 6 |
-| Total remaining | 44 | 51 | 49 |
+| Priority | DE-01 | DE-02 | DE-03 remaining | DE-04 remaining |
+| --- | --- | --- | --- | --- |
+| P0 | 8 | 8 | 5 | 4 |
+| P1 | 17 | 21 | 20 | 16 |
+| P2 | 13 | 16 | 18 | 16 |
+| P3 | 6 | 6 | 6 | 6 |
+| Total remaining | 44 | 51 | 49 | 42 |
 
 DE-03 remaining counts keep a gap remaining unless implementation and validation closed the original defect. Live Microsoft validation is still outstanding and is not treated as closed by mocks. New DE-03 identifiers: G052 and G053.
 
@@ -687,13 +688,105 @@ New DE-02 identifiers: G045 through G051. Existing identifiers are retained.
 | Remaining | Later evidence versioning and analytical reconciliation. Do not replace evidence-4 prematurely |
 | Status | Deferred |
 
-Critical path remains DE-03 communication foundation, then DE-04 orchestration. G004 fan-out is still open and still blocks tenant inventory.
+## DE-04 status updates
+
+Opening remaining gaps: P0 5, P1 20, P2 18, P3 6, total 49. No newly discovered gaps. No severity changes.
+
+### DE-01-G004 — Shared engine cannot inventory a tenant
+
+| Field | Value |
+| --- | --- |
+| Original severity | P0 |
+| Implementation | Catalog-driven discovery and fan-out without predefined resource identifiers |
+| Files | `ingest.py`, `source-catalog-2.json` |
+| Validation | Scenarios A and C, `test_core_discovery_and_fanout_use_api_identifiers` |
+| Remaining | Live tenant inventory |
+| Status | Validated and resolved for local catalog-driven demonstration |
+
+### DE-01-G011 — No per-endpoint rate limiting
+
+| Field | Value |
+| --- | --- |
+| Original severity | P1 |
+| Implementation | Local sliding-window limiter keyed by catalog policy, with shared cooldown |
+| Files | `rate_limit.py`, `config/rate-limits.json` |
+| Validation | Rate-limiter test and scenario I |
+| Remaining | Distributed multi-worker coordination |
+| Status | Validated and resolved for local execution |
+
+### DE-01-G012 — Scanner is full-scan only
+
+| Field | Value |
+| --- | --- |
+| Original severity | P1 |
+| Implementation | Incremental modified-workspace discovery and scanner resume |
+| Files | `ingest.py` |
+| Validation | Scenario D and scenario G |
+| Remaining | Live scanner behavior |
+| Status | Validated and resolved for simulated incremental scanning |
+
+### DE-01-G020 — Orchestration is a CLI replay script
+
+| Field | Value |
+| --- | --- |
+| Original severity | P1 |
+| Implementation | Catalog-driven planner and execution engine with isolation, resume, and retry |
+| Files | `ingest.py`, `cli.py` |
+| Validation | Scenarios A, J, F, and H |
+| Remaining | Persistent scheduler and monitoring remain DE-08 |
+| Status | Validated and resolved for local ingestion orchestration |
+
+### DE-01-G023 — Graph groups and memberships are absent
+
+| Field | Value |
+| --- | --- |
+| Original severity | P1 |
+| Implementation | Catalog-driven group, direct-member, and transitive-member acquisition |
+| Files | `ingest.py`, `source-catalog-2.json` |
+| Validation | Scenario C |
+| Remaining | Graph v1.0 still omits service principals from direct members |
+| Status | Validated and resolved for simulated acquisition |
+
+### DE-02-G049 — Source contract catalog is not yet the executable registry
+
+| Field | Value |
+| --- | --- |
+| Original severity | P2 |
+| Implementation | `source-catalog-2` is the active registry for new ingestion runs |
+| Files | `catalog_execution.py`, `source-catalog-2.json` |
+| Validation | Catalog validation and scenario P |
+| Remaining | Historical replay still uses the frozen legacy registry |
+| Status | Validated and resolved for new ingestion |
+
+### DE-03-G052 — Catalog and registry path placeholders differ
+
+| Field | Value |
+| --- | --- |
+| Original severity | P2 |
+| Implementation | Catalog-2 uses one camelCase placeholder convention |
+| Files | `source-catalog-2.json`, `tools/emit_source_catalog_2.py` |
+| Validation | Catalog-2 validation rejects snake_case placeholders |
+| Remaining | Legacy registry keeps historical names for evidence-4 replay |
+| Status | Validated and resolved for the executable catalog |
+
+### DE-03-G053 — Tenant-state evidence is not an analytical baseline
+
+| Field | Value |
+| --- | --- |
+| Original severity | P2 |
+| Treatment | Distinguished historical analytical evidence, new tenant-state ingestion evidence, and future canonical analytical evidence |
+| Remaining | Do not promote tenant-state evidence before DE-05 through DE-07 validation |
+| Status | Deferred |
+
+Critical path is now DE-04 complete, then DE-05 Bronze architecture. Live Microsoft validation remains open and is not closed by simulated or mock execution.
+
+Remaining after DE-04: P0 4, P1 16, P2 16, P3 6, total 42.
 
 ## Defects versus preferences
 
 Actual defects: G008, G009, G043, G044.
 
-Missing capabilities required for transfer: G001, G002, G004, G005, G006, G007, G010, G011, G014, G019, G020, G022, G023, G024.
+Missing capabilities required for transfer: G001, G002, G005, G006, G007, G010, G014, G019, G022, G024. G004, G011, G020, and G023 are locally resolved for catalog-driven demonstration and remain unproven against a live tenant.
 
 Architectural limitations that block the stated demonstration or reuse goals: G003, G013, G015, G016, G017, G018.
 

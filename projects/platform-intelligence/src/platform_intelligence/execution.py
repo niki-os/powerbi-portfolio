@@ -39,10 +39,12 @@ def build_client(
     transport=None,
     allow_loopback: bool = False,
     execution_config: dict | None = None,
+    executable: bool = False,
 ) -> ApiClient:
+    loader = CatalogRuntime.load_executable if executable else CatalogRuntime.load
     if mode == "demonstration":
         preview = preview_enabled or set()
-        catalog = CatalogRuntime.load(project_root, preview_enabled=preview)
+        catalog = loader(project_root, preview_enabled=preview)
         state = tenant_state or generate_tenant_state()
         provider = auth or SimulatedAuthProvider()
         simulator = transport or StatefulSimulator(state, provider, preview_enabled=preview, faults=faults)
@@ -52,7 +54,7 @@ def build_client(
     config = execution_config or {}
     if not config.get("explicit_enterprise"):
         raise ExecutionError("Enterprise mode requires explicit selection.")
-    catalog = CatalogRuntime.load(project_root, preview_enabled=preview_enabled or set())
+    catalog = loader(project_root, preview_enabled=preview_enabled or set())
     provider = auth or EnterpriseAuthProvider.from_environment()
     http = transport or HttpTransport(allow_loopback=allow_loopback)
     return ApiClient(http, provider, catalog, allow_loopback=allow_loopback)

@@ -2,7 +2,8 @@
 
 Audit date: 29 December 2026.  
 DE-02 update: 29 December 2026.  
-DE-03 update: 29 December 2026.
+DE-03 update: 29 December 2026.  
+DE-04 update: 29 December 2026.
 
 DE-01 recommendations remain below. ADR-15 through ADR-20 record the six decisions approved by the project owner for DE-02. Those approved decisions do not implement transport, simulator, Silver, Gold, or scoring changes. Approved KPI definitions and `kinfield-score-1` remain unchanged unless a later decision explicitly revises them.
 
@@ -312,10 +313,42 @@ Related documents: [target architecture](target-architecture.md), [gap register]
 | Trade-off | In-process simulation does not exercise TLS. That behavior is covered by the HTTP transport tests |
 | Status | Approved for DE-03 |
 
+## ADR-26 — Licensing KPI compatibility
+
+| Item | Decision |
+| --- | --- |
+| Decision | Proceed with unattended acquisition of `assignedLicenses`, `licenseAssignmentStates`, and subscribed SKU inventory |
+| DE-04 | Implement acquisition |
+| DE-06 | Standardize the resulting operational licensing data |
+| DE-07 | Determine whether the resulting evidence satisfies the existing Workload-to-License Alignment KPI contract |
+| KPI | Do not change the KPI definition, wording, calculation, or evidence requirements during DE-04 |
+| Prohibition | Do not use delegated-only `licenseDetails` as an unattended acquisition source |
+| Status | Approved |
+
+## ADR-27 — Core and Extended demonstration profiles
+
+| Item | Decision |
+| --- | --- |
+| Core | Default profile. Supported unattended acquisition foundation. No mandatory Preview dependencies |
+| Extended | Same underlying fictional tenant state wherever practical. Explicitly enables supported optional Preview sources |
+| Preview | Fabric Admin Items and Unused Artifacts remain disabled by default |
+| Isolation | Failure or unavailability of an optional source must not prevent independent Core acquisition |
+| Analytics | Extended coverage does not alter underlying analytical definitions |
+| Status | Approved |
+
+## ADR-28 — Source catalog cutover
+
+| Item | Decision |
+| --- | --- |
+| Decision | Make the source catalog the single authoritative executable acquisition registry during DE-04 |
+| Gate | Complete the transition only after compatibility and regression validation |
+| Legacy registry | May remain as a frozen historical compatibility artifact for reproducing previous evidence versions |
+| Prohibition | After successful cutover, the legacy registry must not serve as a competing active registry for new ingestion runs |
+| Status | Approved. Cutover gate passed for new catalog-driven ingestion |
+
 ## Remaining decisions requiring later approval
 
-1. Whether `assignedLicenses` is sufficient for the approved workload-to-license KPI, or whether the KPI evidence wording must change. ADR-21 defers that analytical decision.
-2. Whether Preview sources may be enabled in a later demonstration evidence version.
-3. The exact DE-04 cutover plan for retiring `config/sources.json`.
+1. Whether `assignedLicenses` is sufficient for the approved workload-to-license KPI, or whether the KPI evidence wording must change. ADR-26 defers that analytical decision to DE-07.
+2. Whether tenant-state ingestion evidence may become a later official analytical baseline after DE-05 through DE-07 validation.
 
-The six DE-01 unresolved decisions are closed by ADR-15 through ADR-20. Decisions 7 through 10 are closed by ADR-21 through ADR-24.
+The six DE-01 unresolved decisions are closed by ADR-15 through ADR-20. Decisions 7 through 10 are closed by ADR-21 through ADR-24. Decisions 11 through 13 are closed by ADR-26 through ADR-28.

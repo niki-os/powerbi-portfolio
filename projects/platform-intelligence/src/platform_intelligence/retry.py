@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+import random
 from dataclasses import dataclass
 
-from platform_intelligence.clock import Sleeper
+from platform_intelligence.clock import Clock, Sleeper
 from platform_intelligence.models import ApiRequest, ApiResponse
 
 RETRYABLE_STATUS = {429, 500, 502, 503, 504}
@@ -19,6 +20,8 @@ class RetryPolicy:
     max_attempts: int = 3
     base_delay_seconds: float = 0
     max_delay_seconds: float = 30
+    max_elapsed_seconds: float | None = None
+    jitter: float = 0.0
 
 
 @dataclass
@@ -40,15 +43,37 @@ def _delay(attempt: int, response: ApiResponse, policy: RetryPolicy) -> float:
             requested = policy.base_delay_seconds
         return min(policy.max_delay_seconds, max(0.0, requested))
     grown = policy.base_delay_seconds * (2 ** max(0, attempt - 1))
-    return min(policy.max_delay_seconds, grown)
+    delay = min(policy.max_delay_seconds, grown)
+    if policy.jitter:
+        delay = min(policy.max_delay_seconds, delay + random.random() * policy.jitter)
+    return delay
 
 
-def send_with_retry(transport, request: ApiRequest, policy: RetryPolicy, sleeper: Sleeper, *, idempotent: bool | None = None) -> SendOutcome:
+def classify_status(status_code: int, *, idempotent: bool) -> str:
+    if status_code in {401}:
+        return "authentication"
+    if status_code in {403}:
+        return "authorization"
+    if status_code == 429:
+        return "throttling"
+    if status_code in RETRYABLE_STATUS and idempotent:
+        return "retryable"
+    if status_code >= 400:
+        return "permanent_failure"
+    return "none"
+
+
+def send_with_retry(transport, request: ApiRequest, policy: RetryPolicy, sleeper: Sleeper, *, idempotent: bool | None = None, clock: Clock | None = None) -> SendOutcome:
     throttles = 0
     last_detail = ""
+    started = clock.now() if clock is not None else None
     if idempotent is None:
         idempotent = request.method.upper() in {"GET", "HEAD"}
     for attempt in range(1, policy.max_attempts + 1):
+        if policy.max_elapsed_seconds is not None and started is not None and clock is not None:
+            elapsed = (clock.now() - started).total_seconds()
+            if elapsed > policy.max_elapsed_seconds:
+                return SendOutcome(None, attempt - 1, max(0, attempt - 2), throttles, "retry_exhausted", "Maximum retry duration elapsed.")
         try:
             response = transport.send(request)
         except TransportError as exc:
