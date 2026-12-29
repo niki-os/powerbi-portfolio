@@ -1,7 +1,8 @@
 # Engineering gap register
 
 Audit date: 29 December 2026. HEAD at DE-01: `438e578b502a259618787f12241e5b65162293dd`.  
-DE-02 update: 29 December 2026. Starting commit `d7b73ef13177adc2af6bf177d39ccb9f7f1b652c`.
+DE-02 update: 29 December 2026. Starting commit `d7b73ef13177adc2af6bf177d39ccb9f7f1b652c`.  
+DE-03 update: 29 December 2026. Starting commit `a28af00c2b58c22d1c5a2263103128b9de331ca1`.
 
 Priorities:
 
@@ -18,13 +19,15 @@ Related documents: [DE-01 architecture audit](DE-01-architecture-audit.md), [roa
 
 DE-01 counts are preserved below. DE-02 does not close transport, simulator, extraction, or deployment gaps merely because the intended design is documented.
 
-| Priority | DE-01 | DE-02 |
-| --- | --- | --- |
-| P0 | 8 | 8 |
-| P1 | 17 | 21 |
-| P2 | 13 | 16 |
-| P3 | 6 | 6 |
-| Total | 44 | 51 |
+| Priority | DE-01 | DE-02 | DE-03 remaining |
+| --- | --- | --- | --- |
+| P0 | 8 | 8 | 5 |
+| P1 | 17 | 21 | 20 |
+| P2 | 13 | 16 | 18 |
+| P3 | 6 | 6 | 6 |
+| Total remaining | 44 | 51 | 49 |
+
+DE-03 remaining counts keep a gap remaining unless implementation and validation closed the original defect. Live Microsoft validation is still outstanding and is not treated as closed by mocks. New DE-03 identifiers: G052 and G053.
 
 New DE-02 identifiers: G045 through G051. Existing identifiers are retained.
 
@@ -585,6 +588,106 @@ New DE-02 identifiers: G045 through G051. Existing identifiers are retained.
 | Remediation | Do not choose one statement as proven |
 | Validation | Later live integration test |
 | Status | Unresolved |
+
+## DE-03 status updates
+
+### DE-01-G001 — No enterprise HTTP transport
+
+| Field | Value |
+| --- | --- |
+| Original severity | P0 |
+| Implementation | `http_transport.py` behind `send`. TLS verification required. No automatic retries |
+| Files | `src/platform_intelligence/http_transport.py`, `tests/unit/test_communication.py` |
+| Validation | Local loopback HTTP tests and scenario I |
+| Remaining | Live Microsoft HTTP execution |
+| Status | Validated and resolved for local transport. Live tenant execution remains open |
+
+### DE-01-G002 — No authentication provider
+
+| Field | Value |
+| --- | --- |
+| Original severity | P0 |
+| Implementation | Simulated provider and Azure Identity enterprise provider |
+| Files | `src/platform_intelligence/auth.py` |
+| Validation | Audience, cache, expiry, renewal, and mocked enterprise credential tests |
+| Remaining | Real token acquisition |
+| Status | Validated and resolved for local providers. Live authentication remains open |
+
+### DE-01-G003 — Simulator is fixture replay
+
+| Field | Value |
+| --- | --- |
+| Original severity | P0 |
+| Implementation | Tenant-state simulator is the new demonstration path. Fixture replay remains for tests and evidence-4 |
+| Files | `tenant_state.py`, `endpoint_simulator.py` |
+| Validation | Scanner subset, pagination, Preview, and authorization tests |
+| Remaining | Deferred endpoints and full Kinfield-scale tenant-state evidence |
+| Status | In progress |
+
+### DE-01-G008 — Persistence and logs hardcode simulator origin
+
+| Field | Value |
+| --- | --- |
+| Original severity | P0 |
+| Implementation | Origin and evidence origin now come from the active transport. Secrets are redacted |
+| Files | `extract.py`, `runner.py`, `logbook.py` |
+| Validation | Legacy origin tests still pass. New client logs `simulated_api` or `enterprise_http` |
+| Remaining | Bronze redesign remains DE-05 |
+| Status | Validated and resolved for communication metadata |
+
+### DE-01-G014 — No authentication or authorization failure handling
+
+| Field | Value |
+| --- | --- |
+| Original severity | P1 |
+| Implementation | Client renews once on expired-token 401. Other 401/403 remain permanent |
+| Files | `client.py`, `auth.py`, `endpoint_simulator.py` |
+| Validation | Expired-token renewal test and authorization scenario F |
+| Remaining | Live tenant-setting and permission enforcement |
+| Status | Validated and resolved for simulated recovery |
+
+### DE-02-G048 — Activity simulator still emits undocumented `lastResultSet`
+
+| Field | Value |
+| --- | --- |
+| Original severity | P1 |
+| Implementation | New simulator omits the field. Legacy fixtures and extractor still accept it for evidence-4 |
+| Files | `endpoint_simulator.py`, `extract.py` |
+| Validation | Scenario A and activity contract test |
+| Remaining | Evidence-4 fixture path |
+| Status | In progress |
+
+### DE-02-G049 — Source contract catalog is not yet the executable registry
+
+| Field | Value |
+| --- | --- |
+| Original severity | P2 |
+| Implementation | Catalog now drives client eligibility, routing, audience, and Preview restrictions |
+| Files | `catalog_runtime.py`, `client.py` |
+| Validation | `validate-catalog` and unsupported-source tests |
+| Remaining | DE-04 orchestration migration and registry retirement |
+| Status | In progress |
+
+### DE-03-G052 — Catalog and registry path placeholders differ
+
+| Field | Value |
+| --- | --- |
+| Severity | P2 |
+| Current | Registry uses `{group_id}`; catalog uses `{groupId}` |
+| Implementation | Compatibility comparison normalizes placeholders |
+| Remaining | DE-04 should adopt one placeholder convention |
+| Status | Open |
+
+### DE-03-G053 — Tenant-state evidence is not an analytical baseline
+
+| Field | Value |
+| --- | --- |
+| Severity | P2 |
+| Current | `kinfield-tenant-state-1` supports simulator development |
+| Remaining | Later evidence versioning and analytical reconciliation. Do not replace evidence-4 prematurely |
+| Status | Deferred |
+
+Critical path remains DE-03 communication foundation, then DE-04 orchestration. G004 fan-out is still open and still blocks tenant inventory.
 
 ## Defects versus preferences
 

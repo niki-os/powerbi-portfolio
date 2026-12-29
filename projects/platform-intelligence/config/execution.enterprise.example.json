@@ -1,0 +1,14 @@
+{
+  "mode": "enterprise",
+  "explicit_enterprise": true,
+  "auth_provider": "enterprise_service_principal",
+  "transport": "http",
+  "tenant_id": "${PLATFORM_INTELLIGENCE_TENANT_ID}",
+  "client_id": "${PLATFORM_INTELLIGENCE_CLIENT_ID}",
+  "credential": {
+    "type": "environment_client_secret",
+    "secret_env": "PLATFORM_INTELLIGENCE_CLIENT_SECRET"
+  },
+  "preview_sources_enabled": [],
+  "notes": "Placeholders only. Do not commit secrets. DE-03 does not acquire live Microsoft tokens."
+}

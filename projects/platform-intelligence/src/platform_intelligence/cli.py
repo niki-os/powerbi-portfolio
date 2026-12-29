@@ -93,6 +93,18 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--all-smoke", action="store_true", help="Run the smoke group.")
     run.add_argument("--window", help="Inclusive observation window, for example 2026-04-02:2026-04-03.")
     run.add_argument("--scenario", default="success", help="Deterministic simulator scenario.")
+    run.add_argument("--transport", default="fixture", choices=["fixture", "tenant-state"], help="Fixture replay or tenant-state simulator.")
+    sub.add_parser("validate-catalog", help="Validate the source contract catalog.")
+    generate_state = sub.add_parser("generate-tenant-state", help="Generate deterministic fictional tenant state.")
+    generate_state.add_argument("--output", help="Output JSON path.")
+    generate_state.add_argument("--seed", type=int, default=20261229)
+    generate_state.add_argument("--size", default="small", choices=["small", "demo"])
+    simulate = sub.add_parser("simulate-endpoint", help="Call one catalog source through the demonstration client.")
+    simulate.add_argument("--source", required=True)
+    simulate.add_argument("--query", action="append", default=[], help="Query pair key=value.")
+    simulate.add_argument("--enable-preview", action="append", default=[])
+    demo = sub.add_parser("run-demo-scenarios", help="Execute DE-03 demonstration scenarios A-K.")
+    demo.add_argument("--output", help="Directory for sanitized scenario evidence.")
     sub.add_parser("generate", help="Generate the deterministic Kinfield evidence fixtures.")
     sub.add_parser("validate-evidence", help="Check generated Kinfield evidence without calculating KPIs.")
     replay = sub.add_parser("replay", help="Ingest Kinfield history through the simulator.")
@@ -166,6 +178,53 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "validate-config":
         print(f"Configuration {config.config_version} is valid. {len(config.sources)} sources.")
         return 0
+    if args.command == "validate-catalog":
+        from platform_intelligence.catalog_runtime import CatalogRuntime
+        from platform_intelligence.source_contracts import validate_project_catalog
+
+        errors = validate_project_catalog(root)
+        if errors:
+            for item in errors:
+                print(item, file=sys.stderr)
+            return 1
+        catalog = CatalogRuntime.load(root)
+        findings = catalog.compatibility_report(config.sources)
+        if findings:
+            for item in findings:
+                print(item, file=sys.stderr)
+            return 1
+        print(f"Catalog {catalog.catalog.get('catalog_version')} is valid. {len(catalog.sources)} sources.")
+        return 0
+    if args.command == "generate-tenant-state":
+        from platform_intelligence.tenant_state import generate_tenant_state
+
+        state = generate_tenant_state(seed=args.seed, size=args.size)
+        output = Path(args.output).resolve() if args.output else root / "runtime" / "tenant-state.json"
+        state.save(output)
+        print(f"Wrote tenant state {state.version} seed={state.seed} workspaces={len(state.workspaces)} to {output}")
+        return 0
+    if args.command == "simulate-endpoint":
+        from platform_intelligence.execution import build_client
+        from platform_intelligence.source_contracts import ContractError
+
+        query = []
+        for item in args.query:
+            key, value = item.split("=", 1)
+            query.append((key, value))
+        client = build_client(root, mode="demonstration", preview_enabled=set(args.enable_preview))
+        try:
+            response = client.execute_source(args.source, query=tuple(query))
+        except ContractError as exc:
+            print(str(exc), file=sys.stderr)
+            return 1
+        print(json.dumps({"status": response.status_code, "origin": response.origin, "bytes": len(response.body)}, sort_keys=True))
+        return 0 if response.status_code < 400 else 1
+    if args.command == "run-demo-scenarios":
+        sys.path.insert(0, str(root))
+        from validation.run_de03_scenarios import main as scenario_main
+
+        output = Path(args.output).resolve() if args.output else root / "runtime" / "de03-scenarios"
+        return scenario_main([str(root), str(output)])
     if args.command == "sources":
         for source in config.sources.values():
             print(f"{source.id}\t{source.family}\t{source.classification}\t{source.strategy}")
@@ -379,7 +438,8 @@ def main(argv: list[str] | None = None) -> int:
             window=window,
             clock=Clock(),
             sleeper=Sleeper(),
+            transport_mode=args.transport,
         )
         return _print_manifests([manifest])
-    manifests = execute_many(config, source_ids, runtime, scenario=args.scenario, window=window)
+    manifests = execute_many(config, source_ids, runtime, scenario=args.scenario, window=window, transport_mode=args.transport)
     return _print_manifests(manifests)

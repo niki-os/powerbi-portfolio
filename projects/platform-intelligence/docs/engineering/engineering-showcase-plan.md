@@ -54,14 +54,14 @@ Architecture narrative, decision rationale, and limitation statements remain aut
 
 ## What the current repository can already show
 
-The current repository can already show source configuration, fixture-based extraction, retry tests, Bronze checksums, Silver and Gold outputs, scoring, and independent validators. Those artifacts should be labeled as current demonstration behavior. They should not be presented as contract-faithful HTTP simulation.
+The current repository can already show source configuration, fixture-based extraction, retry tests, Bronze checksums, Silver and Gold outputs, scoring, and independent validators. DE-03 adds sanitized tenant-state simulation, audience isolation, scanner batch isolation, throttling recovery, and local HTTP transport evidence. Those artifacts are simulated or mock-tested. They are not live Microsoft execution.
 
 ## What must wait
 
 The following showcase claims should wait until the corresponding engineering phases are complete:
 
-- Contract-faithful simulator walkthroughs
-- Authentication failure demonstrations
+- Full Kinfield-scale tenant-state analytical baseline
+- Live authentication and tenant validation
 - Shared fan-out without Kinfield-only drivers
 - Bronze replay without log reconstruction
 - Pipeline observability dataset

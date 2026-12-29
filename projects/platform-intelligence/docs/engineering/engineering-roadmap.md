@@ -1,7 +1,8 @@
 # Engineering roadmap
 
 Audit date: 29 December 2026. HEAD at DE-01: `438e578b502a259618787f12241e5b65162293dd`.  
-DE-02 update: 29 December 2026.
+DE-02 update: 29 December 2026.  
+DE-03 update: 29 December 2026.
 
 This roadmap revises the starting DE-02 through DE-13 workstreams from the audit findings. It does not authorize implementation. Report work, including Prompt 28H, remains suspended until the data engineering workstream is complete.
 
@@ -83,6 +84,8 @@ After DE-02:
 **Effort.** Large.
 
 **Approvals.** New Kinfield evidence version after simulator redesign.
+
+**DE-03 status.** Communication foundation implemented. Tenant-state simulator is available for demonstration. Evidence-4 remains the official analytical baseline. DE-04 is next and is not started.
 
 ## DE-04 — Ingestion resilience and incremental processing
 

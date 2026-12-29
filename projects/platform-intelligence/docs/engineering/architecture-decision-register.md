@@ -1,7 +1,8 @@
 # Architecture decision register
 
 Audit date: 29 December 2026.  
-DE-02 update: 29 December 2026.
+DE-02 update: 29 December 2026.  
+DE-03 update: 29 December 2026.
 
 DE-01 recommendations remain below. ADR-15 through ADR-20 record the six decisions approved by the project owner for DE-02. Those approved decisions do not implement transport, simulator, Silver, Gold, or scoring changes. Approved KPI definitions and `kinfield-score-1` remain unchanged unless a later decision explicitly revises them.
 
@@ -262,11 +263,59 @@ Related documents: [target architecture](target-architecture.md), [gap register]
 | Current example | `powerbi.gateways` is retained as restricted. `supplementary.gateway_inventory` is proposed |
 | Status | Approved |
 
+## ADR-21 — Application-compatible license acquisition
+
+| Item | Decision |
+| --- | --- |
+| Decision | Use Microsoft Graph user properties `assignedLicenses` and `licenseAssignmentStates` as the primary unattended license assignment acquisition strategy. Use subscribed SKU information for enrichment |
+| Historical contract | Retain `licenseDetails` for documentation and historical reproducibility. Do not treat it as a supported unattended acquisition source |
+| KPI | Do not modify the Workload-to-License Alignment KPI evidence contract during DE-03. Compatibility is validated in a later analytical phase |
+| Status | Approved |
+
+## ADR-22 — Optional Preview Fabric Admin Items
+
+| Item | Decision |
+| --- | --- |
+| Decision | Support the documented Preview Fabric Admin Items endpoint as an optional capability |
+| Default | Disabled |
+| Core behavior | The core framework remains functional when the endpoint is disabled, unavailable, or unauthorized |
+| Coverage | Resulting inventory coverage limitations must be explicit |
+| Status | Approved |
+
+## ADR-23 — Transition to an executable source catalog
+
+| Item | Decision |
+| --- | --- |
+| Decision | Begin the transition from the legacy executable registry to the authoritative source catalog during DE-03 |
+| Catalog use | Endpoint definitions, request routing, authentication requirements, token audiences, source eligibility, Preview restrictions, and simulator contract requirements |
+| Deferred | Discovery, fan-out, scheduling, dependencies, and extraction orchestration migrate in DE-04 |
+| Retirement | Retire the legacy registry only after compatibility and regression validation pass |
+| Prohibition | Do not establish two permanent competing sources of acquisition configuration |
+| Status | Approved |
+
+## ADR-24 — Optional Preview Unused Artifacts enrichment
+
+| Item | Decision |
+| --- | --- |
+| Decision | Support the documented Preview Unused Artifacts endpoint as an optional enrichment capability |
+| Default | Disabled |
+| Methodology | Do not replace or override the independently defined consumption-based inactivity methodology |
+| Comparison | Future comparisons must account for differences in definitions, scope, historical windows, and evidence coverage |
+| Status | Approved |
+
+## ADR-25 — In-process demonstration simulator
+
+| Item | Decision |
+| --- | --- |
+| Decision | Use an in-process stateful simulator as the default demonstration transport. Use local HTTP infrastructure only to test the enterprise HTTP transport |
+| Rationale | Demonstration remains credential-free and simple. HTTP header, timeout, and TLS behavior are still tested without contacting Microsoft |
+| Trade-off | In-process simulation does not exercise TLS. That behavior is covered by the HTTP transport tests |
+| Status | Approved for DE-03 |
+
 ## Remaining decisions requiring later approval
 
-1. Whether `assignedLicenses` is sufficient for the approved workload-to-license KPI, or whether the KPI evidence wording must change.
-2. Whether Preview `fabric.admin_items` may be enabled in a later demonstration evidence version.
-3. When the source contract catalog becomes the executable registry.
-4. Whether unused-artifact Preview output may be used as enrichment without changing the approved inactivity methodology.
+1. Whether `assignedLicenses` is sufficient for the approved workload-to-license KPI, or whether the KPI evidence wording must change. ADR-21 defers that analytical decision.
+2. Whether Preview sources may be enabled in a later demonstration evidence version.
+3. The exact DE-04 cutover plan for retiring `config/sources.json`.
 
-The six DE-01 unresolved decisions are closed by ADR-15 through ADR-20.
+The six DE-01 unresolved decisions are closed by ADR-15 through ADR-20. Decisions 7 through 10 are closed by ADR-21 through ADR-24.

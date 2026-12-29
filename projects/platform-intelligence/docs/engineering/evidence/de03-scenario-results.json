@@ -1,0 +1,181 @@
+{
+  "generated_at": "2026-12-15T12:00:00+00:00",
+  "microsoft_endpoints_contacted": false,
+  "passed": true,
+  "scenarios": [
+    {
+      "actual": {
+        "event_ids": [
+          "1842327a-6713-6e4d-e397-b03423bb1fcd",
+          "30890d35-1a3e-544a-1800-d2c2ee91fce8",
+          "347f205d-a476-7b68-6ac0-55827499e9fa",
+          "f5a82349-c9dc-c25e-9f7e-cae3f4a8eb55",
+          "f91dd3fd-6d00-60d9-4ad5-b255784bbe51",
+          "381788db-1c65-4659-1d2f-27ffc7362a62"
+        ],
+        "lastResultSet_present": false,
+        "pages": 3,
+        "persisted_ids": [
+          "1842327a-6713-6e4d-e397-b03423bb1fcd",
+          "30890d35-1a3e-544a-1800-d2c2ee91fce8",
+          "347f205d-a476-7b68-6ac0-55827499e9fa",
+          "f5a82349-c9dc-c25e-9f7e-cae3f4a8eb55",
+          "f91dd3fd-6d00-60d9-4ad5-b255784bbe51",
+          "381788db-1c65-4659-1d2f-27ffc7362a62"
+        ],
+        "persisted_pages": 3,
+        "persisted_status": "complete"
+      },
+      "expected": {
+        "event_ids": [
+          "1842327a-6713-6e4d-e397-b03423bb1fcd",
+          "30890d35-1a3e-544a-1800-d2c2ee91fce8",
+          "347f205d-a476-7b68-6ac0-55827499e9fa",
+          "f5a82349-c9dc-c25e-9f7e-cae3f4a8eb55",
+          "f91dd3fd-6d00-60d9-4ad5-b255784bbe51",
+          "381788db-1c65-4659-1d2f-27ffc7362a62"
+        ],
+        "lastResultSet_absent": true,
+        "min_pages": 2,
+        "persisted": true
+      },
+      "id": "A",
+      "passed": true
+    },
+    {
+      "actual": [
+        "3152c861-3637-3245-b441-7dcc35ff534e"
+      ],
+      "expected": [
+        "3152c861-3637-3245-b441-7dcc35ff534e"
+      ],
+      "id": "B",
+      "passed": true
+    },
+    {
+      "actual": [
+        "3152c861-3637-3245-b441-7dcc35ff534e",
+        "c7b24231-a67a-37f8-b7ae-73792043a613"
+      ],
+      "expected": [
+        "3152c861-3637-3245-b441-7dcc35ff534e",
+        "c7b24231-a67a-37f8-b7ae-73792043a613"
+      ],
+      "id": "C",
+      "passed": true
+    },
+    {
+      "actual": {
+        "accepted": 200,
+        "rejected": 401
+      },
+      "expected": {
+        "accepted": 200,
+        "rejected": 401
+      },
+      "id": "D",
+      "passed": true
+    },
+    {
+      "actual": {
+        "logical": "committed",
+        "status": "complete",
+        "throttles": 1
+      },
+      "expected": {
+        "logical": "committed",
+        "status": "complete",
+        "throttles": 1
+      },
+      "id": "E",
+      "passed": true
+    },
+    {
+      "actual": {
+        "body": {
+          "error": {
+            "code": "Forbidden",
+            "message": "Workspace item inventory requires workspace access."
+          }
+        },
+        "status": 403
+      },
+      "expected": {
+        "empty_success": false,
+        "status": 403
+      },
+      "id": "F",
+      "passed": true
+    },
+    {
+      "actual": {
+        "core": 200,
+        "disabled": 404,
+        "enabled": 200
+      },
+      "expected": {
+        "core": 200,
+        "disabled": 404,
+        "enabled": 200
+      },
+      "id": "G",
+      "passed": true
+    },
+    {
+      "actual": {
+        "gateways": "unsupported_unattended",
+        "license_details": "unsupported_unattended"
+      },
+      "expected": {
+        "gateways": "unsupported_unattended",
+        "license_details": "unsupported_unattended"
+      },
+      "id": "H",
+      "passed": true
+    },
+    {
+      "actual": {
+        "microsoft_contacted": false,
+        "origin": "enterprise_http",
+        "status": 200,
+        "url": "http://127.0.0.1:64492/v1.0/myorg/admin/capacities"
+      },
+      "expected": {
+        "microsoft_contacted": false,
+        "origin": "enterprise_http",
+        "status": 200
+      },
+      "id": "I",
+      "passed": true
+    },
+    {
+      "actual": {
+        "has_assignedLicenses": true,
+        "sku_count": 1,
+        "skus_status": 200,
+        "users_status": 200
+      },
+      "expected": {
+        "kpi_changed": false,
+        "skus_status": 200,
+        "users_status": 200
+      },
+      "id": "J",
+      "passed": true
+    },
+    {
+      "actual": {
+        "note": "Full evidence-4 analytical baseline is reproduced separately in an isolated worktree.",
+        "readme_exists": true
+      },
+      "expected": {
+        "evidence_version": "kinfield-evidence-4",
+        "legacy_replay_available": true
+      },
+      "id": "K",
+      "passed": true
+    }
+  ],
+  "seed": 20261229,
+  "tenant_state_version": "kinfield-tenant-state-1"
+}

@@ -30,7 +30,7 @@ Fixture field names follow those pages. Smoke identifiers, names, and activity r
 
 ## Documented contracts and demonstration contracts
 
-API-shaped fixtures imitate published request paths, pagination, and response fields. The simulator returns those fixtures. It is not the Microsoft service.
+API-shaped fixtures imitate published request paths, pagination, and response fields. Legacy replay still returns those fixtures. The DE-03 demonstration simulator generates responses from fictional tenant state. Neither path is the Microsoft service.
 
 Supplementary files are original demonstration contracts. Their `contract` field is `original_demonstration`. They are not described as Power BI, Fabric, or Graph responses. Capacity performance, gateway availability intervals, incidents, expenditure, ownership, and governance files are in this group because the reviewed public APIs do not provide those histories.
 
@@ -50,7 +50,7 @@ Supplementary files are original demonstration contracts. Their `contract` field
 | Python 3.11+ standard library | Ingestion, JSON, hashing, CLI | Python Software Foundation License |
 | pytest 8.3 or newer | Automated tests, optional extra | MIT |
 
-There is no runtime dependency beyond the Python standard library. Pytest is installed only for development.
+Demonstration ingestion still runs from the Python standard library. Pytest is installed for development. Enterprise HTTP and authentication extras are `httpx` and `azure-identity`. DE-03 tests those extras with local endpoints and mocked credentials.
 
 ## Kinfield evidence
 

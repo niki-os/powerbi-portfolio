@@ -43,16 +43,19 @@ def _delay(attempt: int, response: ApiResponse, policy: RetryPolicy) -> float:
     return min(policy.max_delay_seconds, grown)
 
 
-def send_with_retry(transport, request: ApiRequest, policy: RetryPolicy, sleeper: Sleeper) -> SendOutcome:
+def send_with_retry(transport, request: ApiRequest, policy: RetryPolicy, sleeper: Sleeper, *, idempotent: bool | None = None) -> SendOutcome:
     throttles = 0
     last_detail = ""
+    if idempotent is None:
+        idempotent = request.method.upper() in {"GET", "HEAD"}
     for attempt in range(1, policy.max_attempts + 1):
         try:
             response = transport.send(request)
         except TransportError as exc:
             last_detail = str(exc)
-            if attempt == policy.max_attempts:
-                return SendOutcome(None, attempt, attempt - 1, throttles, "retry_exhausted", last_detail)
+            if not idempotent or attempt == policy.max_attempts:
+                error_class = "permanent_failure" if not idempotent else "retry_exhausted"
+                return SendOutcome(None, attempt, attempt - 1, throttles, error_class, last_detail)
             sleeper.sleep(_delay(attempt, ApiResponse(503, {}, b""), policy))
             continue
         if response.status_code == 429:
@@ -61,6 +64,8 @@ def send_with_retry(transport, request: ApiRequest, policy: RetryPolicy, sleeper
             return SendOutcome(response, attempt, attempt - 1, throttles, "none", "")
         last_detail = f"HTTP {response.status_code}"
         retryable = response.status_code in RETRYABLE_STATUS
+        if response.status_code != 429 and not idempotent:
+            retryable = False
         if not retryable:
             return SendOutcome(response, attempt, attempt - 1, throttles, "permanent_failure", last_detail)
         if attempt == policy.max_attempts:

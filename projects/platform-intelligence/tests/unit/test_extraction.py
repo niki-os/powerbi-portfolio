@@ -206,4 +206,4 @@ def test_manifest_records_simulated_origin(tmp_path: Path):
     lines = log_files[0].read_text(encoding="utf-8").splitlines()
     first = json.loads(lines[0])
     assert first["origin"] == "simulator"
-    assert "not a Microsoft tenant observation" in first["note"]
+    assert "not a live Microsoft tenant observation" in first["note"]

@@ -45,6 +45,10 @@ def _day(request: ApiRequest) -> str | None:
 class SimulatedTransport:
     """Routes requests to small smoke fixtures and optional fault scenarios."""
 
+    origin = "simulator"
+    simulated = True
+    provider_type = "fixture"
+
     def __init__(self, fixture_dir: Path, scenario: str = "success"):
         self.fixture_dir = fixture_dir
         self.scenario = scenario

@@ -8,6 +8,7 @@ from pathlib import Path
 from platform_intelligence.bronze import BronzeStore, sha256_bytes
 from platform_intelligence.clock import Clock, Sleeper
 from platform_intelligence.config import ProjectConfig, SourceSpec
+from platform_intelligence.destinations import DestinationError, validate_continuation_url
 from platform_intelligence.logbook import ExecutionLog
 from platform_intelligence.models import ApiRequest, ExtractionResult, StoredArtifact
 from platform_intelligence.retry import RetryPolicy, send_with_retry
@@ -32,7 +33,7 @@ def _service_url(source: SourceSpec, **params) -> str:
 
 
 def _request(source: SourceSpec, url: str, query: tuple[tuple[str, str], ...] = (), body: dict | None = None) -> ApiRequest:
-    return ApiRequest(source.raw.get("method", "GET"), url, query, body, source.id)
+    return ApiRequest(source.raw.get("method", "GET"), url, query, body, source.id, family=source.family)
 
 
 def _parse_json(body: bytes):
@@ -49,7 +50,11 @@ def _next_request(source: SourceSpec, current: ApiRequest, payload) -> ApiReques
         uri = payload.get("continuationUri")
         if not uri:
             return None
-        return ApiRequest("GET", uri, (), None, source.id)
+        try:
+            validate_continuation_url(uri, source.family)
+        except DestinationError as exc:
+            raise DestinationError(str(exc)) from exc
+        return ApiRequest("GET", uri, (), None, source.id, family=source.family)
     if kind == "continuation_token":
         token = payload.get("continuationToken")
         if not token:
@@ -62,7 +67,11 @@ def _next_request(source: SourceSpec, current: ApiRequest, payload) -> ApiReques
         link = payload.get("@odata.nextLink")
         if not link:
             return None
-        return ApiRequest("GET", link, (), None, source.id)
+        try:
+            validate_continuation_url(link, source.family)
+        except DestinationError as exc:
+            raise DestinationError(str(exc)) from exc
+        return ApiRequest("GET", link, (), None, source.id, family=source.family)
     return None
 
 
@@ -92,8 +101,10 @@ def _persist(ctx: ExtractionContext, source: SourceSpec, period: str, sequence: 
         "status_code": response.status_code,
         "extracted_at": ctx.clock.now().isoformat(),
         "scenario": ctx.scenario,
-        "simulated": True,
-        "origin": "simulator",
+        "simulated": bool(getattr(response, "simulated", True)),
+        "origin": getattr(ctx.transport, "origin", getattr(response, "origin", "simulator")),
+        "evidence_origin": getattr(response, "origin", getattr(ctx.transport, "origin", "simulator")),
+        "correlation_id": getattr(response, "correlation_id", ""),
     }
     count = record_count(payload_for_count) if payload_for_count is not None else None
     artifact = ctx.store.write_payload(
@@ -176,7 +187,12 @@ def paginate(ctx: ExtractionContext, source: SourceSpec, period: str, first: Api
         artifacts.append(artifact)
         bodies.append(outcome.response.body)
         sequence += 1
-        request = _next_request(source, request, payload)
+        try:
+            request = _next_request(source, request, payload)
+        except DestinationError as exc:
+            result = _fail("failed", "untrusted_continuation", str(exc), artifacts, retries, throttles)
+            result.payload_sha256 = sha256_bytes(b"".join(bodies))
+            return result
     total = sum(item.record_count or 0 for item in artifacts)
     empty = total == 0
     return ExtractionResult(
@@ -334,8 +350,8 @@ def run_scanner(ctx: ExtractionContext, source: SourceSpec, window: tuple[date, 
     query = tuple((key, str(value)) for key, value in source.raw.get("scan_query", {}).items())
     for offset in range(0, len(workspace_ids), 100):
         batch = workspace_ids[offset : offset + 100]
-        submit = ApiRequest("POST", submit_url, query, {"workspaces": batch}, source.id)
-        outcome = send_with_retry(ctx.transport, submit, ctx.policy, ctx.sleeper)
+        submit = ApiRequest("POST", submit_url, query, {"workspaces": batch}, source.id, family=source.family)
+        outcome = send_with_retry(ctx.transport, submit, ctx.policy, ctx.sleeper, idempotent=False)
         retries += outcome.retries
         throttles += outcome.throttles
         if outcome.response is None or outcome.error_class != "none" or outcome.response.status_code != 202:
@@ -358,7 +374,7 @@ def run_scanner(ctx: ExtractionContext, source: SourceSpec, window: tuple[date, 
                 ctx.sleeper.sleep(ctx.config.poll_interval_seconds)
             status_url = f"{source.raw['service'].rstrip('/')}/v1.0/myorg/admin/workspaces/scanStatus/{scan_id}"
             ctx.log.event("scan_poll", source_id=source.id, scan_id=scan_id, poll=poll + 1)
-            polled = send_with_retry(ctx.transport, ApiRequest("GET", status_url, (), None, source.id), ctx.policy, ctx.sleeper)
+            polled = send_with_retry(ctx.transport, ApiRequest("GET", status_url, (), None, source.id, family=source.family), ctx.policy, ctx.sleeper)
             retries += polled.retries
             throttles += polled.throttles
             if polled.response is None or polled.error_class != "none":
@@ -380,7 +396,7 @@ def run_scanner(ctx: ExtractionContext, source: SourceSpec, window: tuple[date, 
         else:
             return _fail("failed", "async_timeout", "Scan polling reached max_polls before Succeeded.", artifacts, retries, throttles)
         result_url = f"{source.raw['service'].rstrip('/')}/v1.0/myorg/admin/workspaces/scanResult/{scan_id}"
-        fetched = send_with_retry(ctx.transport, ApiRequest("GET", result_url, (), None, source.id), ctx.policy, ctx.sleeper)
+        fetched = send_with_retry(ctx.transport, ApiRequest("GET", result_url, (), None, source.id, family=source.family), ctx.policy, ctx.sleeper)
         retries += fetched.retries
         throttles += fetched.throttles
         if fetched.response is None or fetched.error_class != "none":

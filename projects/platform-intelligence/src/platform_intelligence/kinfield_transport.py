@@ -12,6 +12,9 @@ from platform_intelligence.simulator import SimulatedTransport, _response
 class KinfieldTransport(SimulatedTransport):
     """Historical fixture transport. Request URLs select the entity. observation_at selects the snapshot."""
 
+    origin = "simulator"
+    evidence_origin = "historical_fixture"
+
     def __init__(self, fixture_dir: Path, scenario: str = "success", observation_at: str | None = None):
         super().__init__(fixture_dir, scenario)
         self.observation_at = observation_at

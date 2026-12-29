@@ -1,6 +1,6 @@
 # Power BI & Fabric Platform Intelligence
 
-Demonstration ingestion and analytical framework for a fictional platform-operations case study. This phase reads API-shaped fixtures through a simulator and original supplementary files. It does not connect to a Microsoft tenant, Fabric, Azure, or Databricks.
+Demonstration ingestion and analytical framework for a fictional platform-operations case study. Demonstration mode can use fixture replay or the tenant-state API simulator. It does not connect to a Microsoft tenant, Fabric, Azure, or Databricks.
 
 The framework persists original payloads in local Bronze storage, writes execution manifests, and keeps logical checkpoints. A deterministic generator produces the fictional Kinfield evidence set, and `replay` ingests that history through the same simulator. Silver and Gold rebuild KPI actuals from that Bronze history. The scoring engine then evaluates those actuals with `kinfield-score-1`. The Power BI semantic model imports those Gold results. Report pages are not authored yet.
 
@@ -22,6 +22,10 @@ Run these from `projects/platform-intelligence`.
 
 ```text
 python -m platform_intelligence validate-config
+python -m platform_intelligence validate-catalog
+python -m platform_intelligence generate-tenant-state
+python -m platform_intelligence simulate-endpoint --source powerbi.capacities
+python -m platform_intelligence run-demo-scenarios
 python -m platform_intelligence sources
 python -m platform_intelligence run --source powerbi.activity_events --window 2026-04-02:2026-04-03
 python -m platform_intelligence run --group smoke

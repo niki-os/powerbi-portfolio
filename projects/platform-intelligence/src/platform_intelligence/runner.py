@@ -107,8 +107,9 @@ def _manifest(
         "proposed_watermark": result.proposed_watermark,
         "committed_watermark": committed_watermark,
         "logical_commit": logical_commit,
-        "origin": "simulator",
-        "simulated": True,
+        "origin": result.extra.get("origin", "simulator"),
+        "simulated": result.extra.get("simulated", True),
+        "evidence_origin": result.extra.get("evidence_origin", result.extra.get("origin", "simulator")),
         "extra": result.extra,
     }
 
@@ -141,6 +142,7 @@ def execute_source(
     parameters: dict | None = None,
     fixture_dir: Path | None = None,
     file_path: str | None = None,
+    transport_mode: str = "fixture",
 ) -> dict:
     clock = clock or Clock()
     sleeper = sleeper or Sleeper()
@@ -148,14 +150,22 @@ def execute_source(
     source = bind_source(source, parameters, file_path)
     store = BronzeStore(runtime_root)
     checkpoints = CheckpointStore(runtime_root)
-    log = ExecutionLog(runtime_root, run_id, clock)
+    origin = "simulator"
     if transport is None:
-        if profile == "kinfield":
+        if transport_mode == "tenant-state":
+            from platform_intelligence.execution import build_client
+
+            transport = build_client(config.root, mode="demonstration")
+            origin = getattr(transport, "origin", "simulated_api")
+        elif profile == "kinfield":
             from platform_intelligence.kinfield_transport import KinfieldTransport
 
             transport = KinfieldTransport(fixture_dir or (config.root / "fixtures" / "kinfield"), scenario, observation_at)
         else:
             transport = SimulatedTransport(fixture_dir or (config.root / "fixtures" / "smoke" / "api"), scenario)
+    else:
+        origin = getattr(transport, "origin", "simulator")
+    log = ExecutionLog(runtime_root, run_id, clock, origin=origin)
     if observation_at and hasattr(transport, "observation_at"):
         transport.observation_at = observation_at
     started = clock.now()
@@ -182,6 +192,9 @@ def execute_source(
         result.extra["observation_at"] = observation_at
     elif result.observation_end:
         result.extra.setdefault("observation_at", f"{result.observation_end}T23:59:59Z")
+    result.extra["origin"] = origin
+    result.extra["simulated"] = bool(getattr(transport, "simulated", True))
+    result.extra["evidence_origin"] = getattr(transport, "evidence_origin", origin)
     reported_coverage = getattr(transport, "last_source_coverage", None)
     if reported_coverage:
         result.extra["source_coverage"] = reported_coverage
@@ -254,6 +267,7 @@ def execute_many(
     window: tuple[date, date] | None = None,
     clock: Clock | None = None,
     sleeper: Sleeper | None = None,
+    transport_mode: str = "fixture",
 ) -> list[dict]:
     clock = clock or Clock()
     parent_run = new_run_id(clock)
@@ -262,7 +276,7 @@ def execute_many(
     manifests = []
     for source_id in source_ids:
         source = config.sources[source_id]
-        transport = SimulatedTransport(config.root / "fixtures" / "smoke" / "api", scenario)
+        transport = None if transport_mode == "tenant-state" else SimulatedTransport(config.root / "fixtures" / "smoke" / "api", scenario)
         manifests.append(
             execute_source(
                 config,
@@ -273,6 +287,7 @@ def execute_many(
                 clock=clock,
                 sleeper=sleeper,
                 transport=transport,
+                transport_mode=transport_mode,
             )
         )
     failed = [item["source_id"] for item in manifests if item["completeness_status"] != "complete"]
