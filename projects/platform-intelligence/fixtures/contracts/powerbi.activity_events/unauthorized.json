@@ -1,0 +1,18 @@
+{
+  "source_id": "powerbi.activity_events",
+  "example_class": "framework_fault_injection",
+  "notes": "Framework-generated authentication failure. Not a captured live body.",
+  "request": {
+    "method": "GET",
+    "url": "https://api.powerbi.com/v1.0/myorg/admin/activityevents"
+  },
+  "response": {
+    "status": 401,
+    "body": {
+      "error": {
+        "code": "Unauthorized",
+        "message": "Framework fault scenario. Live error body requires integration validation."
+      }
+    }
+  }
+}

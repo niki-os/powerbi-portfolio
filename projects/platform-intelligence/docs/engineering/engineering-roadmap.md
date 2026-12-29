@@ -1,6 +1,7 @@
 # Engineering roadmap
 
-Audit date: 29 December 2026. HEAD: `438e578b502a259618787f12241e5b65162293dd`.
+Audit date: 29 December 2026. HEAD at DE-01: `438e578b502a259618787f12241e5b65162293dd`.  
+DE-02 update: 29 December 2026.
 
 This roadmap revises the starting DE-02 through DE-13 workstreams from the audit findings. It does not authorize implementation. Report work, including Prompt 28H, remains suspended until the data engineering workstream is complete.
 
@@ -43,23 +44,25 @@ After DE-02:
 
 ## DE-02 — API source coverage and extraction contracts
 
+**Status.** Specified in DE-02. Implementation of new sources remains later.
+
 **Objective.** Freeze documented contracts for configured and proposed foundation sources, and decide authentication-incompatible sources.
 
-**Scope.** Endpoint register updates, permission matrix, token audiences, source classification, and extraction-contract specifications. No live calls.
+**Scope.** Endpoint register updates, permission matrix, token audiences, source classification, extraction-contract specifications, machine-readable catalog, examples, and isolated baseline. No live calls.
 
-**Dependencies.** DE-01 approval of unresolved decisions 1, 2, and 6.
+**Dependencies.** Owner approval of ADR-15 through ADR-20.
 
-**Expected changes.** Documentation and source-contract specifications. Source registry may gain contract metadata. No simulator rewrite yet.
+**Expected changes.** Documentation, catalog, schema validation, and examples. `config/sources.json` remains executable. No simulator rewrite yet.
 
-**Deliverables.** Updated contract register, source disposition list, extraction-contract specs for scanner, activity, Graph, Fabric, refresh, and supplementary sources.
+**Deliverables.** See [DE-02-source-coverage-and-contracts.md](DE-02-source-coverage-and-contracts.md).
 
 **Acceptance.** Every configured source has a documented contract or an explicit uncertainty. Incompatible sources have an approved alternative or limitation.
 
-**Validation.** Review against public Microsoft documentation. No live tenant calls.
+**Validation.** Review against public Microsoft documentation. Catalog tests. Isolated baseline. No live tenant calls.
 
 **Effort.** Medium.
 
-**Approvals.** Delegated licenseDetails, Preview Fabric admin items, Get Gateways limitation.
+**Approvals recorded.** No delegated authentication. Preview APIs optional. Gateway limitations explicit.
 
 ## DE-03 — Transport abstraction, authentication, and API simulation
 
@@ -67,11 +70,11 @@ After DE-02:
 
 **Scope.** Simulated transport, simulated auth, HTTP transport tested against mocks, token-audience model, request validation, scanner workspace filtering, Fabric and Graph pagination, fault injection.
 
-**Dependencies.** DE-02.
+**Dependencies.** DE-02 contracts, examples, and simulator requirements.
 
-**Expected changes.** Replace fixture replay as the primary simulator. Keep fixtures for unit tests. Add headers to requests. Remove hardcoded simulator origin from shared processing.
+**Expected changes.** Replace fixture replay as the primary simulator. Keep fixtures for unit tests. Add headers to requests. Remove hardcoded simulator origin from shared processing. Remove undocumented `lastResultSet`. Do not simulate delegated licenseDetails or tenant-wide Get Gateways.
 
-**Deliverables.** Simulator, transport implementations, auth providers, contract tests, new Kinfield evidence version if approved.
+**Deliverables.** Simulator, transport implementations, auth providers, contract tests, new Kinfield evidence version if approved. Preview admin items remain optional.
 
 **Acceptance.** Demonstration ingestion uses the same extractors and scanner sequence as enterprise ingestion. Scanner results reflect submitted workspace ids. No generated data is written directly to Bronze.
 
@@ -283,6 +286,6 @@ After DE-02:
 
 ## Recommended next implementation phase
 
-DE-02 — API source coverage and extraction contracts.
+DE-03 — Transport abstraction, authentication, and API simulation.
 
-Do not begin DE-02 until this audit is reviewed and the unresolved architectural decisions are approved or explicitly deferred.
+Do not begin DE-03 until DE-02 is reviewed and approved. Report development, including Prompt 28H, remains suspended.

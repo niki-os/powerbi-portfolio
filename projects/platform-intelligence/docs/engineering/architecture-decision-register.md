@@ -1,8 +1,9 @@
 # Architecture decision register
 
-Audit date: 29 December 2026.
+Audit date: 29 December 2026.  
+DE-02 update: 29 December 2026.
 
-These decisions are recommendations for approval. They are not implemented in DE-01. Approved KPI definitions and `kinfield-score-1` remain unchanged unless a later decision explicitly revises them.
+DE-01 recommendations remain below. ADR-15 through ADR-20 record the six decisions approved by the project owner for DE-02. Those approved decisions do not implement transport, simulator, Silver, Gold, or scoring changes. Approved KPI definitions and `kinfield-score-1` remain unchanged unless a later decision explicitly revises them.
 
 Related documents: [target architecture](target-architecture.md), [gap register](engineering-gap-register.md), [roadmap](engineering-roadmap.md).
 
@@ -88,7 +89,7 @@ Related documents: [target architecture](target-architecture.md), [gap register]
 | Trade-offs | KPI evidence contracts may need a documented mapping change. Preview APIs can change |
 | Migration | New source ids. Do not silently rewrite historical Bronze |
 | Validation | Contract register update and KPI evidence review |
-| Status | Requires user approval |
+| Status | Approved in principle by ADR-15, ADR-16, and ADR-20. Implementation remains later |
 
 ## ADR-07 — Fan-out belongs in the shared engine
 
@@ -130,7 +131,7 @@ Related documents: [target architecture](target-architecture.md), [gap register]
 | Trade-offs | Silver grows. 28G.2 currently classifies in Gold |
 | Migration | Additive tables first. Then switch Gold diagnostics to Silver classifications |
 | Validation | Existing inactivity validators plus Silver contract tests |
-| Status | Requires user approval for the classification move |
+| Status | Approved by ADR-17. Implementation remains a later Silver phase |
 
 ## ADR-10 — Assessment and scoring are a downstream application
 
@@ -144,7 +145,7 @@ Related documents: [target architecture](target-architecture.md), [gap register]
 | Trade-offs | More output directories and export steps |
 | Migration | Do not change `kinfield-score-1`. Change publication boundaries only |
 | Validation | Existing scoring validators |
-| Status | Requires user approval |
+| Status | Approved by ADR-18. Implementation remains a later Gold phase |
 
 ## ADR-11 — Gold is organized by analytical domain
 
@@ -202,11 +203,70 @@ Related documents: [target architecture](target-architecture.md), [gap register]
 | Validation | `validate-config` |
 | Status | Recommended, awaiting approval |
 
-## Unresolved decisions requiring user approval
+## ADR-15 — No delegated authentication
 
-1. Whether delegated authentication is allowed for any source, especially Graph licenseDetails.
-2. Whether Preview Fabric admin item APIs are acceptable for the foundation.
-3. Whether activity classification moves from Gold to Silver in the next Silver phase.
-4. Whether scoring publication is split from Gold in DE-07.
-5. Whether a new Kinfield evidence version may be generated after the simulator redesign.
-6. Whether Get Gateways remains a configured source with an explicit limitation.
+| Item | Decision |
+| --- | --- |
+| Decision | The enterprise ingestion framework uses unattended application or workload identity authentication only |
+| Consequence | Interactive login, individual user credentials, and delegated authentication are out of scope |
+| Unsupported endpoints | Identify an alternative documented endpoint, evaluate other supported acquisition methods, define supplementary evidence where appropriate, or document the limitation |
+| Simulation | Unsupported authentication capabilities must not be simulated as supported |
+| Current example | Graph `licenseDetails` remains a demonstration source and is unsupported for unattended acquisition. `graph.user_license_assignments` is the documented alternative |
+| Status | Approved |
+
+## ADR-16 — Preview APIs are permitted with restrictions
+
+| Item | Decision |
+| --- | --- |
+| Decision | Documented Preview Fabric admin APIs may be included as optional, configurable sources |
+| Restrictions | Record Preview status, authentication support, limitations, breaking-change risk, dependencies, and generally available alternatives |
+| Mandatory use | Preview APIs must not become mandatory core dependencies without explicit approval |
+| Current example | `fabric.admin_items` is optional Preview. `fabric.items` remains the generally available fallback |
+| Status | Approved |
+
+## ADR-17 — Activity classification belongs in Silver
+
+| Item | Decision |
+| --- | --- |
+| Decision | Reusable activity classifications belong in Silver. Gold consumes those classifications |
+| Scope | Consumption, creation, maintenance, administration, other, and unclassified |
+| Timing | Implementation migration occurs in the later Silver phase. DE-02 does not move classification |
+| Status | Approved |
+
+## ADR-18 — Scoring is a downstream consumer of Gold
+
+| Item | Decision |
+| --- | --- |
+| Decision | Gold provides reusable analytical intelligence independently of the scoring engine |
+| Preservation | Approved scoring policies and KPI definitions remain unchanged |
+| Timing | DE-02 does not implement the separation |
+| Status | Approved |
+
+## ADR-19 — New fictional evidence versions are permitted
+
+| Item | Decision |
+| --- | --- |
+| Decision | Kinfield fictional tenant state may evolve to support contract-faithful simulation and broader source coverage |
+| Preservation | Existing evidence versions and historical reproducibility remain |
+| Prohibition | Evidence must not be manipulated to preserve previous platform scores |
+| Timing | DE-02 does not generate a new canonical evidence version |
+| Status | Approved |
+
+## ADR-20 — Gateway endpoint limitations must be explicit
+
+| Item | Decision |
+| --- | --- |
+| Decision | Documented gateway endpoints remain in the source contract register |
+| Classification | An endpoint is not a supported unattended enterprise source unless authentication and accessible scope support that classification |
+| Alternatives | Evaluate other gateway acquisition methods and supplementary evidence contracts |
+| Current example | `powerbi.gateways` is retained as restricted. `supplementary.gateway_inventory` is proposed |
+| Status | Approved |
+
+## Remaining decisions requiring later approval
+
+1. Whether `assignedLicenses` is sufficient for the approved workload-to-license KPI, or whether the KPI evidence wording must change.
+2. Whether Preview `fabric.admin_items` may be enabled in a later demonstration evidence version.
+3. When the source contract catalog becomes the executable registry.
+4. Whether unused-artifact Preview output may be used as enrichment without changing the approved inactivity methodology.
+
+The six DE-01 unresolved decisions are closed by ADR-15 through ADR-20.

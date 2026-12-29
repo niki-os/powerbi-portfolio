@@ -1,0 +1,25 @@
+{
+  "source_id": "powerbi.admin_datasources",
+  "example_class": "documented_schema",
+  "notes": "gatewayId is empty when unbound.",
+  "request": {
+    "method": "GET",
+    "url": "https://api.powerbi.com/v1.0/myorg/admin/datasets/eeeeeeee-0000-1111-2222-ffffffffffff/datasources"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "value": [
+        {
+          "datasourceType": "Sql",
+          "datasourceId": "16a54ccd-620d-4af3-9197-0b8c779a9a6d",
+          "gatewayId": "1f69e798-5852-4fdd-ab01-33bb14b6e934",
+          "connectionDetails": {
+            "server": "sql.kinfield.example",
+            "database": "Sales"
+          }
+        }
+      ]
+    }
+  }
+}

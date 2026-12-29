@@ -1,0 +1,32 @@
+{
+  "source_id": "graph.user_license_assignments",
+  "example_class": "documented_schema",
+  "notes": "Application-compatible license assignment projection. Not licenseDetails service-plan provisioning.",
+  "request": {
+    "method": "GET",
+    "url": "https://graph.microsoft.com/v1.0/users?$select=id,assignedLicenses,licenseAssignmentStates"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "value": [
+        {
+          "id": "55555555-5555-5555-5555-555555555555",
+          "assignedLicenses": [
+            {
+              "skuId": "c7df2760-2c81-4ef7-b578-5b5392b571df",
+              "disabledPlans": []
+            }
+          ],
+          "licenseAssignmentStates": [
+            {
+              "skuId": "c7df2760-2c81-4ef7-b578-5b5392b571df",
+              "assignedByGroup": null,
+              "state": "Active"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

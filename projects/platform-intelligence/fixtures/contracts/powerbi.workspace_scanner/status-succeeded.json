@@ -1,0 +1,17 @@
+{
+  "source_id": "powerbi.workspace_scanner",
+  "example_class": "documented_schema",
+  "notes": "Documented sample status value Succeeded.",
+  "request": {
+    "method": "GET",
+    "url": "https://api.powerbi.com/v1.0/myorg/admin/workspaces/scanStatus/99999999-0000-1111-2222-333333333333"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "id": "99999999-0000-1111-2222-333333333333",
+      "createdDateTime": "2026-12-15T16:46:28.0487687Z",
+      "status": "Succeeded"
+    }
+  }
+}

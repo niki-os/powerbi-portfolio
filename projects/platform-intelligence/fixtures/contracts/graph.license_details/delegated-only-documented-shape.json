@@ -1,0 +1,29 @@
+{
+  "source_id": "graph.license_details",
+  "example_class": "documented_schema",
+  "notes": "Documented delegated response shape. This example must not be treated as unattended service principal support.",
+  "request": {
+    "method": "GET",
+    "url": "https://graph.microsoft.com/v1.0/users/55555555-5555-5555-5555-555555555555/licenseDetails"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "value": [
+        {
+          "id": "demo-license-detail",
+          "skuId": "c7df2760-2c81-4ef7-b578-5b5392b571df",
+          "skuPartNumber": "ENTERPRISEPREMIUM",
+          "servicePlans": [
+            {
+              "servicePlanId": "113feb6c-3fe4-4440-bddc-54d774bf0318",
+              "servicePlanName": "EXCHANGE_S_FOUNDATION",
+              "provisioningStatus": "Success",
+              "appliesTo": "Company"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

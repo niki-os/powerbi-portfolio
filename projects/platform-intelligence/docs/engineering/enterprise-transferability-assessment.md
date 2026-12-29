@@ -1,6 +1,7 @@
 # Enterprise transferability assessment
 
-Audit date: 29 December 2026. HEAD: `438e578b502a259618787f12241e5b65162293dd`.
+Audit date: 29 December 2026. HEAD at DE-01: `438e578b502a259618787f12241e5b65162293dd`.  
+DE-02 update: 29 December 2026.
 
 This assessment describes what would have to change to run the framework in an authorized enterprise tenant. It does not claim that the current implementation is configuration-only transferable. Live tenant integration testing is outside the current project scope.
 
@@ -59,8 +60,12 @@ Not every configured source is equally transferable:
 | Fabric Core items | Documented, but requires workspace viewer role |
 | Fabric Admin items | Preview; approval required |
 | Graph users, groups, members, subscribedSkus | Application permissions are documented |
-| Graph licenseDetails | Application permissions are not supported |
-| Get Gateways | Caller-scoped; service principal support is not clearly documented on the reviewed page |
+| Graph licenseDetails | Application permissions are not supported. Decision 1 prohibits delegated acquisition. Use `assignedLicenses` later |
+| Graph user license assignments | Documented application-compatible alternative. Not yet executable |
+| Graph groups and memberships | Application permissions documented. v1.0 members omit service principals |
+| Admin Get Refreshables | Documented admin API; specified in DE-02; not currently executable |
+| Get Gateways | Caller-scoped; service principal support is not clearly documented on the reviewed page. Decision 6 retains the limitation |
+| Fabric Admin items | Preview; optional under Decision 2 |
 | Supplementary files | Not API output |
 
 See the contract register for URLs and access dates.
@@ -95,6 +100,8 @@ These items cannot be closed by simulation alone:
 - End-to-end freshness against a live tenant
 
 Until those tests exist, the framework must not be described as production-validated or live-connected.
+
+DE-02 added [enterprise-api-prerequisites.md](enterprise-api-prerequisites.md). That matrix is a configuration checklist, not evidence of a live connection. The demonstration remains credential-free.
 
 ## Demonstration independence
 

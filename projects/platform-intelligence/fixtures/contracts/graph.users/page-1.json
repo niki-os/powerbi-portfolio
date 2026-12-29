@@ -1,0 +1,24 @@
+{
+  "source_id": "graph.users",
+  "example_class": "documented_schema",
+  "notes": "accountEnabled is not employment status.",
+  "request": {
+    "method": "GET",
+    "url": "https://graph.microsoft.com/v1.0/users?$select=id,displayName,userPrincipalName,userType,accountEnabled"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "value": [
+        {
+          "id": "55555555-5555-5555-5555-555555555555",
+          "displayName": "Alex Rivera",
+          "userPrincipalName": "alex.rivera@kinfield.example",
+          "userType": "Member",
+          "accountEnabled": true
+        }
+      ],
+      "@odata.nextLink": "https://graph.microsoft.com/v1.0/users?$skiptoken=demo-user-2"
+    }
+  }
+}

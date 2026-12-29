@@ -1,0 +1,23 @@
+{
+  "source_id": "fabric.tenant_settings",
+  "example_class": "documented_schema",
+  "notes": "Documented tenant setting fields.",
+  "request": {
+    "method": "GET",
+    "url": "https://api.fabric.microsoft.com/v1/admin/tenantsettings"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "value": [
+        {
+          "settingName": "AdminApisIncludeDetailedMetadata",
+          "title": "Enhance admin APIs responses with detailed metadata",
+          "enabled": true,
+          "canSpecifySecurityGroups": true,
+          "tenantSettingGroup": "AdminApiSettings"
+        }
+      ]
+    }
+  }
+}

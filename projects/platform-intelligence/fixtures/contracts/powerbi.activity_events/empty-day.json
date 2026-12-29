@@ -1,0 +1,17 @@
+{
+  "source_id": "powerbi.activity_events",
+  "example_class": "documented_schema",
+  "notes": "Successful empty day.",
+  "request": {
+    "method": "GET",
+    "url": "https://api.powerbi.com/v1.0/myorg/admin/activityevents?startDateTime='2026-12-16T00:00:00.000Z'&endDateTime='2026-12-16T23:59:59.999Z'"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "activityEventEntities": [],
+      "continuationUri": null,
+      "continuationToken": null
+    }
+  }
+}

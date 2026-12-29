@@ -1,0 +1,26 @@
+{
+  "source_id": "powerbi.capacities",
+  "example_class": "documented_schema",
+  "notes": "Inventory only. No utilization fields.",
+  "request": {
+    "method": "GET",
+    "url": "https://api.powerbi.com/v1.0/myorg/admin/capacities"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "value": [
+        {
+          "id": "0f084df7-c13d-451b-af5f-ed0c466403b2",
+          "displayName": "Kinfield Capacity",
+          "admins": [
+            "admin@kinfield.example"
+          ],
+          "sku": "F64",
+          "state": "Active",
+          "region": "West Central US"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.platform-intelligence/source-catalog.schema.json",
+  "title": "Platform Intelligence source contract catalog",
+  "type": "object",
+  "required": ["catalog_version", "documentation_access_date", "sources"],
+  "properties": {
+    "catalog_version": {"type": "string", "const": "source-catalog-1"},
+    "documentation_access_date": {"type": "string"},
+    "executable_registry": {"type": "string"},
+    "notes": {"type": "array", "items": {"type": "string"}},
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "family",
+          "domain",
+          "purpose",
+          "business_importance",
+          "acquisition_viability",
+          "lifecycle_status",
+          "classification",
+          "documentation",
+          "authentication",
+          "extraction",
+          "dependencies",
+          "persistence",
+          "simulator",
+          "validation"
+        ]
+      }
+    }
+  }
+}

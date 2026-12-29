@@ -1,0 +1,30 @@
+{
+  "source_id": "powerbi.refreshables",
+  "example_class": "documented_schema",
+  "notes": "Aggregate refreshable inventory. Not a full execution history.",
+  "request": {
+    "method": "GET",
+    "url": "https://api.powerbi.com/v1.0/myorg/admin/capacities/refreshables?$top=100"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "value": [
+        {
+          "id": "eeeeeeee-0000-1111-2222-ffffffffffff",
+          "name": "Kinfield Sales Model",
+          "kind": "Dataset",
+          "refreshCount": 4,
+          "refreshFailures": 1,
+          "lastRefresh": {
+            "refreshType": "ViaApi",
+            "startTime": "2026-12-15T09:25:43.153Z",
+            "endTime": "2026-12-15T09:31:43.153Z",
+            "status": "Completed",
+            "requestId": "9399bb89-25d1-44f8-8576-136d7e9014b1"
+          }
+        }
+      ]
+    }
+  }
+}

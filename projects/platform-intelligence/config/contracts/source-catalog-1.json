@@ -1,0 +1,3472 @@
+{
+  "catalog_version": "source-catalog-1",
+  "documentation_access_date": "2026-12-29",
+  "executable_registry": "config/sources.json",
+  "notes": [
+    "This catalog is the DE-02 acquisition specification.",
+    "config/sources.json remains the executable registry for the current pipeline.",
+    "Credentials and secrets are not stored here.",
+    "Preview sources are optional and disabled by default.",
+    "Delegated-only sources are not supported unattended acquisition."
+  ],
+  "sources": [
+    {
+      "id": "powerbi.modified_workspaces",
+      "name": "Get modified workspaces",
+      "family": "powerbi",
+      "domain": "workspace_inventory",
+      "purpose": "Discover workspace ids for scanner extraction.",
+      "business_importance": "essential_foundation",
+      "acquisition_viability": "supported_unattended_with_prerequisites",
+      "lifecycle_status": "current_executable",
+      "documentation": {
+        "url": "https://learn.microsoft.com/en-us/rest/api/power-bi/admin/workspace-info-get-modified-workspaces",
+        "access_date": "2026-12-29",
+        "status": "generally_available"
+      },
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": true,
+        "token_audience": "https://analysis.windows.net/powerbi/api",
+        "application_permissions": [],
+        "tenant_settings": [
+          "Service principals can access read-only admin APIs",
+          "App must not have admin-consent-required Power BI permissions"
+        ],
+        "admin_roles": [
+          "Fabric administrator or service principal in the allowed security group"
+        ]
+      },
+      "endpoint": {
+        "base_url": "https://api.powerbi.com",
+        "api_version": "v1.0",
+        "method": "GET",
+        "path": "/v1.0/myorg/admin/workspaces/modified",
+        "query": [
+          "modifiedSince",
+          "excludePersonalWorkspaces",
+          "excludeInActiveWorkspaces"
+        ]
+      },
+      "extraction": {
+        "strategy": "incremental_change_discovery",
+        "pagination": "none",
+        "incremental": "modifiedSince 30 minutes to 30 days",
+        "retention": "Current workspace ids only",
+        "request_limits": "30 requests/hour",
+        "checkpoint_unit": "scan_start",
+        "default_frequency": "daily",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "tenant",
+        "empty_result": "Empty array is a complete empty inventory",
+        "partial_result": "A failed call is unavailable, not empty",
+        "bronze_partition": "source/snapshot",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Workspace ids and modification timestamps",
+        "request_validation": "Optional modifiedSince window",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm modifiedSince filtering and service principal tenant setting"
+      },
+      "disposition": "corrected",
+      "notes": "Current extractor omits modifiedSince. Full scan remains the first-run strategy.",
+      "classification": "api"
+    },
+    {
+      "id": "powerbi.workspace_scanner",
+      "name": "Workspace metadata scanner",
+      "family": "powerbi",
+      "domain": "content_inventory",
+      "purpose": "Collect workspace, report, dataset, datasource, lineage, and artifact-user metadata.",
+      "business_importance": "essential_foundation",
+      "acquisition_viability": "supported_unattended_with_prerequisites",
+      "lifecycle_status": "current_executable",
+      "documentation": {
+        "url": "https://learn.microsoft.com/en-us/rest/api/power-bi/admin/workspace-info-post-workspace-info",
+        "access_date": "2026-12-29",
+        "status": "generally_available",
+        "notes": "Also scanStatus, scanResult, and metadata-scanning-run."
+      },
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": true,
+        "token_audience": "https://analysis.windows.net/powerbi/api",
+        "application_permissions": [],
+        "tenant_settings": [
+          "Service principals can access read-only admin APIs",
+          "App must not have admin-consent-required Power BI permissions",
+          "Metadata scanning tenant settings for schema or expressions"
+        ],
+        "admin_roles": [
+          "Fabric administrator or service principal in the allowed security group"
+        ]
+      },
+      "endpoint": {
+        "base_url": "https://api.powerbi.com",
+        "api_version": "v1.0",
+        "method": "POST",
+        "path": "/v1.0/myorg/admin/workspaces/getInfo",
+        "body": {
+          "workspaces": "1 to 100 uuid"
+        }
+      },
+      "extraction": {
+        "strategy": "async_scan",
+        "pagination": "none",
+        "incremental": "Depends on modified workspaces",
+        "retention": "Scan result retained 24 hours",
+        "request_limits": "500 getInfo/scanResult per hour; 16 simultaneous",
+        "checkpoint_unit": "scan_id",
+        "default_frequency": "daily",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [
+          "powerbi.modified_workspaces"
+        ],
+        "fanout": "batch_100",
+        "independent": false,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "scan_batch",
+        "empty_result": "No workspaces is complete empty",
+        "partial_result": "Failed or timed-out scan is incomplete",
+        "bronze_partition": "source/scan_id",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Workspaces, reports, datasets, users, datasources",
+        "request_validation": "Require workspaces array and 1-100 ids; bind submit/status/result",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm Location headers, poll timing, and result retention"
+      },
+      "disposition": "corrected",
+      "classification": "api"
+    },
+    {
+      "id": "powerbi.activity_events",
+      "name": "Get activity events",
+      "family": "powerbi",
+      "domain": "activity_audit",
+      "purpose": "Collect tenant activity and audit events.",
+      "business_importance": "essential_foundation",
+      "acquisition_viability": "supported_unattended_with_prerequisites",
+      "lifecycle_status": "current_executable",
+      "documentation": {
+        "url": "https://learn.microsoft.com/en-us/rest/api/power-bi/admin/get-activity-events",
+        "access_date": "2026-12-29",
+        "status": "generally_available"
+      },
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": true,
+        "token_audience": "https://analysis.windows.net/powerbi/api",
+        "application_permissions": [],
+        "tenant_settings": [
+          "Service principals can access read-only admin APIs",
+          "App must not have admin-consent-required Power BI permissions"
+        ],
+        "admin_roles": [
+          "Fabric administrator or service principal in the allowed security group"
+        ]
+      },
+      "endpoint": {
+        "base_url": "https://api.powerbi.com",
+        "api_version": "v1.0",
+        "method": "GET",
+        "path": "/v1.0/myorg/admin/activityevents",
+        "query": [
+          "startDateTime",
+          "endDateTime",
+          "continuationToken",
+          "$filter"
+        ]
+      },
+      "extraction": {
+        "strategy": "time_window",
+        "pagination": "activity_continuation",
+        "incremental": "One UTC day per request",
+        "retention": "Last 28 days",
+        "request_limits": "200 requests/hour",
+        "checkpoint_unit": "utc_day",
+        "default_frequency": "daily",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "utc_day",
+        "empty_result": "Empty activityEventEntities is complete empty",
+        "partial_result": "Missing continuation completion is partial",
+        "bronze_partition": "source/utc_day",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Activity events with documented fields only",
+        "request_validation": "Same UTC day, quoted timestamps, continuation",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm 28-day retention and late arrival"
+      },
+      "disposition": "corrected",
+      "notes": "Do not emit undocumented lastResultSet. Missing evidence is not an empty day.",
+      "classification": "api"
+    },
+    {
+      "id": "powerbi.refresh_history",
+      "name": "Get refresh history in group",
+      "family": "powerbi",
+      "domain": "refresh",
+      "purpose": "Collect individual refresh execution records for one dataset.",
+      "business_importance": "high_value_enhancement",
+      "acquisition_viability": "restricted_or_partial_api",
+      "lifecycle_status": "current_executable",
+      "documentation": {
+        "url": "https://learn.microsoft.com/en-us/rest/api/power-bi/datasets/get-refresh-history-in-group",
+        "access_date": "2026-12-29",
+        "status": "generally_available"
+      },
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": true,
+        "token_audience": "https://analysis.windows.net/powerbi/api",
+        "application_permissions": [],
+        "resource_access": [
+          "Write permission on the dataset"
+        ],
+        "notes": "Service principal profile is documented. This is not an admin API."
+      },
+      "endpoint": {
+        "base_url": "https://api.powerbi.com",
+        "api_version": "v1.0",
+        "method": "GET",
+        "path": "/v1.0/myorg/groups/{groupId}/datasets/{datasetId}/refreshes",
+        "query": [
+          "$top"
+        ]
+      },
+      "extraction": {
+        "strategy": "per_resource",
+        "pagination": "none",
+        "incremental": "Latest 60 by default",
+        "retention": "Latest available entries, default 60",
+        "request_limits": "Not documented as an admin hourly cap",
+        "checkpoint_unit": "dataset_id",
+        "default_frequency": "daily",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [
+          "powerbi.workspace_scanner"
+        ],
+        "fanout": "per_dataset",
+        "independent": false,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "dataset",
+        "empty_result": "Empty value is complete empty for that dataset",
+        "partial_result": "Permission failure is unavailable",
+        "bronze_partition": "source/dataset",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Refresh executions by dataset",
+        "request_validation": "Require groupId and datasetId",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm Write permission failures"
+      },
+      "disposition": "reclassified",
+      "notes": "Retain as permissioned detail. Do not treat as tenant-wide unattended inventory.",
+      "classification": "api"
+    },
+    {
+      "id": "powerbi.refreshables",
+      "name": "Admin get refreshables",
+      "family": "powerbi",
+      "domain": "refresh",
+      "purpose": "Collect tenant refreshable inventory and aggregate refresh statistics.",
+      "business_importance": "essential_foundation",
+      "acquisition_viability": "supported_unattended_with_prerequisites",
+      "lifecycle_status": "proposed",
+      "documentation": {
+        "url": "https://learn.microsoft.com/en-us/rest/api/power-bi/admin/get-refreshables",
+        "access_date": "2026-12-29",
+        "status": "generally_available"
+      },
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": true,
+        "token_audience": "https://analysis.windows.net/powerbi/api",
+        "application_permissions": [],
+        "tenant_settings": [
+          "Service principals can access read-only admin APIs",
+          "App must not have admin-consent-required Power BI permissions"
+        ],
+        "admin_roles": [
+          "Fabric administrator or service principal in the allowed security group"
+        ]
+      },
+      "endpoint": {
+        "base_url": "https://api.powerbi.com",
+        "api_version": "v1.0",
+        "method": "GET",
+        "path": "/v1.0/myorg/admin/capacities/refreshables",
+        "query": [
+          "$top",
+          "$skip",
+          "$filter",
+          "$expand"
+        ]
+      },
+      "extraction": {
+        "strategy": "full_inventory_snapshot",
+        "pagination": "odata_top_skip",
+        "incremental": "No change token",
+        "retention": "Seven-day / 60-refresh aggregate window",
+        "request_limits": "200 requests/hour",
+        "checkpoint_unit": "snapshot",
+        "default_frequency": "daily",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "tenant",
+        "empty_result": "Empty value is complete empty",
+        "partial_result": "Incomplete paging is partial",
+        "bronze_partition": "source/snapshot",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Refreshable datasets with lastRefresh and schedule",
+        "request_validation": "Require $top",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm service principal access and retention window"
+      },
+      "disposition": "added",
+      "notes": "$top is required. Aggregate statistics are not individual execution records.",
+      "classification": "api"
+    },
+    {
+      "id": "powerbi.capacities",
+      "name": "Get capacities as admin",
+      "family": "powerbi",
+      "domain": "capacity",
+      "purpose": "Collect capacity inventory.",
+      "business_importance": "essential_foundation",
+      "acquisition_viability": "supported_unattended_with_prerequisites",
+      "lifecycle_status": "current_executable",
+      "documentation": {
+        "url": "https://learn.microsoft.com/en-us/rest/api/power-bi/admin/get-capacities-as-admin",
+        "access_date": "2026-12-29",
+        "status": "generally_available"
+      },
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": true,
+        "token_audience": "https://analysis.windows.net/powerbi/api",
+        "application_permissions": [],
+        "tenant_settings": [
+          "Service principals can access read-only admin APIs",
+          "App must not have admin-consent-required Power BI permissions"
+        ],
+        "admin_roles": [
+          "Fabric administrator or service principal in the allowed security group"
+        ]
+      },
+      "endpoint": {
+        "base_url": "https://api.powerbi.com",
+        "api_version": "v1.0",
+        "method": "GET",
+        "path": "/v1.0/myorg/admin/capacities",
+        "query": [
+          "$expand"
+        ]
+      },
+      "extraction": {
+        "strategy": "full_inventory_snapshot",
+        "pagination": "none",
+        "incremental": "None documented",
+        "retention": "Current inventory",
+        "request_limits": "200 requests/hour",
+        "checkpoint_unit": "snapshot",
+        "default_frequency": "daily",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "tenant",
+        "empty_result": "Empty value is complete empty",
+        "partial_result": "Failed call is unavailable",
+        "bronze_partition": "source/snapshot",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Capacity inventory",
+        "request_validation": "GET only",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm inventory fields; utilization is not returned"
+      },
+      "disposition": "retained",
+      "classification": "api"
+    },
+    {
+      "id": "powerbi.workspace_access",
+      "name": "Get group users as admin",
+      "family": "powerbi",
+      "domain": "security_access",
+      "purpose": "Collect workspace role assignments.",
+      "business_importance": "essential_foundation",
+      "acquisition_viability": "supported_unattended_with_prerequisites",
+      "lifecycle_status": "current_executable",
+      "documentation": {
+        "url": "https://learn.microsoft.com/en-us/rest/api/power-bi/admin/groups-get-group-users-as-admin",
+        "access_date": "2026-12-29",
+        "status": "generally_available"
+      },
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": true,
+        "token_audience": "https://analysis.windows.net/powerbi/api",
+        "application_permissions": [],
+        "tenant_settings": [
+          "Service principals can access read-only admin APIs",
+          "App must not have admin-consent-required Power BI permissions"
+        ],
+        "admin_roles": [
+          "Fabric administrator or service principal in the allowed security group"
+        ]
+      },
+      "endpoint": {
+        "base_url": "https://api.powerbi.com",
+        "api_version": "v1.0",
+        "method": "GET",
+        "path": "/v1.0/myorg/admin/groups/{groupId}/users"
+      },
+      "extraction": {
+        "strategy": "per_resource",
+        "pagination": "none",
+        "incremental": "None documented",
+        "retention": "Current assignments",
+        "request_limits": "200 requests/hour",
+        "checkpoint_unit": "workspace_id",
+        "default_frequency": "daily",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [
+          "fabric.admin_workspaces"
+        ],
+        "fanout": "per_workspace",
+        "independent": false,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "workspace",
+        "empty_result": "Empty value is complete empty for that workspace",
+        "partial_result": "Skipped workspace is unavailable, not empty",
+        "bronze_partition": "source/workspace",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Workspace principals and rights",
+        "request_validation": "Require groupId",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm group and app principals"
+      },
+      "disposition": "corrected",
+      "classification": "api"
+    },
+    {
+      "id": "powerbi.gateways",
+      "name": "Get gateways",
+      "family": "powerbi",
+      "domain": "gateways",
+      "purpose": "Collect gateways for which the caller is an admin.",
+      "business_importance": "essential_foundation",
+      "acquisition_viability": "restricted_or_partial_api",
+      "lifecycle_status": "current_executable",
+      "documentation": {
+        "url": "https://learn.microsoft.com/en-us/rest/api/power-bi/gateways/get-gateways",
+        "access_date": "2026-12-29",
+        "status": "generally_available",
+        "notes": "Service principal support is not documented on the reviewed page."
+      },
+      "authentication": {
+        "unattended_supported": false,
+        "delegated_required": false,
+        "service_principal_supported": false,
+        "token_audience": "https://analysis.windows.net/powerbi/api",
+        "resource_access": [
+          "Gateway admin permissions"
+        ],
+        "notes": "Caller-scoped. Not a tenant-wide inventory. Decision 6 retains the endpoint with an explicit limitation."
+      },
+      "endpoint": {
+        "base_url": "https://api.powerbi.com",
+        "api_version": "v1.0",
+        "method": "GET",
+        "path": "/v1.0/myorg/gateways"
+      },
+      "extraction": {
+        "strategy": "full_inventory_snapshot",
+        "pagination": "none",
+        "incremental": "None documented",
+        "retention": "Current caller-visible gateways",
+        "request_limits": "Not documented",
+        "checkpoint_unit": "snapshot",
+        "default_frequency": "daily",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "caller",
+        "empty_result": "Empty value may mean no visible gateways, not tenant absence",
+        "partial_result": "Unauthorized is unavailable",
+        "bronze_partition": "source/snapshot",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Caller-visible gateways",
+        "request_validation": "Do not claim tenant-wide coverage",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm service principal behavior; currently unresolved"
+      },
+      "disposition": "reclassified",
+      "classification": "api"
+    },
+    {
+      "id": "powerbi.admin_groups",
+      "name": "Get groups as admin",
+      "family": "powerbi",
+      "domain": "workspace_inventory",
+      "purpose": "Collect tenant workspace inventory with optional expansion.",
+      "business_importance": "high_value_enhancement",
+      "acquisition_viability": "supported_unattended_with_prerequisites",
+      "lifecycle_status": "proposed",
+      "documentation": {
+        "url": "https://learn.microsoft.com/en-us/rest/api/power-bi/admin/groups-get-groups-as-admin",
+        "access_date": "2026-12-29",
+        "status": "generally_available"
+      },
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": true,
+        "token_audience": "https://analysis.windows.net/powerbi/api",
+        "application_permissions": [],
+        "tenant_settings": [
+          "Service principals can access read-only admin APIs",
+          "App must not have admin-consent-required Power BI permissions"
+        ],
+        "admin_roles": [
+          "Fabric administrator or service principal in the allowed security group"
+        ]
+      },
+      "endpoint": {
+        "base_url": "https://api.powerbi.com",
+        "api_version": "v1.0",
+        "method": "GET",
+        "path": "/v1.0/myorg/admin/groups",
+        "query": [
+          "$top",
+          "$skip",
+          "$filter",
+          "$expand"
+        ]
+      },
+      "extraction": {
+        "strategy": "full_inventory_snapshot",
+        "pagination": "odata_top_skip",
+        "incremental": "Filter by state",
+        "retention": "Current and deleted depending on filter",
+        "request_limits": "50/hour or 15/minute; 30s timeout",
+        "checkpoint_unit": "snapshot",
+        "default_frequency": "daily",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "tenant",
+        "empty_result": "Empty value is complete empty",
+        "partial_result": "Timeout is incomplete",
+        "bronze_partition": "source/snapshot",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Workspaces",
+        "request_validation": "Require $top 1-5000",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm paging and timeout behavior"
+      },
+      "disposition": "added",
+      "classification": "api"
+    },
+    {
+      "id": "powerbi.admin_datasets",
+      "name": "Get datasets as admin",
+      "family": "powerbi",
+      "domain": "content_inventory",
+      "purpose": "Collect tenant semantic model inventory.",
+      "business_importance": "high_value_enhancement",
+      "acquisition_viability": "supported_unattended_with_prerequisites",
+      "lifecycle_status": "proposed",
+      "documentation": {
+        "url": "https://learn.microsoft.com/en-us/rest/api/power-bi/admin/datasets-get-datasets-as-admin",
+        "access_date": "2026-12-29",
+        "status": "generally_available"
+      },
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": true,
+        "token_audience": "https://analysis.windows.net/powerbi/api",
+        "application_permissions": [],
+        "tenant_settings": [
+          "Service principals can access read-only admin APIs",
+          "App must not have admin-consent-required Power BI permissions"
+        ],
+        "admin_roles": [
+          "Fabric administrator or service principal in the allowed security group"
+        ]
+      },
+      "endpoint": {
+        "base_url": "https://api.powerbi.com",
+        "api_version": "v1.0",
+        "method": "GET",
+        "path": "/v1.0/myorg/admin/datasets",
+        "query": [
+          "$top",
+          "$skip",
+          "$filter"
+        ]
+      },
+      "extraction": {
+        "strategy": "full_inventory_snapshot",
+        "pagination": "odata_top_skip",
+        "incremental": "None documented",
+        "retention": "Current inventory",
+        "request_limits": "50/hour or 5/minute",
+        "checkpoint_unit": "snapshot",
+        "default_frequency": "daily",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "tenant",
+        "empty_result": "Empty value is complete empty",
+        "partial_result": "Incomplete paging is partial",
+        "bronze_partition": "source/snapshot",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Semantic models",
+        "request_validation": "GET",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm workspaceId and configuredBy"
+      },
+      "disposition": "added",
+      "classification": "api"
+    },
+    {
+      "id": "powerbi.admin_reports",
+      "name": "Get reports as admin",
+      "family": "powerbi",
+      "domain": "content_inventory",
+      "purpose": "Collect tenant report inventory and report-to-model bindings.",
+      "business_importance": "high_value_enhancement",
+      "acquisition_viability": "supported_unattended_with_prerequisites",
+      "lifecycle_status": "proposed",
+      "documentation": {
+        "url": "https://learn.microsoft.com/en-us/rest/api/power-bi/admin/reports-get-reports-as-admin",
+        "access_date": "2026-12-29",
+        "status": "generally_available"
+      },
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": true,
+        "token_audience": "https://analysis.windows.net/powerbi/api",
+        "application_permissions": [],
+        "tenant_settings": [
+          "Service principals can access read-only admin APIs",
+          "App must not have admin-consent-required Power BI permissions"
+        ],
+        "admin_roles": [
+          "Fabric administrator or service principal in the allowed security group"
+        ]
+      },
+      "endpoint": {
+        "base_url": "https://api.powerbi.com",
+        "api_version": "v1.0",
+        "method": "GET",
+        "path": "/v1.0/myorg/admin/reports",
+        "query": [
+          "$top",
+          "$skip",
+          "$filter"
+        ]
+      },
+      "extraction": {
+        "strategy": "full_inventory_snapshot",
+        "pagination": "odata_top_skip",
+        "incremental": "None documented",
+        "retention": "Current inventory",
+        "request_limits": "50/hour or 5/minute; large tenants should page",
+        "checkpoint_unit": "snapshot",
+        "default_frequency": "daily",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "tenant",
+        "empty_result": "Empty value is complete empty",
+        "partial_result": "Timeout is incomplete",
+        "bronze_partition": "source/snapshot",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Reports and datasetId",
+        "request_validation": "Page large inventories",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm datasetId and createdDateTime"
+      },
+      "disposition": "added",
+      "classification": "api"
+    },
+    {
+      "id": "powerbi.admin_datasources",
+      "name": "Get datasources as admin",
+      "family": "powerbi",
+      "domain": "metadata_lineage",
+      "purpose": "Collect semantic model data sources and gateway bindings.",
+      "business_importance": "high_value_enhancement",
+      "acquisition_viability": "supported_unattended_with_prerequisites",
+      "lifecycle_status": "proposed",
+      "documentation": {
+        "url": "https://learn.microsoft.com/en-us/rest/api/power-bi/admin/datasets-get-datasources-as-admin",
+        "access_date": "2026-12-29",
+        "status": "generally_available"
+      },
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": true,
+        "token_audience": "https://analysis.windows.net/powerbi/api",
+        "application_permissions": [],
+        "tenant_settings": [
+          "Service principals can access read-only admin APIs",
+          "App must not have admin-consent-required Power BI permissions"
+        ],
+        "admin_roles": [
+          "Fabric administrator or service principal in the allowed security group"
+        ]
+      },
+      "endpoint": {
+        "base_url": "https://api.powerbi.com",
+        "api_version": "v1.0",
+        "method": "GET",
+        "path": "/v1.0/myorg/admin/datasets/{datasetId}/datasources"
+      },
+      "extraction": {
+        "strategy": "per_resource",
+        "pagination": "none",
+        "incremental": "None documented",
+        "retention": "Current bindings",
+        "request_limits": "300 requests/hour",
+        "checkpoint_unit": "dataset_id",
+        "default_frequency": "daily",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [
+          "powerbi.admin_datasets"
+        ],
+        "fanout": "per_dataset",
+        "independent": false,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "dataset",
+        "empty_result": "Empty value is complete empty",
+        "partial_result": "Failed dataset is unavailable",
+        "bronze_partition": "source/dataset",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Datasources with gatewayId",
+        "request_validation": "Require datasetId",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm gatewayId empty when unbound"
+      },
+      "disposition": "added",
+      "classification": "api"
+    },
+    {
+      "id": "powerbi.admin_dataset_users",
+      "name": "Get dataset users as admin",
+      "family": "powerbi",
+      "domain": "security_access",
+      "purpose": "Collect semantic model permissions.",
+      "business_importance": "high_value_enhancement",
+      "acquisition_viability": "supported_unattended_with_prerequisites",
+      "lifecycle_status": "proposed",
+      "documentation": {
+        "url": "https://learn.microsoft.com/en-us/rest/api/power-bi/admin/datasets-get-dataset-users-as-admin",
+        "access_date": "2026-12-29",
+        "status": "generally_available"
+      },
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": true,
+        "token_audience": "https://analysis.windows.net/powerbi/api",
+        "application_permissions": [],
+        "tenant_settings": [
+          "Service principals can access read-only admin APIs",
+          "App must not have admin-consent-required Power BI permissions"
+        ],
+        "admin_roles": [
+          "Fabric administrator or service principal in the allowed security group"
+        ]
+      },
+      "endpoint": {
+        "base_url": "https://api.powerbi.com",
+        "api_version": "v1.0",
+        "method": "GET",
+        "path": "/v1.0/myorg/admin/datasets/{datasetId}/users"
+      },
+      "extraction": {
+        "strategy": "per_resource",
+        "pagination": "none",
+        "incremental": "None documented",
+        "retention": "Current permissions",
+        "request_limits": "200 requests/hour",
+        "checkpoint_unit": "dataset_id",
+        "default_frequency": "daily",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [
+          "powerbi.admin_datasets"
+        ],
+        "fanout": "per_dataset",
+        "independent": false,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "dataset",
+        "empty_result": "Empty value is complete empty",
+        "partial_result": "Failed dataset is unavailable",
+        "bronze_partition": "source/dataset",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Dataset users",
+        "request_validation": "Require datasetId",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm principal types"
+      },
+      "disposition": "added",
+      "classification": "api"
+    },
+    {
+      "id": "powerbi.admin_report_users",
+      "name": "Get report users as admin",
+      "family": "powerbi",
+      "domain": "security_access",
+      "purpose": "Collect report permissions.",
+      "business_importance": "high_value_enhancement",
+      "acquisition_viability": "supported_unattended_with_prerequisites",
+      "lifecycle_status": "proposed",
+      "documentation": {
+        "url": "https://learn.microsoft.com/en-us/rest/api/power-bi/admin/reports-get-report-users-as-admin",
+        "access_date": "2026-12-29",
+        "status": "generally_available"
+      },
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": true,
+        "token_audience": "https://analysis.windows.net/powerbi/api",
+        "application_permissions": [],
+        "tenant_settings": [
+          "Service principals can access read-only admin APIs",
+          "App must not have admin-consent-required Power BI permissions"
+        ],
+        "admin_roles": [
+          "Fabric administrator or service principal in the allowed security group"
+        ]
+      },
+      "endpoint": {
+        "base_url": "https://api.powerbi.com",
+        "api_version": "v1.0",
+        "method": "GET",
+        "path": "/v1.0/myorg/admin/reports/{reportId}/users"
+      },
+      "extraction": {
+        "strategy": "per_resource",
+        "pagination": "none",
+        "incremental": "None documented",
+        "retention": "Current permissions",
+        "request_limits": "200 requests/hour",
+        "checkpoint_unit": "report_id",
+        "default_frequency": "daily",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [
+          "powerbi.admin_reports"
+        ],
+        "fanout": "per_report",
+        "independent": false,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "report",
+        "empty_result": "Empty value is complete empty",
+        "partial_result": "Failed report is unavailable",
+        "bronze_partition": "source/report",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Report users",
+        "request_validation": "Require reportId",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm Owner and Read rights"
+      },
+      "disposition": "added",
+      "classification": "api"
+    },
+    {
+      "id": "fabric.admin_workspaces",
+      "name": "List admin workspaces",
+      "family": "fabric",
+      "domain": "workspace_inventory",
+      "purpose": "Collect Fabric workspace inventory, state, capacity, and tags.",
+      "business_importance": "essential_foundation",
+      "acquisition_viability": "supported_unattended_api",
+      "lifecycle_status": "current_executable",
+      "documentation": {
+        "url": "https://learn.microsoft.com/en-us/rest/api/fabric/admin/workspaces/list-workspaces",
+        "access_date": "2026-12-29",
+        "status": "generally_available"
+      },
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": true,
+        "token_audience": "https://api.fabric.microsoft.com",
+        "application_permissions": [],
+        "tenant_settings": [
+          "Service principals can use Fabric APIs"
+        ],
+        "admin_roles": [
+          "Fabric administrator or service principal"
+        ]
+      },
+      "endpoint": {
+        "base_url": "https://api.fabric.microsoft.com",
+        "api_version": "v1",
+        "method": "GET",
+        "path": "/v1/admin/workspaces",
+        "query": [
+          "type",
+          "capacityId",
+          "name",
+          "state",
+          "continuationToken",
+          "encryptionStatus",
+          "include"
+        ]
+      },
+      "extraction": {
+        "strategy": "full_inventory_snapshot",
+        "pagination": "continuation_token",
+        "incremental": "Filter by state",
+        "retention": "Active and deleted states documented",
+        "request_limits": "200 requests/hour",
+        "checkpoint_unit": "snapshot",
+        "default_frequency": "daily",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "tenant",
+        "empty_result": "Empty workspaces is complete empty",
+        "partial_result": "Missing continuation completion is partial",
+        "bronze_partition": "source/snapshot",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Workspaces",
+        "request_validation": "Honor continuationToken",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm service principal and Retry-After"
+      },
+      "disposition": "retained",
+      "classification": "api"
+    },
+    {
+      "id": "fabric.items",
+      "name": "List workspace items",
+      "family": "fabric",
+      "domain": "content_inventory",
+      "purpose": "Collect items in one workspace.",
+      "business_importance": "high_value_enhancement",
+      "acquisition_viability": "restricted_or_partial_api",
+      "lifecycle_status": "current_executable",
+      "documentation": {
+        "url": "https://learn.microsoft.com/en-us/rest/api/fabric/core/items/list-items",
+        "access_date": "2026-12-29",
+        "status": "generally_available"
+      },
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": true,
+        "token_audience": "https://api.fabric.microsoft.com",
+        "application_permissions": [],
+        "tenant_settings": [
+          "Service principals can use Fabric APIs"
+        ],
+        "admin_roles": [],
+        "resource_access": [
+          "Viewer workspace role"
+        ],
+        "notes": "Generally available fallback. Unattended tenant collection requires workspace membership."
+      },
+      "endpoint": {
+        "base_url": "https://api.fabric.microsoft.com",
+        "api_version": "v1",
+        "method": "GET",
+        "path": "/v1/workspaces/{workspaceId}/items",
+        "query": [
+          "type",
+          "recursive",
+          "rootFolderId",
+          "continuationToken"
+        ]
+      },
+      "extraction": {
+        "strategy": "per_resource",
+        "pagination": "continuation_token",
+        "incremental": "None documented",
+        "retention": "Current items",
+        "request_limits": "500 calls/min",
+        "checkpoint_unit": "workspace_id",
+        "default_frequency": "daily",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [
+          "fabric.admin_workspaces"
+        ],
+        "fanout": "per_workspace",
+        "independent": false,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "workspace",
+        "empty_result": "Empty value is complete empty",
+        "partial_result": "Unauthorized workspace is unavailable",
+        "bronze_partition": "source/workspace",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Workspace items including workspaceId",
+        "request_validation": "Require workspaceId; do not use folderId as workspace id",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm viewer-role requirement"
+      },
+      "disposition": "reclassified",
+      "classification": "api"
+    },
+    {
+      "id": "fabric.admin_items",
+      "name": "List admin items",
+      "family": "fabric",
+      "domain": "content_inventory",
+      "purpose": "Collect tenant Fabric and Power BI item inventory.",
+      "business_importance": "high_value_enhancement",
+      "acquisition_viability": "optional_preview_api",
+      "lifecycle_status": "optional",
+      "preview_not_mandatory": true,
+      "documentation": {
+        "url": "https://learn.microsoft.com/en-us/rest/api/fabric/admin/items/list-items",
+        "access_date": "2026-12-29",
+        "status": "preview",
+        "notes": "Preview. Not recommended for production use. Breaking changes possible."
+      },
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": true,
+        "token_audience": "https://api.fabric.microsoft.com",
+        "application_permissions": [],
+        "tenant_settings": [
+          "Service principals can use Fabric APIs"
+        ],
+        "admin_roles": [
+          "Fabric administrator or service principal"
+        ]
+      },
+      "endpoint": {
+        "base_url": "https://api.fabric.microsoft.com",
+        "api_version": "v1",
+        "method": "GET",
+        "path": "/v1/admin/items",
+        "query": [
+          "workspaceId",
+          "capacityId",
+          "state",
+          "type",
+          "continuationToken"
+        ]
+      },
+      "extraction": {
+        "strategy": "full_inventory_snapshot",
+        "pagination": "continuation_token",
+        "incremental": "Filter by type or workspace",
+        "retention": "Active items",
+        "request_limits": "10/minute and 200/hour",
+        "checkpoint_unit": "snapshot",
+        "default_frequency": "daily",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "tenant",
+        "empty_result": "Empty itemEntities is complete empty",
+        "partial_result": "Incomplete paging is partial",
+        "bronze_partition": "source/snapshot",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Tenant items with workspaceId",
+        "request_validation": "Return itemEntities, not value",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm Preview behavior before any production use"
+      },
+      "disposition": "added",
+      "classification": "api"
+    },
+    {
+      "id": "fabric.tenant_settings",
+      "name": "List tenant settings",
+      "family": "fabric",
+      "domain": "tenant_administration",
+      "purpose": "Collect tenant setting state.",
+      "business_importance": "high_value_enhancement",
+      "acquisition_viability": "supported_unattended_api",
+      "lifecycle_status": "proposed",
+      "documentation": {
+        "url": "https://learn.microsoft.com/en-us/rest/api/fabric/admin/tenants/list-tenant-settings",
+        "access_date": "2026-12-29",
+        "status": "generally_available"
+      },
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": true,
+        "token_audience": "https://api.fabric.microsoft.com",
+        "application_permissions": [],
+        "tenant_settings": [
+          "Service principals can use Fabric APIs"
+        ],
+        "admin_roles": [
+          "Fabric administrator or service principal"
+        ]
+      },
+      "endpoint": {
+        "base_url": "https://api.fabric.microsoft.com",
+        "api_version": "v1",
+        "method": "GET",
+        "path": "/v1/admin/tenantsettings",
+        "query": [
+          "continuationToken"
+        ]
+      },
+      "extraction": {
+        "strategy": "full_inventory_snapshot",
+        "pagination": "continuation_token",
+        "incremental": "None documented",
+        "retention": "Current settings",
+        "request_limits": "25 requests/minute",
+        "checkpoint_unit": "snapshot",
+        "default_frequency": "weekly",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "tenant",
+        "empty_result": "Empty value is complete empty",
+        "partial_result": "Incomplete paging is partial",
+        "bronze_partition": "source/snapshot",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Tenant settings",
+        "request_validation": "Honor continuationToken",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm service principal access"
+      },
+      "disposition": "added",
+      "classification": "api"
+    },
+    {
+      "id": "graph.users",
+      "name": "List users",
+      "family": "graph",
+      "domain": "identity_directory",
+      "purpose": "Collect directory users.",
+      "business_importance": "essential_foundation",
+      "acquisition_viability": "supported_unattended_api",
+      "lifecycle_status": "current_executable",
+      "documentation": {
+        "url": "https://learn.microsoft.com/en-us/graph/api/user-list?view=graph-rest-1.0",
+        "access_date": "2026-12-29",
+        "status": "generally_available"
+      },
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": true,
+        "token_audience": "https://graph.microsoft.com",
+        "tenant_settings": [],
+        "admin_roles": [],
+        "application_permissions": [
+          "User.Read.All"
+        ]
+      },
+      "endpoint": {
+        "base_url": "https://graph.microsoft.com",
+        "api_version": "v1.0",
+        "method": "GET",
+        "path": "/v1.0/users",
+        "query": [
+          "$select"
+        ]
+      },
+      "extraction": {
+        "strategy": "full_inventory_snapshot",
+        "pagination": "odata_next_link",
+        "incremental": "Delta available as a separate source",
+        "retention": "Current users",
+        "request_limits": "Graph throttling",
+        "checkpoint_unit": "snapshot",
+        "default_frequency": "daily",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "tenant",
+        "empty_result": "Empty value is complete empty",
+        "partial_result": "Incomplete paging is partial",
+        "bronze_partition": "source/snapshot",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Users",
+        "request_validation": "Honor @odata.nextLink and $select",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm application permission"
+      },
+      "disposition": "corrected",
+      "notes": "accountEnabled is not employment status.",
+      "classification": "api"
+    },
+    {
+      "id": "graph.user_license_assignments",
+      "name": "List users with license assignments",
+      "family": "graph",
+      "domain": "licensing",
+      "purpose": "Collect assignedLicenses and licenseAssignmentStates using application permissions.",
+      "business_importance": "essential_foundation",
+      "acquisition_viability": "supported_unattended_api",
+      "lifecycle_status": "proposed",
+      "documentation": {
+        "url": "https://learn.microsoft.com/en-us/graph/api/resources/user?view=graph-rest-1.0",
+        "access_date": "2026-12-29",
+        "status": "generally_available",
+        "notes": "assignedLicenses and licenseAssignmentStates require $select."
+      },
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": true,
+        "token_audience": "https://graph.microsoft.com",
+        "tenant_settings": [],
+        "admin_roles": [],
+        "application_permissions": [
+          "User.Read.All"
+        ]
+      },
+      "endpoint": {
+        "base_url": "https://graph.microsoft.com",
+        "api_version": "v1.0",
+        "method": "GET",
+        "path": "/v1.0/users",
+        "query": [
+          "$select=id,assignedLicenses,licenseAssignmentStates"
+        ]
+      },
+      "extraction": {
+        "strategy": "full_inventory_snapshot",
+        "pagination": "odata_next_link",
+        "incremental": "None beyond user list",
+        "retention": "Current assignments",
+        "request_limits": "Graph throttling",
+        "checkpoint_unit": "snapshot",
+        "default_frequency": "daily",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [
+          "graph.users"
+        ],
+        "fanout": "none",
+        "independent": false,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "tenant",
+        "empty_result": "Empty assignedLicenses is unlicensed, not missing evidence",
+        "partial_result": "Incomplete paging is partial",
+        "bronze_partition": "source/snapshot",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "User license assignments",
+        "request_validation": "Require $select",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm application permission and property availability"
+      },
+      "disposition": "added",
+      "notes": "Does not provide licenseDetails service-plan provisioning detail. assignedLicenses does not distinguish direct versus inherited without licenseAssignmentStates.",
+      "classification": "api"
+    },
+    {
+      "id": "graph.license_details",
+      "name": "List license details",
+      "family": "graph",
+      "domain": "licensing",
+      "purpose": "Collect per-user licenseDetails including service plans.",
+      "business_importance": "high_value_enhancement",
+      "acquisition_viability": "unsupported",
+      "lifecycle_status": "current_executable",
+      "documentation": {
+        "url": "https://learn.microsoft.com/en-us/graph/api/user-list-licensedetails?view=graph-rest-1.0",
+        "access_date": "2026-12-29",
+        "status": "generally_available",
+        "notes": "Application permissions: Not supported."
+      },
+      "authentication": {
+        "unattended_supported": false,
+        "delegated_required": true,
+        "service_principal_supported": false,
+        "token_audience": "https://graph.microsoft.com",
+        "application_permissions": [],
+        "notes": "Still present in config/sources.json for the demonstration pipeline. Decision 1 prohibits delegated authentication for enterprise unattended acquisition. Do not simulate application support."
+      },
+      "endpoint": {
+        "base_url": "https://graph.microsoft.com",
+        "api_version": "v1.0",
+        "method": "GET",
+        "path": "/v1.0/users/{id}/licenseDetails"
+      },
+      "extraction": {
+        "strategy": "per_resource",
+        "pagination": "none",
+        "incremental": "None documented",
+        "retention": "Current details",
+        "request_limits": "Graph throttling",
+        "checkpoint_unit": "user_id",
+        "default_frequency": "none",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [
+          "graph.users"
+        ],
+        "fanout": "per_user",
+        "independent": false,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "user",
+        "empty_result": "Not applicable for unattended acquisition",
+        "partial_result": "Do not treat absence as unlicensed",
+        "bronze_partition": "none",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "None for unattended path",
+        "request_validation": "Do not emit successful unattended responses",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm application permission remains unsupported"
+      },
+      "disposition": "disabled",
+      "classification": "api"
+    },
+    {
+      "id": "graph.subscribed_skus",
+      "name": "List subscribed SKUs",
+      "family": "graph",
+      "domain": "licensing",
+      "purpose": "Collect tenant subscription inventory.",
+      "business_importance": "essential_foundation",
+      "acquisition_viability": "supported_unattended_api",
+      "lifecycle_status": "current_executable",
+      "documentation": {
+        "url": "https://learn.microsoft.com/en-us/graph/api/subscribedsku-list?view=graph-rest-1.0",
+        "access_date": "2026-12-29",
+        "status": "generally_available"
+      },
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": true,
+        "token_audience": "https://graph.microsoft.com",
+        "tenant_settings": [],
+        "admin_roles": [],
+        "application_permissions": [
+          "LicenseAssignment.Read.All"
+        ]
+      },
+      "endpoint": {
+        "base_url": "https://graph.microsoft.com",
+        "api_version": "v1.0",
+        "method": "GET",
+        "path": "/v1.0/subscribedSkus"
+      },
+      "extraction": {
+        "strategy": "full_inventory_snapshot",
+        "pagination": "none",
+        "incremental": "None documented",
+        "retention": "Current subscriptions",
+        "request_limits": "Graph throttling",
+        "checkpoint_unit": "snapshot",
+        "default_frequency": "daily",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "tenant",
+        "empty_result": "Empty value is complete empty",
+        "partial_result": "Failed call is unavailable",
+        "bronze_partition": "source/snapshot",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Subscribed SKUs",
+        "request_validation": "GET",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm application permission"
+      },
+      "disposition": "retained",
+      "notes": "Not an invoice.",
+      "classification": "api"
+    },
+    {
+      "id": "graph.groups",
+      "name": "List groups",
+      "family": "graph",
+      "domain": "identity_directory",
+      "purpose": "Collect directory groups.",
+      "business_importance": "essential_foundation",
+      "acquisition_viability": "supported_unattended_api",
+      "lifecycle_status": "proposed",
+      "documentation": {
+        "url": "https://learn.microsoft.com/en-us/graph/api/group-list?view=graph-rest-1.0",
+        "access_date": "2026-12-29",
+        "status": "generally_available"
+      },
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": true,
+        "token_audience": "https://graph.microsoft.com",
+        "tenant_settings": [],
+        "admin_roles": [],
+        "application_permissions": [
+          "Group.Read.All"
+        ],
+        "notes": "The reviewed List groups page lists Group-NestingSupport.ReadWrite.All as least privileged and Group.Read.All among higher privileged permissions. Live permission testing is required."
+      },
+      "endpoint": {
+        "base_url": "https://graph.microsoft.com",
+        "api_version": "v1.0",
+        "method": "GET",
+        "path": "/v1.0/groups"
+      },
+      "extraction": {
+        "strategy": "full_inventory_snapshot",
+        "pagination": "odata_next_link",
+        "incremental": "Delta optional later",
+        "retention": "Current groups",
+        "request_limits": "Graph throttling",
+        "checkpoint_unit": "snapshot",
+        "default_frequency": "daily",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "tenant",
+        "empty_result": "Empty value is complete empty",
+        "partial_result": "Incomplete paging is partial",
+        "bronze_partition": "source/snapshot",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Groups",
+        "request_validation": "Honor @odata.nextLink",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm application permission"
+      },
+      "disposition": "added",
+      "classification": "api"
+    },
+    {
+      "id": "graph.group_members",
+      "name": "List group members",
+      "family": "graph",
+      "domain": "identity_directory",
+      "purpose": "Collect direct group membership.",
+      "business_importance": "essential_foundation",
+      "acquisition_viability": "supported_unattended_with_prerequisites",
+      "lifecycle_status": "proposed",
+      "documentation": {
+        "url": "https://learn.microsoft.com/en-us/graph/api/group-list-members?view=graph-rest-1.0",
+        "access_date": "2026-12-29",
+        "status": "generally_available",
+        "notes": "v1.0 known issue: service principals are not listed as group members."
+      },
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": true,
+        "token_audience": "https://graph.microsoft.com",
+        "tenant_settings": [],
+        "admin_roles": [],
+        "application_permissions": [
+          "GroupMember.Read.All"
+        ]
+      },
+      "endpoint": {
+        "base_url": "https://graph.microsoft.com",
+        "api_version": "v1.0",
+        "method": "GET",
+        "path": "/v1.0/groups/{id}/members"
+      },
+      "extraction": {
+        "strategy": "per_resource",
+        "pagination": "odata_next_link",
+        "incremental": "None documented",
+        "retention": "Current direct members",
+        "request_limits": "Graph throttling",
+        "checkpoint_unit": "group_id",
+        "default_frequency": "daily",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [
+          "graph.groups"
+        ],
+        "fanout": "per_group",
+        "independent": false,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "group",
+        "empty_result": "Empty value is complete empty",
+        "partial_result": "Failed group is unavailable",
+        "bronze_partition": "source/group",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Direct members",
+        "request_validation": "Do not invent service principal members on v1.0",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm v1.0 service principal membership omission"
+      },
+      "disposition": "added",
+      "classification": "api"
+    },
+    {
+      "id": "graph.group_transitive_members",
+      "name": "List transitive group members",
+      "family": "graph",
+      "domain": "identity_directory",
+      "purpose": "Collect nested group membership.",
+      "business_importance": "high_value_enhancement",
+      "acquisition_viability": "supported_unattended_api",
+      "lifecycle_status": "proposed",
+      "documentation": {
+        "url": "https://learn.microsoft.com/en-us/graph/api/group-list-transitivemembers?view=graph-rest-1.0",
+        "access_date": "2026-12-29",
+        "status": "generally_available"
+      },
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": true,
+        "token_audience": "https://graph.microsoft.com",
+        "tenant_settings": [],
+        "admin_roles": [],
+        "application_permissions": [
+          "GroupMember.Read.All"
+        ]
+      },
+      "endpoint": {
+        "base_url": "https://graph.microsoft.com",
+        "api_version": "v1.0",
+        "method": "GET",
+        "path": "/v1.0/groups/{id}/transitiveMembers"
+      },
+      "extraction": {
+        "strategy": "per_resource",
+        "pagination": "odata_next_link",
+        "incremental": "None documented",
+        "retention": "Current transitive members",
+        "request_limits": "Graph throttling",
+        "checkpoint_unit": "group_id",
+        "default_frequency": "daily",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [
+          "graph.groups"
+        ],
+        "fanout": "per_group",
+        "independent": false,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "group",
+        "empty_result": "Empty value is complete empty",
+        "partial_result": "Failed group is unavailable",
+        "bronze_partition": "source/group",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Transitive members",
+        "request_validation": "Require group id",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm application permission"
+      },
+      "disposition": "added",
+      "classification": "api"
+    },
+    {
+      "id": "graph.service_principals",
+      "name": "List service principals",
+      "family": "graph",
+      "domain": "identity_directory",
+      "purpose": "Collect application identities.",
+      "business_importance": "high_value_enhancement",
+      "acquisition_viability": "supported_unattended_api",
+      "lifecycle_status": "proposed",
+      "documentation": {
+        "url": "https://learn.microsoft.com/en-us/graph/api/serviceprincipal-list?view=graph-rest-1.0",
+        "access_date": "2026-12-29",
+        "status": "generally_available"
+      },
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": true,
+        "token_audience": "https://graph.microsoft.com",
+        "tenant_settings": [],
+        "admin_roles": [],
+        "application_permissions": [
+          "Application.Read.All"
+        ]
+      },
+      "endpoint": {
+        "base_url": "https://graph.microsoft.com",
+        "api_version": "v1.0",
+        "method": "GET",
+        "path": "/v1.0/servicePrincipals"
+      },
+      "extraction": {
+        "strategy": "full_inventory_snapshot",
+        "pagination": "odata_next_link",
+        "incremental": "Delta optional later",
+        "retention": "Current service principals",
+        "request_limits": "Graph throttling",
+        "checkpoint_unit": "snapshot",
+        "default_frequency": "daily",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "tenant",
+        "empty_result": "Empty value is complete empty",
+        "partial_result": "Incomplete paging is partial",
+        "bronze_partition": "source/snapshot",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Service principals",
+        "request_validation": "Honor @odata.nextLink",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm application permission"
+      },
+      "disposition": "added",
+      "classification": "api"
+    },
+    {
+      "id": "graph.deleted_users",
+      "name": "List deleted users",
+      "family": "graph",
+      "domain": "identity_directory",
+      "purpose": "Collect recently deleted users.",
+      "business_importance": "high_value_enhancement",
+      "acquisition_viability": "supported_unattended_api",
+      "lifecycle_status": "proposed",
+      "documentation": {
+        "url": "https://learn.microsoft.com/en-us/graph/api/directory-deleteditems-list?view=graph-rest-1.0",
+        "access_date": "2026-12-29",
+        "status": "generally_available"
+      },
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": true,
+        "token_audience": "https://graph.microsoft.com",
+        "tenant_settings": [],
+        "admin_roles": [],
+        "application_permissions": [
+          "User.Read.All"
+        ]
+      },
+      "endpoint": {
+        "base_url": "https://graph.microsoft.com",
+        "api_version": "v1.0",
+        "method": "GET",
+        "path": "/v1.0/directory/deletedItems/microsoft.graph.user"
+      },
+      "extraction": {
+        "strategy": "full_inventory_snapshot",
+        "pagination": "odata_next_link",
+        "incremental": "Recently deleted objects only",
+        "retention": "Recently deleted directory objects. Confirm the current retention window during live validation.",
+        "request_limits": "Graph throttling",
+        "checkpoint_unit": "snapshot",
+        "default_frequency": "daily",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "tenant",
+        "empty_result": "Empty value is complete empty",
+        "partial_result": "Incomplete paging is partial",
+        "bronze_partition": "source/snapshot",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Deleted users",
+        "request_validation": "OData cast is required",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm deleted-item retention and OData cast requirement"
+      },
+      "disposition": "added",
+      "classification": "api"
+    },
+    {
+      "id": "powerbi.admin_dataflows",
+      "name": "Get dataflows as admin",
+      "family": "powerbi",
+      "domain": "content_inventory",
+      "purpose": "Collect tenant Power BI dataflow inventory.",
+      "business_importance": "high_value_enhancement",
+      "acquisition_viability": "supported_unattended_with_prerequisites",
+      "lifecycle_status": "proposed",
+      "documentation": {
+        "url": "https://learn.microsoft.com/en-us/rest/api/power-bi/admin/dataflows-get-dataflows-as-admin",
+        "access_date": "2026-12-29",
+        "status": "generally_available"
+      },
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": true,
+        "token_audience": "https://analysis.windows.net/powerbi/api",
+        "application_permissions": [],
+        "tenant_settings": [
+          "Service principals can access read-only admin APIs",
+          "App must not have admin-consent-required Power BI permissions"
+        ],
+        "admin_roles": [
+          "Fabric administrator or service principal in the allowed security group"
+        ]
+      },
+      "endpoint": {
+        "base_url": "https://api.powerbi.com",
+        "api_version": "v1.0",
+        "method": "GET",
+        "path": "/v1.0/myorg/admin/dataflows",
+        "query": [
+          "$top",
+          "$skip",
+          "$filter"
+        ]
+      },
+      "extraction": {
+        "strategy": "full_inventory_snapshot",
+        "pagination": "odata_top_skip",
+        "incremental": "None documented",
+        "retention": "Current inventory",
+        "request_limits": "200 requests/hour",
+        "checkpoint_unit": "snapshot",
+        "default_frequency": "daily",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "tenant",
+        "empty_result": "Empty value is complete empty",
+        "partial_result": "Incomplete paging is partial",
+        "bronze_partition": "source/snapshot",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Dataflows with workspaceId and configuredBy",
+        "request_validation": "GET",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm service principal access"
+      },
+      "disposition": "added",
+      "notes": "Does not replace Fabric Dataflow Gen2 inventory. Users property is documented as empty and scheduled for removal.",
+      "classification": "api"
+    },
+    {
+      "id": "powerbi.admin_dataset_dataflow_links",
+      "name": "Get dataset to dataflows links in group as admin",
+      "family": "powerbi",
+      "domain": "metadata_lineage",
+      "purpose": "Collect upstream dataflow relationships for datasets in a workspace.",
+      "business_importance": "high_value_enhancement",
+      "acquisition_viability": "supported_unattended_with_prerequisites",
+      "lifecycle_status": "proposed",
+      "documentation": {
+        "url": "https://learn.microsoft.com/en-us/rest/api/power-bi/admin/datasets-get-dataset-to-dataflows-links-in-group-as-admin",
+        "access_date": "2026-12-29",
+        "status": "generally_available"
+      },
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": true,
+        "token_audience": "https://analysis.windows.net/powerbi/api",
+        "application_permissions": [],
+        "tenant_settings": [
+          "Service principals can access read-only admin APIs",
+          "App must not have admin-consent-required Power BI permissions"
+        ],
+        "admin_roles": [
+          "Fabric administrator or service principal in the allowed security group"
+        ]
+      },
+      "endpoint": {
+        "base_url": "https://api.powerbi.com",
+        "api_version": "v1.0",
+        "method": "GET",
+        "path": "/v1.0/myorg/admin/groups/{groupId}/datasets/upstreamDataflows"
+      },
+      "extraction": {
+        "strategy": "per_resource",
+        "pagination": "none",
+        "incremental": "None documented",
+        "retention": "Current links",
+        "request_limits": "200 requests/hour",
+        "checkpoint_unit": "workspace_id",
+        "default_frequency": "daily",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [
+          "fabric.admin_workspaces"
+        ],
+        "fanout": "per_workspace",
+        "independent": false,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "workspace",
+        "empty_result": "Empty value is complete empty",
+        "partial_result": "Failed workspace is unavailable",
+        "bronze_partition": "source/workspace",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Dataset to dataflow links",
+        "request_validation": "Require groupId",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm link fields"
+      },
+      "disposition": "added",
+      "classification": "api"
+    },
+    {
+      "id": "powerbi.admin_unused_artifacts",
+      "name": "Get unused artifacts as admin",
+      "family": "powerbi",
+      "domain": "content_inventory",
+      "purpose": "Collect unused datasets, reports, and dashboards for one workspace.",
+      "business_importance": "optional_extension",
+      "acquisition_viability": "optional_preview_api",
+      "lifecycle_status": "optional",
+      "preview_not_mandatory": true,
+      "documentation": {
+        "url": "https://learn.microsoft.com/en-us/rest/api/power-bi/admin/groups-get-unused-artifacts-as-admin",
+        "access_date": "2026-12-29",
+        "status": "preview",
+        "notes": "Preview. Must not replace the approved consumption-based inactivity methodology."
+      },
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": true,
+        "token_audience": "https://analysis.windows.net/powerbi/api",
+        "application_permissions": [],
+        "tenant_settings": [
+          "Service principals can access read-only admin APIs",
+          "App must not have admin-consent-required Power BI permissions"
+        ],
+        "admin_roles": [
+          "Fabric administrator or service principal in the allowed security group"
+        ]
+      },
+      "endpoint": {
+        "base_url": "https://api.powerbi.com",
+        "api_version": "v1.0",
+        "method": "GET",
+        "path": "/v1.0/myorg/admin/groups/{groupId}/unused",
+        "query": [
+          "continuationToken"
+        ]
+      },
+      "extraction": {
+        "strategy": "per_resource",
+        "pagination": "continuation_token",
+        "incremental": "30-day unused window",
+        "retention": "30 days",
+        "request_limits": "200 requests/hour",
+        "checkpoint_unit": "workspace_id",
+        "default_frequency": "none",
+        "frequency_class": "framework_default"
+      },
+      "notes": "Preview. Sample response body is incomplete on the reviewed page. Must not replace the approved consumption-based inactivity methodology.",
+      "dependencies": {
+        "depends_on": [
+          "fabric.admin_workspaces"
+        ],
+        "fanout": "per_workspace",
+        "independent": false,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "workspace",
+        "empty_result": "Empty value is complete empty",
+        "partial_result": "Failed workspace is unavailable",
+        "bronze_partition": "source/workspace",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Unused artifacts",
+        "request_validation": "Do not treat as consumption classification",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm Preview behavior before any use"
+      },
+      "disposition": "added",
+      "classification": "api"
+    },
+    {
+      "id": "telemetry.capacity_overview_events",
+      "name": "Fabric capacity overview events",
+      "family": "telemetry",
+      "domain": "capacity",
+      "purpose": "Collect provisioned-capacity utilization and state events.",
+      "business_importance": "high_value_enhancement",
+      "acquisition_viability": "supported_export_or_external_system",
+      "lifecycle_status": "proposed",
+      "classification": "telemetry",
+      "documentation": {
+        "url": "https://learn.microsoft.com/en-us/fabric/real-time-hub/explore-fabric-capacity-overview-events",
+        "access_date": "2026-12-29",
+        "status": "generally_available",
+        "notes": "Not a REST inventory API. No historical backfill."
+      },
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": true,
+        "token_audience": null,
+        "notes": "Acquisition is through Real-Time hub, eventstream, or eventhouse, not the current REST ingestion engine."
+      },
+      "extraction": {
+        "strategy": "append_only_event_collection",
+        "pagination": "none",
+        "incremental": "Real-time only",
+        "retention": "No historical backfill",
+        "request_limits": "Best-effort delivery",
+        "checkpoint_unit": "event_id",
+        "default_frequency": "continuous",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [
+          "powerbi.capacities"
+        ],
+        "fanout": "none",
+        "independent": false,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "capacity_window",
+        "empty_result": "Paused capacity emits no summary",
+        "partial_result": "Missing events are unavailable, not zero utilization",
+        "bronze_partition": "source/day",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Capacity summary and state events",
+        "request_validation": "Do not label as Get Capacities output",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm event delivery and retention in the chosen store"
+      },
+      "disposition": "added"
+    },
+    {
+      "id": "export.capacity_metrics_app",
+      "name": "Fabric Capacity Metrics app",
+      "family": "telemetry",
+      "domain": "capacity",
+      "purpose": "Supported monitoring export path for capacity compute.",
+      "business_importance": "high_value_enhancement",
+      "acquisition_viability": "supported_export_or_external_system",
+      "lifecycle_status": "optional",
+      "classification": "telemetry",
+      "documentation": {
+        "url": "https://learn.microsoft.com/en-us/fabric/enterprise/metrics-app",
+        "access_date": "2026-12-29",
+        "status": "generally_available",
+        "notes": "14-day compute view. Semantic model is not a supported extraction API."
+      },
+      "authentication": {
+        "unattended_supported": false,
+        "delegated_required": false,
+        "service_principal_supported": false,
+        "token_audience": null,
+        "notes": "App installation and export are operational procedures, not unattended REST inventory."
+      },
+      "extraction": {
+        "strategy": "supported_export",
+        "pagination": "none",
+        "incremental": "14-day compute window",
+        "retention": "14 days compute",
+        "request_limits": "App refresh latency",
+        "checkpoint_unit": "export",
+        "default_frequency": "daily",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [
+          "powerbi.capacities"
+        ],
+        "fanout": "none",
+        "independent": false,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "export",
+        "empty_result": "Missing export is unavailable",
+        "partial_result": "Partial export is incomplete",
+        "bronze_partition": "source/export",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Hourly demonstration summary remains supplementary",
+        "request_validation": "Do not present as native admin REST output",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm export procedure in a live tenant later"
+      },
+      "disposition": "added"
+    },
+    {
+      "id": "supplementary.ownership_registry",
+      "name": "Ownership registry",
+      "domain": "security_access",
+      "purpose": "Authoritative ownership where APIs are insufficient",
+      "business_importance": "essential_foundation",
+      "acquisition_viability": "supplementary_evidence_required",
+      "lifecycle_status": "current_executable",
+      "documentation": {
+        "url": "original_demonstration_or_enterprise_contract",
+        "access_date": "2026-12-29",
+        "status": "not_applicable",
+        "notes": "Retain until scanner configuredBy and item users are mapped. Prefer API owner fields where documented."
+      },
+      "extraction": {
+        "strategy": "supplementary_snapshot",
+        "pagination": "none",
+        "incremental": "Effective-dated where applicable",
+        "retention": "Organization retention",
+        "request_limits": "Not applicable",
+        "checkpoint_unit": "file_checksum",
+        "default_frequency": "as_provided",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "file",
+        "empty_result": "Empty file is complete empty only when the contract says so",
+        "partial_result": "Missing file is unavailable",
+        "bronze_partition": "source/period",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Fictional supplementary evidence",
+        "request_validation": "Validate schema; do not wrap as a Microsoft API response",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm enterprise acquisition path later"
+      },
+      "disposition": "retained",
+      "notes": "Retain until scanner configuredBy and item users are mapped. Prefer API owner fields where documented.",
+      "classification": "supplementary",
+      "family": "supplementary",
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": false,
+        "token_audience": null,
+        "notes": "Not a Microsoft API. Demonstration files implement the supplementary contract."
+      }
+    },
+    {
+      "id": "supplementary.item_permissions",
+      "name": "Item permissions",
+      "domain": "security_access",
+      "purpose": "Item grants not fully covered by current executable sources",
+      "business_importance": "high_value_enhancement",
+      "acquisition_viability": "supplementary_evidence_required",
+      "lifecycle_status": "current_executable",
+      "documentation": {
+        "url": "original_demonstration_or_enterprise_contract",
+        "access_date": "2026-12-29",
+        "status": "not_applicable",
+        "notes": "Prefer scanner getArtifactUsers and admin item-user APIs. Keep supplementary only for residual grants."
+      },
+      "extraction": {
+        "strategy": "supplementary_snapshot",
+        "pagination": "none",
+        "incremental": "Effective-dated where applicable",
+        "retention": "Organization retention",
+        "request_limits": "Not applicable",
+        "checkpoint_unit": "file_checksum",
+        "default_frequency": "as_provided",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "file",
+        "empty_result": "Empty file is complete empty only when the contract says so",
+        "partial_result": "Missing file is unavailable",
+        "bronze_partition": "source/period",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Fictional supplementary evidence",
+        "request_validation": "Validate schema; do not wrap as a Microsoft API response",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm enterprise acquisition path later"
+      },
+      "disposition": "retained",
+      "notes": "Prefer scanner getArtifactUsers and admin item-user APIs. Keep supplementary only for residual grants.",
+      "classification": "supplementary",
+      "family": "supplementary",
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": false,
+        "token_audience": null,
+        "notes": "Not a Microsoft API. Demonstration files implement the supplementary contract."
+      }
+    },
+    {
+      "id": "supplementary.freshness_requirements",
+      "name": "Freshness requirements",
+      "domain": "refresh",
+      "purpose": "Organization freshness policy",
+      "business_importance": "essential_foundation",
+      "acquisition_viability": "supplementary_evidence_required",
+      "lifecycle_status": "current_executable",
+      "documentation": {
+        "url": "original_demonstration_or_enterprise_contract",
+        "access_date": "2026-12-29",
+        "status": "not_applicable",
+        "notes": "Organization-specific configuration."
+      },
+      "extraction": {
+        "strategy": "supplementary_snapshot",
+        "pagination": "none",
+        "incremental": "Effective-dated where applicable",
+        "retention": "Organization retention",
+        "request_limits": "Not applicable",
+        "checkpoint_unit": "file_checksum",
+        "default_frequency": "as_provided",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "file",
+        "empty_result": "Empty file is complete empty only when the contract says so",
+        "partial_result": "Missing file is unavailable",
+        "bronze_partition": "source/period",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Fictional supplementary evidence",
+        "request_validation": "Validate schema; do not wrap as a Microsoft API response",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm enterprise acquisition path later"
+      },
+      "disposition": "retained",
+      "notes": "Organization-specific configuration.",
+      "classification": "supplementary",
+      "family": "supplementary",
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": false,
+        "token_audience": null,
+        "notes": "Not a Microsoft API. Demonstration files implement the supplementary contract."
+      }
+    },
+    {
+      "id": "supplementary.gateway_architecture",
+      "name": "Gateway architecture",
+      "domain": "gateways",
+      "purpose": "Cloud-preferred versus gateway-required classification",
+      "business_importance": "essential_foundation",
+      "acquisition_viability": "derived_information",
+      "lifecycle_status": "current_executable",
+      "documentation": {
+        "url": "original_demonstration_or_enterprise_contract",
+        "access_date": "2026-12-29",
+        "status": "not_applicable",
+        "notes": "Prefer derivation from datasource and gateway evidence. Keep policy only where architecture class is organizational."
+      },
+      "extraction": {
+        "strategy": "supplementary_snapshot",
+        "pagination": "none",
+        "incremental": "Effective-dated where applicable",
+        "retention": "Organization retention",
+        "request_limits": "Not applicable",
+        "checkpoint_unit": "file_checksum",
+        "default_frequency": "as_provided",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "file",
+        "empty_result": "Empty file is complete empty only when the contract says so",
+        "partial_result": "Missing file is unavailable",
+        "bronze_partition": "source/period",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Fictional supplementary evidence",
+        "request_validation": "Validate schema; do not wrap as a Microsoft API response",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm enterprise acquisition path later"
+      },
+      "disposition": "retained",
+      "notes": "Prefer derivation from datasource and gateway evidence. Keep policy only where architecture class is organizational.",
+      "classification": "supplementary",
+      "family": "supplementary",
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": false,
+        "token_audience": null,
+        "notes": "Not a Microsoft API. Demonstration files implement the supplementary contract."
+      }
+    },
+    {
+      "id": "supplementary.gateway_availability",
+      "name": "Gateway availability",
+      "domain": "operational_reliability",
+      "purpose": "Historical gateway availability intervals",
+      "business_importance": "essential_foundation",
+      "acquisition_viability": "supplementary_evidence_required",
+      "lifecycle_status": "current_executable",
+      "documentation": {
+        "url": "original_demonstration_or_enterprise_contract",
+        "access_date": "2026-12-29",
+        "status": "not_applicable",
+        "notes": "Get Gateways does not provide history."
+      },
+      "extraction": {
+        "strategy": "supplementary_snapshot",
+        "pagination": "none",
+        "incremental": "Effective-dated where applicable",
+        "retention": "Organization retention",
+        "request_limits": "Not applicable",
+        "checkpoint_unit": "file_checksum",
+        "default_frequency": "as_provided",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "file",
+        "empty_result": "Empty file is complete empty only when the contract says so",
+        "partial_result": "Missing file is unavailable",
+        "bronze_partition": "source/period",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Fictional supplementary evidence",
+        "request_validation": "Validate schema; do not wrap as a Microsoft API response",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm enterprise acquisition path later"
+      },
+      "disposition": "retained",
+      "notes": "Get Gateways does not provide history.",
+      "classification": "supplementary",
+      "family": "supplementary",
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": false,
+        "token_audience": null,
+        "notes": "Not a Microsoft API. Demonstration files implement the supplementary contract."
+      }
+    },
+    {
+      "id": "supplementary.incidents",
+      "name": "Incidents",
+      "domain": "operational_reliability",
+      "purpose": "Incident records from an operational system",
+      "business_importance": "essential_foundation",
+      "acquisition_viability": "supported_export_or_external_system",
+      "lifecycle_status": "current_executable",
+      "documentation": {
+        "url": "original_demonstration_or_enterprise_contract",
+        "access_date": "2026-12-29",
+        "status": "not_applicable",
+        "notes": "No Microsoft incident API is used."
+      },
+      "extraction": {
+        "strategy": "supplementary_snapshot",
+        "pagination": "none",
+        "incremental": "Effective-dated where applicable",
+        "retention": "Organization retention",
+        "request_limits": "Not applicable",
+        "checkpoint_unit": "file_checksum",
+        "default_frequency": "as_provided",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "file",
+        "empty_result": "Empty file is complete empty only when the contract says so",
+        "partial_result": "Missing file is unavailable",
+        "bronze_partition": "source/period",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Fictional supplementary evidence",
+        "request_validation": "Validate schema; do not wrap as a Microsoft API response",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm enterprise acquisition path later"
+      },
+      "disposition": "retained",
+      "notes": "No Microsoft incident API is used.",
+      "classification": "supplementary",
+      "family": "supplementary",
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": false,
+        "token_audience": null,
+        "notes": "Not a Microsoft API. Demonstration files implement the supplementary contract."
+      }
+    },
+    {
+      "id": "supplementary.capacity_performance",
+      "name": "Capacity performance",
+      "domain": "capacity",
+      "purpose": "Hourly capacity telemetry summary",
+      "business_importance": "essential_foundation",
+      "acquisition_viability": "supported_export_or_external_system",
+      "lifecycle_status": "current_executable",
+      "documentation": {
+        "url": "original_demonstration_or_enterprise_contract",
+        "access_date": "2026-12-29",
+        "status": "not_applicable",
+        "notes": "Not Get Capacities output. Prefer Real-Time hub or metrics export later."
+      },
+      "extraction": {
+        "strategy": "supplementary_snapshot",
+        "pagination": "none",
+        "incremental": "Effective-dated where applicable",
+        "retention": "Organization retention",
+        "request_limits": "Not applicable",
+        "checkpoint_unit": "file_checksum",
+        "default_frequency": "as_provided",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "file",
+        "empty_result": "Empty file is complete empty only when the contract says so",
+        "partial_result": "Missing file is unavailable",
+        "bronze_partition": "source/period",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Fictional supplementary evidence",
+        "request_validation": "Validate schema; do not wrap as a Microsoft API response",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm enterprise acquisition path later"
+      },
+      "disposition": "retained",
+      "notes": "Not Get Capacities output. Prefer Real-Time hub or metrics export later.",
+      "classification": "supplementary",
+      "family": "supplementary",
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": false,
+        "token_audience": null,
+        "notes": "Not a Microsoft API. Demonstration files implement the supplementary contract."
+      }
+    },
+    {
+      "id": "supplementary.license_expenditure",
+      "name": "License expenditure",
+      "domain": "commercial_finops",
+      "purpose": "License cost",
+      "business_importance": "essential_foundation",
+      "acquisition_viability": "supplementary_evidence_required",
+      "lifecycle_status": "current_executable",
+      "documentation": {
+        "url": "original_demonstration_or_enterprise_contract",
+        "access_date": "2026-12-29",
+        "status": "not_applicable",
+        "notes": "Commercial information. Not Graph SKU inventory."
+      },
+      "extraction": {
+        "strategy": "supplementary_snapshot",
+        "pagination": "none",
+        "incremental": "Effective-dated where applicable",
+        "retention": "Organization retention",
+        "request_limits": "Not applicable",
+        "checkpoint_unit": "file_checksum",
+        "default_frequency": "as_provided",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "file",
+        "empty_result": "Empty file is complete empty only when the contract says so",
+        "partial_result": "Missing file is unavailable",
+        "bronze_partition": "source/period",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Fictional supplementary evidence",
+        "request_validation": "Validate schema; do not wrap as a Microsoft API response",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm enterprise acquisition path later"
+      },
+      "disposition": "retained",
+      "notes": "Commercial information. Not Graph SKU inventory.",
+      "classification": "supplementary",
+      "family": "supplementary",
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": false,
+        "token_audience": null,
+        "notes": "Not a Microsoft API. Demonstration files implement the supplementary contract."
+      }
+    },
+    {
+      "id": "supplementary.capacity_expenditure",
+      "name": "Capacity expenditure",
+      "domain": "commercial_finops",
+      "purpose": "Capacity cost",
+      "business_importance": "essential_foundation",
+      "acquisition_viability": "supplementary_evidence_required",
+      "lifecycle_status": "current_executable",
+      "documentation": {
+        "url": "original_demonstration_or_enterprise_contract",
+        "access_date": "2026-12-29",
+        "status": "not_applicable",
+        "notes": "SKU does not uniquely determine cost."
+      },
+      "extraction": {
+        "strategy": "supplementary_snapshot",
+        "pagination": "none",
+        "incremental": "Effective-dated where applicable",
+        "retention": "Organization retention",
+        "request_limits": "Not applicable",
+        "checkpoint_unit": "file_checksum",
+        "default_frequency": "as_provided",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "file",
+        "empty_result": "Empty file is complete empty only when the contract says so",
+        "partial_result": "Missing file is unavailable",
+        "bronze_partition": "source/period",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Fictional supplementary evidence",
+        "request_validation": "Validate schema; do not wrap as a Microsoft API response",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm enterprise acquisition path later"
+      },
+      "disposition": "retained",
+      "notes": "SKU does not uniquely determine cost.",
+      "classification": "supplementary",
+      "family": "supplementary",
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": false,
+        "token_audience": null,
+        "notes": "Not a Microsoft API. Demonstration files implement the supplementary contract."
+      }
+    },
+    {
+      "id": "supplementary.workload_requirements",
+      "name": "Workload requirements",
+      "domain": "commercial_finops",
+      "purpose": "License and capacity placement rules",
+      "business_importance": "essential_foundation",
+      "acquisition_viability": "supplementary_evidence_required",
+      "lifecycle_status": "current_executable",
+      "documentation": {
+        "url": "original_demonstration_or_enterprise_contract",
+        "access_date": "2026-12-29",
+        "status": "not_applicable",
+        "notes": "Organization-specific configuration."
+      },
+      "extraction": {
+        "strategy": "supplementary_snapshot",
+        "pagination": "none",
+        "incremental": "Effective-dated where applicable",
+        "retention": "Organization retention",
+        "request_limits": "Not applicable",
+        "checkpoint_unit": "file_checksum",
+        "default_frequency": "as_provided",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "file",
+        "empty_result": "Empty file is complete empty only when the contract says so",
+        "partial_result": "Missing file is unavailable",
+        "bronze_partition": "source/period",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Fictional supplementary evidence",
+        "request_validation": "Validate schema; do not wrap as a Microsoft API response",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm enterprise acquisition path later"
+      },
+      "disposition": "retained",
+      "notes": "Organization-specific configuration.",
+      "classification": "supplementary",
+      "family": "supplementary",
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": false,
+        "token_audience": null,
+        "notes": "Not a Microsoft API. Demonstration files implement the supplementary contract."
+      }
+    },
+    {
+      "id": "supplementary.governance_policy",
+      "name": "Governance policy",
+      "domain": "tenant_administration",
+      "purpose": "Governance thresholds",
+      "business_importance": "essential_foundation",
+      "acquisition_viability": "supplementary_evidence_required",
+      "lifecycle_status": "current_executable",
+      "documentation": {
+        "url": "original_demonstration_or_enterprise_contract",
+        "access_date": "2026-12-29",
+        "status": "not_applicable",
+        "notes": "Organization-specific policy."
+      },
+      "extraction": {
+        "strategy": "supplementary_snapshot",
+        "pagination": "none",
+        "incremental": "Effective-dated where applicable",
+        "retention": "Organization retention",
+        "request_limits": "Not applicable",
+        "checkpoint_unit": "file_checksum",
+        "default_frequency": "as_provided",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "file",
+        "empty_result": "Empty file is complete empty only when the contract says so",
+        "partial_result": "Missing file is unavailable",
+        "bronze_partition": "source/period",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Fictional supplementary evidence",
+        "request_validation": "Validate schema; do not wrap as a Microsoft API response",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm enterprise acquisition path later"
+      },
+      "disposition": "retained",
+      "notes": "Organization-specific policy.",
+      "classification": "supplementary",
+      "family": "supplementary",
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": false,
+        "token_audience": null,
+        "notes": "Not a Microsoft API. Demonstration files implement the supplementary contract."
+      }
+    },
+    {
+      "id": "supplementary.governance_exceptions",
+      "name": "Governance exceptions",
+      "domain": "security_access",
+      "purpose": "Approved exceptions",
+      "business_importance": "high_value_enhancement",
+      "acquisition_viability": "supplementary_evidence_required",
+      "lifecycle_status": "current_executable",
+      "documentation": {
+        "url": "original_demonstration_or_enterprise_contract",
+        "access_date": "2026-12-29",
+        "status": "not_applicable",
+        "notes": "Manually maintained reference data."
+      },
+      "extraction": {
+        "strategy": "supplementary_snapshot",
+        "pagination": "none",
+        "incremental": "Effective-dated where applicable",
+        "retention": "Organization retention",
+        "request_limits": "Not applicable",
+        "checkpoint_unit": "file_checksum",
+        "default_frequency": "as_provided",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "file",
+        "empty_result": "Empty file is complete empty only when the contract says so",
+        "partial_result": "Missing file is unavailable",
+        "bronze_partition": "source/period",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Fictional supplementary evidence",
+        "request_validation": "Validate schema; do not wrap as a Microsoft API response",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm enterprise acquisition path later"
+      },
+      "disposition": "retained",
+      "notes": "Manually maintained reference data.",
+      "classification": "supplementary",
+      "family": "supplementary",
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": false,
+        "token_audience": null,
+        "notes": "Not a Microsoft API. Demonstration files implement the supplementary contract."
+      }
+    },
+    {
+      "id": "supplementary.approved_external_admins",
+      "name": "Approved external admins",
+      "domain": "security_access",
+      "purpose": "Allow list for guest administrators",
+      "business_importance": "high_value_enhancement",
+      "acquisition_viability": "supplementary_evidence_required",
+      "lifecycle_status": "current_executable",
+      "documentation": {
+        "url": "original_demonstration_or_enterprise_contract",
+        "access_date": "2026-12-29",
+        "status": "not_applicable",
+        "notes": "Organization-specific policy."
+      },
+      "extraction": {
+        "strategy": "supplementary_snapshot",
+        "pagination": "none",
+        "incremental": "Effective-dated where applicable",
+        "retention": "Organization retention",
+        "request_limits": "Not applicable",
+        "checkpoint_unit": "file_checksum",
+        "default_frequency": "as_provided",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "file",
+        "empty_result": "Empty file is complete empty only when the contract says so",
+        "partial_result": "Missing file is unavailable",
+        "bronze_partition": "source/period",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Fictional supplementary evidence",
+        "request_validation": "Validate schema; do not wrap as a Microsoft API response",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm enterprise acquisition path later"
+      },
+      "disposition": "retained",
+      "notes": "Organization-specific policy.",
+      "classification": "supplementary",
+      "family": "supplementary",
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": false,
+        "token_audience": null,
+        "notes": "Not a Microsoft API. Demonstration files implement the supplementary contract."
+      }
+    },
+    {
+      "id": "supplementary.adoption_targets",
+      "name": "Adoption targets",
+      "domain": "activity_audit",
+      "purpose": "Monthly active-user target",
+      "business_importance": "optional_extension",
+      "acquisition_viability": "supplementary_evidence_required",
+      "lifecycle_status": "current_executable",
+      "documentation": {
+        "url": "original_demonstration_or_enterprise_contract",
+        "access_date": "2026-12-29",
+        "status": "not_applicable",
+        "notes": "Organization-specific policy. Not required for inventory intelligence."
+      },
+      "extraction": {
+        "strategy": "supplementary_snapshot",
+        "pagination": "none",
+        "incremental": "Effective-dated where applicable",
+        "retention": "Organization retention",
+        "request_limits": "Not applicable",
+        "checkpoint_unit": "file_checksum",
+        "default_frequency": "as_provided",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "file",
+        "empty_result": "Empty file is complete empty only when the contract says so",
+        "partial_result": "Missing file is unavailable",
+        "bronze_partition": "source/period",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Fictional supplementary evidence",
+        "request_validation": "Validate schema; do not wrap as a Microsoft API response",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm enterprise acquisition path later"
+      },
+      "disposition": "retained",
+      "notes": "Organization-specific policy. Not required for inventory intelligence.",
+      "classification": "supplementary",
+      "family": "supplementary",
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": false,
+        "token_audience": null,
+        "notes": "Not a Microsoft API. Demonstration files implement the supplementary contract."
+      }
+    },
+    {
+      "id": "supplementary.content_lifecycle",
+      "name": "Content lifecycle",
+      "domain": "content_inventory",
+      "purpose": "Created and deleted timestamps",
+      "business_importance": "essential_foundation",
+      "acquisition_viability": "derived_information",
+      "lifecycle_status": "current_executable",
+      "documentation": {
+        "url": "original_demonstration_or_enterprise_contract",
+        "access_date": "2026-12-29",
+        "status": "not_applicable",
+        "notes": "Prefer API created dates and snapshot deletion detection. Keep supplementary only for dates APIs do not provide."
+      },
+      "extraction": {
+        "strategy": "supplementary_snapshot",
+        "pagination": "none",
+        "incremental": "Effective-dated where applicable",
+        "retention": "Organization retention",
+        "request_limits": "Not applicable",
+        "checkpoint_unit": "file_checksum",
+        "default_frequency": "as_provided",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "file",
+        "empty_result": "Empty file is complete empty only when the contract says so",
+        "partial_result": "Missing file is unavailable",
+        "bronze_partition": "source/period",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Fictional supplementary evidence",
+        "request_validation": "Validate schema; do not wrap as a Microsoft API response",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm enterprise acquisition path later"
+      },
+      "disposition": "retained",
+      "notes": "Prefer API created dates and snapshot deletion detection. Keep supplementary only for dates APIs do not provide.",
+      "classification": "supplementary",
+      "family": "supplementary",
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": false,
+        "token_audience": null,
+        "notes": "Not a Microsoft API. Demonstration files implement the supplementary contract."
+      }
+    },
+    {
+      "id": "supplementary.employment_status",
+      "name": "Employment status",
+      "domain": "identity_directory",
+      "purpose": "Employment evidence distinct from accountEnabled",
+      "business_importance": "high_value_enhancement",
+      "acquisition_viability": "supplementary_evidence_required",
+      "lifecycle_status": "proposed",
+      "documentation": {
+        "url": "original_demonstration_or_enterprise_contract",
+        "access_date": "2026-12-29",
+        "status": "not_applicable",
+        "notes": "Directory account state is not employment status."
+      },
+      "extraction": {
+        "strategy": "supplementary_snapshot",
+        "pagination": "none",
+        "incremental": "Effective-dated where applicable",
+        "retention": "Organization retention",
+        "request_limits": "Not applicable",
+        "checkpoint_unit": "file_checksum",
+        "default_frequency": "as_provided",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "file",
+        "empty_result": "Empty file is complete empty only when the contract says so",
+        "partial_result": "Missing file is unavailable",
+        "bronze_partition": "source/period",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Fictional supplementary evidence",
+        "request_validation": "Validate schema; do not wrap as a Microsoft API response",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm enterprise acquisition path later"
+      },
+      "disposition": "added",
+      "notes": "Directory account state is not employment status.",
+      "classification": "supplementary",
+      "family": "supplementary",
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": false,
+        "token_audience": null,
+        "notes": "Not a Microsoft API. Demonstration files implement the supplementary contract."
+      }
+    },
+    {
+      "id": "supplementary.gateway_inventory",
+      "name": "Gateway inventory supplement",
+      "domain": "gateways",
+      "purpose": "Tenant gateway inventory when caller-scoped APIs are insufficient",
+      "business_importance": "essential_foundation",
+      "acquisition_viability": "supplementary_evidence_required",
+      "lifecycle_status": "proposed",
+      "documentation": {
+        "url": "original_demonstration_or_enterprise_contract",
+        "access_date": "2026-12-29",
+        "status": "not_applicable",
+        "notes": "Required because Get Gateways is caller-scoped and service principal support is undocumented."
+      },
+      "extraction": {
+        "strategy": "supplementary_snapshot",
+        "pagination": "none",
+        "incremental": "Effective-dated where applicable",
+        "retention": "Organization retention",
+        "request_limits": "Not applicable",
+        "checkpoint_unit": "file_checksum",
+        "default_frequency": "as_provided",
+        "frequency_class": "framework_default"
+      },
+      "dependencies": {
+        "depends_on": [],
+        "fanout": "none",
+        "independent": true,
+        "failure_behavior": "Do not treat a failed parent inventory as an empty child result."
+      },
+      "persistence": {
+        "extraction_unit": "file",
+        "empty_result": "Empty file is complete empty only when the contract says so",
+        "partial_result": "Missing file is unavailable",
+        "bronze_partition": "source/period",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Fictional supplementary evidence",
+        "request_validation": "Validate schema; do not wrap as a Microsoft API response",
+        "auth_simulation": "Simulated audience token. 401/403 are contract or fault scenarios, not live observations.",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": true,
+        "errors": true,
+        "live_integration": "Confirm enterprise acquisition path later"
+      },
+      "disposition": "added",
+      "notes": "Required because Get Gateways is caller-scoped and service principal support is undocumented.",
+      "classification": "supplementary",
+      "family": "supplementary",
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": false,
+        "token_audience": null,
+        "notes": "Not a Microsoft API. Demonstration files implement the supplementary contract."
+      }
+    }
+  ]
+}

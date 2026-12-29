@@ -1,0 +1,26 @@
+{
+  "source_id": "powerbi.gateways",
+  "example_class": "documented_schema",
+  "notes": "Caller-scoped inventory. gatewayStatus has no published enum on the reviewed page.",
+  "request": {
+    "method": "GET",
+    "url": "https://api.powerbi.com/v1.0/myorg/gateways"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "value": [
+        {
+          "id": "1f69e798-5852-4fdd-ab01-33bb14b6e934",
+          "name": "Kinfield Gateway",
+          "type": "Resource",
+          "gatewayStatus": "Live",
+          "publicKey": {
+            "exponent": "AQAB",
+            "modulus": "demo-modulus"
+          }
+        }
+      ]
+    }
+  }
+}

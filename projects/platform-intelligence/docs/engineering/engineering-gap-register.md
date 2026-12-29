@@ -1,6 +1,7 @@
 # Engineering gap register
 
-Audit date: 29 December 2026. HEAD: `438e578b502a259618787f12241e5b65162293dd`.
+Audit date: 29 December 2026. HEAD at DE-01: `438e578b502a259618787f12241e5b65162293dd`.  
+DE-02 update: 29 December 2026. Starting commit `d7b73ef13177adc2af6bf177d39ccb9f7f1b652c`.
 
 Priorities:
 
@@ -15,13 +16,17 @@ Related documents: [DE-01 architecture audit](DE-01-architecture-audit.md), [roa
 
 ## Summary counts
 
-| Priority | Count |
-| --- | --- |
-| P0 | 8 |
-| P1 | 17 |
-| P2 | 13 |
-| P3 | 6 |
-| Total | 44 |
+DE-01 counts are preserved below. DE-02 does not close transport, simulator, extraction, or deployment gaps merely because the intended design is documented.
+
+| Priority | DE-01 | DE-02 |
+| --- | --- | --- |
+| P0 | 8 | 8 |
+| P1 | 17 | 21 |
+| P2 | 13 | 16 |
+| P3 | 6 | 6 |
+| Total | 44 | 51 |
+
+New DE-02 identifiers: G045 through G051. Existing identifiers are retained.
 
 ## P0
 
@@ -103,8 +108,8 @@ Related documents: [DE-01 architecture audit](DE-01-architecture-audit.md), [roa
 | Target | Service-principal-compatible license evidence, currently documented as `assignedLicenses` on the user resource |
 | Evidence | https://learn.microsoft.com/en-us/graph/api/user-list-licensedetails?view=graph-rest-1.0 documents Application: Not supported |
 | Impact | Licensing KPIs cannot be collected unattended with the current source |
-| Remediation | Add a Graph users license projection. Keep licenseDetails only if delegated auth is explicitly approved |
-| Dependencies | User approval of the replacement contract |
+| Remediation | Add a Graph users license projection. Keep licenseDetails only if delegated auth is explicitly approved. DE-02 specified `graph.user_license_assignments`. Decision 1 prohibits delegated acquisition. The executable source is unchanged |
+| Dependencies | Later implementation. KPI evidence wording still needs approval if `assignedLicenses` replaces licenseDetails |
 | Effort | Medium |
 | Validation | Contract tests and KPI reconciliation after the source change |
 | Blocks enterprise transfer | Yes |
@@ -120,8 +125,8 @@ Related documents: [DE-01 architecture audit](DE-01-architecture-audit.md), [roa
 | Target | Admin refresh inventory for unattended tenant collection, plus per-dataset history where permissions allow |
 | Evidence | https://learn.microsoft.com/en-us/rest/api/power-bi/datasets/get-refresh-history-in-group ; Admin Get Refreshables documents service principal support |
 | Impact | A Fabric admin service principal may be unable to collect refresh history with the current source |
-| Remediation | Add Admin Get Refreshables. Retain per-dataset history as a permissioned detail source |
-| Dependencies | User approval |
+| Remediation | Add Admin Get Refreshables. Retain per-dataset history as a permissioned detail source. DE-02 specified `powerbi.refreshables`. Implementation remains later |
+| Dependencies | DE-03/DE-04 implementation |
 | Effort | Medium |
 | Validation | Contract tests. KPI impact review because retention differs |
 | Blocks enterprise transfer | Yes |
@@ -137,8 +142,8 @@ Related documents: [DE-01 architecture audit](DE-01-architecture-audit.md), [roa
 | Target | A documented tenant gateway inventory path, or an explicit limitation plus datasource-derived gateway ids |
 | Evidence | https://learn.microsoft.com/en-us/rest/api/power-bi/gateways/get-gateways requires gateway admin permissions and does not mention service principal. Admin index has no Get Gateways As Admin |
 | Impact | Gateway inventory may be empty or unauthorized under the intended auth model |
-| Remediation | Document the limitation. Collect gateway ids from datasource APIs. Keep availability as supplementary evidence |
-| Dependencies | Datasource source design |
+| Remediation | Document the limitation. Collect gateway ids from datasource APIs. Keep availability as supplementary evidence. Decision 6 retains Get Gateways with an explicit limitation. DE-02 added proposed `supplementary.gateway_inventory` |
+| Dependencies | Datasource source design and supplementary acquisition |
 | Effort | Medium |
 | Validation | Auth contract review and later live check |
 | Blocks enterprise transfer | Yes |
@@ -411,7 +416,7 @@ Related documents: [DE-01 architecture audit](DE-01-architecture-audit.md), [roa
 | Target | Graph groups and members, with the documented v1.0 service principal membership issue recorded |
 | Evidence | `docs/source-catalog.md` states Graph groups are not a source |
 | Impact | Group-based access cannot be expanded to users |
-| Remediation | Add Graph group sources |
+| Remediation | Add Graph group sources. DE-02 specified `graph.groups`, `graph.group_members`, and `graph.group_transitive_members`. Implementation remains later |
 | Dependencies | Auth provider |
 | Effort | Medium |
 | Validation | Contract tests and access expansion checks |
@@ -426,7 +431,7 @@ Related documents: [DE-01 architecture audit](DE-01-architecture-audit.md), [roa
 | Type | Defect |
 | Current | `tests/analytics/conftest.py` defaults to `%TEMP%\kinfield-bronze-v2`. On 29 December 2026 that directory was dated 21 December 2026. The default suite failed `test_canonical_diagnostics_reconcile`. The same test passed against `%TEMP%\kinfield-bronze-28g2` |
 | Target | Tests use a declared, versioned Bronze runtime that matches the committed evidence version, or they skip with an explicit reason |
-| Evidence | `tests/analytics/conftest.py`. Default pytest run: 92 passed, 2 failed. Targeted rerun with `KINFIELD_BRONZE=%TEMP%\kinfield-bronze-28g2`: 1 passed |
+| Evidence | `tests/analytics/conftest.py`. Default pytest run: 92 passed, 2 failed. Targeted rerun with `KINFIELD_BRONZE=%TEMP%\kinfield-bronze-28g2`: 1 passed. DE-02 isolated baseline regenerated `kinfield-evidence-4` and passed the same test against `de02-baseline-runtime` |
 | Impact | A reviewer can observe false analytical failures, or false confidence if an old runtime happens to match old assertions |
 | Remediation | Bind tests to a documented runtime path and evidence version. Fail or skip when the runtime version does not match |
 | Dependencies | None |
@@ -445,8 +450,8 @@ Related documents: [DE-01 architecture audit](DE-01-architecture-audit.md), [roa
 | Target | Tenant admin item inventory, with preview status acknowledged, or explicit workspace membership for the service principal |
 | Evidence | https://learn.microsoft.com/en-us/rest/api/fabric/core/items/list-items ; admin preview API https://learn.microsoft.com/en-us/rest/api/fabric/admin/items/list-items |
 | Impact | Tenant item discovery may fail unless the service principal is added to every workspace |
-| Remediation | Prefer admin inventory if preview risk is accepted. Otherwise document workspace-role provisioning |
-| Dependencies | User approval |
+| Remediation | Prefer admin inventory if preview risk is accepted. Otherwise document workspace-role provisioning. Decision 2 allows Preview admin items only as optional. `fabric.items` remains the GA fallback |
+| Dependencies | Optional Preview enablement |
 | Effort | Medium |
 | Validation | Contract tests for the chosen API |
 | Blocks enterprise transfer | Yes |
@@ -468,7 +473,7 @@ Related documents: [DE-01 architecture audit](DE-01-architecture-audit.md), [roa
 | DE-01-G034 | Deployment | Missing capability | No environment overlay for tenant, storage, or secrets | `config/ingestion.json` is demonstration-only | Medium |
 | DE-01-G035 | Sources | Missing capability | Datasource and admin content inventory APIs unused | Source catalog | Medium |
 | DE-01-G036 | Sources | Missing capability | Capacity utilization has no supported acquisition adapter | Supplementary hourly file only | Medium |
-| DE-01-G044 | Testing | Defect | Independent scoring validation rewrites committed expected contracts | `validation/validate_scoring.py` writes `validation/expected_scoring.json`. The working tree copy currently differs from HEAD and caused `test_scoring_configuration_export_and_precision` to fail | Small |
+| DE-01-G044 | Testing | Defect | Independent scoring validation rewrites committed expected contracts | `validation/validate_scoring.py` writes `validation/expected_scoring.json`. The primary working tree copy differs from HEAD. DE-02 isolated baseline used the committed file, scoring validation passed, and the export precision test passed | Small |
 
 ## P3
 
@@ -480,6 +485,106 @@ Related documents: [DE-01 architecture audit](DE-01-architecture-audit.md), [roa
 | DE-01-G040 | Storage | Optional | OneLake and object-storage providers | Large |
 | DE-01-G041 | Orchestration | Optional | Enterprise scheduler adapter | Medium |
 | DE-01-G042 | Showcase | Optional | Public engineering site pages | Medium |
+
+## DE-02 additions
+
+### DE-02-G045 — Graph v1.0 group members omit service principals
+
+| Field | Value |
+| --- | --- |
+| Domain | Source coverage |
+| Type | Architectural limitation |
+| Priority | P1 |
+| Current | Group membership is not extracted. The documented v1.0 members API has a known issue omitting service principals |
+| Target | Direct and transitive membership with the v1.0 limitation recorded. Do not invent service principal members |
+| Evidence | https://learn.microsoft.com/en-us/graph/api/group-list-members?view=graph-rest-1.0 |
+| Remediation | Implement members extraction later. Evaluate the documented beta or `$expand=members` workaround only with explicit qualification |
+| Validation | Contract tests that do not emit v1.0 service principal members |
+| Status | Open. Specified in DE-02, not implemented |
+
+### DE-02-G046 — Licensing KPI evidence wording still names license details
+
+| Field | Value |
+| --- | --- |
+| Domain | Analytical contract |
+| Type | Missing capability |
+| Priority | P1 |
+| Current | Workload-to-license alignment requires license details for named users |
+| Target | An approved mapping from `assignedLicenses` / `licenseAssignmentStates` to the KPI evidence contract |
+| Evidence | `docs/kpi-catalog.md`; Graph user resource |
+| Remediation | Obtain approval before changing executable licensing sources or KPI wording |
+| Validation | KPI reconciliation after any later source change |
+| Status | Open. Requires approval |
+
+### DE-02-G047 — Get Gateways service principal support is unresolved
+
+| Field | Value |
+| --- | --- |
+| Domain | Source coverage |
+| Type | Architectural limitation |
+| Priority | P1 |
+| Current | Reviewed page requires gateway admin permissions and does not document service principal support |
+| Target | Live confirmation or a documented alternative |
+| Evidence | https://learn.microsoft.com/en-us/rest/api/power-bi/gateways/get-gateways |
+| Remediation | Keep the limitation. Use datasource gateway ids and supplementary inventory |
+| Validation | Later live integration test |
+| Status | Unresolved |
+
+### DE-02-G048 — Activity simulator still emits undocumented `lastResultSet`
+
+| Field | Value |
+| --- | --- |
+| Domain | Simulation |
+| Type | Defect |
+| Priority | P1 |
+| Current | Smoke fixtures, Kinfield generation, and the extractor still recognize `lastResultSet` |
+| Target | Documented continuation fields only |
+| Evidence | Activity Events response definition; `generation/activity.py`; `extract.py` |
+| Remediation | Remove the convenience field in DE-03. Do not change the current extractor in DE-02 |
+| Validation | Contract examples already omit the field |
+| Status | Open. Specified, not implemented |
+
+### DE-02-G049 — Source contract catalog is not yet the executable registry
+
+| Field | Value |
+| --- | --- |
+| Domain | Configuration |
+| Type | Missing capability |
+| Priority | P2 |
+| Current | `config/sources.json` remains executable. `source-catalog-1.json` is a parallel specification |
+| Target | Catalog becomes authoritative after proposed sources can execute |
+| Evidence | `config/contracts/README.md` |
+| Remediation | Later migration. Do not break the current pipeline |
+| Validation | Catalog tests already require current_executable ids to match `sources.json` |
+| Status | Open by design |
+
+### DE-02-G050 — Employment status cannot be inferred from Graph account state
+
+| Field | Value |
+| --- | --- |
+| Domain | Identity |
+| Type | Missing capability |
+| Priority | P2 |
+| Current | Graph users expose `accountEnabled` |
+| Target | Supplementary employment evidence where orphaned-owner analysis needs it |
+| Evidence | Graph user resource; proposed `supplementary.employment_status` |
+| Remediation | Keep directory state and employment distinct |
+| Validation | Later Silver identity rules |
+| Status | Open. Specified, not implemented |
+
+### DE-02-G051 — Power BI admin 401 documentation conflict remains unresolved
+
+| Field | Value |
+| --- | --- |
+| Domain | Authentication |
+| Type | Architectural limitation |
+| Priority | P2 |
+| Current | Admin API pages and a troubleshooting page disagree about application permissions and admin consent |
+| Target | Live resolution |
+| Evidence | Enable service principal admin APIs; Troubleshoot Power BI REST APIs |
+| Remediation | Do not choose one statement as proven |
+| Validation | Later live integration test |
+| Status | Unresolved |
 
 ## Defects versus preferences
 

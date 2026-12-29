@@ -1,0 +1,25 @@
+{
+  "source_id": "fabric.admin_workspaces",
+  "example_class": "documented_schema",
+  "notes": "Documented workspaces envelope and continuationToken.",
+  "request": {
+    "method": "GET",
+    "url": "https://api.fabric.microsoft.com/v1/admin/workspaces"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "workspaces": [
+        {
+          "id": "aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb",
+          "name": "Kinfield Shared",
+          "type": "Workspace",
+          "state": "Active",
+          "capacityId": "0f084df7-c13d-451b-af5f-ed0c466403b2"
+        }
+      ],
+      "continuationUri": "https://api.fabric.microsoft.com/v1/admin/workspaces?continuationToken=demo-ws-2",
+      "continuationToken": "demo-ws-2"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "source_id": "graph.deleted_users",
+  "example_class": "documented_schema",
+  "notes": "OData cast is required.",
+  "request": {
+    "method": "GET",
+    "url": "https://graph.microsoft.com/v1.0/directory/deletedItems/microsoft.graph.user"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "value": [
+        {
+          "id": "12121212-1212-1212-1212-121212121212",
+          "displayName": "Former User",
+          "deletedDateTime": "2026-12-01T16:56:36Z"
+        }
+      ]
+    }
+  }
+}

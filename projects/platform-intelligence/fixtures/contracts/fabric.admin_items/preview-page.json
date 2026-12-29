@@ -1,0 +1,26 @@
+{
+  "source_id": "fabric.admin_items",
+  "example_class": "documented_schema",
+  "notes": "Preview API. Envelope is itemEntities, not value.",
+  "request": {
+    "method": "GET",
+    "url": "https://api.fabric.microsoft.com/v1/admin/items?type=Lakehouse"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "itemEntities": [
+        {
+          "id": "12121212-0000-1111-2222-343434343434",
+          "type": "Lakehouse",
+          "name": "Kinfield Lakehouse",
+          "state": "Active",
+          "workspaceId": "aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb",
+          "capacityId": "0f084df7-c13d-451b-af5f-ed0c466403b2"
+        }
+      ],
+      "continuationUri": null,
+      "continuationToken": null
+    }
+  }
+}
