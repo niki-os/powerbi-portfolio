@@ -25,7 +25,7 @@
       "name": "Power BI & Fabric Platform Intelligence",
       "category": "Data Engineering & Automation",
       "status": "Active Development",
-      "summary": "A Python ingestion framework that discovers tenant resources, collects Microsoft API evidence, and recovers interrupted acquisition. The public demonstration uses a fictional tenant and a contract-faithful simulator.",
+      "summary": "An automated data acquisition framework that discovers platform resources, handles API complexity, and recovers from failures.",
       "links": {
         "caseStudy": "platform-intelligence.html",
         "source": "https://github.com/niki-os/powerbi-portfolio/tree/main/projects/platform-intelligence"

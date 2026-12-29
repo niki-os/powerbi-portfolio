@@ -18,7 +18,8 @@ Evidence basis: DE-04 commit `c8fde6d8dd2ffbea2eb251bf64d3f6a9f9015e71`, plus th
 | Scanner resume did not resubmit the first batch | Scenario G | `submits_before: 1`, `submits_after: 3` | Recovery scenario | Remaining batches were submitted after resume | Recovery |
 | Throttling waits 2.0 and 2.0 | Scenario I | Recorded delays | Fault scenario | Two recorded sleeps, not a single invented wait | Recovery |
 | Group failure isolated capacities | Scenario J | groups failed, members blocked, capacities complete, run partial_success | Failure isolation | Demonstration fault injection | Recovery |
-| Workspace scan comparison 13 requests full, 5 incremental | `workspace-incremental-comparison.json` | 6 workspaces, batch size 2, one modified workspace | Focused local measurement | Workspace discovery and scanning only | Incremental |
+| Workspace scan comparison 13 requests full, 5 incremental | `workspace-incremental-comparison.json` | 6 workspaces, batch size 2, one modified workspace | Focused local measurement | Workspace discovery and scanning only | Results |
+| 62% fewer workspace scan requests | Same comparison | (13 - 5) / 13 = 61.5%, rounded to 62% | Focused local measurement | Not an enterprise performance claim | Hero, results |
 | Enterprise HTTP mock validated on loopback | Scenario R | Hosts limited to 127.0.0.1 | Mock enterprise transport | Live Microsoft integration not performed | Disclosure, enterprise |
 | Historical evidence-4 score reproduced | `DE-04-validation-results.md` | December official platform score `71.64272297979521` | Isolated historical reproduction | Not an output of the new tenant-state ingestion path | Scope |
 

@@ -32,6 +32,47 @@ const architecture = {
   analytics: {title:"Historical Silver, Gold, and scoring", status:"Historical baseline only", purpose:"Silver, Gold, and scoring exist for the earlier evidence-4 history. They are not yet fed by the new tenant-state ingestion evidence.", inputs:"Historical evidence-4 Bronze replay.", outputs:"Validated KPI actuals and scores for that historical baseline.", decision:"The new ingestion path is not presented as a completed analytical pipeline.", code:"projects/platform-intelligence/docs/engineering/DE-04-validation-results.md"}
 };
 
+const simpleArchitecture = {
+  catalog: "Locally validated. The catalog defines how each source is collected.",
+  engine: "Locally validated. The engine discovers resources and runs dependent extraction.",
+  client: "Locally validated. The shared client sends requests through interchangeable providers.",
+  sim: "Locally validated. Demonstrations use simulated authentication and a fictional tenant.",
+  enterprise: "Mock validated. Live Microsoft tenant integration has not been performed.",
+  evidence: "Locally validated. Evidence and completeness are stored after acquisition."
+};
+
+function renderSimpleArchitecture() {
+  const mount = document.querySelector("[data-simple-arch]");
+  const detail = document.querySelector("[data-simple-detail]");
+  function show(id) {
+    detail.textContent = simpleArchitecture[id];
+    mount.querySelectorAll("button").forEach((button) => button.setAttribute("aria-pressed", button.dataset.node === id ? "true" : "false"));
+  }
+  mount.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (button) show(button.dataset.node);
+  });
+  show("catalog");
+}
+
+function bindDialogs() {
+  let opener = null;
+  document.addEventListener("click", (event) => {
+    const open = event.target.closest("[data-open]");
+    if (open) {
+      opener = open;
+      document.getElementById(open.dataset.open).showModal();
+    }
+    const close = event.target.closest("[data-close]");
+    if (close) close.closest("dialog").close();
+  });
+  document.querySelectorAll("dialog").forEach((dialog) => {
+    dialog.addEventListener("close", () => {
+      if (opener) opener.focus();
+    });
+  });
+}
+
 function renderArchitecture() {
   const buttons = document.querySelector("[data-arch-buttons]");
   const detail = document.querySelector("[data-arch-detail]");
@@ -212,6 +253,8 @@ document.addEventListener("click", async (event) => {
   button.textContent = "Copied";
 });
 
+renderSimpleArchitecture();
+bindDialogs();
 renderArchitecture();
 Promise.all([
   loadJson("source-catalog.json"),
