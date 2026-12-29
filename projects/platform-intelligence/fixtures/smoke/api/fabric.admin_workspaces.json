@@ -1,0 +1,29 @@
+{
+  "pages": [
+    {
+      "workspaces": [
+        {
+          "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+          "name": "Kinfield | Platform | Smoke",
+          "type": "Workspace",
+          "state": "Active",
+          "capacityId": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"
+        }
+      ],
+      "continuationToken": "page-2",
+      "continuationUri": "https://api.fabric.microsoft.com/v1/admin/workspaces?continuationToken=page-2"
+    },
+    {
+      "workspaces": [
+        {
+          "id": "eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee",
+          "name": "Kinfield | Finance | Smoke",
+          "type": "Workspace",
+          "state": "Active"
+        }
+      ],
+      "continuationToken": null,
+      "continuationUri": null
+    }
+  ]
+}

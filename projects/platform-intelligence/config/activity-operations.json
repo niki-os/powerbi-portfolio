@@ -1,0 +1,269 @@
+{
+  "classification_version": "kinfield-activity-ops-1",
+  "source": {
+    "title": "Track user activities in Power BI / Fabric operation list",
+    "operation_list": "https://learn.microsoft.com/en-us/fabric/admin/operation-list",
+    "operation_list_updated": "2026-11-12",
+    "activity_log_guidance": "https://learn.microsoft.com/en-us/power-bi/guidance/admin-activity-log",
+    "activity_events_api": "https://learn.microsoft.com/en-us/rest/api/power-bi/admin/get-activity-events"
+  },
+  "categories": [
+    "consumption",
+    "creation_and_authoring",
+    "maintenance_and_upkeep",
+    "administration_and_governance",
+    "other",
+    "unclassified"
+  ],
+  "default_category": "unclassified",
+  "operations": {
+    "ViewReport": {
+      "category": "consumption",
+      "display_name": "Viewed Power BI report",
+      "rationale": "The operation list records that a Power BI report was viewed. Viewing is actual access to report content.",
+      "item_attribution": "report_and_bound_model",
+      "supported_item_types": ["report", "semantic_model"],
+      "limitations": "A ViewReport event is also generated per page when a report is exported. Those events remain consumption. Capacity fields can be null for app views."
+    },
+    "ViewDashboard": {
+      "category": "consumption",
+      "display_name": "Viewed Power BI dashboard",
+      "rationale": "The operation list records that a Power BI dashboard was viewed.",
+      "item_attribution": "dashboard_only",
+      "supported_item_types": ["dashboard"],
+      "limitations": "Dashboard identifiers are not retained on the current Silver activity contract, so dashboard views are not attributed to reports or semantic models."
+    },
+    "DownloadReport": {
+      "category": "consumption",
+      "display_name": "Downloaded Power BI report",
+      "rationale": "Downloading a report is documented access to report content.",
+      "item_attribution": "report_and_bound_model",
+      "supported_item_types": ["report", "semantic_model"],
+      "limitations": "The downloaded file is a report artifact. Bound-model consumption is attributed only when a historically valid binding is known."
+    },
+    "ExportReport": {
+      "category": "consumption",
+      "display_name": "Exported Power BI report to another file format or exported report visual data",
+      "rationale": "Exporting a report or report visual data is documented analytical use of report content.",
+      "item_attribution": "report_and_bound_model",
+      "supported_item_types": ["report", "semantic_model"],
+      "limitations": "Export can also emit ViewReport events per page. Each source event is attributed once per item."
+    },
+    "ExportTile": {
+      "category": "consumption",
+      "display_name": "Exported Power BI tile data",
+      "rationale": "Exporting tile data is documented access to dashboard tile content.",
+      "item_attribution": "dashboard_only",
+      "supported_item_types": ["dashboard"],
+      "limitations": "Tile and dashboard identifiers are not retained on the current Silver activity contract."
+    },
+    "PrintReport": {
+      "category": "consumption",
+      "display_name": "Printed Power BI report page",
+      "rationale": "Printing a report page is documented access to report content.",
+      "item_attribution": "report_and_bound_model",
+      "supported_item_types": ["report", "semantic_model"],
+      "limitations": "Bound-model consumption requires a historically valid binding."
+    },
+    "PrintDashboard": {
+      "category": "consumption",
+      "display_name": "Printed Power BI Dashboard",
+      "rationale": "Printing a dashboard is documented access to dashboard content.",
+      "item_attribution": "dashboard_only",
+      "supported_item_types": ["dashboard"],
+      "limitations": "Dashboard identifiers are not retained on the current Silver activity contract."
+    },
+    "AnalyzeInExcel": {
+      "category": "consumption",
+      "display_name": "Analyzed Power BI report",
+      "rationale": "The operation list records that a user selected Analyze in Excel on a report or semantic model and generated a workbook.",
+      "item_attribution": "contextual_report_or_model",
+      "supported_item_types": ["report", "semantic_model"],
+      "limitations": "If ReportId is present, the report and its historically bound model are consumed. If only DatasetId is present, only the semantic model is consumed. If neither identifier is present, the event stays unattributed."
+    },
+    "AnalyzeInExcelReport": {
+      "category": "consumption",
+      "display_name": "Analyze In Excel Report",
+      "rationale": "The operation identifier records Analyze in Excel against a report.",
+      "item_attribution": "report_and_bound_model",
+      "supported_item_types": ["report", "semantic_model"],
+      "limitations": "Bound-model consumption requires a historically valid binding."
+    },
+    "AnalyzeInExcelDataset": {
+      "category": "consumption",
+      "display_name": "Analyze In Excel Dataset",
+      "rationale": "The operation identifier records Analyze in Excel against a semantic model.",
+      "item_attribution": "model_only",
+      "supported_item_types": ["semantic_model"],
+      "limitations": "Direct model analysis does not establish consumption of reports bound to that model."
+    },
+    "AnalyzedByExternalApplication": {
+      "category": "unclassified",
+      "display_name": "Analyzed Power BI semantic model",
+      "rationale": "The display name mentions semantic-model analysis, but the operation note says only that users interact with the service. That note is not sufficient evidence of consumption.",
+      "item_attribution": "none",
+      "supported_item_types": [],
+      "limitations": "Left unclassified until a more specific public contract distinguishes analytical queries from other service interactions."
+    },
+    "ExportArtifact": {
+      "category": "unclassified",
+      "display_name": "Exported Power BI item to another file format",
+      "rationale": "The operation exports an item to another file format. The public note does not establish that the export is analytical consumption rather than an authoring or administrative extract.",
+      "item_attribution": "none",
+      "supported_item_types": [],
+      "limitations": "Not treated as consumption without a more specific documented payload."
+    },
+    "ExportArtifactDownload": {
+      "category": "unclassified",
+      "display_name": "Downloaded Exported Power BI artifact file",
+      "rationale": "The note says an export of a pptx or pdf file is complete. Completion of an export job is not independently documented as a second consumption of the source item.",
+      "item_attribution": "none",
+      "supported_item_types": [],
+      "limitations": "The originating ExportReport or ExportArtifact event remains the classified source when present."
+    },
+    "CreateReport": {
+      "category": "creation_and_authoring",
+      "display_name": "Created Power BI report",
+      "rationale": "Report creation is authoring, not consumption.",
+      "item_attribution": "none",
+      "supported_item_types": ["report"],
+      "limitations": "Does not reset inactivity age."
+    },
+    "CreateDataset": {
+      "category": "creation_and_authoring",
+      "display_name": "Created Power BI semantic model",
+      "rationale": "Semantic model creation is authoring, not consumption.",
+      "item_attribution": "none",
+      "supported_item_types": ["semantic_model"],
+      "limitations": "Does not reset inactivity age."
+    },
+    "EditReport": {
+      "category": "creation_and_authoring",
+      "display_name": "Edited Power BI report",
+      "rationale": "Report editing is authoring, not consumption.",
+      "item_attribution": "none",
+      "supported_item_types": ["report"],
+      "limitations": "Does not reset inactivity age."
+    },
+    "EditDataset": {
+      "category": "creation_and_authoring",
+      "display_name": "Edited Power BI semantic model",
+      "rationale": "Semantic model editing is authoring, not consumption.",
+      "item_attribution": "none",
+      "supported_item_types": ["semantic_model"],
+      "limitations": "Does not reset inactivity age."
+    },
+    "EditDatasetProperties": {
+      "category": "maintenance_and_upkeep",
+      "display_name": "Edited Power BI semantic model properties",
+      "rationale": "Property edits maintain the model definition and are not consumption.",
+      "item_attribution": "none",
+      "supported_item_types": ["semantic_model"],
+      "limitations": "Does not reset inactivity age."
+    },
+    "UpdateDataset": {
+      "category": "maintenance_and_upkeep",
+      "display_name": "Update Dataset",
+      "rationale": "The operation list records that users updated semantic model properties.",
+      "item_attribution": "none",
+      "supported_item_types": ["semantic_model"],
+      "limitations": "Does not reset inactivity age."
+    },
+    "RefreshDataset": {
+      "category": "maintenance_and_upkeep",
+      "display_name": "Requested Power BI semantic model refresh",
+      "rationale": "Refresh is maintenance of model data, not analytical consumption.",
+      "item_attribution": "none",
+      "supported_item_types": ["semantic_model"],
+      "limitations": "Does not reset inactivity age."
+    },
+    "RefreshDatasetFromExternalApplication": {
+      "category": "maintenance_and_upkeep",
+      "display_name": "Requested Power BI semantic model refresh from external app",
+      "rationale": "An externally requested refresh is still maintenance.",
+      "item_attribution": "none",
+      "supported_item_types": ["semantic_model"],
+      "limitations": "Does not reset inactivity age."
+    },
+    "ImportArtifactStart": {
+      "category": "creation_and_authoring",
+      "display_name": "Import file to Power BI started",
+      "rationale": "Importing a PBIX file is publishing or republishing, not consumption.",
+      "item_attribution": "none",
+      "supported_item_types": ["report", "semantic_model"],
+      "limitations": "ImportType distinguishes Publish and Republish. Neither is consumption."
+    },
+    "ImportArtifactEnd": {
+      "category": "creation_and_authoring",
+      "display_name": "Import file to Power BI ended",
+      "rationale": "Completion of a PBIX import is publishing or republishing, not consumption.",
+      "item_attribution": "none",
+      "supported_item_types": ["report", "semantic_model"],
+      "limitations": "Does not reset inactivity age."
+    },
+    "PublishToWebReport": {
+      "category": "administration_and_governance",
+      "display_name": "Published Power BI report to web",
+      "rationale": "Publishing to web is an administrative publication action, not a recorded consumption of the report by an analyst.",
+      "item_attribution": "none",
+      "supported_item_types": ["report"],
+      "limitations": "Does not reset inactivity age."
+    },
+    "ShareReport": {
+      "category": "administration_and_governance",
+      "display_name": "Shared Power BI report",
+      "rationale": "Sharing changes access. It is not consumption of the report.",
+      "item_attribution": "none",
+      "supported_item_types": ["report"],
+      "limitations": "Does not reset inactivity age."
+    },
+    "UpdateWorkspaceAccess": {
+      "category": "administration_and_governance",
+      "display_name": "Updated Power BI workspace access",
+      "rationale": "Workspace permission changes are administration.",
+      "item_attribution": "none",
+      "supported_item_types": [],
+      "limitations": "Does not reset inactivity age."
+    },
+    "GetReportsAsAdmin": {
+      "category": "administration_and_governance",
+      "display_name": "Get Reports As Admin",
+      "rationale": "Administrative scanning or listing of reports is not consumption.",
+      "item_attribution": "none",
+      "supported_item_types": ["report"],
+      "limitations": "Does not reset inactivity age."
+    },
+    "GetUnusedArtifacts": {
+      "category": "administration_and_governance",
+      "display_name": "Get Unused Artifacts",
+      "rationale": "Retrieving unused artifacts is an administrative inventory action.",
+      "item_attribution": "none",
+      "supported_item_types": [],
+      "limitations": "Does not reset inactivity age."
+    },
+    "ViewMetadata": {
+      "category": "other",
+      "display_name": "Viewed Power BI metadata",
+      "rationale": "Viewing metadata is not documented as viewing or analyzing report or model content.",
+      "item_attribution": "none",
+      "supported_item_types": [],
+      "limitations": "Does not reset inactivity age."
+    },
+    "GenerateEmbedToken": {
+      "category": "unclassified",
+      "display_name": "Generated Power BI Embed Token",
+      "rationale": "Token generation can precede embedded viewing, but the operation itself is not documented as the view.",
+      "item_attribution": "none",
+      "supported_item_types": [],
+      "limitations": "Left unclassified. A later ViewReport or ViewDashboard remains the consumption event when present."
+    },
+    "RunEmailSubscription": {
+      "category": "other",
+      "display_name": "Ran Power BI email subscription",
+      "rationale": "Subscription execution is a delivery job. It is not documented as interactive consumption by a recipient.",
+      "item_attribution": "none",
+      "supported_item_types": [],
+      "limitations": "Does not reset inactivity age."
+    }
+  }
+}

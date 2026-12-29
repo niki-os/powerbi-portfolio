@@ -1,0 +1,43 @@
+{
+  "submit": {
+    "id": "cccccccc-cccc-cccc-cccc-cccccccccccc",
+    "createdDateTime": "2026-04-02T00:00:00Z",
+    "status": "NotStarted"
+  },
+  "result": {
+    "workspaces": [
+      {
+        "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+        "name": "Kinfield | Platform | Smoke",
+        "type": "Workspace",
+        "state": "Active",
+        "capacityId": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+        "reports": [
+          {
+            "id": "22222222-2222-2222-2222-222222222222",
+            "name": "Smoke Report",
+            "datasetId": "33333333-3333-3333-3333-333333333333",
+            "createdDateTime": "2026-04-01T00:00:00Z",
+            "modifiedBy": "owner@kinfield.example",
+            "endorsementDetails": {
+              "endorsement": "Certified"
+            },
+            "users": [
+              {
+                "emailAddress": "owner@kinfield.example",
+                "reportUserAccessRight": "Owner"
+              }
+            ]
+          }
+        ],
+        "datasets": [
+          {
+            "id": "33333333-3333-3333-3333-333333333333",
+            "name": "Smoke Model",
+            "configuredBy": "owner@kinfield.example"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "source_id": "powerbi.workspace_access",
+  "example_class": "documented_schema",
+  "notes": "Workspace role assignment. Not item-level permission.",
+  "request": {
+    "method": "GET",
+    "url": "https://api.powerbi.com/v1.0/myorg/admin/groups/aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb/users"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "value": [
+        {
+          "displayName": "Alex Rivera",
+          "emailAddress": "alex.rivera@kinfield.example",
+          "groupUserAccessRight": "Admin",
+          "identifier": "alex.rivera@kinfield.example",
+          "graphId": "3fadb6e4-130c-4a8f-aeac-416e38b66756",
+          "principalType": "User"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "source_id": "graph.group_members",
+  "example_class": "documented_schema",
+  "notes": "v1.0 known issue: service principals are not listed as group members.",
+  "request": {
+    "method": "GET",
+    "url": "https://graph.microsoft.com/v1.0/groups/77777777-7777-7777-7777-777777777777/members"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "value": [
+        {
+          "@odata.type": "#microsoft.graph.user",
+          "id": "55555555-5555-5555-5555-555555555555",
+          "displayName": "Alex Rivera"
+        }
+      ]
+    }
+  }
+}

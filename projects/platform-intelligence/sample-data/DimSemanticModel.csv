@@ -1,0 +1,29 @@
+Model Key,Semantic Model,Workspace Key,Gateway Key
+05c8c788-7299-5429-a051-255ccfc0fdda,Shared finance model,106ff32d-b2a9-54a9-aee3-aa86da05d57a,
+16d1fca6-6ec8-5778-9739-61b250cb1863,Long close model,106ff32d-b2a9-54a9-aee3-aa86da05d57a,
+25f8697c-097e-5729-9e58-0a12e8e83d95,Downstream finance model,106ff32d-b2a9-54a9-aee3-aa86da05d57a,
+6f520326-39be-5bac-ba27-d2bd84dc276f,Close freshness,106ff32d-b2a9-54a9-aee3-aa86da05d57a,
+a118e99c-cf4d-5817-a886-8209275d2426,Short close model,106ff32d-b2a9-54a9-aee3-aa86da05d57a,
+ad28d999-e967-56ca-9362-8e299ffae219,Collections freshness,106ff32d-b2a9-54a9-aee3-aa86da05d57a,
+1907aaf7-12b6-5854-8593-c0a143b7fb71,Plant gateway model,714b0400-da05-5d22-8d23-9192cbf28e25,de8d0aba-d979-526b-bb3a-9e3ee08cc86b
+2f7572c9-b872-5c2b-b3fe-3e3d4cb91f3e,Operations history,714b0400-da05-5d22-8d23-9192cbf28e25,b4e6d40e-4860-58cc-bbe6-dad376db91a2
+8028b0ad-0988-594e-99d9-ea915b4664e5,Operations current,714b0400-da05-5d22-8d23-9192cbf28e25,b4e6d40e-4860-58cc-bbe6-dad376db91a2
+c9ef07e8-0ebe-52ac-a2f7-3cfa41f4125d,Operations recovery,714b0400-da05-5d22-8d23-9192cbf28e25,
+5ccb6b27-c3bb-55eb-ab72-f86b57432dca,People one report,e269a061-9662-5bca-b7ed-0b0b31ce7aa2,
+85ba30bc-66b7-5079-b53f-03a56b38c7e3,People exception model,e269a061-9662-5bca-b7ed-0b0b31ce7aa2,
+920ad749-9415-5ea4-be6b-74a3a1a76634,People cloud model,e269a061-9662-5bca-b7ed-0b0b31ce7aa2,
+9db993ea-8412-54e9-b37c-400acbde441b,Commercial cloud with gateway,bfa6e158-2f7f-52fa-b4c7-fdd8c4e458ee,b4e6d40e-4860-58cc-bbe6-dad376db91a2
+ac1cfb6e-8acd-529a-bbdf-edc10f1b1811,Commercial source gap,bfa6e158-2f7f-52fa-b4c7-fdd8c4e458ee,de8d0aba-d979-526b-bb3a-9e3ee08cc86b
+c3915887-bc7a-52ab-9e20-e95c6bc8a3fe,Commercial live,bfa6e158-2f7f-52fa-b4c7-fdd8c4e458ee,
+cfd898c8-fafd-5911-bc0d-5dbdc4d55760,Commercial unbound,bfa6e158-2f7f-52fa-b4c7-fdd8c4e458ee,
+2cfecd7b-7a4c-559a-8133-b4d62a4d9d51,Platform background 8,f35854a5-84c9-5152-9365-75b293b5d9ce,
+3eca38a6-16e3-5d7d-9fc8-0b541b05a157,Platform background 7,f35854a5-84c9-5152-9365-75b293b5d9ce,
+4fd73311-9536-560d-99a8-ed99fddc6d75,Platform background 4,f35854a5-84c9-5152-9365-75b293b5d9ce,
+75f02222-514a-596a-b33d-7f2520551d35,Platform background 1,f35854a5-84c9-5152-9365-75b293b5d9ce,
+92d1e5da-e4f2-5c87-9aee-508cf448baa2,Platform background 5,f35854a5-84c9-5152-9365-75b293b5d9ce,
+a7cbc9e8-fa62-52ca-8889-e3187c328a29,Platform background 11,f35854a5-84c9-5152-9365-75b293b5d9ce,
+b34297b8-ff93-534a-a942-05edd09f479e,Platform background 2,f35854a5-84c9-5152-9365-75b293b5d9ce,
+b373e518-3eaa-574a-a14d-07f14cf38546,Platform background 10,f35854a5-84c9-5152-9365-75b293b5d9ce,
+c41ac4f1-376d-5099-9bb9-80eacf4f4163,Platform background 3,f35854a5-84c9-5152-9365-75b293b5d9ce,
+e1455282-60ac-5135-8eeb-dbdb4f089355,Platform background 9,f35854a5-84c9-5152-9365-75b293b5d9ce,
+e54eff32-33e7-514d-9e60-dfebac5f5b7d,Platform background 6,f35854a5-84c9-5152-9365-75b293b5d9ce,

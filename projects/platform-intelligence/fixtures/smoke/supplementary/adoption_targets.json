@@ -1,0 +1,9 @@
+{
+  "source_id": "supplementary.adoption_targets",
+  "classification": "configuration",
+  "contract": "original_demonstration",
+  "document": {
+    "version": "kinfield-adoption-smoke",
+    "full_month_active_users": 12
+  }
+}

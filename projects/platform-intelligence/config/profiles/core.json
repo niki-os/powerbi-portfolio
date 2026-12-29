@@ -1,0 +1,7 @@
+{
+  "profile_id": "core",
+  "profile_version": "demonstration-core-1",
+  "preview_sources_enabled": [],
+  "include_supplementary": true,
+  "notes": "Default demonstration profile. Optional Preview sources remain disabled."
+}

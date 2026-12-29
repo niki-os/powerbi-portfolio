@@ -1,0 +1,10 @@
+{
+  "value": [
+    {
+      "emailAddress": "owner@kinfield.example",
+      "groupUserAccessRight": "Admin",
+      "identifier": "55555555-5555-5555-5555-555555555555",
+      "principalType": "User"
+    }
+  ]
+}

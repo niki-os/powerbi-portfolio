@@ -1,0 +1,6 @@
+Freshness Classification Key,Freshness Classification,Freshness Classification Sort
+fresh,Fresh,1
+stale,Stale,2
+insufficient_evidence,Insufficient refresh evidence,3
+not_refresh_dependent,Not refresh dependent,4
+missing_configuration,Missing freshness configuration,5

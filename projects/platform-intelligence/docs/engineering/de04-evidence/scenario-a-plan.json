@@ -1,0 +1,268 @@
+{
+  "catalog_version": "source-catalog-2",
+  "evaluation_time": "2026-12-15T12:00:00Z",
+  "mode": "full",
+  "profile": "core",
+  "tasks": [
+    {
+      "resource_ids": [],
+      "source_id": "powerbi.modified_workspaces",
+      "status": "ready",
+      "strategy": "modified_discovery",
+      "window": "full"
+    },
+    {
+      "depends_on": [
+        "powerbi.modified_workspaces"
+      ],
+      "note": "Resource identifiers are not known until parent discovery completes.",
+      "resource_ids": [],
+      "source_id": "powerbi.workspace_scanner",
+      "status": "pending_discovery",
+      "strategy": "async_scan"
+    },
+    {
+      "resource_ids": [],
+      "source_id": "powerbi.activity_events",
+      "status": "ready",
+      "strategy": "time_window",
+      "window": "2026-12-15_2026-12-15"
+    },
+    {
+      "depends_on": [
+        "powerbi.workspace_scanner"
+      ],
+      "note": "Resource identifiers are not known until parent discovery completes.",
+      "resource_ids": [],
+      "source_id": "powerbi.refresh_history",
+      "status": "pending_discovery",
+      "strategy": "resource_scoped"
+    },
+    {
+      "resource_ids": [],
+      "source_id": "powerbi.refreshables",
+      "status": "ready",
+      "strategy": "paginated_snapshot",
+      "window": "full"
+    },
+    {
+      "resource_ids": [],
+      "source_id": "powerbi.capacities",
+      "status": "ready",
+      "strategy": "paginated_snapshot",
+      "window": "full"
+    },
+    {
+      "depends_on": [
+        "fabric.admin_workspaces"
+      ],
+      "note": "Resource identifiers are not known until parent discovery completes.",
+      "resource_ids": [],
+      "source_id": "powerbi.workspace_access",
+      "status": "pending_discovery",
+      "strategy": "resource_scoped"
+    },
+    {
+      "resource_ids": [],
+      "source_id": "powerbi.admin_datasets",
+      "status": "ready",
+      "strategy": "paginated_snapshot",
+      "window": "full"
+    },
+    {
+      "resource_ids": [],
+      "source_id": "powerbi.admin_reports",
+      "status": "ready",
+      "strategy": "paginated_snapshot",
+      "window": "full"
+    },
+    {
+      "resource_ids": [],
+      "source_id": "fabric.admin_workspaces",
+      "status": "ready",
+      "strategy": "paginated_snapshot",
+      "window": "full"
+    },
+    {
+      "depends_on": [
+        "fabric.admin_workspaces"
+      ],
+      "note": "Resource identifiers are not known until parent discovery completes.",
+      "resource_ids": [],
+      "source_id": "fabric.items",
+      "status": "pending_discovery",
+      "strategy": "resource_scoped"
+    },
+    {
+      "resource_ids": [],
+      "source_id": "fabric.tenant_settings",
+      "status": "ready",
+      "strategy": "paginated_snapshot",
+      "window": "full"
+    },
+    {
+      "resource_ids": [],
+      "source_id": "graph.users",
+      "status": "ready",
+      "strategy": "paginated_snapshot",
+      "window": "full"
+    },
+    {
+      "depends_on": [
+        "graph.users"
+      ],
+      "note": "Resource identifiers are not known until parent discovery completes.",
+      "resource_ids": [],
+      "source_id": "graph.user_license_assignments",
+      "status": "pending_discovery",
+      "strategy": "paginated_snapshot"
+    },
+    {
+      "resource_ids": [],
+      "source_id": "graph.subscribed_skus",
+      "status": "ready",
+      "strategy": "paginated_snapshot",
+      "window": "full"
+    },
+    {
+      "resource_ids": [],
+      "source_id": "graph.groups",
+      "status": "ready",
+      "strategy": "paginated_snapshot",
+      "window": "full"
+    },
+    {
+      "depends_on": [
+        "graph.groups"
+      ],
+      "note": "Resource identifiers are not known until parent discovery completes.",
+      "resource_ids": [],
+      "source_id": "graph.group_members",
+      "status": "pending_discovery",
+      "strategy": "resource_scoped"
+    },
+    {
+      "depends_on": [
+        "graph.groups"
+      ],
+      "note": "Resource identifiers are not known until parent discovery completes.",
+      "resource_ids": [],
+      "source_id": "graph.group_transitive_members",
+      "status": "pending_discovery",
+      "strategy": "resource_scoped"
+    },
+    {
+      "resource_ids": [],
+      "source_id": "graph.service_principals",
+      "status": "ready",
+      "strategy": "paginated_snapshot",
+      "window": "full"
+    },
+    {
+      "resource_ids": [],
+      "source_id": "supplementary.ownership_registry",
+      "status": "ready",
+      "strategy": "supplementary_intake",
+      "window": "full"
+    },
+    {
+      "resource_ids": [],
+      "source_id": "supplementary.item_permissions",
+      "status": "ready",
+      "strategy": "supplementary_intake",
+      "window": "full"
+    },
+    {
+      "resource_ids": [],
+      "source_id": "supplementary.freshness_requirements",
+      "status": "ready",
+      "strategy": "supplementary_intake",
+      "window": "full"
+    },
+    {
+      "resource_ids": [],
+      "source_id": "supplementary.gateway_architecture",
+      "status": "ready",
+      "strategy": "supplementary_intake",
+      "window": "full"
+    },
+    {
+      "resource_ids": [],
+      "source_id": "supplementary.gateway_availability",
+      "status": "ready",
+      "strategy": "supplementary_intake",
+      "window": "full"
+    },
+    {
+      "resource_ids": [],
+      "source_id": "supplementary.incidents",
+      "status": "ready",
+      "strategy": "supplementary_intake",
+      "window": "full"
+    },
+    {
+      "resource_ids": [],
+      "source_id": "supplementary.capacity_performance",
+      "status": "ready",
+      "strategy": "supplementary_intake",
+      "window": "full"
+    },
+    {
+      "resource_ids": [],
+      "source_id": "supplementary.license_expenditure",
+      "status": "ready",
+      "strategy": "supplementary_intake",
+      "window": "full"
+    },
+    {
+      "resource_ids": [],
+      "source_id": "supplementary.capacity_expenditure",
+      "status": "ready",
+      "strategy": "supplementary_intake",
+      "window": "full"
+    },
+    {
+      "resource_ids": [],
+      "source_id": "supplementary.workload_requirements",
+      "status": "ready",
+      "strategy": "supplementary_intake",
+      "window": "full"
+    },
+    {
+      "resource_ids": [],
+      "source_id": "supplementary.governance_policy",
+      "status": "ready",
+      "strategy": "supplementary_intake",
+      "window": "full"
+    },
+    {
+      "resource_ids": [],
+      "source_id": "supplementary.governance_exceptions",
+      "status": "ready",
+      "strategy": "supplementary_intake",
+      "window": "full"
+    },
+    {
+      "resource_ids": [],
+      "source_id": "supplementary.approved_external_admins",
+      "status": "ready",
+      "strategy": "supplementary_intake",
+      "window": "full"
+    },
+    {
+      "resource_ids": [],
+      "source_id": "supplementary.adoption_targets",
+      "status": "ready",
+      "strategy": "supplementary_intake",
+      "window": "full"
+    },
+    {
+      "resource_ids": [],
+      "source_id": "supplementary.content_lifecycle",
+      "status": "ready",
+      "strategy": "supplementary_intake",
+      "window": "full"
+    }
+  ],
+  "uses_legacy_registry": false
+}

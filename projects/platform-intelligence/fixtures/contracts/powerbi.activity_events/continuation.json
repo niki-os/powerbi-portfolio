@@ -1,0 +1,17 @@
+{
+  "source_id": "powerbi.activity_events",
+  "example_class": "documented_schema",
+  "notes": "Empty final page is a complete empty continuation, not a missing day.",
+  "request": {
+    "method": "GET",
+    "url": "https://api.powerbi.com/v1.0/myorg/admin/activityevents?continuationToken=demo-token-1"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "activityEventEntities": [],
+      "continuationUri": null,
+      "continuationToken": null
+    }
+  }
+}

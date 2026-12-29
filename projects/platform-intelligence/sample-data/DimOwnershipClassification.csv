@@ -1,0 +1,6 @@
+Ownership Classification Key,Ownership Classification,Ownership Classification Sort
+valid_active_employee,Valid active employee ownership,1
+valid_approved_non_person,Valid approved non-person ownership,2
+confirmed_orphaned,Confirmed orphaned content,3
+insufficient_evidence,Insufficient ownership evidence,4
+outside_scope,Outside KPI scope,5

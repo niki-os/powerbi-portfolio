@@ -1,0 +1,10 @@
+Inactivity Classification Key,Inactivity Classification,Inactivity Classification Sort,Assignment,Minimum Days,Maximum Days
+le_30,≤30 days,1,exact,0,30
+d31_60,31–60 days,2,exact,31,60
+d61_90,61–90 days,3,exact,61,90
+d91_180,91–180 days,4,exact,91,180
+d181_365,181–365 days,5,exact,181,365
+gt_365,>365 days,6,exact,366,
+at_least_90,At least 90 days,7,bounded,90,179
+at_least_180,At least 180 days,8,bounded,180,365
+unknown,Unknown,9,unknown,,

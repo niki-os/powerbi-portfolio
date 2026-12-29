@@ -1,0 +1,24 @@
+{
+  "source_id": "powerbi.refresh_history",
+  "example_class": "documented_schema",
+  "notes": "Documented failed refresh shape.",
+  "request": {
+    "method": "GET",
+    "url": "https://api.powerbi.com/v1.0/myorg/groups/aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb/datasets/eeeeeeee-0000-1111-2222-ffffffffffff/refreshes?$top=1"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "value": [
+        {
+          "refreshType": "ViaApi",
+          "startTime": "2026-12-15T09:25:43.153Z",
+          "endTime": "2026-12-15T09:31:43.153Z",
+          "serviceExceptionJson": "{\"errorCode\":\"ModelRefreshFailed_CredentialsNotSpecified\"}",
+          "status": "Failed",
+          "requestId": "11bf290a-346b-48b7-8973-c5df149337ff"
+        }
+      ]
+    }
+  }
+}

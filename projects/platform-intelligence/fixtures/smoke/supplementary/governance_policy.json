@@ -1,0 +1,10 @@
+{
+  "source_id": "supplementary.governance_policy",
+  "classification": "configuration",
+  "contract": "original_demonstration",
+  "document": {
+    "version": "kinfield-policy-smoke",
+    "max_direct_users": 10,
+    "unused_observation_days": 90
+  }
+}

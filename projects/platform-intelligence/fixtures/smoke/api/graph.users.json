@@ -1,0 +1,27 @@
+{
+  "pages": [
+    {
+      "value": [
+        {
+          "id": "55555555-5555-5555-5555-555555555555",
+          "displayName": "Smoke User",
+          "userPrincipalName": "a@kinfield.example",
+          "userType": "Member",
+          "accountEnabled": true
+        }
+      ],
+      "@odata.nextLink": "https://graph.microsoft.com/v1.0/users?$skiptoken=page2"
+    },
+    {
+      "value": [
+        {
+          "id": "66666666-6666-6666-6666-666666666666",
+          "displayName": "Smoke Guest",
+          "userPrincipalName": "guest@example.net",
+          "userType": "Guest",
+          "accountEnabled": true
+        }
+      ]
+    }
+  ]
+}

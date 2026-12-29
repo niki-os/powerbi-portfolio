@@ -1,0 +1,989 @@
+"""Catalog-driven ingestion planner and execution engine."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import threading
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from dataclasses import asdict, dataclass, field
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+from platform_intelligence.bronze import BronzeStore, atomic_write_text
+from platform_intelligence.catalog_execution import load_executable_catalog, load_profile, load_rate_limits
+from platform_intelligence.catalog_runtime import CatalogRuntime
+from platform_intelligence.checkpoints import Checkpoint, CheckpointStore
+from platform_intelligence.clock import Clock, Sleeper
+from platform_intelligence.completeness import STATUSES, classify_http
+from platform_intelligence.logbook import ExecutionLog
+from platform_intelligence.models import ApiRequest
+from platform_intelligence.rate_limit import RateLimiter
+from platform_intelligence.retry import RetryPolicy, TransportError
+from platform_intelligence.source_contracts import ContractError
+
+FANOUT_PARENT = {
+    "per_workspace": ("fabric.admin_workspaces", "powerbi.modified_workspaces"),
+    "per_dataset": ("powerbi.admin_datasets",),
+    "per_report": ("powerbi.admin_reports",),
+    "per_group": ("graph.groups",),
+    "per_group_direct": ("graph.groups",),
+    "per_group_transitive": ("graph.groups",),
+    "per_user": ("graph.users",),
+}
+DISCOVERY_SOURCES = {
+    "powerbi.modified_workspaces",
+    "fabric.admin_workspaces",
+    "graph.groups",
+    "graph.users",
+    "powerbi.admin_datasets",
+    "powerbi.admin_reports",
+    "powerbi.capacities",
+}
+COMPLETE_STATUSES = {"complete", "complete_empty", "duplicate"}
+
+
+@dataclass
+class Task:
+    logical_id: str
+    source_id: str
+    resource_id: str = ""
+    window: str = ""
+    mode: str = "full"
+    status: str = "planned"
+    parent_status: str = ""
+    detail: str = ""
+    requests: int = 0
+    retries: int = 0
+    throttles: int = 0
+    artifacts: list[dict] = field(default_factory=list)
+    checkpoint_before: str | None = None
+    checkpoint_after: str | None = None
+    optional: bool = False
+    attempt_id: str = ""
+    limitations: list[str] = field(default_factory=list)
+
+
+@dataclass
+class RunResult:
+    run_id: str
+    status: str
+    tasks: list[Task]
+    summary: dict
+
+
+def logical_task_id(
+    source_id: str,
+    resource_id: str,
+    window: str,
+    mode: str,
+    catalog_version: str,
+    profile: str,
+    observation: str,
+) -> str:
+    raw = "|".join([source_id, resource_id, window, mode, catalog_version, profile, observation])
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:24]
+
+
+def _ids(payload) -> list[str]:
+    rows = payload
+    if isinstance(payload, dict):
+        for key in ("value", "workspaces", "activityEventEntities", "itemEntities", "unusedArtifactEntities", "tenantSettings"):
+            if isinstance(payload.get(key), list):
+                rows = payload[key]
+                break
+        else:
+            return []
+    if not isinstance(rows, list):
+        return []
+    found = []
+    for item in rows:
+        if isinstance(item, dict):
+            value = item.get("id") or item.get("Id") or item.get("workspaceId") or item.get("settingName")
+            if value:
+                found.append(str(value))
+    return found
+
+
+def _workspace_ids(payload) -> list[str]:
+    if isinstance(payload, list):
+        return [str(item["id"]) for item in payload if isinstance(item, dict) and item.get("id")]
+    if isinstance(payload, dict) and isinstance(payload.get("workspaces"), list):
+        return [str(item["id"]) for item in payload["workspaces"] if isinstance(item, dict) and item.get("id")]
+    return _ids(payload)
+
+
+class IngestionEngine:
+    def __init__(
+        self,
+        project_root: Path,
+        runtime_root: Path,
+        client,
+        *,
+        profile: str = "core",
+        clock: Clock | None = None,
+        sleeper: Sleeper | None = None,
+        workers: int = 1,
+        batch_size: int | None = None,
+        evaluation_time: datetime | None = None,
+        run_id: str | None = None,
+    ):
+        self.project_root = project_root
+        self.runtime_root = runtime_root
+        self.client = client
+        self.profile_id = profile
+        self.profile = load_profile(project_root, profile)
+        self.catalog = load_executable_catalog(project_root)
+        preview = set(self.profile.get("preview_sources_enabled") or [])
+        self.runtime = CatalogRuntime(self.catalog, preview_enabled=preview)
+        self.client.catalog = self.runtime
+        self.clock = clock or Clock()
+        self.sleeper = sleeper or Sleeper()
+        self.workers = max(1, workers)
+        self.batch_size = batch_size
+        self.evaluation_time = evaluation_time or self.clock.now()
+        if self.evaluation_time.tzinfo is None:
+            self.evaluation_time = self.evaluation_time.replace(tzinfo=timezone.utc)
+        policies = load_rate_limits(project_root)["policies"]
+        self.limiter = RateLimiter(policies, self.clock, self.sleeper)
+        self.store = BronzeStore(runtime_root)
+        self.checkpoints = CheckpointStore(runtime_root)
+        self.policy = RetryPolicy(3, 0, 30)
+        self.sources = {item["id"]: item for item in self.catalog["sources"]}
+        self.run_id = run_id or (self.clock.now().strftime("%Y%m%dT%H%M%SZ") + "-ingest")
+        self.log = ExecutionLog(runtime_root, self.run_id, self.clock, origin=getattr(client, "origin", "simulated_api"))
+        self.discovered: dict[str, list[str]] = {}
+        self.discovery_status: dict[str, str] = {}
+        self.dataset_workspace: dict[str, str] = {}
+        self.scan_jobs: dict[str, dict] = {}
+        self.interrupt_after_pages: int | None = None
+        self.interrupt_after_scanner_submit = False
+        self.interrupt_before_checkpoint = False
+        self._pages_seen = 0
+        self._lock = threading.Lock()
+        self.observation = self.evaluation_time.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    def plan(self, *, mode: str = "full", source_ids: list[str] | None = None, window: tuple[date, date] | None = None) -> dict:
+        selected = self._selected(source_ids)
+        tasks = []
+        for source in selected:
+            execution = source["execution"]
+            eligibility = self._eligibility(source)
+            if eligibility != "ready":
+                tasks.append({"source_id": source["id"], "status": eligibility, "resource_ids": [], "strategy": execution["strategy"]})
+                continue
+            if execution["discovery_role"] == "dependent":
+                tasks.append(
+                    {
+                        "source_id": source["id"],
+                        "status": "pending_discovery",
+                        "resource_ids": [],
+                        "strategy": execution["strategy"],
+                        "depends_on": list((source.get("dependencies") or {}).get("depends_on") or []),
+                        "note": "Resource identifiers are not known until parent discovery completes.",
+                    }
+                )
+            else:
+                tasks.append(
+                    {
+                        "source_id": source["id"],
+                        "status": "ready",
+                        "resource_ids": [],
+                        "strategy": execution["strategy"],
+                        "window": self._window_text(source, window, mode),
+                    }
+                )
+        return {
+            "mode": mode,
+            "profile": self.profile_id,
+            "catalog_version": self.catalog["catalog_version"],
+            "evaluation_time": self.observation,
+            "tasks": tasks,
+            "uses_legacy_registry": False,
+        }
+
+    def execute(
+        self,
+        *,
+        mode: str = "full",
+        source_ids: list[str] | None = None,
+        resource_ids: list[str] | None = None,
+        window: tuple[date, date] | None = None,
+        dry_run: bool = False,
+    ) -> RunResult:
+        plan = self.plan(mode=mode, source_ids=source_ids, window=window)
+        if dry_run:
+            return RunResult(self.run_id, "planned", [], plan)
+        self._persist_state({"status": "running", "run_id": self.run_id, "plan": plan, "tasks": [], "scan_jobs": {}})
+        selected = self._selected(source_ids)
+        roots = [item for item in selected if item["execution"]["discovery_role"] != "dependent"]
+        dependents = [item for item in selected if item["execution"]["discovery_role"] == "dependent"]
+        tasks = self._execute_many(roots, mode, window, resource_ids)
+        tasks.extend(self._execute_many(dependents, mode, window, resource_ids))
+        status = self._run_status(tasks)
+        summary = self._summary(status, tasks, mode)
+        self._persist_state(
+            {
+                "status": status,
+                "run_id": self.run_id,
+                "summary": summary,
+                "tasks": [asdict(task) for task in tasks],
+                "scan_jobs": self.scan_jobs,
+                "discovered": self.discovered,
+                "discovery_status": self.discovery_status,
+            }
+        )
+        self.store.write_bytes(("runs", self.run_id, "summary.json"), json.dumps(summary, indent=2, sort_keys=True).encode("utf-8"))
+        return RunResult(self.run_id, status, tasks, summary)
+
+    def resume(self) -> RunResult:
+        state = self._load_state()
+        self.run_id = state.get("run_id") or self.run_id
+        self.scan_jobs = dict(state.get("scan_jobs") or {})
+        self.discovered = {key: list(value) for key, value in (state.get("discovered") or {}).items()}
+        self.discovery_status = dict(state.get("discovery_status") or {})
+        transport = getattr(self.client, "transport", None)
+        if transport is not None and hasattr(transport, "scan_jobs"):
+            for job in self.scan_jobs.values():
+                transport.scan_jobs.setdefault(
+                    job["id"],
+                    {"id": job["id"], "workspaces": list(job.get("workspaces") or []), "status": "NotStarted", "polls": 0, "failed": False},
+                )
+        pending_checkpoint = state.get("pending_checkpoint")
+        tasks: list[Task] = []
+        if pending_checkpoint:
+            tasks.append(self._reconcile_checkpoint(pending_checkpoint))
+        for job in list(self.scan_jobs.values()):
+            if job.get("status") not in {"Succeeded", "Failed", "complete"}:
+                resumed = self._resume_scan(job)
+                tasks.append(resumed)
+                if resumed.status in COMPLETE_STATUSES:
+                    job["status"] = "complete"
+        if self.scan_jobs and "powerbi.modified_workspaces" in self.discovered:
+            source = self.sources["powerbi.workspace_scanner"]
+            tasks.append(self._execute_scanner(source, list(self.discovered["powerbi.modified_workspaces"]), "full"))
+        pending = [item for item in state.get("tasks", []) if item.get("status") in {"partial", "failed", "running"}]
+        for item in pending:
+            if item.get("source_id") == "powerbi.workspace_scanner":
+                continue
+            source = self.sources[item["source_id"]]
+            tasks.append(self._execute_source(source, item.get("mode", "full"), None, item.get("resource_id", "")))
+        if not tasks:
+            mode = (state.get("summary") or {}).get("mode") or "full"
+            return self.execute(mode=mode)
+        status = self._run_status(tasks)
+        summary = self._summary(status, tasks, "resume")
+        self._persist_state({"status": status, "run_id": self.run_id, "summary": summary, "tasks": [asdict(task) for task in tasks], "scan_jobs": self.scan_jobs})
+        return RunResult(self.run_id, status, tasks, summary)
+
+    def retry_failed(self) -> RunResult:
+        state = self._load_state()
+        failed_ids = sorted({item["source_id"] for item in state.get("tasks", []) if item.get("status") in {"failed", "partial", "unavailable", "unauthorized"}})
+        if not failed_ids:
+            raise ContractError("No failed tasks are available to retry.")
+        return self.execute(mode="recovery", source_ids=failed_ids)
+
+    def _selected(self, source_ids: list[str] | None) -> list[dict]:
+        chosen = []
+        for source in self.catalog["sources"]:
+            execution = source["execution"]
+            if source_ids and source["id"] not in source_ids:
+                if self._is_required_parent(source["id"], [item for item in source_ids if self._eligibility(self.sources[item]) == "ready"]):
+                    chosen.append(source)
+                continue
+            if self.profile_id not in execution.get("profiles", []) and source["classification"] != "supplementary":
+                if source["id"] not in (source_ids or []):
+                    continue
+            if source["classification"] == "supplementary" and not self.profile.get("include_supplementary", True):
+                continue
+            if source["classification"] == "supplementary" and source.get("lifecycle_status") != "current_executable" and source["id"] not in (source_ids or []):
+                continue
+            chosen.append(source)
+        return chosen
+
+    def _is_required_parent(self, source_id: str, selected: list[str]) -> bool:
+        for item_id in selected:
+            source = self.sources.get(item_id) or {}
+            parents = (source.get("dependencies") or {}).get("depends_on") or []
+            if source_id in parents:
+                return True
+        return False
+
+    def _eligibility(self, source: dict) -> str:
+        execution = source["execution"]
+        if execution["strategy"] == "unsupported" or source["id"] in {"graph.license_details", "powerbi.gateways"}:
+            return "unsupported"
+        if source["classification"] == "api":
+            status = self.runtime.eligibility(source["id"])
+            if status == "preview_disabled":
+                return "disabled"
+            if status == "unsupported_unattended":
+                return "unsupported"
+        if execution["strategy"] == "external_intake":
+            return "unavailable"
+        return "ready"
+
+    def _execute_many(self, sources: list[dict], mode: str, window: tuple[date, date] | None, resource_ids: list[str] | None) -> list[Task]:
+        if self.workers == 1 or len(sources) <= 1:
+            tasks = []
+            for source in sources:
+                tasks.extend(self._safe_expand(source, mode, window, resource_ids))
+            return tasks
+        tasks: list[Task] = []
+        with ThreadPoolExecutor(max_workers=self.workers) as pool:
+            futures = [pool.submit(self._safe_expand, source, mode, window, resource_ids) for source in sources]
+            for future in as_completed(futures):
+                tasks.extend(future.result())
+        return tasks
+
+    def _safe_expand(self, source: dict, mode: str, window: tuple[date, date] | None, resource_ids: list[str] | None) -> list[Task]:
+        try:
+            return self._expand_and_execute(source, mode, window, resource_ids)
+        except Exception as exc:  # noqa: BLE001 - isolate source failures
+            return [self._terminal(source, "failed", str(exc))]
+
+    def _expand_and_execute(self, source: dict, mode: str, window: tuple[date, date] | None, resource_ids: list[str] | None) -> list[Task]:
+        eligibility = self._eligibility(source)
+        if eligibility != "ready":
+            optional = eligibility == "disabled" or bool(source["execution"].get("optional"))
+            detail = {
+                "unsupported": "Unattended acquisition is not supported.",
+                "disabled": "Optional Preview source is disabled.",
+                "unavailable": "External telemetry intake is not a live Microsoft API response.",
+            }.get(eligibility, eligibility)
+            return [self._terminal(source, eligibility, detail, optional=optional)]
+        execution = source["execution"]
+        if execution["discovery_role"] == "dependent":
+            parent_status = self._parent_status(source)
+            resources = self._resources_for(source)
+            if resource_ids:
+                resources = [item for item in (resources or []) if item in resource_ids] or list(resource_ids)
+            if resources is None:
+                return [self._terminal(source, "blocked", "Required parent discovery did not complete.", parent_status=parent_status)]
+            if source["id"] == "powerbi.workspace_scanner":
+                if not resources:
+                    return [self._terminal(source, "complete_empty", "No workspaces were discovered for scanning.")]
+                return [self._execute_scanner(source, resources, mode)]
+            fanout = execution.get("fanout") or "none"
+            if fanout in {"none", ""}:
+                return [self._execute_source(source, mode, window, "")]
+            if not resources:
+                if parent_status == "complete_empty":
+                    return [self._terminal(source, "complete_empty", "Parent discovery completed with an empty inventory.")]
+                return [self._terminal(source, "blocked", "Parent discovery returned no resources. This is not an empty child result.", parent_status=parent_status)]
+            ordered = sorted(resources)
+            return [self._execute_source(source, mode, window, resource) for resource in ordered]
+        return [self._execute_source(source, mode, window, "")]
+
+    def _parent_status(self, source: dict) -> str:
+        parents = (source.get("dependencies") or {}).get("depends_on") or []
+        if not parents:
+            return ""
+        return self.discovery_status.get(parents[0], "")
+
+    def _resources_for(self, source: dict) -> list[str] | None:
+        if source["id"] == "powerbi.workspace_scanner":
+            parent = "powerbi.modified_workspaces"
+            if parent not in self.discovered and parent not in self.discovery_status:
+                return None
+            if self.discovery_status.get(parent) not in COMPLETE_STATUSES | {"partial"}:
+                return None
+            return list(self.discovered.get(parent) or [])
+        fanout = source["execution"].get("fanout") or "none"
+        if fanout in {"none", ""}:
+            parents = (source.get("dependencies") or {}).get("depends_on") or []
+            if not parents:
+                return []
+            parent = parents[0]
+            if parent not in self.discovery_status:
+                return None
+            if self.discovery_status[parent] not in COMPLETE_STATUSES | {"partial"}:
+                return None
+            return list(self.discovered.get(parent) or [])
+        parents = FANOUT_PARENT.get(fanout)
+        if not parents:
+            depends = (source.get("dependencies") or {}).get("depends_on") or []
+            parents = tuple(depends)
+        for parent in parents:
+            if parent in self.discovered or parent in self.discovery_status:
+                if self.discovery_status.get(parent) not in COMPLETE_STATUSES | {"partial"}:
+                    return None
+                return list(self.discovered.get(parent) or [])
+        return None
+
+    def _execute_source(self, source: dict, mode: str, window: tuple[date, date] | None, resource_id: str) -> Task:
+        window_text = self._window_text(source, window, mode)
+        logical = logical_task_id(source["id"], resource_id, window_text, mode, self.catalog["catalog_version"], self.profile_id, self.observation)
+        checkpoint = self._checkpoint(source["id"], resource_id)
+        task = Task(
+            logical,
+            source["id"],
+            resource_id,
+            window_text,
+            mode,
+            checkpoint_before=checkpoint.committed_watermark,
+            optional=bool(source["execution"].get("optional")),
+            attempt_id=hashlib.sha256(f"{logical}:{self.run_id}:{self.clock.now().isoformat()}".encode("utf-8")).hexdigest()[:16],
+            limitations=self._limitations(source["id"]),
+        )
+        existing = self._load_commit(logical)
+        if existing and existing.get("status") in COMPLETE_STATUSES:
+            task.status = "duplicate"
+            task.detail = "The logical acquisition scope is already committed."
+            task.checkpoint_after = checkpoint.committed_watermark
+            task.artifacts = list(existing.get("artifacts") or [])
+            return task
+        if existing and existing.get("status") == "pending_checkpoint":
+            return self._reconcile_checkpoint({"source_id": source["id"], "resource_id": resource_id, "logical_id": logical})
+        if source["execution"]["strategy"] == "supplementary_intake":
+            return self._supplementary(source, task)
+        try:
+            pages = self._collect(source, resource_id, mode, window, task)
+        except _Interrupt as exc:
+            task.status = "partial"
+            task.detail = str(exc)
+            task.artifacts = exc.artifacts
+            task.requests = exc.requests
+            self._persist_state({"status": "interrupted", "run_id": self.run_id, "tasks": [asdict(task)], "scan_jobs": self.scan_jobs, "discovered": self.discovered, "discovery_status": self.discovery_status})
+            return task
+        except (ContractError, TransportError) as exc:
+            task.status = "failed"
+            task.detail = str(exc)
+            return task
+        task.requests = pages["requests"]
+        task.artifacts = pages["artifacts"]
+        task.status = pages["status"]
+        task.detail = pages["detail"]
+        task.retries = pages.get("retries", 0)
+        task.throttles = pages.get("throttles", 0)
+        if source["id"] in DISCOVERY_SOURCES:
+            with self._lock:
+                self.discovery_status[source["id"]] = pages["status"]
+                if pages["status"] in COMPLETE_STATUSES | {"partial"}:
+                    self.discovered[source["id"]] = pages["ids"]
+        if pages["status"] in COMPLETE_STATUSES:
+            if self.interrupt_before_checkpoint:
+                self._write_commit(logical, {"status": "pending_checkpoint", "source_id": source["id"], "resource_id": resource_id, "artifacts": task.artifacts, "watermark": pages.get("watermark")})
+                task.status = "partial"
+                task.detail = "Evidence was committed before checkpoint advancement."
+                self._persist_state(
+                    {
+                        "status": "interrupted",
+                        "run_id": self.run_id,
+                        "tasks": [asdict(task)],
+                        "pending_checkpoint": {"source_id": source["id"], "resource_id": resource_id, "logical_id": logical},
+                    }
+                )
+                return task
+            self._commit(source["id"], resource_id, logical, task, pages.get("watermark"))
+        self._write_manifest(task)
+        return task
+
+    def _collect(self, source: dict, resource_id: str, mode: str, window: tuple[date, date] | None, task: Task) -> dict:
+        strategy = source["execution"]["strategy"]
+        if strategy == "time_window":
+            return self._activity(source, mode, window)
+        if strategy == "modified_discovery":
+            return self._modified(source, mode)
+        query = tuple((key, str(value)) for key, value in (source["execution"].get("query") or {}).items())
+        path_params = self._path_params(source, resource_id)
+        return self._pages(source, path_params, query, None)
+
+    def _pages(self, source: dict, path_params: dict, query: tuple[tuple[str, str], ...], body: dict | None) -> dict:
+        artifacts = []
+        requests = 0
+        retries = 0
+        throttles = 0
+        ids: list[str] = []
+        response, extra_retries, extra_throttles = self._send(source, path_params, query, body)
+        retries += extra_retries
+        throttles += extra_throttles
+        while response is not None:
+            requests += 1
+            self._pages_seen += 1
+            artifact = self._persist(source, response, requests)
+            artifacts.append(artifact)
+            if response.status_code >= 400:
+                status = classify_http(response.status_code, False, False)
+                return {"status": status, "detail": f"HTTP {response.status_code}", "artifacts": artifacts, "requests": requests, "ids": ids, "retries": retries, "throttles": throttles}
+            payload = response.json_body()
+            page_ids = _workspace_ids(payload) if isinstance(payload, list) else _ids(payload)
+            ids.extend(page_ids)
+            if source["id"] == "powerbi.admin_datasets" and isinstance(payload, dict):
+                for item in payload.get("value") or []:
+                    if isinstance(item, dict) and item.get("id") and item.get("workspaceId"):
+                        with self._lock:
+                            self.dataset_workspace[str(item["id"])] = str(item["workspaceId"])
+            if self.interrupt_after_pages and self._pages_seen >= self.interrupt_after_pages:
+                raise _Interrupt("Pagination was interrupted after a committed page.", artifacts, requests)
+            nxt = self._next(source, payload)
+            if nxt is None:
+                return {
+                    "status": "complete_empty" if not ids else "complete",
+                    "detail": "",
+                    "artifacts": artifacts,
+                    "requests": requests,
+                    "ids": ids,
+                    "retries": retries,
+                    "throttles": throttles,
+                }
+            response, extra_retries, extra_throttles = self._send_request(source, nxt)
+            retries += extra_retries
+            throttles += extra_throttles
+        return {"status": "failed", "detail": "No response was produced.", "artifacts": artifacts, "requests": requests, "ids": ids}
+
+    def _activity(self, source: dict, mode: str, window: tuple[date, date] | None) -> dict:
+        end = window[1] if window else self.evaluation_time.date()
+        start = window[0] if window else end
+        if mode in {"incremental", "reconciliation"} and not window:
+            checkpoint = self._checkpoint(source["id"], "")
+            if checkpoint.committed_watermark:
+                previous = date.fromisoformat(checkpoint.committed_watermark[:10])
+                overlap = max(1, int(source["execution"].get("overlap_days", 1)))
+                start = previous - timedelta(days=overlap - 1)
+        artifacts = []
+        requests = 0
+        ids: list[str] = []
+        day = start
+        retention = int(source["execution"].get("retention_days", 28))
+        while day <= end:
+            if (self.evaluation_time.date() - day).days > retention or day > self.evaluation_time.date():
+                return {
+                    "status": "unavailable",
+                    "detail": f"{day.isoformat()} is outside the documented activity retention window.",
+                    "artifacts": artifacts,
+                    "requests": requests,
+                    "ids": ids,
+                }
+            query = (("startDateTime", f"'{day.isoformat()}T00:00:00Z'"), ("endDateTime", f"'{day.isoformat()}T23:59:59Z'"))
+            page = self._pages(source, {}, query, None)
+            artifacts.extend(page["artifacts"])
+            requests += page["requests"]
+            ids.extend(page["ids"])
+            if page["status"] not in COMPLETE_STATUSES:
+                return {**page, "artifacts": artifacts, "requests": requests, "ids": ids}
+            day += timedelta(days=1)
+        return {"status": "complete_empty" if not ids else "complete", "detail": "", "artifacts": artifacts, "requests": requests, "ids": ids, "watermark": end.isoformat()}
+
+    def _modified(self, source: dict, mode: str) -> dict:
+        query: tuple[tuple[str, str], ...] = ()
+        checkpoint = self._checkpoint(source["id"], "")
+        watermark = None
+        if mode in {"incremental", "reconciliation"}:
+            watermark = checkpoint.committed_watermark
+            if mode == "reconciliation" or not watermark:
+                query = ()
+            else:
+                since = datetime.fromisoformat(watermark.replace("Z", "+00:00"))
+                minimum = self.evaluation_time - timedelta(minutes=int(source["execution"].get("modified_since_min_minutes", 30)))
+                maximum_age = timedelta(days=int(source["execution"].get("modified_since_max_days", 30)))
+                if self.evaluation_time - since > maximum_age:
+                    query = ()
+                else:
+                    if since > minimum:
+                        since = minimum
+                    query = (("modifiedSince", since.strftime("%Y-%m-%dT%H:%M:%SZ")),)
+        result = self._pages(source, {}, query, None)
+        result["watermark"] = self.evaluation_time.strftime("%Y-%m-%dT%H:%M:%SZ")
+        return result
+
+    def _execute_scanner(self, source: dict, workspace_ids: list[str], mode: str) -> Task:
+        logical = logical_task_id(source["id"], ",".join(sorted(workspace_ids)), mode, mode, self.catalog["catalog_version"], self.profile_id, self.observation)
+        existing = self._load_commit(logical)
+        task = Task(logical, source["id"], "", mode, mode, limitations=self._limitations(source["id"]))
+        if existing and existing.get("status") in COMPLETE_STATUSES:
+            task.status = "duplicate"
+            task.detail = "The logical scanner scope is already committed."
+            return task
+        limit = int(self.batch_size or source["execution"].get("batch_size") or 100)
+        documented = int(source["execution"].get("documented_batch_limit") or 100)
+        if limit < 1:
+            limit = 1
+        if limit > documented:
+            limit = documented
+        requested: list[str] = []
+        returned: list[str] = []
+        artifacts = []
+        requests = 0
+        ordered = sorted(workspace_ids)
+        for offset in range(0, len(ordered), limit):
+            batch = ordered[offset : offset + limit]
+            requested.extend(batch)
+            pending = next((job for job in self.scan_jobs.values() if job.get("workspaces") == batch and job.get("status") != "Failed"), None)
+            if pending:
+                scan_id = pending["id"]
+            else:
+                try:
+                    submitted, _, _ = self._send(source, {}, (), {"workspaces": batch})
+                except TransportError as exc:
+                    task.status = "failed"
+                    task.detail = f"Ambiguous scanner submission outcome: {exc}"
+                    task.artifacts = artifacts
+                    return task
+                requests += 1
+                artifacts.append(self._persist(source, submitted, requests))
+                if submitted.status_code != 202:
+                    task.status = classify_http(submitted.status_code, False, False)
+                    task.detail = f"Scanner submission returned HTTP {submitted.status_code}."
+                    task.artifacts = artifacts
+                    task.requests = requests
+                    return task
+                scan_id = submitted.json_body()["id"]
+                pending = {"id": scan_id, "workspaces": batch, "status": "Submitted"}
+                self.scan_jobs[scan_id] = pending
+                self._persist_state({"status": "running", "run_id": self.run_id, "scan_jobs": self.scan_jobs, "tasks": [], "discovered": self.discovered})
+            if self.interrupt_after_scanner_submit:
+                task.status = "partial"
+                task.detail = f"Interrupted after scan submission {scan_id}."
+                task.artifacts = artifacts
+                task.requests = requests
+                self._persist_state({"status": "interrupted", "run_id": self.run_id, "scan_jobs": self.scan_jobs, "tasks": [asdict(task)], "discovered": self.discovered})
+                return task
+            if pending.get("status") == "complete" and pending.get("returned"):
+                returned.extend(pending.get("returned") or [])
+                continue
+            resumed = self._resume_scan(pending)
+            artifacts.extend(resumed.artifacts)
+            requests += resumed.requests
+            if resumed.status not in COMPLETE_STATUSES:
+                task.status = resumed.status
+                task.detail = resumed.detail
+                task.artifacts = artifacts
+                task.requests = requests
+                return task
+            pending["status"] = "complete"
+            pending["returned"] = []
+            for artifact in resumed.artifacts:
+                if artifact.get("kind") == "result":
+                    pending["returned"].extend(artifact.get("workspace_ids") or [])
+            for artifact in resumed.artifacts:
+                if artifact.get("kind") == "result":
+                    returned.extend(artifact.get("workspace_ids", []))
+        missing = sorted(set(requested) - set(returned))
+        task.artifacts = artifacts
+        task.requests = requests
+        task.status = "partial" if missing else "complete"
+        task.detail = f"missing={missing}" if missing else ""
+        if task.status == "complete":
+            self._commit(source["id"], "", logical, task, self.evaluation_time.strftime("%Y-%m-%dT%H:%M:%SZ"))
+        self._write_manifest(task)
+        return task
+
+    def _resume_scan(self, job: dict) -> Task:
+        source = self.sources["powerbi.workspace_scanner"]
+        task = Task(job["id"], source["id"], job["id"], "", "resume")
+        scan_id = job["id"]
+        status_url = f"https://api.powerbi.com/v1.0/myorg/admin/workspaces/scanStatus/{scan_id}"
+        for _poll in range(8):
+            response, _, _ = self._send_request(source, ApiRequest("GET", status_url, (), None, source["id"], family="powerbi"))
+            task.requests += 1
+            task.artifacts.append(self._persist(source, response, task.requests))
+            if response.status_code >= 400:
+                task.status = classify_http(response.status_code, False, False)
+                task.detail = f"Scan status HTTP {response.status_code}."
+                return task
+            job["status"] = response.json_body().get("status")
+            if job["status"] == "Succeeded":
+                break
+            if job["status"] == "Failed":
+                task.status = "failed"
+                task.detail = "Scanner job failed."
+                return task
+        else:
+            task.status = "partial"
+            task.detail = "Scanner polling did not reach a terminal state."
+            return task
+        result, _, _ = self._send_request(source, ApiRequest("GET", f"https://api.powerbi.com/v1.0/myorg/admin/workspaces/scanResult/{scan_id}", (), None, source["id"], family="powerbi"))
+        task.requests += 1
+        artifact = self._persist(source, result, task.requests)
+        workspaces = _workspace_ids(result.json_body()) if result.status_code < 400 else []
+        artifact["kind"] = "result"
+        artifact["workspace_ids"] = workspaces
+        task.artifacts.append(artifact)
+        missing = sorted(set(job["workspaces"]) - set(workspaces))
+        task.status = "partial" if missing else "complete"
+        task.detail = f"missing={missing}" if missing else ""
+        return task
+
+    def _supplementary(self, source: dict, task: Task) -> Task:
+        relative = source["execution"].get("file")
+        if not relative:
+            task.status = "unavailable"
+            task.detail = "Supplementary evidence file is not configured."
+            return task
+        path = self.project_root / relative
+        if not path.is_file():
+            task.status = "unavailable"
+            task.detail = "Supplementary evidence file is not available."
+            return task
+        body = path.read_bytes()
+        payload = json.loads(body.decode("utf-8"))
+        if payload.get("source_id") != source["id"]:
+            task.status = "failed"
+            task.detail = "Supplementary source_id does not match the catalog."
+            return task
+        period = self.evaluation_time.date().isoformat()
+        artifact = self.store.write_payload(
+            source["id"],
+            period,
+            f"{self.run_id}-{task.logical_id}",
+            1,
+            body,
+            {"source_id": source["id"], "origin": "supplementary", "evidence_origin": "supplementary", "simulated": False},
+            None,
+            200,
+        )
+        task.artifacts = [{"path": artifact.relative_path, "sha256": artifact.sha256}]
+        task.status = "complete_empty" if not payload.get("records") and not payload.get("document") else "complete"
+        task.detail = "Supplementary intake is not a Microsoft API response."
+        self._commit(source["id"], "", task.logical_id, task, artifact.sha256)
+        self._write_manifest(task)
+        return task
+
+    def _send(self, source: dict, path_params: dict, query: tuple[tuple[str, str], ...], body: dict | None):
+        policy = source["execution"]["rate_limit_policy"]
+        retries = 0
+        throttles = 0
+        self.limiter.acquire(policy)
+        response = self.client.execute_source(source["id"], query=query, body=body, path_params=path_params or None)
+        attempts = 1
+        method = ((source.get("endpoint") or {}).get("method") or "GET").upper()
+        while response.status_code == 429 and attempts < self.policy.max_attempts:
+            throttles += 1
+            retries += 1
+            retry_after = response.headers.get("Retry-After") or response.headers.get("retry-after") or "0"
+            try:
+                delay = float(retry_after)
+            except ValueError:
+                delay = 0
+            self.limiter.cooldown(policy, delay)
+            self.sleeper.sleep(delay)
+            self.limiter.acquire(policy)
+            response = self.client.execute_source(source["id"], query=query, body=body, path_params=path_params or None)
+            attempts += 1
+        if response.status_code in {500, 502, 503, 504} and method in {"GET", "HEAD"}:
+            while response.status_code in {500, 502, 503, 504} and attempts < self.policy.max_attempts:
+                retries += 1
+                self.sleeper.sleep(0)
+                self.limiter.acquire(policy)
+                response = self.client.execute_source(source["id"], query=query, body=body, path_params=path_params or None)
+                attempts += 1
+        return response, retries, throttles
+
+    def _send_request(self, source: dict, request: ApiRequest):
+        policy = source["execution"]["rate_limit_policy"]
+        retries = 0
+        throttles = 0
+        self.limiter.acquire(policy)
+        response = self.client.send(request)
+        attempts = 1
+        while response.status_code == 429 and attempts < self.policy.max_attempts:
+            throttles += 1
+            retries += 1
+            retry_after = response.headers.get("Retry-After") or response.headers.get("retry-after") or "0"
+            try:
+                delay = float(retry_after)
+            except ValueError:
+                delay = 0
+            self.limiter.cooldown(policy, delay)
+            self.sleeper.sleep(delay)
+            self.limiter.acquire(policy)
+            response = self.client.send(request)
+            attempts += 1
+        return response, retries, throttles
+
+    def _next(self, source: dict, payload) -> ApiRequest | None:
+        if not isinstance(payload, dict):
+            return None
+        uri = payload.get("continuationUri") or payload.get("@odata.nextLink")
+        if uri:
+            return ApiRequest("GET", uri, (), None, source["id"], family=source["family"])
+        token = payload.get("continuationToken")
+        if token:
+            base = source.get("endpoint", {}).get("base_url", "").rstrip("/") + source.get("endpoint", {}).get("path", "")
+            return ApiRequest("GET", base, (("continuationToken", token),), None, source["id"], family=source["family"])
+        return None
+
+    def _path_params(self, source: dict, resource_id: str) -> dict:
+        path = (source.get("endpoint") or {}).get("path") or ""
+        params = {}
+        for name in re.findall(r"\{([^}]+)\}", path):
+            if name == "groupId" and resource_id in self.dataset_workspace:
+                params[name] = self.dataset_workspace[resource_id]
+            elif name == "datasetId":
+                params[name] = resource_id
+            elif name == "reportId":
+                params[name] = resource_id
+            else:
+                params[name] = resource_id
+        return params
+
+    def _persist(self, source: dict, response, sequence: int) -> dict:
+        period = self.evaluation_time.date().isoformat()
+        metadata = {
+            "source_id": source["id"],
+            "run_id": self.run_id,
+            "sequence": sequence,
+            "status_code": response.status_code,
+            "origin": getattr(response, "origin", "simulated_api"),
+            "evidence_origin": getattr(response, "origin", "simulated_api"),
+            "simulated": bool(getattr(response, "simulated", True)),
+        }
+        folder = f"{self.run_id}-{source['id']}-{sequence}-{hashlib.sha256(response.body).hexdigest()[:8]}"
+        artifact = self.store.write_payload(source["id"], period, folder, sequence, response.body, metadata, None, response.status_code)
+        return {"path": artifact.relative_path, "sha256": artifact.sha256, "status_code": response.status_code}
+
+    def _checkpoint(self, source_id: str, resource_id: str) -> Checkpoint:
+        key = source_id if not resource_id else f"{source_id}__{resource_id}"
+        return self.checkpoints.load(key)
+
+    def _commit(self, source_id: str, resource_id: str, logical: str, task: Task, watermark: str | None = None) -> None:
+        checkpoint = self._checkpoint(source_id, resource_id)
+        checkpoint.committed_watermark = watermark or self.evaluation_time.strftime("%Y-%m-%dT%H:%M:%SZ")
+        checkpoint.commits.append(
+            {
+                "logical_id": logical,
+                "observation_start": logical,
+                "observation_end": logical,
+                "payload_sha256": logical,
+                "resource_id": resource_id,
+            }
+        )
+        with self._lock:
+            self.checkpoints.save(checkpoint)
+        task.checkpoint_after = checkpoint.committed_watermark
+        self._write_commit(logical, {"status": task.status, "source_id": source_id, "resource_id": resource_id, "artifacts": task.artifacts, "watermark": checkpoint.committed_watermark})
+
+    def _reconcile_checkpoint(self, pending: dict) -> Task:
+        logical = pending["logical_id"]
+        record = self._load_commit(logical) or {}
+        task = Task(logical, pending["source_id"], pending.get("resource_id", ""), "", "resume")
+        artifacts = list(record.get("artifacts") or [])
+        missing = [item for item in artifacts if not (self.runtime_root / item["path"]).is_file()]
+        if missing or not artifacts:
+            task.status = "failed"
+            task.detail = "Committed evidence is incomplete and cannot advance the checkpoint."
+            return task
+        task.artifacts = artifacts
+        task.status = record.get("status") if record.get("status") in COMPLETE_STATUSES else "complete"
+        self._commit(pending["source_id"], pending.get("resource_id", ""), logical, task, record.get("watermark"))
+        task.detail = "Reconciled committed evidence and advanced the checkpoint."
+        return task
+
+    def _write_commit(self, logical: str, payload: dict) -> None:
+        path = self.runtime_root / "commits" / f"{logical}.json"
+        atomic_write_text(path, json.dumps(payload, indent=2, sort_keys=True) + "\n")
+
+    def _load_commit(self, logical: str) -> dict | None:
+        path = self.runtime_root / "commits" / f"{logical}.json"
+        if not path.is_file():
+            return None
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    def _write_manifest(self, task: Task) -> None:
+        payload = asdict(task)
+        self.store.write_bytes(("manifests", f"{task.logical_id}.json"), json.dumps(payload, indent=2, sort_keys=True, default=str).encode("utf-8"))
+
+    def _window_text(self, source: dict, window: tuple[date, date] | None, mode: str) -> str:
+        if window:
+            return f"{window[0].isoformat()}_{window[1].isoformat()}"
+        if source["execution"]["strategy"] == "time_window":
+            end = self.evaluation_time.date()
+            start = end
+            if mode in {"incremental", "reconciliation"}:
+                checkpoint = self._checkpoint(source["id"], "")
+                if checkpoint.committed_watermark:
+                    previous = date.fromisoformat(checkpoint.committed_watermark[:10])
+                    overlap = max(1, int(source["execution"].get("overlap_days", 1)))
+                    start = previous - timedelta(days=overlap - 1)
+            return f"{start.isoformat()}_{end.isoformat()}"
+        return mode
+
+    def _limitations(self, source_id: str) -> list[str]:
+        mapping = {
+            "powerbi.gateways": ["Get Gateways is not a tenant-wide unattended gateway inventory."],
+            "graph.license_details": ["licenseDetails is not application-authentication-compatible."],
+            "powerbi.refreshables": ["Refreshables are not complete individual refresh execution history."],
+            "powerbi.refresh_history": ["Workspace-scoped refresh history is not universally accessible."],
+            "fabric.items": ["Workspace item inventory is not complete Fabric tenant inventory."],
+            "graph.group_members": ["Graph v1.0 direct members omit service principals."],
+            "powerbi.admin_unused_artifacts": ["Preview unused artifacts do not replace the consumption-based inactivity methodology."],
+        }
+        return list(mapping.get(source_id, []))
+
+    def _terminal(self, source: dict, status: str, detail: str, optional: bool = False, parent_status: str = "") -> Task:
+        return Task(
+            logical_task_id(source["id"], "", status, "full", self.catalog["catalog_version"], self.profile_id, self.observation),
+            source["id"],
+            "",
+            "",
+            "full",
+            status,
+            parent_status=parent_status,
+            detail=detail,
+            optional=optional or bool(source["execution"].get("optional")),
+            limitations=self._limitations(source["id"]),
+        )
+
+    def _run_status(self, tasks: list[Task]) -> str:
+        relevant = [task for task in tasks if task.status not in {"disabled", "unsupported", "not_due", "duplicate"}]
+        if not relevant:
+            return "complete"
+        failed = [task for task in relevant if task.status in {"failed", "partial", "blocked", "unavailable", "unauthorized"} and not task.optional]
+        if not failed:
+            return "complete"
+        if all(task.status in {"failed"} for task in relevant):
+            return "failed"
+        return "partial_success"
+
+    def _summary(self, status: str, tasks: list[Task], mode: str) -> dict:
+        counts: dict[str, int] = {}
+        for task in tasks:
+            counts[task.status] = counts.get(task.status, 0) + 1
+        return {
+            "run_id": self.run_id,
+            "status": status,
+            "mode": mode,
+            "profile": self.profile_id,
+            "catalog_version": self.catalog["catalog_version"],
+            "evaluation_time": self.observation,
+            "uses_legacy_registry": False,
+            "requests": sum(task.requests for task in tasks),
+            "artifacts": sum(len(task.artifacts) for task in tasks),
+            "discovered": {key: len(value) for key, value in self.discovered.items()},
+            "status_counts": counts,
+            "statuses": STATUSES,
+            "rate_limit_waits": self.limiter.waits,
+            "workers": self.workers,
+            "tasks": [
+                {
+                    "logical_id": task.logical_id,
+                    "source_id": task.source_id,
+                    "resource_id": task.resource_id,
+                    "status": task.status,
+                    "detail": task.detail,
+                    "requests": task.requests,
+                    "limitations": task.limitations,
+                }
+                for task in tasks
+            ],
+        }
+
+    def _persist_state(self, payload: dict) -> None:
+        path = self.runtime_root / "execution-state.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        atomic_write_text(path, json.dumps(payload, indent=2, sort_keys=True, default=str) + "\n")
+
+    def _load_state(self) -> dict:
+        path = self.runtime_root / "execution-state.json"
+        if not path.is_file():
+            raise ContractError("No execution state is available to resume.")
+        return json.loads(path.read_text(encoding="utf-8"))
+
+
+class _Interrupt(Exception):
+    def __init__(self, detail: str, artifacts: list[dict], requests: int):
+        super().__init__(detail)
+        self.artifacts = artifacts
+        self.requests = requests

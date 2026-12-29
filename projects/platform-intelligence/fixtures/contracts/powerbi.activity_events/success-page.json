@@ -1,0 +1,28 @@
+{
+  "source_id": "powerbi.activity_events",
+  "example_class": "documented_schema",
+  "notes": "Documented envelope: activityEventEntities, continuationUri, continuationToken. lastResultSet is omitted.",
+  "request": {
+    "method": "GET",
+    "url": "https://api.powerbi.com/v1.0/myorg/admin/activityevents?startDateTime='2026-12-15T00:00:00.000Z'&endDateTime='2026-12-15T23:59:59.999Z'"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "activityEventEntities": [
+        {
+          "Id": "11111111-1111-1111-1111-111111111111",
+          "CreationTime": "2026-12-15T08:15:10",
+          "Operation": "ViewReport",
+          "Activity": "ViewReport",
+          "UserId": "alex.rivera@kinfield.example",
+          "WorkspaceId": "aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb",
+          "ReportId": "cccccccc-0000-1111-2222-dddddddddddd",
+          "DatasetId": "eeeeeeee-0000-1111-2222-ffffffffffff"
+        }
+      ],
+      "continuationUri": "https://api.powerbi.com/v1.0/myorg/admin/activityevents?continuationToken='demo-token-1'",
+      "continuationToken": "demo-token-1"
+    }
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "critical_conditions": {
+    "excessive_rejected_operations": "cap-platform",
+    "open_severity_1_incident": "INC-004",
+    "production_gateway_outage": "gw-east",
+    "unauthorized_guest_administrator": "idris"
+  },
+  "entities": {
+    "ada": "fe9c82a9-f40d-5bb1-8a70-51d53a30a313",
+    "ben": "1ce79a88-1d52-52e3-8e39-56f1e0144253",
+    "cap-commercial": "8258f52f-3d0c-5dfe-9e77-733a1b73bf94",
+    "cap-finance": "93f2989b-b47d-5068-9a5f-9f41e35826be",
+    "cap-operations": "ab394946-6710-5e44-bbec-2624233598c2",
+    "cap-platform": "75c7fd14-1da3-5fe7-a104-980a79a5d2e5",
+    "cora": "b3b37d2b-f847-5b45-8d67-d141d6400ec7",
+    "dev": "47d607b8-358b-5200-85b3-2b69535ffeb2",
+    "ellie": "7e0e2f49-1d74-5a20-91fe-5ce5b7434306",
+    "farah": "0c7907f7-35cf-5570-b5ca-0bf1b7145269",
+    "giles": "836a09d5-3a96-5f8b-827f-1c67fe9a95f7",
+    "grp-finance-readers": "6fa0d09b-1079-51d6-b4e7-5bd563df0d8d",
+    "gw-east": "b4e6d40e-4860-58cc-bbe6-dad376db91a2",
+    "gw-west": "de8d0aba-d979-526b-bb3a-9e3ee08cc86b",
+    "hana": "0f3e67ea-5079-5123-8efc-0915a206bd28",
+    "idris": "39198366-7bef-5c54-867b-a141f9261505",
+    "jules": "097c0861-482d-599a-9b03-0bc2955059c3",
+    "ken": "042de3cf-c556-5f59-ba13-47c50786ca93",
+    "lina": "92dd1177-bdd2-57ad-9641-89adf3d8ad5c",
+    "mina": "15ba75bc-4261-55f4-82b6-677f8dc05671",
+    "model-bg-01": "75f02222-514a-596a-b33d-7f2520551d35",
+    "model-bg-02": "b34297b8-ff93-534a-a942-05edd09f479e",
+    "model-bg-03": "c41ac4f1-376d-5099-9bb9-80eacf4f4163",
+    "model-bg-04": "4fd73311-9536-560d-99a8-ed99fddc6d75",
+    "model-bg-05": "92d1e5da-e4f2-5c87-9aee-508cf448baa2",
+    "model-bg-06": "e54eff32-33e7-514d-9e60-dfebac5f5b7d",
+    "model-bg-07": "3eca38a6-16e3-5d7d-9fc8-0b541b05a157",
+    "model-bg-08": "2cfecd7b-7a4c-559a-8133-b4d62a4d9d51",
+    "model-bg-09": "e1455282-60ac-5135-8eeb-dbdb4f089355",
+    "model-bg-10": "b373e518-3eaa-574a-a14d-07f14cf38546",
+    "model-bg-11": "a7cbc9e8-fa62-52ca-8889-e3187c328a29",
+    "model-cloud-clean": "920ad749-9415-5ea4-be6b-74a3a1a76634",
+    "model-cloud-gateway": "9db993ea-8412-54e9-b37c-400acbde441b",
+    "model-direct": "c3915887-bc7a-52ab-9e20-e95c6bc8a3fe",
+    "model-downstream": "25f8697c-097e-5729-9e58-0a12e8e83d95",
+    "model-failed-long": "c9ef07e8-0ebe-52ac-a2f7-3cfa41f4125d",
+    "model-fresh": "6f520326-39be-5bac-ba27-d2bd84dc276f",
+    "model-gateway-required": "1907aaf7-12b6-5854-8593-c0a143b7fb71",
+    "model-long": "16d1fca6-6ec8-5778-9739-61b250cb1863",
+    "model-missing-source": "ac1cfb6e-8acd-529a-bbdf-edc10f1b1811",
+    "model-reused": "05c8c788-7299-5429-a051-255ccfc0fdda",
+    "model-short": "a118e99c-cf4d-5817-a886-8209275d2426",
+    "model-single": "5ccb6b27-c3bb-55eb-ab72-f86b57432dca",
+    "model-single-exception": "85ba30bc-66b7-5079-b53f-03a56b38c7e3",
+    "model-stale": "ad28d999-e967-56ca-9362-8e299ffae219",
+    "model-truncated": "2f7572c9-b872-5c2b-b3fe-3e3d4cb91f3e",
+    "model-unbound": "cfd898c8-fafd-5911-bc0d-5dbdc4d55760",
+    "model-unknown": "8028b0ad-0988-594e-99d9-ea915b4664e5",
+    "nico": "5c54d759-add0-584f-9294-a99ec064505d",
+    "owen": "3bde4985-883c-5af0-9ed2-632222fc0eb6",
+    "priya": "e6872086-cade-528a-b012-af8bd1506164",
+    "quinn": "0191d24b-e74e-5521-85ea-ad62956674d4",
+    "ravi": "4ea755c1-b78a-53dc-846f-75cf962af63a",
+    "report-age-89": "3f33f93b-2e2e-5c31-846f-99490016ed63",
+    "report-age-90": "a753d38f-f2a5-5a13-9246-c0f8918ec882",
+    "report-age-91": "f1454cb6-6394-5eaa-b639-e71df2ebfbdf",
+    "report-bg-01": "ba8a459a-50f4-5285-869d-48c623a8a729",
+    "report-bg-02": "eba33e40-51e3-54d6-b512-f57f211f4ca8",
+    "report-bg-03": "3b55b8ce-87c1-5c23-945a-f69df8f08fa2",
+    "report-bg-04": "0d241446-963d-5c6f-bf56-2e3f38087d62",
+    "report-bg-05": "57d0587e-201e-58d7-8772-40ab50aaf8dc",
+    "report-bg-06": "1d8d4292-82b5-59b7-904d-a8196a29a8b8",
+    "report-bg-07": "7336c473-9ce8-55f7-a16e-8fdf389afe8c",
+    "report-bg-08": "6dec7034-e153-5311-a07e-6c96a1c32973",
+    "report-bg-09": "4b4f2bf6-926b-5f04-b31f-c6852e1ce9b0",
+    "report-bg-10": "6d69e0cc-fcf9-57a1-8c2c-5f985b91f0fc",
+    "report-bg-11": "5be15f60-32ff-5486-8e26-49f1185098a6",
+    "report-bg-12": "e0f662fe-00e8-5307-b68a-9a3ec7593331",
+    "report-bg-13": "63667d94-e8f2-5c84-840d-a665566df5a4",
+    "report-bg-14": "101b89b4-6f92-500c-a125-44456bc7e7e6",
+    "report-bg-15": "b0b9d69e-c70c-5651-8628-7855ef17cdba",
+    "report-bg-16": "b1a79753-88e4-5aff-89d2-5c0df085f112",
+    "report-bg-17": "17fc9302-feb7-5384-a3a3-e9e628d7aa5f",
+    "report-bg-18": "8b62315a-e8ca-543e-92c6-91188b205502",
+    "report-bg-19": "d68b6ba4-7c74-57c3-b03c-8aa39ec6f129",
+    "report-bg-20": "ab4730e5-df56-56ef-9ccb-39f49d9138cd",
+    "report-certified": "8fe50cc8-900a-5565-ab64-6835027becde",
+    "report-concentrated": "5f9feb2e-0069-5d5a-8d5c-09139d428e5a",
+    "report-downstream": "b5c2cae9-456b-5784-8d2d-def8d4afd24c",
+    "report-endorse-later": "075a6404-e6d9-559f-97bf-18eee5aba81d",
+    "report-exception": "e3c82fd5-dd60-57a3-9ae5-af046b14a7af",
+    "report-late-use": "bec26d75-86d1-5390-9e39-b15a536c3268",
+    "report-new-unused": "41fb45bb-57bc-5560-bd78-b407118be7d5",
+    "report-new-used": "b93b7b28-a97c-5237-ac98-0a76b94e2730",
+    "report-old-used": "fa14ef29-4f7f-5caa-8542-a56ce7896bd9",
+    "report-personal-both": "82983900-6e9b-555f-a808-0d1b463c7fc3",
+    "report-personal-exception": "03a8cc33-dde2-56a1-8691-1642d12e3864",
+    "report-personal-incomplete": "214def52-ad99-53ff-bdc9-521870ea35c1",
+    "report-personal-item": "44b101e6-ef9d-563b-85e3-78d10c5f9244",
+    "report-personal-owner": "3cb140e7-1a3a-55cb-8cd0-628cd369fe13",
+    "report-personal-ws": "68700b4b-8460-5e86-848b-965c5517d610",
+    "report-plain": "447995b2-1548-570c-88e3-8f2c4e2a3c4d",
+    "report-promoted": "47c51aa6-35ba-505a-8d09-ab5b5dac8a7f",
+    "report-rebound": "9fcc9674-2d7d-524e-b94c-0b14cfdf858e",
+    "report-retired": "2ef3d80e-8a14-5da1-a4f7-f09c320eee59",
+    "report-reused-1": "4cb405ce-8725-57ec-93be-8c26d0c8ddb2",
+    "report-reused-2": "2130b57d-70d4-5c4f-b1f3-1fc5b79a8fb9",
+    "report-reused-3": "825fb43c-7432-5665-903e-95f1f5de1589",
+    "report-single": "73682b3d-b7ac-5822-986a-8e8f083e16b6",
+    "report-tied-a": "c24d6120-561c-59a6-bf6c-6d38a6177c8e",
+    "report-tied-b": "241d043b-f1d8-5d3e-ad9e-742555fa2686",
+    "svc-deploy": "403e854a-f626-51b2-8083-d0073f024885",
+    "svc-refresh": "ec8d6ae3-21b1-54d8-b424-f4a48d4ff0ea",
+    "ws-commercial-dev": "3d530e04-706f-54e2-94e8-fd9bdae8ab4c",
+    "ws-commercial-prod": "bfa6e158-2f7f-52fa-b4c7-fdd8c4e458ee",
+    "ws-deleted": "d28d4c56-296b-5697-ac7b-768cfbc8c603",
+    "ws-either": "0d173a62-121b-51c5-95d5-4bd9dcd73ed9",
+    "ws-exception-access": "ddc69fa9-69f5-5208-9c79-912ac6e5a3f6",
+    "ws-exception-structure": "42dec3dc-4278-5875-a608-561e450da361",
+    "ws-excess-access": "7ba399b7-ccbf-5108-93eb-a564095418b9",
+    "ws-finance-dev": "3def3263-22bc-5a09-9d96-20f9cb11691e",
+    "ws-finance-prod": "106ff32d-b2a9-54a9-aee3-aa86da05d57a",
+    "ws-group-access": "28e7025a-4762-55c0-a533-37a85ea86e36",
+    "ws-missing-admin": "4556ae8c-d510-5859-be0c-8518dea8a488",
+    "ws-missing-tag": "2cfebf5f-db1f-56d1-a8ef-fcadfe71f1da",
+    "ws-multi-violation": "65648db8-e346-5917-8846-9824d544794f",
+    "ws-operations-prod": "714b0400-da05-5d22-8d23-9192cbf28e25",
+    "ws-operations-sandbox": "1b54a346-69ae-5750-95ea-0b0cf1d51844",
+    "ws-people-prod": "e269a061-9662-5bca-b7ed-0b0b31ce7aa2",
+    "ws-personal-both": "2d7f7314-c2f2-57ac-b036-49f2abe01dc6",
+    "ws-personal-exception": "6e875467-6c6d-5587-bd88-4a48c94567c9",
+    "ws-personal-incomplete": "bdd8d4dc-76bd-5a98-94ac-1ef70db155b4",
+    "ws-personal-item": "ef8578f8-a3b6-5e97-8c91-6adbb73feb50",
+    "ws-personal-owner": "f3fb58af-e05a-5722-99ae-22a4108e2f35",
+    "ws-personal-ws": "3fedd500-18d5-5f85-817a-b892007ce48b",
+    "ws-platform-admin": "0b0509e0-54eb-5955-80e6-690d4a6fd0a2",
+    "ws-platform-prod": "f35854a5-84c9-5152-9365-75b293b5d9ce"
+  },
+  "kpis": {
+    "active_monthly_users": [
+      "lina",
+      "mina",
+      "ada"
+    ],
+    "capacity_throttling_rate": [
+      "cap-platform",
+      "cap-finance"
+    ],
+    "capacity_utilization_efficiency": [
+      "cap-finance",
+      "cap-operations",
+      "cap-platform",
+      "cap-commercial"
+    ],
+    "concentration_of_attention": [
+      "report-concentrated",
+      "report-tied-a",
+      "report-tied-b",
+      "ws-operations-sandbox"
+    ],
+    "consumption_to_creation_ratio": [
+      "ws-finance-prod",
+      "ws-commercial-dev",
+      "ws-people-prod",
+      "ws-operations-sandbox"
+    ],
+    "cost_per_active_user": [
+      "cap-finance",
+      "cap-commercial"
+    ],
+    "elevated_access_sprawl": [
+      "ws-platform-prod",
+      "idris",
+      "nico",
+      "ws-commercial-prod"
+    ],
+    "endorsed_content_consumption": [
+      "report-certified",
+      "report-promoted",
+      "report-plain",
+      "report-endorse-later"
+    ],
+    "gateway_availability": [
+      "gw-east",
+      "gw-west"
+    ],
+    "gateway_dependency_rate": [
+      "model-cloud-clean",
+      "model-cloud-gateway",
+      "model-gateway-required",
+      "model-missing-source"
+    ],
+    "incident_frequency": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "INC-004"
+    ],
+    "individual_access_policy_violation_rate": [
+      "ws-finance-prod",
+      "ws-excess-access",
+      "ws-group-access",
+      "ws-exception-access"
+    ],
+    "long_running_refresh_rate": [
+      "model-long",
+      "model-short",
+      "model-failed-long"
+    ],
+    "model_reuse_rate": [
+      "model-reused",
+      "model-single",
+      "model-single-exception",
+      "model-unbound",
+      "report-rebound"
+    ],
+    "non_compliant_workspace_rate": [
+      "ws-finance-prod",
+      "ws-missing-admin",
+      "ws-missing-tag",
+      "ws-multi-violation",
+      "ws-exception-structure"
+    ],
+    "orphaned_content_rate": [
+      "report-old-used",
+      "report-certified",
+      "report-age-91",
+      "report-reused-1",
+      "report-reused-2",
+      "model-unbound"
+    ],
+    "personal_workspace_sharing_rate": [
+      "ws-personal-owner",
+      "ws-personal-ws",
+      "ws-personal-item",
+      "ws-personal-both",
+      "ws-personal-exception",
+      "ws-personal-incomplete"
+    ],
+    "refresh_failure_rate": [
+      "model-fresh",
+      "model-failed-long",
+      "model-unknown",
+      "model-truncated"
+    ],
+    "stale_content_rate": [
+      "model-fresh",
+      "model-stale",
+      "model-direct",
+      "model-truncated"
+    ],
+    "unused_capacity_cost": [
+      "cap-operations",
+      "cap-platform",
+      "cap-finance",
+      "cap-commercial"
+    ],
+    "unused_content_rate": [
+      "report-age-91",
+      "report-age-90",
+      "report-age-89",
+      "report-old-used",
+      "report-new-unused",
+      "report-new-used",
+      "report-late-use",
+      "model-downstream",
+      "report-downstream"
+    ],
+    "workload_to_license_alignment": [
+      "ws-finance-prod",
+      "ws-people-prod",
+      "ws-either",
+      "ws-operations-sandbox",
+      "ravi",
+      "cap-commercial"
+    ]
+  },
+  "validation_only": [
+    "fixtures/validation/activity-blank-user.json",
+    "fixtures/validation/capacity-invalid-operations.json",
+    "fixtures/validation/endorsement-unknown.json",
+    "fixtures/validation/license-spend-no-users.json"
+  ]
+}

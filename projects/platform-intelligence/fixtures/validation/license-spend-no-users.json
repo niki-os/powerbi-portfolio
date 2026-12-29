@@ -1,0 +1,14 @@
+{
+  "classification": "supplementary_financial",
+  "contract": "validation_only",
+  "records": [
+    {
+      "amount_demonstration_dollars": 100,
+      "period_end": "2026-06-30",
+      "period_start": "2026-06-01"
+    }
+  ],
+  "source_id": "supplementary.license_expenditure",
+  "validation_only": true,
+  "note": "Positive demonstration expenditure with no accompanying active users. Not part of canonical Kinfield history."
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.platform-intelligence/source-catalog-2.schema.json",
+  "title": "Platform Intelligence executable source catalog",
+  "type": "object",
+  "required": ["catalog_version", "documentation_access_date", "sources"],
+  "properties": {
+    "catalog_version": {"type": "string", "const": "source-catalog-2"},
+    "documentation_access_date": {"type": "string"},
+    "executable_registry": {"type": "string"},
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "family", "classification", "authentication", "extraction", "dependencies", "execution"]
+      }
+    }
+  }
+}

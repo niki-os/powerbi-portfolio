@@ -1,0 +1,5 @@
+Condition Key,Condition,Cap,Threshold,Scope
+open_severity_1_incident,Open severity-1 incident,79,1,qualifying severity-1 incidents whose opened time is on or before the assessment cutoff and whose resolved time is absent or after the cutoff
+excessive_rejected_capacity_operations,Excessive rejected capacity operations,79,100,sum of rejected operations across capacities for hours in the assessment month through the assessment date
+significant_production_gateway_outage,Significant production gateway outage,79,12,longest continuous unavailable streak on one production gateway; unrelated streaks are not combined
+unauthorized_guest_administrator,Unauthorized guest administrator,79,1,Guest principal with Admin on a governed shared workspace at the assessment snapshot

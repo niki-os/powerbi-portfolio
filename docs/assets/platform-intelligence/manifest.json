@@ -1,0 +1,16 @@
+{
+  "assets": [
+    "source-catalog.json",
+    "workspace-incremental-comparison.json",
+    "simulator-playground.json",
+    "core-run-summary.json",
+    "core-run-plan.json",
+    "scenario-results.json",
+    "interrupted-pagination-recovery.json",
+    "python-demo.json",
+    "icons/power-bi.svg",
+    "icons/fabric.svg",
+    "icons/microsoft-graph.svg"
+  ],
+  "generated_from_commit_basis": "c8fde6d8dd2ffbea2eb251bf64d3f6a9f9015e71"
+}

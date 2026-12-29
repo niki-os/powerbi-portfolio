@@ -1,0 +1,53 @@
+{
+  "days": {
+    "2026-04-02": [
+      {
+        "activityEventEntities": [
+          {
+            "Id": "evt-0402-a",
+            "CreationTime": "2026-04-02T09:00:00",
+            "Operation": "ViewReport",
+            "Activity": "ViewReport",
+            "UserId": "a@kinfield.example",
+            "Workload": "PowerBI"
+          }
+        ],
+        "continuationUri": "https://api.powerbi.com/v1.0/myorg/admin/activityevents?startDateTime='2026-04-02T00:00:00Z'&endDateTime='2026-04-02T23:59:59Z'&continuationToken=page-2",
+        "continuationToken": "page-2",
+        "lastResultSet": false
+      },
+      {
+        "activityEventEntities": [
+          {
+            "Id": "evt-0402-b",
+            "CreationTime": "2026-04-02T10:00:00",
+            "Operation": "CreateReport",
+            "Activity": "CreateReport",
+            "UserId": "b@kinfield.example",
+            "Workload": "PowerBI"
+          }
+        ],
+        "continuationUri": null,
+        "continuationToken": null,
+        "lastResultSet": true
+      }
+    ],
+    "2026-04-03": [
+      {
+        "activityEventEntities": [
+          {
+            "Id": "evt-0403-a",
+            "CreationTime": "2026-04-03T11:00:00",
+            "Operation": "ViewReport",
+            "Activity": "ViewReport",
+            "UserId": "a@kinfield.example",
+            "Workload": "PowerBI"
+          }
+        ],
+        "continuationUri": null,
+        "continuationToken": null,
+        "lastResultSet": true
+      }
+    ]
+  }
+}

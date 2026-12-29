@@ -1,0 +1,25 @@
+{
+  "source_id": "powerbi.workspace_scanner",
+  "example_class": "documented_schema",
+  "notes": "Documented 202 scan request. Location header is documented by the run guide.",
+  "request": {
+    "method": "POST",
+    "url": "https://api.powerbi.com/v1.0/myorg/admin/workspaces/getInfo?lineage=False&datasourceDetails=True&datasetSchema=False&datasetExpressions=False&getArtifactUsers=True",
+    "body": {
+      "workspaces": [
+        "aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb"
+      ]
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "Location": "https://api.powerbi.com/v1.0/myorg/admin/workspaces/scanStatus/99999999-0000-1111-2222-333333333333"
+    },
+    "body": {
+      "id": "99999999-0000-1111-2222-333333333333",
+      "createdDateTime": "2026-12-15T16:46:28.0487687Z",
+      "status": "NotStarted"
+    }
+  }
+}

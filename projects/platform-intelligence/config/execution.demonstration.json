@@ -1,0 +1,8 @@
+{
+  "mode": "demonstration",
+  "auth_provider": "simulated",
+  "transport": "simulated",
+  "preview_sources_enabled": [],
+  "tenant_state_seed": 20261229,
+  "notes": "Credential-free default. This mode must not contact Microsoft endpoints."
+}

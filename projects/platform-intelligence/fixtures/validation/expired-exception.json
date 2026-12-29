@@ -1,0 +1,12 @@
+{
+  "contract": "original_demonstration",
+  "records": [
+    {
+      "approval_status": "approved",
+      "effective_from": "2026-04-01",
+      "effective_to": "2026-06-30",
+      "exception_id": "EX-007",
+      "exception_type": "direct_user_limit"
+    }
+  ]
+}

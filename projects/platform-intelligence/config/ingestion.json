@@ -1,0 +1,20 @@
+{
+  "config_version": "ingestion-1",
+  "runtime_dir": "runtime",
+  "retry": {
+    "max_attempts": 3,
+    "base_delay_seconds": 0,
+    "max_delay_seconds": 30
+  },
+  "scanner": {
+    "max_polls": 5,
+    "poll_interval_seconds": 0
+  },
+  "incremental": {
+    "overlap_days": 1
+  },
+  "smoke_window": {
+    "start": "2026-04-02",
+    "end": "2026-04-03"
+  }
+}

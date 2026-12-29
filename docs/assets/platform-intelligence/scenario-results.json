@@ -1,0 +1,494 @@
+{
+  "generated_at": "2026-12-15T12:00:00+00:00",
+  "measurements": {
+    "full_core": {
+      "discovered": {
+        "fabric.admin_workspaces": 6,
+        "graph.groups": 2,
+        "graph.users": 8,
+        "powerbi.admin_datasets": 6,
+        "powerbi.admin_reports": 6,
+        "powerbi.capacities": 1,
+        "powerbi.modified_workspaces": 6
+      },
+      "duration_seconds": 2.875,
+      "requests": 66,
+      "tasks": 51
+    },
+    "full_vs_incremental_activity": {
+      "full_requests": 6,
+      "incremental_requests": 7
+    },
+    "incremental_workspace": {
+      "requests": 5
+    },
+    "sequential_vs_concurrent": {
+      "concurrent_seconds": 0.197,
+      "sequential_seconds": 0.379,
+      "workers": 3
+    }
+  },
+  "microsoft_endpoints_contacted": false,
+  "passed": true,
+  "scenarios": [
+    {
+      "actual": {
+        "artifacts": 81,
+        "discovered_workspaces": [
+          "3152c861-3637-3245-b441-7dcc35ff534e",
+          "362455c4-bf06-f27c-9d3f-8c192604ab4e",
+          "53d8f9c3-641c-605c-414e-3ce03250a024",
+          "57cb2fda-a1c5-2591-5944-edacc827e7d5",
+          "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+          "c7b24231-a67a-37f8-b7ae-73792043a613"
+        ],
+        "duration_seconds": 2.875,
+        "plan_pending_discovery": 7,
+        "requests": 66,
+        "status": "partial_success",
+        "status_counts": {
+          "complete": 35,
+          "complete_empty": 6,
+          "unauthorized": 10
+        }
+      },
+      "expected": {
+        "legacy_registry": false,
+        "no_predefined_ids": true,
+        "workspaces": [
+          "3152c861-3637-3245-b441-7dcc35ff534e",
+          "362455c4-bf06-f27c-9d3f-8c192604ab4e",
+          "53d8f9c3-641c-605c-414e-3ce03250a024",
+          "57cb2fda-a1c5-2591-5944-edacc827e7d5",
+          "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+          "c7b24231-a67a-37f8-b7ae-73792043a613"
+        ]
+      },
+      "id": "A",
+      "limitations": [
+        "Restricted workspace item and refresh-history calls are recorded as unauthorized, not empty."
+      ],
+      "passed": true
+    },
+    {
+      "actual": {
+        "detail": "",
+        "jobs": 3,
+        "returned": [
+          "3152c861-3637-3245-b441-7dcc35ff534e",
+          "362455c4-bf06-f27c-9d3f-8c192604ab4e",
+          "53d8f9c3-641c-605c-414e-3ce03250a024",
+          "57cb2fda-a1c5-2591-5944-edacc827e7d5",
+          "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+          "c7b24231-a67a-37f8-b7ae-73792043a613"
+        ],
+        "status": "complete"
+      },
+      "expected": {
+        "documented_limit": 100,
+        "min_jobs": 2,
+        "test_batch_size": 2,
+        "workspaces": 6
+      },
+      "id": "B",
+      "limitations": [
+        "The test batch size is 2. The documented scanner limit remains 100."
+      ],
+      "passed": true
+    },
+    {
+      "actual": {
+        "access_task_resources": [
+          "3152c861-3637-3245-b441-7dcc35ff534e",
+          "362455c4-bf06-f27c-9d3f-8c192604ab4e",
+          "53d8f9c3-641c-605c-414e-3ce03250a024",
+          "57cb2fda-a1c5-2591-5944-edacc827e7d5",
+          "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+          "c7b24231-a67a-37f8-b7ae-73792043a613"
+        ],
+        "member_task_resources": [
+          "61effb86-7cd4-e562-a50d-8d237cef3f77",
+          "7e199615-e60e-87a3-f439-3bf6422797e0"
+        ]
+      },
+      "expected": {
+        "groups": [
+          "61effb86-7cd4-e562-a50d-8d237cef3f77",
+          "7e199615-e60e-87a3-f439-3bf6422797e0"
+        ],
+        "workspaces": [
+          "3152c861-3637-3245-b441-7dcc35ff534e",
+          "362455c4-bf06-f27c-9d3f-8c192604ab4e",
+          "53d8f9c3-641c-605c-414e-3ce03250a024",
+          "57cb2fda-a1c5-2591-5944-edacc827e7d5",
+          "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+          "c7b24231-a67a-37f8-b7ae-73792043a613"
+        ]
+      },
+      "id": "C",
+      "limitations": [],
+      "passed": true
+    },
+    {
+      "actual": {
+        "discovered": [
+          "3152c861-3637-3245-b441-7dcc35ff534e"
+        ],
+        "scanned": [
+          "3152c861-3637-3245-b441-7dcc35ff534e"
+        ],
+        "watermark": "2026-12-15T13:00:00Z"
+      },
+      "expected": {
+        "modified_workspaces": [
+          "3152c861-3637-3245-b441-7dcc35ff534e"
+        ],
+        "unchanged_rescanned": false
+      },
+      "id": "D",
+      "limitations": [
+        "Deletion is not inferred from absence in an incremental modified-workspace response."
+      ],
+      "passed": true
+    },
+    {
+      "actual": {
+        "first_requests": 6,
+        "incremental_requests": 7,
+        "incremental_status": "complete",
+        "late_collected": true,
+        "rerun_status": "duplicate"
+      },
+      "expected": {
+        "late_event": "late-event-scenario-e",
+        "overlap_preserved": true,
+        "rerun_duplicate": true
+      },
+      "id": "E",
+      "limitations": [
+        "Downstream Silver remains responsible for business-event deduplication."
+      ],
+      "passed": true
+    },
+    {
+      "actual": {
+        "checkpoint_after": "2026-12-15T12:00:00Z",
+        "checkpoint_before": null,
+        "interrupted": "partial",
+        "resume_status": "complete"
+      },
+      "expected": {
+        "checkpoint_before_resume": null,
+        "interrupted_status": "partial",
+        "resume_complete": true
+      },
+      "id": "F",
+      "limitations": [],
+      "passed": true
+    },
+    {
+      "actual": {
+        "resume_status": "complete",
+        "scan_jobs": [
+          "scan-20261229-1",
+          "scan-20261229-2",
+          "scan-20261229-3"
+        ],
+        "submits_after": 3,
+        "submits_before": 1
+      },
+      "expected": {
+        "first_batch_resubmitted": false,
+        "resume_completes_scan": true
+      },
+      "id": "G",
+      "limitations": [],
+      "passed": true
+    },
+    {
+      "actual": {
+        "checkpoint_after": "2026-12-15T12:00:00Z",
+        "interrupted": "partial",
+        "resume_detail": "Reconciled committed evidence and advanced the checkpoint."
+      },
+      "expected": {
+        "checkpoint_before_resume": null,
+        "reconciled": true
+      },
+      "id": "H",
+      "limitations": [],
+      "passed": true
+    },
+    {
+      "actual": {
+        "checkpoint": "2026-12-15T12:00:00Z",
+        "delays": [
+          2.0,
+          2.0
+        ],
+        "status": "complete"
+      },
+      "expected": {
+        "retry_after": 2,
+        "status": "complete"
+      },
+      "id": "I",
+      "limitations": [],
+      "passed": true
+    },
+    {
+      "actual": {
+        "capacity_checkpoint": "2026-12-15T12:00:00Z",
+        "group_checkpoint": null,
+        "run": "partial_success",
+        "statuses": {
+          "graph.group_members": "blocked",
+          "graph.groups": "failed",
+          "powerbi.capacities": "complete"
+        }
+      },
+      "expected": {
+        "capacities": "complete",
+        "groups": "failed",
+        "members": "blocked",
+        "run": "partial_success"
+      },
+      "id": "J",
+      "limitations": [],
+      "passed": true
+    },
+    {
+      "actual": {
+        "complete_empty": [],
+        "datasets": [
+          "a16f2a97-234f-0c76-a330-baca31659b4d",
+          "7d80da8d-051b-e529-b637-796328910224",
+          "e4c060c4-0d70-24b4-2b1a-f979b4ad1ebd",
+          "b6472fc4-6d04-fc90-f451-b90db13c5d1b",
+          "afaa2903-3f86-d7e0-36f1-0110bcc4f943",
+          "b25a3c69-3cef-7306-fb31-bd386a20283f"
+        ],
+        "unauthorized": [
+          "7d80da8d-051b-e529-b637-796328910224",
+          "afaa2903-3f86-d7e0-36f1-0110bcc4f943",
+          "b25a3c69-3cef-7306-fb31-bd386a20283f",
+          "b6472fc4-6d04-fc90-f451-b90db13c5d1b",
+          "e4c060c4-0d70-24b4-2b1a-f979b4ad1ebd"
+        ]
+      },
+      "expected": {
+        "restricted_not_empty": true
+      },
+      "id": "K",
+      "limitations": [
+        "Refresh history requires workspace write access. Missing history is not interpreted as no refreshes."
+      ],
+      "passed": true
+    },
+    {
+      "actual": {
+        "run": "complete",
+        "statuses": {
+          "fabric.admin_items": "failed",
+          "powerbi.capacities": "complete"
+        }
+      },
+      "expected": {
+        "core": "complete",
+        "preview": "failed"
+      },
+      "id": "L",
+      "limitations": [],
+      "passed": true
+    },
+    {
+      "actual": {
+        "additional": [
+          "fabric.admin_items",
+          "powerbi.admin_unused_artifacts"
+        ],
+        "core_sources": [
+          "fabric.admin_workspaces",
+          "fabric.items",
+          "fabric.tenant_settings",
+          "graph.group_members",
+          "graph.group_transitive_members",
+          "graph.groups",
+          "graph.service_principals",
+          "graph.subscribed_skus",
+          "graph.user_license_assignments",
+          "graph.users",
+          "powerbi.activity_events",
+          "powerbi.admin_datasets",
+          "powerbi.admin_reports",
+          "powerbi.capacities",
+          "powerbi.modified_workspaces",
+          "powerbi.refresh_history",
+          "powerbi.refreshables",
+          "powerbi.workspace_access",
+          "powerbi.workspace_scanner",
+          "supplementary.adoption_targets",
+          "supplementary.approved_external_admins",
+          "supplementary.capacity_expenditure",
+          "supplementary.capacity_performance",
+          "supplementary.content_lifecycle",
+          "supplementary.freshness_requirements",
+          "supplementary.gateway_architecture",
+          "supplementary.gateway_availability",
+          "supplementary.governance_exceptions",
+          "supplementary.governance_policy",
+          "supplementary.incidents",
+          "supplementary.item_permissions",
+          "supplementary.license_expenditure",
+          "supplementary.ownership_registry",
+          "supplementary.workload_requirements"
+        ],
+        "core_status": "partial_success",
+        "extended_sources": [
+          "fabric.admin_items",
+          "fabric.admin_workspaces",
+          "fabric.items",
+          "fabric.tenant_settings",
+          "graph.group_members",
+          "graph.group_transitive_members",
+          "graph.groups",
+          "graph.service_principals",
+          "graph.subscribed_skus",
+          "graph.user_license_assignments",
+          "graph.users",
+          "powerbi.activity_events",
+          "powerbi.admin_datasets",
+          "powerbi.admin_reports",
+          "powerbi.admin_unused_artifacts",
+          "powerbi.capacities",
+          "powerbi.modified_workspaces",
+          "powerbi.refresh_history",
+          "powerbi.refreshables",
+          "powerbi.workspace_access",
+          "powerbi.workspace_scanner",
+          "supplementary.adoption_targets",
+          "supplementary.approved_external_admins",
+          "supplementary.capacity_expenditure",
+          "supplementary.capacity_performance",
+          "supplementary.content_lifecycle",
+          "supplementary.freshness_requirements",
+          "supplementary.gateway_architecture",
+          "supplementary.gateway_availability",
+          "supplementary.governance_exceptions",
+          "supplementary.governance_policy",
+          "supplementary.incidents",
+          "supplementary.item_permissions",
+          "supplementary.license_expenditure",
+          "supplementary.ownership_registry",
+          "supplementary.workload_requirements"
+        ],
+        "extended_status": "partial_success"
+      },
+      "expected": {
+        "extended_adds_preview": true,
+        "scores_compared": false
+      },
+      "id": "M",
+      "limitations": [
+        "Profile comparison is acquisition coverage only. Analytical scores are not compared."
+      ],
+      "passed": true
+    },
+    {
+      "actual": {
+        "first": "complete",
+        "later": "complete",
+        "rerun": "duplicate"
+      },
+      "expected": {
+        "later_snapshot": "complete",
+        "rerun": "duplicate"
+      },
+      "id": "N",
+      "limitations": [],
+      "passed": true
+    },
+    {
+      "actual": {
+        "checkpoint": "2026-12-15",
+        "detail": "2026-11-05 is outside the documented activity retention window.",
+        "status": "unavailable"
+      },
+      "expected": {
+        "newer_checkpoint_preserved": true,
+        "unsupported_window": "unavailable"
+      },
+      "id": "O",
+      "limitations": [
+        "Activity history is retained for 28 days. Unsupported windows are not claimed as collected."
+      ],
+      "passed": true
+    },
+    {
+      "actual": {
+        "ingest_imports_sources_json": false,
+        "replay_command_present": true,
+        "summary_flag": false
+      },
+      "expected": {
+        "historical_replay_available": true,
+        "uses_legacy_registry": false
+      },
+      "id": "P",
+      "limitations": [],
+      "passed": true
+    },
+    {
+      "actual": {
+        "concurrent_seconds": 0.197,
+        "concurrent_users": 8,
+        "sequential_seconds": 0.379,
+        "sequential_users": 8,
+        "workers": 3
+      },
+      "expected": {
+        "enterprise_scale_claim": false,
+        "equivalent_user_coverage": true
+      },
+      "id": "Q",
+      "limitations": [
+        "These measurements describe the small fictional tenant only."
+      ],
+      "passed": true
+    },
+    {
+      "actual": {
+        "hosts": [
+          "127.0.0.1"
+        ],
+        "origin": "bronze/powerbi.capacities/2026-12-15/20261215T120000Z-ingest-powerbi.capacities-1-0d018b15/payload-0001.json",
+        "status": "complete"
+      },
+      "expected": {
+        "microsoft_contacted": false,
+        "origin": "enterprise_http",
+        "status": "complete"
+      },
+      "id": "R",
+      "limitations": [
+        "Enterprise HTTP was exercised against local loopback only. No Microsoft endpoint was contacted."
+      ],
+      "passed": true
+    },
+    {
+      "actual": {
+        "note": "Full isolated evidence-4 reproduction is executed separately and recorded in DE-04 validation results.",
+        "readme_exists": true
+      },
+      "expected": {
+        "evidence_version": "kinfield-evidence-4",
+        "score": "71.64272297979521"
+      },
+      "id": "S",
+      "limitations": [
+        "The new tenant-state ingestion evidence is not the official analytical baseline."
+      ],
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+Usage Classification Key,Usage Classification,Usage Classification Sort
+eligible_used,Eligible and used,1
+eligible_unused,Eligible and unused,2
+new_content,New content not yet eligible,3
+outside_scope,Outside KPI scope,4
+insufficient_evidence,Insufficient evidence,5

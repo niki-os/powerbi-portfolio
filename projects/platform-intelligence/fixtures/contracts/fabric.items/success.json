@@ -1,0 +1,22 @@
+{
+  "source_id": "fabric.items",
+  "example_class": "documented_schema",
+  "notes": "Core items include workspaceId. folderId is not workspace identity.",
+  "request": {
+    "method": "GET",
+    "url": "https://api.fabric.microsoft.com/v1/workspaces/aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb/items"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "value": [
+        {
+          "id": "12121212-0000-1111-2222-343434343434",
+          "displayName": "Kinfield Lakehouse",
+          "type": "Lakehouse",
+          "workspaceId": "aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb"
+        }
+      ]
+    }
+  }
+}

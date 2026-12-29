@@ -1,0 +1,20 @@
+{
+  "source_id": "graph.groups",
+  "example_class": "documented_schema",
+  "notes": "Group inventory.",
+  "request": {
+    "method": "GET",
+    "url": "https://graph.microsoft.com/v1.0/groups"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "value": [
+        {
+          "id": "77777777-7777-7777-7777-777777777777",
+          "displayName": "Kinfield Analysts"
+        }
+      ]
+    }
+  }
+}
