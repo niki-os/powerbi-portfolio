@@ -5,7 +5,8 @@ DE-02 update: 29 December 2026.
 DE-03 update: 29 December 2026.  
 DE-04 update: 29 December 2026.  
 DE-04P update: 29 December 2026.  
-DE-04P.3 update: 29 December 2026.
+DE-04P.3 update: 29 December 2026.  
+DE-04P.7 update: 29 December 2026.
 
 This roadmap revises the starting DE-02 through DE-13 workstreams from the audit findings. It does not authorize implementation. Report work, including Prompt 28H, remains suspended until the data engineering workstream is complete.
 
@@ -112,7 +113,21 @@ After DE-02:
 
 **Approvals.** None beyond DE-03.
 
-**DE-04 status.** Catalog-driven ingestion, discovery, fan-out, incremental processing, recovery, rate limiting, and completeness are implemented and locally validated. Evidence-4 remains the official analytical baseline. DE-05 is next and is not started.
+**DE-04 status.** Catalog-driven ingestion, discovery, fan-out, incremental processing, recovery, rate limiting, and completeness are implemented and locally validated. Evidence-4 remains the official analytical baseline. DE-04P is complete. DE-05 is next and is not started.
+
+## DE-04P — Initial engineering portfolio publication
+
+**Status.** Complete.
+
+**Objective.** Publish the completed DE-01 through DE-04 foundation as a public Collect case study before Bronze work.
+
+**Publication.** PR #14 merged the approved release `00796cfbe08b494260f1b4bf80ccd8e88063be38` to `main` as `dadfbe83277336195db930e1796db9f2c3201df4`. PR #15 merged the source-link correction `76936ae3b071739ef1eba27d3888cd455d026f6c` as `c84d9e3c362a0ead83567640724e3b98cad7d432`. GitHub Pages deployed `c84d9e3` successfully.
+
+**Public URLs.** Homepage `https://niki-os.github.io/powerbi-portfolio/`. Platform Intelligence case study `https://niki-os.github.io/powerbi-portfolio/platform-intelligence.html`. Source and documentation links use `main`.
+
+**Validation.** The live homepage and all four case studies loaded. The six Platform Intelligence GitHub links resolved on `main`. The temporary `release/de-04p-portfolio` branch is deleted and is no longer required.
+
+**Continuation.** `feature/de-04.1` is prepared from verified `main` at `c84d9e3c362a0ead83567640724e3b98cad7d432`. DE-04.1 and DE-05 are not started.
 
 ## DE-05 — Bronze architecture and evidence management
 
@@ -298,7 +313,7 @@ After DE-02:
 
 The public project communicates one journey: Collect, Transform, Understand.
 
-- Current release, DE-04P.4: Collect. Show API sources, the Python ingestion framework, representative recorded execution, and the defined data source count. Keep detailed measurements in technical documentation.
+- Current release, DE-04P: Collect. Show API sources, the Python ingestion framework, representative recorded execution, and the defined data source count. Keep detailed measurements in technical documentation. DE-04P is complete.
 - DE-05 through DE-07: complete the enhanced Bronze, Silver, and Gold architecture.
 - DE-07P: add Transform. Show the medallion architecture, an actual Bronze-to-Silver-to-Gold data walkthrough, lineage, and representative analytical datasets.
 - DE-08 through DE-12: continue the approved engineering roadmap. Python wheel packaging and installation validation belong to DE-11.
@@ -308,9 +323,10 @@ The public project communicates one journey: Collect, Transform, Understand.
 ## Approved publication sequence
 
 - DE-01 through DE-04: completed engineering foundation.
-- DE-04P: initial engineering portfolio publication.
+- DE-04P: initial engineering portfolio publication. Complete.
 - DE-04P.3: simplified end-to-end portfolio showcase focused on Collect.
 - DE-04P.4: final visual refinement of the Collect showcase.
+- DE-04P.7: publication closeout. Complete.
 - DE-05: Bronze architecture.
 - DE-06: Silver architecture.
 - DE-07: Gold architecture.
@@ -327,4 +343,4 @@ The public project communicates one journey: Collect, Transform, Understand.
 
 DE-05 — Bronze architecture.
 
-Do not begin DE-05 until DE-04P is reviewed and approved. Report development, including Prompt 28H, remains suspended.
+DE-04P is complete. DE-05 is the next implementation phase and is not started. Report development, including Prompt 28H, remains suspended.
