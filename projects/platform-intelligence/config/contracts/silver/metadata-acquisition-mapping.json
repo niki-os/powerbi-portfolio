@@ -1,0 +1,976 @@
+{
+  "acquisition_coverage": "84_of_97",
+  "contract_status": "proposed_de06a_design",
+  "mappings": [
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "tenant.capacity.id",
+      "available_source": "powerbi.capacities",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "capacity_id",
+      "proposed_table": "capacity",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "not_implemented",
+      "attribute_id": "tenant.setting.record",
+      "available_source": "fabric.tenant_settings",
+      "implementation_phase": "deferred",
+      "proposed_column": "setting_name",
+      "proposed_table": "tenant_setting_observation",
+      "sensitivity": "operational",
+      "standardization_status": "deferred"
+    },
+    {
+      "acquisition_status": "not_implemented",
+      "attribute_id": "tenant.domain.id",
+      "available_source": "proposed.fabric.admin_domains",
+      "implementation_phase": "deferred",
+      "proposed_column": "domain_id",
+      "proposed_table": "workspace_observation",
+      "sensitivity": "operational",
+      "standardization_status": "deferred"
+    },
+    {
+      "acquisition_status": "not_implemented",
+      "attribute_id": "tenant.pipeline.id",
+      "available_source": "proposed.powerbi.deployment_pipelines",
+      "implementation_phase": "deferred",
+      "proposed_column": "artifact_id",
+      "proposed_table": "artifact",
+      "sensitivity": "operational",
+      "standardization_status": "deferred"
+    },
+    {
+      "acquisition_status": "acquired",
+      "attribute_id": "workspace.id",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "workspace_id",
+      "proposed_table": "workspace",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired",
+      "attribute_id": "workspace.name",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "workspace_name",
+      "proposed_table": "workspace_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired",
+      "attribute_id": "workspace.type",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "workspace_type",
+      "proposed_table": "workspace_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired",
+      "attribute_id": "workspace.state",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "workspace_state",
+      "proposed_table": "workspace_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired",
+      "attribute_id": "workspace.capacity_id",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "capacity_id",
+      "proposed_table": "workspace_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "workspace.description",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "workspace_description",
+      "proposed_table": "workspace_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired",
+      "attribute_id": "workspace.domain_id",
+      "available_source": "fabric.admin_workspaces",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "domain_id",
+      "proposed_table": "workspace_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired",
+      "attribute_id": "workspace.access.role",
+      "available_source": "powerbi.workspace_access",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "workspace_role",
+      "proposed_table": "workspace_role_assignment",
+      "sensitivity": "confidential",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired",
+      "attribute_id": "report.id",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "report_id",
+      "proposed_table": "report",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired",
+      "attribute_id": "report.name",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "report_name",
+      "proposed_table": "report_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired",
+      "attribute_id": "report.dataset_id",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "dataset_id",
+      "proposed_table": "report_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired",
+      "attribute_id": "report.created_datetime",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "created_at",
+      "proposed_table": "report_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired",
+      "attribute_id": "report.modified_by",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "modified_by",
+      "proposed_table": "report_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "report.dataset_workspace_id",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "dataset_workspace_id",
+      "proposed_table": "report_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "report.format",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "report_format",
+      "proposed_table": "report_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "report.endorsement",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "endorsement",
+      "proposed_table": "report_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "report.user.access_right",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "access_right",
+      "proposed_table": "artifact_permission_assignment",
+      "sensitivity": "confidential",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "not_implemented",
+      "attribute_id": "report.web_url",
+      "available_source": "powerbi.admin_reports",
+      "implementation_phase": "deferred",
+      "proposed_column": "web_url",
+      "proposed_table": "report_observation",
+      "sensitivity": "operational",
+      "standardization_status": "deferred"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "report_page.name",
+      "available_source": "fabric.report_definition",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "page_name",
+      "proposed_table": "report_page",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "report_page.display_name",
+      "available_source": "fabric.report_definition",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "page_display_name",
+      "proposed_table": "report_page_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "report_page.order",
+      "available_source": "fabric.report_definition",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "page_order",
+      "proposed_table": "report_page_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "report_page.hidden",
+      "available_source": "fabric.report_definition",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "visibility_state",
+      "proposed_table": "report_page_observation",
+      "sensitivity": "confidential",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "report_page.width",
+      "available_source": "fabric.report_definition",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "page_width",
+      "proposed_table": "report_page_observation",
+      "sensitivity": "confidential",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "report_page.height",
+      "available_source": "fabric.report_definition",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "page_height",
+      "proposed_table": "report_page_observation",
+      "sensitivity": "confidential",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "report_page.filters",
+      "available_source": "fabric.report_definition",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "filter_id",
+      "proposed_table": "report_filter",
+      "sensitivity": "confidential",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "report_visual.name",
+      "available_source": "fabric.report_definition",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "visual_name",
+      "proposed_table": "report_visual",
+      "sensitivity": "confidential",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "report_visual.visual_type",
+      "available_source": "fabric.report_definition",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "visual_type",
+      "proposed_table": "report_visual_observation",
+      "sensitivity": "confidential",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "report_visual.position",
+      "available_source": "fabric.report_definition",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "position_x",
+      "proposed_table": "report_visual_observation",
+      "sensitivity": "confidential",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "report_visual.field_bindings",
+      "available_source": "fabric.report_definition",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "query_ref",
+      "proposed_table": "report_visual_field_reference",
+      "sensitivity": "confidential",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "report_visual.filters",
+      "available_source": "fabric.report_definition",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "filter_id",
+      "proposed_table": "report_filter",
+      "sensitivity": "confidential",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "report_visual.sort",
+      "available_source": "fabric.report_definition",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "sort_id",
+      "proposed_table": "report_sort",
+      "sensitivity": "confidential",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "not_implemented",
+      "attribute_id": "report_visual.conditional_formatting",
+      "available_source": "proposed.fabric.report_definition",
+      "implementation_phase": "deferred",
+      "proposed_column": "visual_type",
+      "proposed_table": "report_visual_observation",
+      "sensitivity": "confidential",
+      "standardization_status": "deferred"
+    },
+    {
+      "acquisition_status": "acquired",
+      "attribute_id": "semantic_model.id",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "model_id",
+      "proposed_table": "semantic_model",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired",
+      "attribute_id": "semantic_model.name",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "model_name",
+      "proposed_table": "semantic_model_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired",
+      "attribute_id": "semantic_model.configured_by",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "configured_by",
+      "proposed_table": "semantic_model_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "semantic_model.target_storage_mode",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "target_storage_mode",
+      "proposed_table": "semantic_model_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "semantic_model.schema_retrieval_error",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "schema_retrieval_error",
+      "proposed_table": "semantic_model_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "not_implemented",
+      "attribute_id": "semantic_model.refresh.is_refreshable",
+      "available_source": "powerbi.admin_datasets",
+      "implementation_phase": "deferred",
+      "proposed_column": "is_refreshable",
+      "proposed_table": "semantic_model_observation",
+      "sensitivity": "operational",
+      "standardization_status": "deferred"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "table.name",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "table_name",
+      "proposed_table": "model_table",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "table.is_hidden",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "is_hidden",
+      "proposed_table": "model_table_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "table.source_expression",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "expression_text",
+      "proposed_table": "model_expression",
+      "sensitivity": "secret_risk",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "column.name",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "column_name",
+      "proposed_table": "model_column",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "column.data_type",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "data_type",
+      "proposed_table": "model_column_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "column.is_hidden",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "is_hidden",
+      "proposed_table": "model_column_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "column.expression",
+      "available_source": "fabric.semantic_model_definition",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "expression_text",
+      "proposed_table": "model_expression",
+      "sensitivity": "confidential",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "measure.name",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "measure_name",
+      "proposed_table": "model_measure",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "measure.expression",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "expression_text",
+      "proposed_table": "model_expression",
+      "sensitivity": "confidential",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "measure.description",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "measure_description",
+      "proposed_table": "model_measure_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "measure.display_folder",
+      "available_source": "fabric.semantic_model_definition",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "display_folder",
+      "proposed_table": "model_measure_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "measure.dynamic_format_string",
+      "available_source": "fabric.semantic_model_definition",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "expression_text",
+      "proposed_table": "model_expression",
+      "sensitivity": "confidential",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "relationship.definition",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "relationship_name",
+      "proposed_table": "model_relationship",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "relationship.from_column",
+      "available_source": "fabric.semantic_model_definition",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "from_column_key",
+      "proposed_table": "model_relationship_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "calculation_group.name",
+      "available_source": "fabric.semantic_model_definition",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "calculation_group_name",
+      "proposed_table": "model_calculation_group",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "calculation_item.expression",
+      "available_source": "fabric.semantic_model_definition",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "expression_text",
+      "proposed_table": "model_expression",
+      "sensitivity": "confidential",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "hierarchy.name",
+      "available_source": "fabric.semantic_model_definition",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "hierarchy_name",
+      "proposed_table": "model_hierarchy",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "not_implemented",
+      "attribute_id": "perspective.name",
+      "available_source": "proposed.fabric.semantic_model_definition",
+      "implementation_phase": "deferred",
+      "proposed_column": "table_name",
+      "proposed_table": "model_table",
+      "sensitivity": "operational",
+      "standardization_status": "deferred"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "named_expression.expression",
+      "available_source": "fabric.semantic_model_definition",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "expression_text",
+      "proposed_table": "model_expression",
+      "sensitivity": "confidential",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "role.filter_expression",
+      "available_source": "fabric.semantic_model_definition",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "expression_text",
+      "proposed_table": "model_expression",
+      "sensitivity": "confidential",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "semantic_model.shared_expression",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "expression_text",
+      "proposed_table": "model_expression",
+      "sensitivity": "secret_risk",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "semantic_model.role.name",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "role_name",
+      "proposed_table": "model_role",
+      "sensitivity": "confidential",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "data_source.connection_details",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "connection_details",
+      "proposed_table": "model_data_source",
+      "sensitivity": "secret_risk",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "dependency.upstream_dataflow",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "target_reference",
+      "proposed_table": "relationship_edge",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "dependency.upstream_dataset",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "target_reference",
+      "proposed_table": "relationship_edge",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired",
+      "attribute_id": "fabric_artifact.item.id",
+      "available_source": "fabric.items",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "artifact_id",
+      "proposed_table": "artifact",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "not_implemented",
+      "attribute_id": "fabric_artifact.notebook.definition",
+      "available_source": "proposed.fabric.item_definition",
+      "implementation_phase": "deferred",
+      "proposed_column": "artifact_id",
+      "proposed_table": "artifact",
+      "sensitivity": "secret_risk",
+      "standardization_status": "deferred"
+    },
+    {
+      "acquisition_status": "acquired",
+      "attribute_id": "usage.activity.operation",
+      "available_source": "powerbi.activity_events",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "operation_name",
+      "proposed_table": "activity_event",
+      "sensitivity": "confidential",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "not_applicable",
+      "attribute_id": "usage.field.consumed",
+      "available_source": "unresolved",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "operation_name",
+      "proposed_table": "activity_event",
+      "sensitivity": "operational",
+      "standardization_status": "excluded"
+    },
+    {
+      "acquisition_status": "not_implemented",
+      "attribute_id": "dependency.dax.parsed",
+      "available_source": "derived.dax_parser",
+      "implementation_phase": "deferred",
+      "proposed_column": "target_reference",
+      "proposed_table": "expression_dependency",
+      "sensitivity": "confidential",
+      "standardization_status": "deferred"
+    },
+    {
+      "acquisition_status": "not_implemented",
+      "attribute_id": "xmla.calculation_dependency",
+      "available_source": "proposed.xmla.semantic_model_metadata",
+      "implementation_phase": "deferred",
+      "proposed_column": "target_reference",
+      "proposed_table": "expression_dependency",
+      "sensitivity": "confidential",
+      "standardization_status": "deferred"
+    },
+    {
+      "acquisition_status": "acquired",
+      "attribute_id": "tenant.capacity.sku",
+      "available_source": "powerbi.capacities",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "sku_name",
+      "proposed_table": "capacity_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "workspace.is_on_dedicated_capacity",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "is_on_dedicated_capacity",
+      "proposed_table": "workspace_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "workspace.tags",
+      "available_source": "fabric.admin_workspaces",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "workspace_tags",
+      "proposed_table": "workspace_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "report.report_type",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "report_type",
+      "proposed_table": "report_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "report.sensitivity_label",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "sensitivity_label",
+      "proposed_table": "report_observation",
+      "sensitivity": "confidential",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "report.created_by",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "created_by",
+      "proposed_table": "report_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "report.definition.parts",
+      "available_source": "fabric.report_definition",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "definition_format",
+      "proposed_table": "report_definition_observation",
+      "sensitivity": "confidential",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "not_implemented",
+      "attribute_id": "report.bookmark.definition",
+      "available_source": "proposed.fabric.report_definition",
+      "implementation_phase": "deferred",
+      "proposed_column": "bookmark_name",
+      "proposed_table": "report_bookmark",
+      "sensitivity": "confidential",
+      "standardization_status": "deferred"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "semantic_model.description",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "model_description",
+      "proposed_table": "semantic_model_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "semantic_model.schema_may_not_be_up_to_date",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "schema_may_not_be_up_to_date",
+      "proposed_table": "semantic_model_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "semantic_model.definition.parts",
+      "available_source": "fabric.semantic_model_definition",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "definition_format",
+      "proposed_table": "semantic_model_definition_observation",
+      "sensitivity": "secret_risk",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "table.description",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "table_description",
+      "proposed_table": "model_table_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "table.partition.mode",
+      "available_source": "fabric.semantic_model_definition",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "partition_mode",
+      "proposed_table": "model_partition_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "column.format_string",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "format_string",
+      "proposed_table": "model_column_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "column.source_column",
+      "available_source": "fabric.semantic_model_definition",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "source_column",
+      "proposed_table": "model_column_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "measure.format_string",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "format_string",
+      "proposed_table": "model_measure_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "measure.is_hidden",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "is_hidden",
+      "proposed_table": "model_measure_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "relationship.cardinality",
+      "available_source": "fabric.semantic_model_definition",
+      "implementation_phase": "DE-06C",
+      "proposed_column": "from_cardinality",
+      "proposed_table": "model_relationship_observation",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "data_source.gateway_id",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "gateway_id",
+      "proposed_table": "model_data_source",
+      "sensitivity": "confidential",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired_if_returned",
+      "attribute_id": "dataflow.id",
+      "available_source": "powerbi.workspace_scanner",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "artifact_id",
+      "proposed_table": "artifact",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired",
+      "attribute_id": "fabric_artifact.lakehouse.inventory",
+      "available_source": "fabric.items",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "artifact_id",
+      "proposed_table": "artifact",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "not_implemented",
+      "attribute_id": "workspace.git.connection",
+      "available_source": "unresolved",
+      "implementation_phase": "deferred",
+      "proposed_column": "workspace_name",
+      "proposed_table": "workspace_observation",
+      "sensitivity": "confidential",
+      "standardization_status": "deferred"
+    },
+    {
+      "acquisition_status": "acquired",
+      "attribute_id": "usage.refresh.history",
+      "available_source": "powerbi.refresh_history",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "refresh_status",
+      "proposed_table": "refresh_event",
+      "sensitivity": "operational",
+      "standardization_status": "standardization_designed"
+    },
+    {
+      "acquisition_status": "acquired",
+      "attribute_id": "directory.user.id",
+      "available_source": "graph.users",
+      "implementation_phase": "DE-06B",
+      "proposed_column": "principal_id",
+      "proposed_table": "directory_principal",
+      "sensitivity": "confidential",
+      "standardization_status": "standardization_designed"
+    }
+  ]
+}

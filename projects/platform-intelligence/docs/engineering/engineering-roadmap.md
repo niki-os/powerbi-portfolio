@@ -388,6 +388,6 @@ The public project communicates one journey: Collect, Transform, Understand.
 
 ## Recommended next implementation phase
 
-DE-06 — Silver architecture and operational data model.
+DE-06A Silver architecture and data contracts are designed for owner review. DE-06B implementation must not begin until the project owner approves the proposed architecture.
 
 DE-05 Bronze architecture is implemented for the approved local scope. Report development, including Prompt 28H, remains suspended. DE-06 must consume the Bronze reader contract and must not begin from physical storage paths.

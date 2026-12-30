@@ -1,0 +1,17 @@
+{
+  "categories": [
+    "schema_validity",
+    "key_uniqueness",
+    "referential_integrity",
+    "required_values",
+    "allowed_values",
+    "temporal_consistency",
+    "duplicate_detection",
+    "source_conflicts",
+    "invalid_references",
+    "completeness",
+    "parser_errors",
+    "evidence_integrity"
+  ],
+  "contract_status": "proposed_de06a_design"
+}

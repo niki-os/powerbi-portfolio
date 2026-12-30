@@ -1,0 +1,13 @@
+{
+  "classes": [
+    "operational",
+    "confidential",
+    "secret_risk"
+  ],
+  "contract_status": "proposed_de06a_design",
+  "restricted_tables": [
+    "model_expression",
+    "model_data_source",
+    "semantic_model_definition_observation"
+  ]
+}

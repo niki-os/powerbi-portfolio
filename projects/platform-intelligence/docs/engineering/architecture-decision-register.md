@@ -372,9 +372,23 @@ These decisions do not reopen ADR-15 through ADR-28. DE-04.1B implements the sca
 
 Detail is in [DE-04.1-implementation-plan.md](DE-04.1-implementation-plan.md).
 
+## DE-06A approved decisions
+
+These decisions were approved by the project owner for DE-06. They do not implement Silver tables or change KPI definitions.
+
+| Identifier | Approved decision | Status |
+| --- | --- | --- |
+| D-06A-01 | Move reusable activity classification and taxonomy into Silver. Gold determines KPI eligibility, windows, aggregations, and business calculations. Do not maintain competing classifiers | Approved. Design recorded. Implementation pending DE-06E |
+| D-06A-02 | Bronze v2 `BronzeEvidenceReader` is the authoritative evidence input for new Silver processing. Silver must not depend on physical Bronze paths, content-addressed payload paths, legacy file names, reconstructed request URLs, mutable acquisition checkpoints, or simulator internals. Retain legacy compatibility until regression validation | Approved. Design recorded. Implementation pending DE-06B |
+| D-06A-03 | `kinfield-evidence-4` remains the authoritative historical analytical baseline. The integrated metadata acquisition baseline remains separate. Do not promote newer tenant-state acquisition evidence without DE-07 validation and separate owner approval | Approved |
+| D-06A-04 | Use Parquet for full runtime Silver datasets, DuckDB for local SQL exploration and independent validation, and CSV for repository-browsable samples. Design logical contracts independently of these physical implementations. Do not claim that local Python and Parquet are automatically deployable as enterprise Spark or Delta | Approved. Design recorded |
+
 ## Remaining decisions requiring later approval
 
 1. Whether `assignedLicenses` is sufficient for the approved workload-to-license KPI, or whether the KPI evidence wording must change. ADR-26 defers that analytical decision to DE-07.
 2. Whether tenant-state ingestion evidence may become a later official analytical baseline after DE-05 through DE-07 validation.
+3. DE-06A proposed Silver architecture, table catalog, and contracts. Owner review is required before DE-06B.
+4. TMDL parser dependency: optional adapter versus required .NET helper. DE-06A recommends an optional adapter.
+5. Restricted expression storage: dedicated restricted tables versus parent entities. DE-06A recommends dedicated restricted tables.
 
 The six DE-01 unresolved decisions are closed by ADR-15 through ADR-20. Decisions 7 through 10 are closed by ADR-21 through ADR-24. Decisions 11 through 13 are closed by ADR-26 through ADR-28.

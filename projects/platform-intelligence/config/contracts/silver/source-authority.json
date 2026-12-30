@@ -1,0 +1,113 @@
+{
+  "contract_status": "proposed_de06a_design",
+  "rules": [
+    {
+      "attribute": "workspace.name",
+      "conflict": "preserve_both",
+      "fallback": "powerbi.workspace_scanner",
+      "preferred": "fabric.admin_workspaces"
+    },
+    {
+      "attribute": "report.dataset_id",
+      "conflict": "preserve_both",
+      "fallback": "powerbi.workspace_scanner",
+      "preferred": "fabric.report_definition"
+    },
+    {
+      "attribute": "table.name",
+      "conflict": "preserve_both",
+      "fallback": "powerbi.workspace_scanner",
+      "preferred": "fabric.semantic_model_definition"
+    },
+    {
+      "attribute": "measure.expression",
+      "conflict": "preserve_both",
+      "fallback": "powerbi.workspace_scanner",
+      "preferred": "fabric.semantic_model_definition"
+    },
+    {
+      "attribute": "workspace.access.role",
+      "conflict": "preserve_both",
+      "fallback": null,
+      "preferred": "powerbi.workspace_access"
+    },
+    {
+      "attribute": "ownership",
+      "conflict": "preserve_both",
+      "fallback": "semantic_model.configured_by",
+      "preferred": "supplementary.ownership_registry"
+    },
+    {
+      "attribute": "employment_status",
+      "conflict": "do_not_infer_from_account_enabled",
+      "fallback": null,
+      "preferred": "supplementary.employment_status"
+    },
+    {
+      "attribute": "license_assignment",
+      "conflict": "preserve_both",
+      "fallback": "graph.license_details",
+      "preferred": "graph.user_license_assignments"
+    },
+    {
+      "attribute": "workspace.capacity_id",
+      "conflict": "preserve_both",
+      "fallback": "powerbi.workspace_scanner",
+      "preferred": "fabric.admin_workspaces"
+    },
+    {
+      "attribute": "report.name",
+      "conflict": "preserve_both",
+      "fallback": "powerbi.workspace_scanner",
+      "preferred": "fabric.admin_items"
+    },
+    {
+      "attribute": "report.page.structure",
+      "conflict": "preserve_both",
+      "fallback": "none",
+      "preferred": "fabric.report_definition"
+    },
+    {
+      "attribute": "model.schema.objects",
+      "conflict": "preserve_both",
+      "fallback": "powerbi.workspace_scanner",
+      "preferred": "fabric.semantic_model_definition"
+    },
+    {
+      "attribute": "artifact.permission",
+      "conflict": "preserve_both",
+      "fallback": null,
+      "preferred": "powerbi.admin_item_permissions"
+    },
+    {
+      "attribute": "directory.account_enabled",
+      "conflict": "do_not_infer_employment",
+      "fallback": null,
+      "preferred": "graph.users"
+    },
+    {
+      "attribute": "license_assignment_state",
+      "conflict": "preserve_both",
+      "fallback": null,
+      "preferred": "graph.user_license_assignments"
+    },
+    {
+      "attribute": "gateway.inventory",
+      "conflict": "preserve_both",
+      "fallback": "model.gateway_reference",
+      "preferred": "supplementary.gateway_inventory"
+    },
+    {
+      "attribute": "endorsement",
+      "conflict": "preserve_both",
+      "fallback": "powerbi.workspace_scanner",
+      "preferred": "fabric.admin_items"
+    },
+    {
+      "attribute": "capacity.utilization",
+      "conflict": "missing_is_not_idle",
+      "fallback": null,
+      "preferred": "supplementary.capacity_telemetry"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "contract_status": "proposed_de06a_design",
+  "statuses": [
+    "complete",
+    "complete_empty",
+    "partial",
+    "missing",
+    "unknown",
+    "unauthorized",
+    "restricted",
+    "unsupported",
+    "disabled",
+    "not_applicable",
+    "not_evaluated",
+    "parse_failure",
+    "unresolved_reference",
+    "conflicting"
+  ]
+}

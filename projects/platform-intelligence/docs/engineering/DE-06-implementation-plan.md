@@ -1,0 +1,69 @@
+# DE-06 implementation plan
+
+Status: proposed DE-06A plan. DE-06B must not begin until the owner approves the architecture.
+
+## Sequence adjustment
+
+The working breakdown remains valid. One adjustment is recommended: implement shared infrastructure and identity in DE-06B before any structural parser work. Relationship resolution in DE-06D may emit unresolved references when later evidence is missing. DE-06F remains integration and publication closeout.
+
+## DE-06B — Core inventory and identity
+
+Objectives: Bronze reader adapter, identity tables, inventory observations, directory principals, workspace roles, artifact permissions, lineage, completeness, Parquet writer.
+
+Tables: tenant, capacity, workspace, artifact, report, semantic model, directory principal, membership, unresolved principal, workspace roles, artifact permissions, evidence lineage, completeness, transformation run.
+
+Dependencies: approved DE-06A contracts and Bronze reader.
+
+Validation: identity uniqueness, observation lineage, completeness propagation, Gold compatibility views for inventory.
+
+Samples: actual CSV rows for implemented tables.
+
+## DE-06C — Deep structural metadata
+
+Objectives: format-aware parsing of Scanner, PBIR, PBIR-Legacy, TMDL, and TMSL subsets.
+
+Tables: report and model definition observations, pages, visuals, filters, sorts, bookmarks, model tables, columns, measures, relationships, partitions, expressions, roles, data sources, parser outcomes.
+
+Dependencies: DE-06B identity.
+
+Validation: parser outcomes, unresolved constructs, restricted expression separation.
+
+## DE-06D — Relationships and lineage
+
+Objectives: bindings, generic edges, unresolved references, expression dependencies, source conflicts.
+
+Dependencies: DE-06B and DE-06C.
+
+Validation: cross-workspace binding, unresolved references, conflict preservation.
+
+## DE-06E — Operational intelligence
+
+Objectives: activity classification migration, refresh, gateways, capacity, licensing, ownership, governance, incidents.
+
+Dependencies: DE-06B. Historical bindings from DE-06D for indirect attribution.
+
+Validation: taxonomy compatibility with `kinfield-activity-ops-1`, missing-evidence semantics.
+
+## DE-06F — Integration, validation, and publication
+
+Objectives: integrated processing, historical reconciliation, independent validation, complete CSV samples, closeout.
+
+Dependencies: DE-06B through DE-06E.
+
+Validation: evidence-4 compatibility, metadata baseline structural checks, sample relational consistency.
+
+## Shared infrastructure first
+
+DE-06B must deliver the reader adapter, key helpers, observation envelope, lineage, completeness, Parquet writer, and transformation ledger before later domains.
+
+## Risks
+
+- Parser limitations for TMDL and DAX
+- Subartifact rename continuity
+- Gold compatibility drift
+- Restricted metadata leakage
+- Incomplete evidence misread as deletion
+
+## Decisions requiring approval before DE-06B
+
+See the DE-06A completion report. Owner approval of the proposed architecture is required. Routine implementation details do not require separate approval.

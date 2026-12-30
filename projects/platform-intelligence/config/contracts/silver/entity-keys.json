@@ -1,0 +1,1371 @@
+{
+  "contract_status": "proposed_de06a_design",
+  "tables": {
+    "activity_attribution": {
+      "foreign_keys": [
+        {
+          "column": "activity_event_id",
+          "ref_column": "activity_event_id",
+          "ref_table": "activity_event"
+        }
+      ],
+      "natural_key": [
+        "activity_event_id",
+        "target_artifact_id",
+        "attribution_kind"
+      ],
+      "parent_keys": [
+        "activity_event_id"
+      ],
+      "primary_key": [
+        "attribution_id"
+      ]
+    },
+    "activity_classification": {
+      "foreign_keys": [
+        {
+          "column": "activity_event_id",
+          "ref_column": "activity_event_id",
+          "ref_table": "activity_event"
+        }
+      ],
+      "natural_key": [
+        "activity_event_id",
+        "taxonomy_version"
+      ],
+      "parent_keys": [
+        "activity_event_id"
+      ],
+      "primary_key": [
+        "classification_id"
+      ]
+    },
+    "activity_coverage_period": {
+      "foreign_keys": [
+        {
+          "column": "tenant_id",
+          "ref_column": "tenant_id",
+          "ref_table": "tenant"
+        }
+      ],
+      "natural_key": [
+        "tenant_id",
+        "activity_date"
+      ],
+      "parent_keys": [
+        "tenant_id"
+      ],
+      "primary_key": [
+        "coverage_period_id"
+      ]
+    },
+    "activity_event": {
+      "foreign_keys": [
+        {
+          "column": "tenant_id",
+          "ref_column": "tenant_id",
+          "ref_table": "tenant"
+        }
+      ],
+      "natural_key": [
+        "tenant_id",
+        "source_event_id"
+      ],
+      "parent_keys": [
+        "tenant_id"
+      ],
+      "primary_key": [
+        "activity_event_id"
+      ]
+    },
+    "activity_taxonomy": {
+      "foreign_keys": [],
+      "natural_key": [
+        "taxonomy_version",
+        "operation_name"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "taxonomy_rule_id"
+      ]
+    },
+    "adoption_target": {
+      "foreign_keys": [],
+      "natural_key": [
+        "target_scope"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "adoption_target_id"
+      ]
+    },
+    "approved_external_admin": {
+      "foreign_keys": [],
+      "natural_key": [
+        "principal_id"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "approved_admin_id"
+      ]
+    },
+    "artifact": {
+      "foreign_keys": [
+        {
+          "column": "tenant_id",
+          "ref_column": "tenant_id",
+          "ref_table": "tenant"
+        }
+      ],
+      "natural_key": [
+        "tenant_id",
+        "artifact_type",
+        "artifact_id"
+      ],
+      "parent_keys": [
+        "tenant_id"
+      ],
+      "primary_key": [
+        "artifact_key"
+      ]
+    },
+    "artifact_observation": {
+      "foreign_keys": [
+        {
+          "column": "artifact_key",
+          "ref_column": "artifact_key",
+          "ref_table": "artifact"
+        },
+        {
+          "column": "workspace_key",
+          "ref_column": "workspace_key",
+          "ref_table": "workspace"
+        }
+      ],
+      "natural_key": [
+        "artifact_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "artifact_key",
+        "workspace_key"
+      ],
+      "primary_key": [
+        "artifact_observation_id"
+      ]
+    },
+    "artifact_permission_assignment": {
+      "foreign_keys": [
+        {
+          "column": "artifact_key",
+          "ref_column": "artifact_key",
+          "ref_table": "artifact"
+        }
+      ],
+      "natural_key": [
+        "artifact_key",
+        "principal_id",
+        "access_right",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "artifact_key"
+      ],
+      "primary_key": [
+        "permission_assignment_id"
+      ]
+    },
+    "capacity": {
+      "foreign_keys": [
+        {
+          "column": "tenant_id",
+          "ref_column": "tenant_id",
+          "ref_table": "tenant"
+        }
+      ],
+      "natural_key": [
+        "tenant_id",
+        "capacity_id"
+      ],
+      "parent_keys": [
+        "tenant_id"
+      ],
+      "primary_key": [
+        "capacity_key"
+      ]
+    },
+    "capacity_expenditure": {
+      "foreign_keys": [],
+      "natural_key": [
+        "period_start",
+        "capacity_id"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "capacity_expenditure_id"
+      ]
+    },
+    "capacity_observation": {
+      "foreign_keys": [
+        {
+          "column": "capacity_key",
+          "ref_column": "capacity_key",
+          "ref_table": "capacity"
+        }
+      ],
+      "natural_key": [
+        "capacity_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "capacity_key"
+      ],
+      "primary_key": [
+        "capacity_observation_id"
+      ]
+    },
+    "capacity_utilization_observation": {
+      "foreign_keys": [],
+      "natural_key": [
+        "capacity_id",
+        "interval_start_at",
+        "source_observation_id"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "capacity_utilization_id"
+      ]
+    },
+    "completeness_record": {
+      "foreign_keys": [],
+      "natural_key": [
+        "scope_kind",
+        "scope_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "completeness_id"
+      ]
+    },
+    "content_lifecycle_observation": {
+      "foreign_keys": [],
+      "natural_key": [
+        "artifact_id",
+        "source_observation_id"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "lifecycle_observation_id"
+      ]
+    },
+    "data_quality_issue": {
+      "foreign_keys": [],
+      "natural_key": [
+        "issue_id"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "issue_id"
+      ]
+    },
+    "directory_principal": {
+      "foreign_keys": [
+        {
+          "column": "tenant_id",
+          "ref_column": "tenant_id",
+          "ref_table": "tenant"
+        }
+      ],
+      "natural_key": [
+        "tenant_id",
+        "principal_id"
+      ],
+      "parent_keys": [
+        "tenant_id"
+      ],
+      "primary_key": [
+        "principal_key"
+      ]
+    },
+    "directory_principal_observation": {
+      "foreign_keys": [
+        {
+          "column": "principal_key",
+          "ref_column": "principal_key",
+          "ref_table": "directory_principal"
+        }
+      ],
+      "natural_key": [
+        "principal_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "principal_key"
+      ],
+      "primary_key": [
+        "principal_observation_id"
+      ]
+    },
+    "employment_status_observation": {
+      "foreign_keys": [],
+      "natural_key": [
+        "principal_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "principal_key"
+      ],
+      "primary_key": [
+        "employment_observation_id"
+      ]
+    },
+    "evidence_lineage": {
+      "foreign_keys": [],
+      "natural_key": [
+        "lineage_id"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "lineage_id"
+      ]
+    },
+    "expression_dependency": {
+      "foreign_keys": [],
+      "natural_key": [
+        "owner_object_key",
+        "target_reference",
+        "source_observation_id"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "dependency_id"
+      ]
+    },
+    "freshness_requirement": {
+      "foreign_keys": [],
+      "natural_key": [
+        "model_id"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "freshness_requirement_id"
+      ]
+    },
+    "gateway": {
+      "foreign_keys": [
+        {
+          "column": "tenant_id",
+          "ref_column": "tenant_id",
+          "ref_table": "tenant"
+        }
+      ],
+      "natural_key": [
+        "tenant_id",
+        "gateway_id"
+      ],
+      "parent_keys": [
+        "tenant_id"
+      ],
+      "primary_key": [
+        "gateway_key"
+      ]
+    },
+    "gateway_architecture_assignment": {
+      "foreign_keys": [],
+      "natural_key": [
+        "model_id"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "architecture_assignment_id"
+      ]
+    },
+    "gateway_availability_interval": {
+      "foreign_keys": [],
+      "natural_key": [
+        "gateway_id",
+        "interval_start_at"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "gateway_interval_id"
+      ]
+    },
+    "gateway_observation": {
+      "foreign_keys": [
+        {
+          "column": "gateway_key",
+          "ref_column": "gateway_key",
+          "ref_table": "gateway"
+        }
+      ],
+      "natural_key": [
+        "gateway_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "gateway_key"
+      ],
+      "primary_key": [
+        "gateway_observation_id"
+      ]
+    },
+    "governance_exception": {
+      "foreign_keys": [],
+      "natural_key": [
+        "exception_id"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "exception_id"
+      ]
+    },
+    "governance_policy": {
+      "foreign_keys": [],
+      "natural_key": [
+        "policy_version"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "policy_id"
+      ]
+    },
+    "group_membership_observation": {
+      "foreign_keys": [
+        {
+          "column": "group_principal_key",
+          "ref_column": "principal_key",
+          "ref_table": "directory_principal"
+        }
+      ],
+      "natural_key": [
+        "group_principal_key",
+        "member_principal_key",
+        "membership_kind",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "group_principal_key",
+        "member_principal_key"
+      ],
+      "primary_key": [
+        "membership_observation_id"
+      ]
+    },
+    "incident": {
+      "foreign_keys": [],
+      "natural_key": [
+        "incident_id"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "incident_id"
+      ]
+    },
+    "legacy_silver_compat_map": {
+      "foreign_keys": [],
+      "natural_key": [
+        "legacy_table",
+        "proposed_table"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "compat_map_id"
+      ]
+    },
+    "license_expenditure": {
+      "foreign_keys": [],
+      "natural_key": [
+        "period_start",
+        "sku_part_number"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "license_expenditure_id"
+      ]
+    },
+    "license_sku": {
+      "foreign_keys": [],
+      "natural_key": [
+        "sku_id",
+        "source_observation_id"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "sku_observation_id"
+      ]
+    },
+    "model_calculation_group": {
+      "foreign_keys": [
+        {
+          "column": "model_key",
+          "ref_column": "model_key",
+          "ref_table": "semantic_model"
+        }
+      ],
+      "natural_key": [
+        "model_key",
+        "calculation_group_name"
+      ],
+      "parent_keys": [
+        "model_key"
+      ],
+      "primary_key": [
+        "calculation_group_key"
+      ]
+    },
+    "model_calculation_item": {
+      "foreign_keys": [
+        {
+          "column": "calculation_group_key",
+          "ref_column": "calculation_group_key",
+          "ref_table": "model_calculation_group"
+        }
+      ],
+      "natural_key": [
+        "calculation_group_key",
+        "calculation_item_name",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "calculation_group_key"
+      ],
+      "primary_key": [
+        "calculation_item_id"
+      ]
+    },
+    "model_column": {
+      "foreign_keys": [
+        {
+          "column": "table_key",
+          "ref_column": "table_key",
+          "ref_table": "model_table"
+        }
+      ],
+      "natural_key": [
+        "table_key",
+        "column_name"
+      ],
+      "parent_keys": [
+        "table_key"
+      ],
+      "primary_key": [
+        "column_key"
+      ]
+    },
+    "model_column_observation": {
+      "foreign_keys": [
+        {
+          "column": "column_key",
+          "ref_column": "column_key",
+          "ref_table": "model_column"
+        }
+      ],
+      "natural_key": [
+        "column_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "column_key"
+      ],
+      "primary_key": [
+        "column_observation_id"
+      ]
+    },
+    "model_column_permission": {
+      "foreign_keys": [
+        {
+          "column": "role_id",
+          "ref_column": "role_id",
+          "ref_table": "model_role"
+        }
+      ],
+      "natural_key": [
+        "role_id",
+        "table_name",
+        "column_name",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "role_id"
+      ],
+      "primary_key": [
+        "column_permission_id"
+      ]
+    },
+    "model_data_source": {
+      "foreign_keys": [
+        {
+          "column": "model_key",
+          "ref_column": "model_key",
+          "ref_table": "semantic_model"
+        }
+      ],
+      "natural_key": [
+        "model_key",
+        "source_observation_id",
+        "data_source_reference"
+      ],
+      "parent_keys": [
+        "model_key"
+      ],
+      "primary_key": [
+        "data_source_id"
+      ]
+    },
+    "model_expression": {
+      "foreign_keys": [],
+      "natural_key": [
+        "owner_object_key",
+        "expression_kind",
+        "source_observation_id"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "expression_id"
+      ]
+    },
+    "model_hierarchy": {
+      "foreign_keys": [
+        {
+          "column": "table_key",
+          "ref_column": "table_key",
+          "ref_table": "model_table"
+        }
+      ],
+      "natural_key": [
+        "table_key",
+        "hierarchy_name",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "table_key"
+      ],
+      "primary_key": [
+        "hierarchy_id"
+      ]
+    },
+    "model_measure": {
+      "foreign_keys": [
+        {
+          "column": "table_key",
+          "ref_column": "table_key",
+          "ref_table": "model_table"
+        }
+      ],
+      "natural_key": [
+        "table_key",
+        "measure_name"
+      ],
+      "parent_keys": [
+        "table_key"
+      ],
+      "primary_key": [
+        "measure_key"
+      ]
+    },
+    "model_measure_observation": {
+      "foreign_keys": [
+        {
+          "column": "measure_key",
+          "ref_column": "measure_key",
+          "ref_table": "model_measure"
+        }
+      ],
+      "natural_key": [
+        "measure_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "measure_key"
+      ],
+      "primary_key": [
+        "measure_observation_id"
+      ]
+    },
+    "model_partition": {
+      "foreign_keys": [
+        {
+          "column": "table_key",
+          "ref_column": "table_key",
+          "ref_table": "model_table"
+        }
+      ],
+      "natural_key": [
+        "table_key",
+        "partition_name"
+      ],
+      "parent_keys": [
+        "table_key"
+      ],
+      "primary_key": [
+        "partition_key"
+      ]
+    },
+    "model_partition_observation": {
+      "foreign_keys": [
+        {
+          "column": "partition_key",
+          "ref_column": "partition_key",
+          "ref_table": "model_partition"
+        }
+      ],
+      "natural_key": [
+        "partition_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "partition_key"
+      ],
+      "primary_key": [
+        "partition_observation_id"
+      ]
+    },
+    "model_relationship": {
+      "foreign_keys": [
+        {
+          "column": "model_key",
+          "ref_column": "model_key",
+          "ref_table": "semantic_model"
+        }
+      ],
+      "natural_key": [
+        "model_key",
+        "relationship_name"
+      ],
+      "parent_keys": [
+        "model_key"
+      ],
+      "primary_key": [
+        "model_relationship_key"
+      ]
+    },
+    "model_relationship_observation": {
+      "foreign_keys": [
+        {
+          "column": "model_relationship_key",
+          "ref_column": "model_relationship_key",
+          "ref_table": "model_relationship"
+        }
+      ],
+      "natural_key": [
+        "model_relationship_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "model_relationship_key"
+      ],
+      "primary_key": [
+        "model_relationship_observation_id"
+      ]
+    },
+    "model_role": {
+      "foreign_keys": [
+        {
+          "column": "model_key",
+          "ref_column": "model_key",
+          "ref_table": "semantic_model"
+        }
+      ],
+      "natural_key": [
+        "model_key",
+        "role_name",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "model_key"
+      ],
+      "primary_key": [
+        "role_id"
+      ]
+    },
+    "model_table": {
+      "foreign_keys": [
+        {
+          "column": "model_key",
+          "ref_column": "model_key",
+          "ref_table": "semantic_model"
+        }
+      ],
+      "natural_key": [
+        "model_key",
+        "table_name"
+      ],
+      "parent_keys": [
+        "model_key"
+      ],
+      "primary_key": [
+        "table_key"
+      ]
+    },
+    "model_table_observation": {
+      "foreign_keys": [
+        {
+          "column": "table_key",
+          "ref_column": "table_key",
+          "ref_table": "model_table"
+        }
+      ],
+      "natural_key": [
+        "table_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "table_key"
+      ],
+      "primary_key": [
+        "table_observation_id"
+      ]
+    },
+    "model_table_permission": {
+      "foreign_keys": [
+        {
+          "column": "role_id",
+          "ref_column": "role_id",
+          "ref_table": "model_role"
+        }
+      ],
+      "natural_key": [
+        "role_id",
+        "table_name",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "role_id"
+      ],
+      "primary_key": [
+        "table_permission_id"
+      ]
+    },
+    "ownership_assignment": {
+      "foreign_keys": [],
+      "natural_key": [
+        "artifact_key",
+        "owner_principal_id",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "artifact_key"
+      ],
+      "primary_key": [
+        "ownership_assignment_id"
+      ]
+    },
+    "parser_outcome": {
+      "foreign_keys": [],
+      "natural_key": [
+        "source_observation_id",
+        "parser_version"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "parser_outcome_id"
+      ]
+    },
+    "quarantine_record": {
+      "foreign_keys": [],
+      "natural_key": [
+        "source_observation_id",
+        "record_key"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "quarantine_id"
+      ]
+    },
+    "refresh_event": {
+      "foreign_keys": [],
+      "natural_key": [
+        "model_id",
+        "request_id"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "refresh_event_id"
+      ]
+    },
+    "refreshable_observation": {
+      "foreign_keys": [],
+      "natural_key": [
+        "model_id",
+        "source_observation_id"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "refreshable_observation_id"
+      ]
+    },
+    "relationship_edge": {
+      "foreign_keys": [],
+      "natural_key": [
+        "source_object_key",
+        "relationship_type",
+        "target_reference",
+        "source_observation_id"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "relationship_edge_id"
+      ]
+    },
+    "report": {
+      "foreign_keys": [
+        {
+          "column": "artifact_key",
+          "ref_column": "artifact_key",
+          "ref_table": "artifact"
+        }
+      ],
+      "natural_key": [
+        "tenant_id",
+        "report_id"
+      ],
+      "parent_keys": [
+        "artifact_key"
+      ],
+      "primary_key": [
+        "report_key"
+      ]
+    },
+    "report_bookmark": {
+      "foreign_keys": [
+        {
+          "column": "report_key",
+          "ref_column": "report_key",
+          "ref_table": "report"
+        }
+      ],
+      "natural_key": [
+        "report_key",
+        "bookmark_name",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "report_key"
+      ],
+      "primary_key": [
+        "bookmark_id"
+      ]
+    },
+    "report_definition_observation": {
+      "foreign_keys": [
+        {
+          "column": "report_key",
+          "ref_column": "report_key",
+          "ref_table": "report"
+        }
+      ],
+      "natural_key": [
+        "report_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "report_key"
+      ],
+      "primary_key": [
+        "report_definition_observation_id"
+      ]
+    },
+    "report_filter": {
+      "foreign_keys": [],
+      "natural_key": [
+        "owner_object_key",
+        "filter_name",
+        "source_observation_id"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "filter_id"
+      ]
+    },
+    "report_model_binding": {
+      "foreign_keys": [
+        {
+          "column": "report_key",
+          "ref_column": "report_key",
+          "ref_table": "report"
+        }
+      ],
+      "natural_key": [
+        "report_key",
+        "model_id",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "report_key"
+      ],
+      "primary_key": [
+        "binding_id"
+      ]
+    },
+    "report_observation": {
+      "foreign_keys": [
+        {
+          "column": "report_key",
+          "ref_column": "report_key",
+          "ref_table": "report"
+        }
+      ],
+      "natural_key": [
+        "report_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "report_key",
+        "workspace_key"
+      ],
+      "primary_key": [
+        "report_observation_id"
+      ]
+    },
+    "report_page": {
+      "foreign_keys": [
+        {
+          "column": "report_key",
+          "ref_column": "report_key",
+          "ref_table": "report"
+        }
+      ],
+      "natural_key": [
+        "report_key",
+        "page_name"
+      ],
+      "parent_keys": [
+        "report_key"
+      ],
+      "primary_key": [
+        "page_key"
+      ]
+    },
+    "report_page_observation": {
+      "foreign_keys": [
+        {
+          "column": "page_key",
+          "ref_column": "page_key",
+          "ref_table": "report_page"
+        }
+      ],
+      "natural_key": [
+        "page_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "page_key"
+      ],
+      "primary_key": [
+        "page_observation_id"
+      ]
+    },
+    "report_sort": {
+      "foreign_keys": [
+        {
+          "column": "visual_key",
+          "ref_column": "visual_key",
+          "ref_table": "report_visual"
+        }
+      ],
+      "natural_key": [
+        "visual_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "visual_key"
+      ],
+      "primary_key": [
+        "sort_id"
+      ]
+    },
+    "report_visual": {
+      "foreign_keys": [
+        {
+          "column": "page_key",
+          "ref_column": "page_key",
+          "ref_table": "report_page"
+        }
+      ],
+      "natural_key": [
+        "page_key",
+        "visual_name"
+      ],
+      "parent_keys": [
+        "page_key"
+      ],
+      "primary_key": [
+        "visual_key"
+      ]
+    },
+    "report_visual_field_reference": {
+      "foreign_keys": [
+        {
+          "column": "visual_key",
+          "ref_column": "visual_key",
+          "ref_table": "report_visual"
+        }
+      ],
+      "natural_key": [
+        "visual_key",
+        "query_ref",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "visual_key"
+      ],
+      "primary_key": [
+        "field_reference_id"
+      ]
+    },
+    "report_visual_observation": {
+      "foreign_keys": [
+        {
+          "column": "visual_key",
+          "ref_column": "visual_key",
+          "ref_table": "report_visual"
+        }
+      ],
+      "natural_key": [
+        "visual_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "visual_key"
+      ],
+      "primary_key": [
+        "visual_observation_id"
+      ]
+    },
+    "semantic_model": {
+      "foreign_keys": [
+        {
+          "column": "artifact_key",
+          "ref_column": "artifact_key",
+          "ref_table": "artifact"
+        }
+      ],
+      "natural_key": [
+        "tenant_id",
+        "model_id"
+      ],
+      "parent_keys": [
+        "artifact_key"
+      ],
+      "primary_key": [
+        "model_key"
+      ]
+    },
+    "semantic_model_definition_observation": {
+      "foreign_keys": [
+        {
+          "column": "model_key",
+          "ref_column": "model_key",
+          "ref_table": "semantic_model"
+        }
+      ],
+      "natural_key": [
+        "model_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "model_key"
+      ],
+      "primary_key": [
+        "model_definition_observation_id"
+      ]
+    },
+    "semantic_model_observation": {
+      "foreign_keys": [
+        {
+          "column": "model_key",
+          "ref_column": "model_key",
+          "ref_table": "semantic_model"
+        }
+      ],
+      "natural_key": [
+        "model_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "model_key",
+        "workspace_key"
+      ],
+      "primary_key": [
+        "model_observation_id"
+      ]
+    },
+    "source_conflict": {
+      "foreign_keys": [],
+      "natural_key": [
+        "entity_key",
+        "attribute_name",
+        "source_observation_id"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "conflict_id"
+      ]
+    },
+    "tenant": {
+      "foreign_keys": [],
+      "natural_key": [
+        "tenant_id"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "tenant_id"
+      ]
+    },
+    "tenant_setting_observation": {
+      "foreign_keys": [
+        {
+          "column": "tenant_id",
+          "ref_column": "tenant_id",
+          "ref_table": "tenant"
+        }
+      ],
+      "natural_key": [
+        "setting_name",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "tenant_id"
+      ],
+      "primary_key": [
+        "tenant_setting_observation_id"
+      ]
+    },
+    "transformation_run": {
+      "foreign_keys": [],
+      "natural_key": [
+        "transformation_run_id"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "transformation_run_id"
+      ]
+    },
+    "unresolved_principal": {
+      "foreign_keys": [],
+      "natural_key": [
+        "source_observation_id",
+        "principal_reference"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "unresolved_principal_id"
+      ]
+    },
+    "unresolved_reference": {
+      "foreign_keys": [],
+      "natural_key": [
+        "source_object_key",
+        "target_reference",
+        "source_observation_id"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "unresolved_reference_id"
+      ]
+    },
+    "user_license_assignment": {
+      "foreign_keys": [],
+      "natural_key": [
+        "principal_id",
+        "sku_id",
+        "source_observation_id"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "license_assignment_id"
+      ]
+    },
+    "workload_requirement": {
+      "foreign_keys": [],
+      "natural_key": [
+        "workload_id"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "workload_requirement_id"
+      ]
+    },
+    "workspace": {
+      "foreign_keys": [
+        {
+          "column": "tenant_id",
+          "ref_column": "tenant_id",
+          "ref_table": "tenant"
+        }
+      ],
+      "natural_key": [
+        "tenant_id",
+        "workspace_id"
+      ],
+      "parent_keys": [
+        "tenant_id"
+      ],
+      "primary_key": [
+        "workspace_key"
+      ]
+    },
+    "workspace_capacity_assignment": {
+      "foreign_keys": [
+        {
+          "column": "workspace_key",
+          "ref_column": "workspace_key",
+          "ref_table": "workspace"
+        }
+      ],
+      "natural_key": [
+        "workspace_key",
+        "capacity_id",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "workspace_key"
+      ],
+      "primary_key": [
+        "assignment_id"
+      ]
+    },
+    "workspace_observation": {
+      "foreign_keys": [
+        {
+          "column": "workspace_key",
+          "ref_column": "workspace_key",
+          "ref_table": "workspace"
+        }
+      ],
+      "natural_key": [
+        "workspace_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "workspace_key"
+      ],
+      "primary_key": [
+        "workspace_observation_id"
+      ]
+    },
+    "workspace_role_assignment": {
+      "foreign_keys": [
+        {
+          "column": "workspace_key",
+          "ref_column": "workspace_key",
+          "ref_table": "workspace"
+        }
+      ],
+      "natural_key": [
+        "workspace_key",
+        "principal_key",
+        "workspace_role",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "workspace_key"
+      ],
+      "primary_key": [
+        "role_assignment_id"
+      ]
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "contract_status": "proposed_de06a_design",
+  "relationships": [
+    {
+      "from_table": "workspace",
+      "to_table": "tenant",
+      "type": "tenant_contains_workspace"
+    },
+    {
+      "from_table": "workspace_capacity_assignment",
+      "to_table": "capacity",
+      "type": "workspace_capacity"
+    },
+    {
+      "from_table": "artifact",
+      "to_table": "workspace",
+      "type": "workspace_contains_artifact"
+    },
+    {
+      "from_table": "report",
+      "to_table": "artifact",
+      "type": "artifact_is_report"
+    },
+    {
+      "from_table": "semantic_model",
+      "to_table": "artifact",
+      "type": "artifact_is_model"
+    },
+    {
+      "from_table": "report_model_binding",
+      "to_table": "report",
+      "type": "report_to_model"
+    },
+    {
+      "from_table": "report_model_binding",
+      "to_table": "semantic_model",
+      "type": "report_to_model"
+    },
+    {
+      "from_table": "report_page",
+      "to_table": "report",
+      "type": "report_contains_page"
+    },
+    {
+      "from_table": "report_visual",
+      "to_table": "report_page",
+      "type": "page_contains_visual"
+    },
+    {
+      "from_table": "report_visual_field_reference",
+      "to_table": "report_visual",
+      "type": "visual_references_field"
+    },
+    {
+      "from_table": "model_table",
+      "to_table": "semantic_model",
+      "type": "model_contains_table"
+    },
+    {
+      "from_table": "model_column",
+      "to_table": "model_table",
+      "type": "table_contains_column"
+    },
+    {
+      "from_table": "model_measure",
+      "to_table": "model_table",
+      "type": "table_contains_measure"
+    },
+    {
+      "from_table": "model_relationship",
+      "to_table": "semantic_model",
+      "type": "model_relationship"
+    },
+    {
+      "from_table": "workspace_role_assignment",
+      "to_table": "workspace",
+      "type": "workspace_role"
+    },
+    {
+      "from_table": "activity_event",
+      "to_table": "artifact",
+      "type": "activity_targets_artifact"
+    },
+    {
+      "from_table": "refresh_event",
+      "to_table": "semantic_model",
+      "type": "refresh_of_model"
+    },
+    {
+      "from_table": "capacity",
+      "to_table": "tenant",
+      "type": "tenant_contains_capacity"
+    },
+    {
+      "from_table": "workspace_capacity_assignment",
+      "to_table": "workspace",
+      "type": "workspace_capacity"
+    },
+    {
+      "from_table": "directory_principal",
+      "to_table": "tenant",
+      "type": "tenant_contains_principal"
+    },
+    {
+      "from_table": "group_membership_observation",
+      "to_table": "directory_principal",
+      "type": "group_membership"
+    },
+    {
+      "from_table": "workspace_role_assignment",
+      "to_table": "directory_principal",
+      "type": "principal_workspace_role"
+    },
+    {
+      "from_table": "artifact_permission_assignment",
+      "to_table": "artifact",
+      "type": "artifact_permission"
+    },
+    {
+      "from_table": "ownership_assignment",
+      "to_table": "artifact",
+      "type": "artifact_ownership"
+    },
+    {
+      "from_table": "model_partition",
+      "to_table": "model_table",
+      "type": "table_contains_partition"
+    },
+    {
+      "from_table": "model_data_source",
+      "to_table": "semantic_model",
+      "type": "model_data_source"
+    },
+    {
+      "from_table": "model_expression",
+      "to_table": "semantic_model",
+      "type": "model_expression"
+    },
+    {
+      "from_table": "expression_dependency",
+      "to_table": "model_expression",
+      "type": "expression_dependency"
+    },
+    {
+      "from_table": "relationship_edge",
+      "to_table": "unresolved_reference",
+      "type": "generic_relationship"
+    },
+    {
+      "from_table": "activity_classification",
+      "to_table": "activity_event",
+      "type": "event_classification"
+    },
+    {
+      "from_table": "activity_attribution",
+      "to_table": "activity_event",
+      "type": "event_attribution"
+    },
+    {
+      "from_table": "gateway_observation",
+      "to_table": "gateway",
+      "type": "gateway_observation"
+    },
+    {
+      "from_table": "user_license_assignment",
+      "to_table": "directory_principal",
+      "type": "user_license"
+    },
+    {
+      "from_table": "evidence_lineage",
+      "to_table": "transformation_run",
+      "type": "lineage_run"
+    }
+  ]
+}

@@ -1,0 +1,3221 @@
+{
+  "approval_required": true,
+  "contract_status": "proposed_de06a_design",
+  "schema_version": "silver-schema-0",
+  "tables": [
+    {
+      "classification": "standardized_entity",
+      "column_count": 2,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "all"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Tenant identity.",
+      "domain": "inventory",
+      "foreign_keys": [],
+      "historical_behavior": "identity",
+      "implementation_phase": "DE-06B",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "tenant_id"
+      ],
+      "parent_keys": [],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "tenant_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one row per tenant",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "framework"
+      ],
+      "table_name": "tenant"
+    },
+    {
+      "classification": "standardized_entity",
+      "column_count": 3,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "observability",
+        "finops"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Capacity identity.",
+      "domain": "inventory",
+      "foreign_keys": [
+        {
+          "column": "tenant_id",
+          "ref_column": "tenant_id",
+          "ref_table": "tenant"
+        }
+      ],
+      "historical_behavior": "identity",
+      "implementation_phase": "DE-06B",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "tenant_id",
+        "capacity_id"
+      ],
+      "parent_keys": [
+        "tenant_id"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "capacity_key"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one row per capacity",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "powerbi.capacities"
+      ],
+      "table_name": "capacity"
+    },
+    {
+      "classification": "entity_observation",
+      "column_count": 13,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "observability",
+        "finops"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Capacity inventory observation.",
+      "domain": "inventory",
+      "foreign_keys": [
+        {
+          "column": "capacity_key",
+          "ref_column": "capacity_key",
+          "ref_table": "capacity"
+        }
+      ],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06B",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "capacity_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "capacity_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "capacity_observation_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one capacity observation",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "powerbi.capacities"
+      ],
+      "table_name": "capacity_observation"
+    },
+    {
+      "classification": "standardized_entity",
+      "column_count": 3,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "all"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Workspace identity.",
+      "domain": "inventory",
+      "foreign_keys": [
+        {
+          "column": "tenant_id",
+          "ref_column": "tenant_id",
+          "ref_table": "tenant"
+        }
+      ],
+      "historical_behavior": "identity",
+      "implementation_phase": "DE-06B",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "tenant_id",
+        "workspace_id"
+      ],
+      "parent_keys": [
+        "tenant_id"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "workspace_key"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one row per workspace",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "powerbi.workspace_scanner",
+        "fabric.admin_workspaces"
+      ],
+      "table_name": "workspace"
+    },
+    {
+      "classification": "entity_observation",
+      "column_count": 18,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "all"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Workspace inventory observation.",
+      "domain": "inventory",
+      "foreign_keys": [
+        {
+          "column": "workspace_key",
+          "ref_column": "workspace_key",
+          "ref_table": "workspace"
+        }
+      ],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06B",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "workspace_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "workspace_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "workspace_observation_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one workspace observation",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "powerbi.workspace_scanner",
+        "fabric.admin_workspaces"
+      ],
+      "table_name": "workspace_observation"
+    },
+    {
+      "classification": "standardized_entity",
+      "column_count": 4,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "all"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Report, model, dataflow, lakehouse, and other item identity.",
+      "domain": "inventory",
+      "foreign_keys": [
+        {
+          "column": "tenant_id",
+          "ref_column": "tenant_id",
+          "ref_table": "tenant"
+        }
+      ],
+      "historical_behavior": "identity",
+      "implementation_phase": "DE-06B",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "tenant_id",
+        "artifact_type",
+        "artifact_id"
+      ],
+      "parent_keys": [
+        "tenant_id"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "artifact_key"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one row per artifact",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "powerbi.workspace_scanner",
+        "fabric.items"
+      ],
+      "table_name": "artifact"
+    },
+    {
+      "classification": "entity_observation",
+      "column_count": 12,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "all"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Artifact inventory observation.",
+      "domain": "inventory",
+      "foreign_keys": [
+        {
+          "column": "artifact_key",
+          "ref_column": "artifact_key",
+          "ref_table": "artifact"
+        },
+        {
+          "column": "workspace_key",
+          "ref_column": "workspace_key",
+          "ref_table": "workspace"
+        }
+      ],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06B",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "artifact_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "artifact_key",
+        "workspace_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "artifact_observation_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one artifact observation",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "powerbi.workspace_scanner",
+        "fabric.items"
+      ],
+      "table_name": "artifact_observation"
+    },
+    {
+      "classification": "standardized_entity",
+      "column_count": 4,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "governance",
+        "access"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "User, group, or service principal identity.",
+      "domain": "identity",
+      "foreign_keys": [
+        {
+          "column": "tenant_id",
+          "ref_column": "tenant_id",
+          "ref_table": "tenant"
+        }
+      ],
+      "historical_behavior": "identity",
+      "implementation_phase": "DE-06B",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "tenant_id",
+        "principal_id"
+      ],
+      "parent_keys": [
+        "tenant_id"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "principal_key"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one row per principal",
+      "sensitivity": "confidential",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "graph.users",
+        "graph.groups",
+        "graph.service_principals"
+      ],
+      "table_name": "directory_principal"
+    },
+    {
+      "classification": "entity_observation",
+      "column_count": 13,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "governance",
+        "access"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Directory principal observation.",
+      "domain": "identity",
+      "foreign_keys": [
+        {
+          "column": "principal_key",
+          "ref_column": "principal_key",
+          "ref_table": "directory_principal"
+        }
+      ],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06B",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "principal_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "principal_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "principal_observation_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one principal observation",
+      "sensitivity": "confidential",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "graph.users",
+        "graph.groups",
+        "graph.service_principals"
+      ],
+      "table_name": "directory_principal_observation"
+    },
+    {
+      "classification": "relationship",
+      "column_count": 12,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "governance"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Direct or transitive group membership observation.",
+      "domain": "identity",
+      "foreign_keys": [
+        {
+          "column": "group_principal_key",
+          "ref_column": "principal_key",
+          "ref_table": "directory_principal"
+        }
+      ],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06B",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "group_principal_key",
+        "member_principal_key",
+        "membership_kind",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "group_principal_key",
+        "member_principal_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "membership_observation_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one membership observation",
+      "sensitivity": "confidential",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "graph.group_members",
+        "graph.group_transitive_members"
+      ],
+      "table_name": "group_membership_observation"
+    },
+    {
+      "classification": "entity_observation",
+      "column_count": 11,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "governance"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Employment status from the supplementary registry.",
+      "domain": "identity",
+      "foreign_keys": [],
+      "historical_behavior": "effective_dated",
+      "implementation_phase": "DE-06E",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "principal_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "principal_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "employment_observation_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one employment observation",
+      "sensitivity": "confidential",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "supplementary.employment_status"
+      ],
+      "table_name": "employment_status_observation"
+    },
+    {
+      "classification": "data_quality_record",
+      "column_count": 10,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "governance"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Principal references that could not be resolved.",
+      "domain": "identity",
+      "foreign_keys": [],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06B",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "source_observation_id",
+        "principal_reference"
+      ],
+      "parent_keys": [],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "unresolved_principal_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one unresolved principal reference",
+      "sensitivity": "confidential",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "multiple"
+      ],
+      "table_name": "unresolved_principal"
+    },
+    {
+      "classification": "relationship",
+      "column_count": 13,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "governance",
+        "observability"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Workspace role assignment observation.",
+      "domain": "access",
+      "foreign_keys": [
+        {
+          "column": "workspace_key",
+          "ref_column": "workspace_key",
+          "ref_table": "workspace"
+        }
+      ],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06B",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "workspace_key",
+        "principal_key",
+        "workspace_role",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "workspace_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "role_assignment_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one workspace role observation",
+      "sensitivity": "confidential",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "powerbi.workspace_access"
+      ],
+      "table_name": "workspace_role_assignment"
+    },
+    {
+      "classification": "relationship",
+      "column_count": 12,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "governance"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Artifact permission observation.",
+      "domain": "access",
+      "foreign_keys": [
+        {
+          "column": "artifact_key",
+          "ref_column": "artifact_key",
+          "ref_table": "artifact"
+        }
+      ],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06B",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "artifact_key",
+        "principal_id",
+        "access_right",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "artifact_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "permission_assignment_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one artifact permission observation",
+      "sensitivity": "confidential",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "powerbi.workspace_scanner",
+        "supplementary.item_permissions"
+      ],
+      "table_name": "artifact_permission_assignment"
+    },
+    {
+      "classification": "relationship",
+      "column_count": 11,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "governance",
+        "observability"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Ownership assignment from the ownership registry.",
+      "domain": "access",
+      "foreign_keys": [],
+      "historical_behavior": "effective_dated",
+      "implementation_phase": "DE-06E",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "artifact_key",
+        "owner_principal_id",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "artifact_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "ownership_assignment_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one ownership observation",
+      "sensitivity": "confidential",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "supplementary.ownership_registry"
+      ],
+      "table_name": "ownership_assignment"
+    },
+    {
+      "classification": "reference_dataset",
+      "column_count": 2,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "governance"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Approved external administrator.",
+      "domain": "access",
+      "foreign_keys": [],
+      "historical_behavior": "effective_dated",
+      "implementation_phase": "DE-06E",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "principal_id"
+      ],
+      "parent_keys": [],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "approved_admin_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one approved admin record",
+      "sensitivity": "confidential",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "supplementary.approved_external_admins"
+      ],
+      "table_name": "approved_external_admin"
+    },
+    {
+      "classification": "reference_dataset",
+      "column_count": 3,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "governance"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Approved governance exception.",
+      "domain": "governance",
+      "foreign_keys": [],
+      "historical_behavior": "effective_dated",
+      "implementation_phase": "DE-06E",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "exception_id"
+      ],
+      "parent_keys": [],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "exception_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one exception record",
+      "sensitivity": "confidential",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "supplementary.governance_exceptions"
+      ],
+      "table_name": "governance_exception"
+    },
+    {
+      "classification": "standardized_entity",
+      "column_count": 4,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "all"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Report identity.",
+      "domain": "report_structure",
+      "foreign_keys": [
+        {
+          "column": "artifact_key",
+          "ref_column": "artifact_key",
+          "ref_table": "artifact"
+        }
+      ],
+      "historical_behavior": "identity",
+      "implementation_phase": "DE-06B",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "tenant_id",
+        "report_id"
+      ],
+      "parent_keys": [
+        "artifact_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "report_key"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one row per report",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "powerbi.workspace_scanner"
+      ],
+      "table_name": "report"
+    },
+    {
+      "classification": "entity_observation",
+      "column_count": 21,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "all"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Report inventory observation.",
+      "domain": "report_structure",
+      "foreign_keys": [
+        {
+          "column": "report_key",
+          "ref_column": "report_key",
+          "ref_table": "report"
+        }
+      ],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06B",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "report_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "report_key",
+        "workspace_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "report_observation_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one report observation",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "powerbi.workspace_scanner",
+        "powerbi.admin_reports"
+      ],
+      "table_name": "report_observation"
+    },
+    {
+      "classification": "entity_observation",
+      "column_count": 12,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "discovery",
+        "optimization"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Native report definition observation.",
+      "domain": "report_structure",
+      "foreign_keys": [
+        {
+          "column": "report_key",
+          "ref_column": "report_key",
+          "ref_table": "report"
+        }
+      ],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06C",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "report_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "report_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "report_definition_observation_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one definition observation",
+      "sensitivity": "confidential",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "fabric.report_definition"
+      ],
+      "table_name": "report_definition_observation"
+    },
+    {
+      "classification": "standardized_entity",
+      "column_count": 3,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "discovery",
+        "optimization"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Report page identity.",
+      "domain": "report_structure",
+      "foreign_keys": [
+        {
+          "column": "report_key",
+          "ref_column": "report_key",
+          "ref_table": "report"
+        }
+      ],
+      "historical_behavior": "identity",
+      "implementation_phase": "DE-06C",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "report_key",
+        "page_name"
+      ],
+      "parent_keys": [
+        "report_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "page_key"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one row per report page",
+      "sensitivity": "confidential",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "fabric.report_definition"
+      ],
+      "table_name": "report_page"
+    },
+    {
+      "classification": "entity_observation",
+      "column_count": 14,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "discovery",
+        "optimization"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Report page observation.",
+      "domain": "report_structure",
+      "foreign_keys": [
+        {
+          "column": "page_key",
+          "ref_column": "page_key",
+          "ref_table": "report_page"
+        }
+      ],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06C",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "page_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "page_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "page_observation_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one page observation",
+      "sensitivity": "confidential",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "fabric.report_definition"
+      ],
+      "table_name": "report_page_observation"
+    },
+    {
+      "classification": "standardized_entity",
+      "column_count": 3,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "discovery",
+        "optimization"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Report visual identity.",
+      "domain": "report_structure",
+      "foreign_keys": [
+        {
+          "column": "page_key",
+          "ref_column": "page_key",
+          "ref_table": "report_page"
+        }
+      ],
+      "historical_behavior": "identity",
+      "implementation_phase": "DE-06C",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "page_key",
+        "visual_name"
+      ],
+      "parent_keys": [
+        "page_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "visual_key"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one row per visual",
+      "sensitivity": "confidential",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "fabric.report_definition"
+      ],
+      "table_name": "report_visual"
+    },
+    {
+      "classification": "entity_observation",
+      "column_count": 14,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "discovery",
+        "optimization"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Report visual observation.",
+      "domain": "report_structure",
+      "foreign_keys": [
+        {
+          "column": "visual_key",
+          "ref_column": "visual_key",
+          "ref_table": "report_visual"
+        }
+      ],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06C",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "visual_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "visual_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "visual_observation_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one visual observation",
+      "sensitivity": "confidential",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "fabric.report_definition"
+      ],
+      "table_name": "report_visual_observation"
+    },
+    {
+      "classification": "relationship",
+      "column_count": 15,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "discovery",
+        "optimization"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Visual field reference.",
+      "domain": "report_structure",
+      "foreign_keys": [
+        {
+          "column": "visual_key",
+          "ref_column": "visual_key",
+          "ref_table": "report_visual"
+        }
+      ],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06C",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "visual_key",
+        "query_ref",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "visual_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "field_reference_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one visual field reference observation",
+      "sensitivity": "confidential",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "fabric.report_definition"
+      ],
+      "table_name": "report_visual_field_reference"
+    },
+    {
+      "classification": "entity_observation",
+      "column_count": 11,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "optimization"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Report, page, or visual filter.",
+      "domain": "report_structure",
+      "foreign_keys": [],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06C",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "owner_object_key",
+        "filter_name",
+        "source_observation_id"
+      ],
+      "parent_keys": [],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "filter_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one filter observation",
+      "sensitivity": "confidential",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "fabric.report_definition"
+      ],
+      "table_name": "report_filter"
+    },
+    {
+      "classification": "entity_observation",
+      "column_count": 10,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "optimization"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Visual sort definition.",
+      "domain": "report_structure",
+      "foreign_keys": [
+        {
+          "column": "visual_key",
+          "ref_column": "visual_key",
+          "ref_table": "report_visual"
+        }
+      ],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06C",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "visual_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "visual_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "sort_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one sort observation",
+      "sensitivity": "confidential",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "fabric.report_definition"
+      ],
+      "table_name": "report_sort"
+    },
+    {
+      "classification": "entity_observation",
+      "column_count": 11,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "discovery"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Bookmark metadata when present in a definition.",
+      "domain": "report_structure",
+      "foreign_keys": [
+        {
+          "column": "report_key",
+          "ref_column": "report_key",
+          "ref_table": "report"
+        }
+      ],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06C",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "report_key",
+        "bookmark_name",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "report_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "bookmark_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one bookmark observation",
+      "sensitivity": "confidential",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "fabric.report_definition"
+      ],
+      "table_name": "report_bookmark"
+    },
+    {
+      "classification": "standardized_entity",
+      "column_count": 4,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "all"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Semantic model identity.",
+      "domain": "model_structure",
+      "foreign_keys": [
+        {
+          "column": "artifact_key",
+          "ref_column": "artifact_key",
+          "ref_table": "artifact"
+        }
+      ],
+      "historical_behavior": "identity",
+      "implementation_phase": "DE-06B",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "tenant_id",
+        "model_id"
+      ],
+      "parent_keys": [
+        "artifact_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "model_key"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one row per semantic model",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "powerbi.workspace_scanner"
+      ],
+      "table_name": "semantic_model"
+    },
+    {
+      "classification": "entity_observation",
+      "column_count": 17,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "all"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Semantic model inventory observation.",
+      "domain": "model_structure",
+      "foreign_keys": [
+        {
+          "column": "model_key",
+          "ref_column": "model_key",
+          "ref_table": "semantic_model"
+        }
+      ],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06B",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "model_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "model_key",
+        "workspace_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "model_observation_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one model observation",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "powerbi.workspace_scanner",
+        "powerbi.admin_datasets"
+      ],
+      "table_name": "semantic_model_observation"
+    },
+    {
+      "classification": "entity_observation",
+      "column_count": 12,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "discovery",
+        "optimization"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Native model definition observation.",
+      "domain": "model_structure",
+      "foreign_keys": [
+        {
+          "column": "model_key",
+          "ref_column": "model_key",
+          "ref_table": "semantic_model"
+        }
+      ],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06C",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "model_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "model_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "model_definition_observation_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one definition observation",
+      "sensitivity": "secret_risk",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "fabric.semantic_model_definition"
+      ],
+      "table_name": "semantic_model_definition_observation"
+    },
+    {
+      "classification": "standardized_entity",
+      "column_count": 3,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "discovery",
+        "optimization"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Model table identity.",
+      "domain": "model_structure",
+      "foreign_keys": [
+        {
+          "column": "model_key",
+          "ref_column": "model_key",
+          "ref_table": "semantic_model"
+        }
+      ],
+      "historical_behavior": "identity",
+      "implementation_phase": "DE-06C",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "model_key",
+        "table_name"
+      ],
+      "parent_keys": [
+        "model_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "table_key"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one row per model table",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "powerbi.workspace_scanner",
+        "fabric.semantic_model_definition"
+      ],
+      "table_name": "model_table"
+    },
+    {
+      "classification": "entity_observation",
+      "column_count": 12,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "discovery",
+        "optimization"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Model table observation.",
+      "domain": "model_structure",
+      "foreign_keys": [
+        {
+          "column": "table_key",
+          "ref_column": "table_key",
+          "ref_table": "model_table"
+        }
+      ],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06C",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "table_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "table_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "table_observation_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one table observation",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "powerbi.workspace_scanner",
+        "fabric.semantic_model_definition"
+      ],
+      "table_name": "model_table_observation"
+    },
+    {
+      "classification": "standardized_entity",
+      "column_count": 3,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "discovery",
+        "optimization"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Model column identity.",
+      "domain": "model_structure",
+      "foreign_keys": [
+        {
+          "column": "table_key",
+          "ref_column": "table_key",
+          "ref_table": "model_table"
+        }
+      ],
+      "historical_behavior": "identity",
+      "implementation_phase": "DE-06C",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "table_key",
+        "column_name"
+      ],
+      "parent_keys": [
+        "table_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "column_key"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one row per column",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "powerbi.workspace_scanner",
+        "fabric.semantic_model_definition"
+      ],
+      "table_name": "model_column"
+    },
+    {
+      "classification": "entity_observation",
+      "column_count": 14,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "discovery",
+        "optimization"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Model column observation.",
+      "domain": "model_structure",
+      "foreign_keys": [
+        {
+          "column": "column_key",
+          "ref_column": "column_key",
+          "ref_table": "model_column"
+        }
+      ],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06C",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "column_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "column_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "column_observation_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one column observation",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "powerbi.workspace_scanner",
+        "fabric.semantic_model_definition"
+      ],
+      "table_name": "model_column_observation"
+    },
+    {
+      "classification": "standardized_entity",
+      "column_count": 3,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "discovery",
+        "optimization",
+        "ai_authoring"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Model measure identity.",
+      "domain": "model_structure",
+      "foreign_keys": [
+        {
+          "column": "table_key",
+          "ref_column": "table_key",
+          "ref_table": "model_table"
+        }
+      ],
+      "historical_behavior": "identity",
+      "implementation_phase": "DE-06C",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "table_key",
+        "measure_name"
+      ],
+      "parent_keys": [
+        "table_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "measure_key"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one row per measure",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "powerbi.workspace_scanner",
+        "fabric.semantic_model_definition"
+      ],
+      "table_name": "model_measure"
+    },
+    {
+      "classification": "entity_observation",
+      "column_count": 14,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "discovery",
+        "optimization",
+        "ai_authoring"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Model measure observation.",
+      "domain": "model_structure",
+      "foreign_keys": [
+        {
+          "column": "measure_key",
+          "ref_column": "measure_key",
+          "ref_table": "model_measure"
+        }
+      ],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06C",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "measure_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "measure_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "measure_observation_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one measure observation",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "powerbi.workspace_scanner",
+        "fabric.semantic_model_definition"
+      ],
+      "table_name": "model_measure_observation"
+    },
+    {
+      "classification": "relationship",
+      "column_count": 10,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "optimization"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Model relationship identity.",
+      "domain": "model_structure",
+      "foreign_keys": [
+        {
+          "column": "model_key",
+          "ref_column": "model_key",
+          "ref_table": "semantic_model"
+        }
+      ],
+      "historical_behavior": "identity",
+      "implementation_phase": "DE-06C",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "model_key",
+        "relationship_name"
+      ],
+      "parent_keys": [
+        "model_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "model_relationship_key"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one row per model relationship",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "fabric.semantic_model_definition",
+        "powerbi.workspace_scanner"
+      ],
+      "table_name": "model_relationship"
+    },
+    {
+      "classification": "entity_observation",
+      "column_count": 15,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "optimization"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Model relationship observation.",
+      "domain": "model_structure",
+      "foreign_keys": [
+        {
+          "column": "model_relationship_key",
+          "ref_column": "model_relationship_key",
+          "ref_table": "model_relationship"
+        }
+      ],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06C",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "model_relationship_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "model_relationship_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "model_relationship_observation_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one relationship observation",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "fabric.semantic_model_definition"
+      ],
+      "table_name": "model_relationship_observation"
+    },
+    {
+      "classification": "standardized_entity",
+      "column_count": 3,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "optimization"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Model partition identity.",
+      "domain": "model_structure",
+      "foreign_keys": [
+        {
+          "column": "table_key",
+          "ref_column": "table_key",
+          "ref_table": "model_table"
+        }
+      ],
+      "historical_behavior": "identity",
+      "implementation_phase": "DE-06C",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "table_key",
+        "partition_name"
+      ],
+      "parent_keys": [
+        "table_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "partition_key"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one row per partition",
+      "sensitivity": "confidential",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "fabric.semantic_model_definition"
+      ],
+      "table_name": "model_partition"
+    },
+    {
+      "classification": "entity_observation",
+      "column_count": 11,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "optimization"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Model partition observation.",
+      "domain": "model_structure",
+      "foreign_keys": [
+        {
+          "column": "partition_key",
+          "ref_column": "partition_key",
+          "ref_table": "model_partition"
+        }
+      ],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06C",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "partition_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "partition_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "partition_observation_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one partition observation",
+      "sensitivity": "confidential",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "fabric.semantic_model_definition"
+      ],
+      "table_name": "model_partition_observation"
+    },
+    {
+      "classification": "entity_observation",
+      "column_count": 12,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "optimization",
+        "governance"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Restricted DAX, Power Query, SQL, and security expressions.",
+      "domain": "model_structure",
+      "foreign_keys": [],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06C",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "owner_object_key",
+        "expression_kind",
+        "source_observation_id"
+      ],
+      "parent_keys": [],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "expression_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one expression observation",
+      "sensitivity": "secret_risk",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "fabric.semantic_model_definition",
+        "powerbi.workspace_scanner"
+      ],
+      "table_name": "model_expression"
+    },
+    {
+      "classification": "standardized_entity",
+      "column_count": 3,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "optimization"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Calculation group identity.",
+      "domain": "model_structure",
+      "foreign_keys": [
+        {
+          "column": "model_key",
+          "ref_column": "model_key",
+          "ref_table": "semantic_model"
+        }
+      ],
+      "historical_behavior": "identity",
+      "implementation_phase": "DE-06C",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "model_key",
+        "calculation_group_name"
+      ],
+      "parent_keys": [
+        "model_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "calculation_group_key"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one row per calculation group",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "fabric.semantic_model_definition"
+      ],
+      "table_name": "model_calculation_group"
+    },
+    {
+      "classification": "entity_observation",
+      "column_count": 12,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "optimization"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Calculation item observation.",
+      "domain": "model_structure",
+      "foreign_keys": [
+        {
+          "column": "calculation_group_key",
+          "ref_column": "calculation_group_key",
+          "ref_table": "model_calculation_group"
+        }
+      ],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06C",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "calculation_group_key",
+        "calculation_item_name",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "calculation_group_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "calculation_item_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one calculation item observation",
+      "sensitivity": "confidential",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "fabric.semantic_model_definition"
+      ],
+      "table_name": "model_calculation_item"
+    },
+    {
+      "classification": "entity_observation",
+      "column_count": 10,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "optimization"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Hierarchy observation.",
+      "domain": "model_structure",
+      "foreign_keys": [
+        {
+          "column": "table_key",
+          "ref_column": "table_key",
+          "ref_table": "model_table"
+        }
+      ],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06C",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "table_key",
+        "hierarchy_name",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "table_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "hierarchy_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one hierarchy observation",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "fabric.semantic_model_definition"
+      ],
+      "table_name": "model_hierarchy"
+    },
+    {
+      "classification": "entity_observation",
+      "column_count": 11,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "governance"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Model role observation.",
+      "domain": "model_structure",
+      "foreign_keys": [
+        {
+          "column": "model_key",
+          "ref_column": "model_key",
+          "ref_table": "semantic_model"
+        }
+      ],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06C",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "model_key",
+        "role_name",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "model_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "role_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one role observation",
+      "sensitivity": "confidential",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "powerbi.workspace_scanner",
+        "fabric.semantic_model_definition"
+      ],
+      "table_name": "model_role"
+    },
+    {
+      "classification": "entity_observation",
+      "column_count": 11,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "governance"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Table permission observation.",
+      "domain": "model_structure",
+      "foreign_keys": [
+        {
+          "column": "role_id",
+          "ref_column": "role_id",
+          "ref_table": "model_role"
+        }
+      ],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06C",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "role_id",
+        "table_name",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "role_id"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "table_permission_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one table permission observation",
+      "sensitivity": "confidential",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "fabric.semantic_model_definition"
+      ],
+      "table_name": "model_table_permission"
+    },
+    {
+      "classification": "entity_observation",
+      "column_count": 12,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "governance"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Column permission observation.",
+      "domain": "model_structure",
+      "foreign_keys": [
+        {
+          "column": "role_id",
+          "ref_column": "role_id",
+          "ref_table": "model_role"
+        }
+      ],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06C",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "role_id",
+        "table_name",
+        "column_name",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "role_id"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "column_permission_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one column permission observation",
+      "sensitivity": "confidential",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "fabric.semantic_model_definition"
+      ],
+      "table_name": "model_column_permission"
+    },
+    {
+      "classification": "entity_observation",
+      "column_count": 11,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "optimization",
+        "operations"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Restricted data source reference.",
+      "domain": "model_structure",
+      "foreign_keys": [
+        {
+          "column": "model_key",
+          "ref_column": "model_key",
+          "ref_table": "semantic_model"
+        }
+      ],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06C",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "model_key",
+        "source_observation_id",
+        "data_source_reference"
+      ],
+      "parent_keys": [
+        "model_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "data_source_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one data source observation",
+      "sensitivity": "secret_risk",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "powerbi.workspace_scanner",
+        "fabric.semantic_model_definition"
+      ],
+      "table_name": "model_data_source"
+    },
+    {
+      "classification": "relationship",
+      "column_count": 11,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "observability",
+        "finops"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Workspace to capacity assignment observation.",
+      "domain": "relationships",
+      "foreign_keys": [
+        {
+          "column": "workspace_key",
+          "ref_column": "workspace_key",
+          "ref_table": "workspace"
+        }
+      ],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06D",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "workspace_key",
+        "capacity_id",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "workspace_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "assignment_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one assignment observation",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "powerbi.workspace_scanner",
+        "fabric.admin_workspaces"
+      ],
+      "table_name": "workspace_capacity_assignment"
+    },
+    {
+      "classification": "relationship",
+      "column_count": 15,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "all"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Report to semantic model binding.",
+      "domain": "relationships",
+      "foreign_keys": [
+        {
+          "column": "report_key",
+          "ref_column": "report_key",
+          "ref_table": "report"
+        }
+      ],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06D",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "report_key",
+        "model_id",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "report_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "binding_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one binding observation",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "powerbi.workspace_scanner",
+        "fabric.report_definition"
+      ],
+      "table_name": "report_model_binding"
+    },
+    {
+      "classification": "relationship",
+      "column_count": 15,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "discovery",
+        "optimization"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Generic derived, unresolved, or cross-domain relationship.",
+      "domain": "relationships",
+      "foreign_keys": [],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06D",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "source_object_key",
+        "relationship_type",
+        "target_reference",
+        "source_observation_id"
+      ],
+      "parent_keys": [],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "relationship_edge_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one relationship observation",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "multiple"
+      ],
+      "table_name": "relationship_edge"
+    },
+    {
+      "classification": "data_quality_record",
+      "column_count": 11,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "discovery",
+        "quality"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Unresolved object reference.",
+      "domain": "relationships",
+      "foreign_keys": [],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06D",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "source_object_key",
+        "target_reference",
+        "source_observation_id"
+      ],
+      "parent_keys": [],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "unresolved_reference_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one unresolved reference",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "multiple"
+      ],
+      "table_name": "unresolved_reference"
+    },
+    {
+      "classification": "relationship",
+      "column_count": 12,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "optimization"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Parsed or source-reported expression dependency.",
+      "domain": "relationships",
+      "foreign_keys": [],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06D",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "owner_object_key",
+        "target_reference",
+        "source_observation_id"
+      ],
+      "parent_keys": [],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "dependency_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one dependency observation",
+      "sensitivity": "confidential",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "derived.dax_parser",
+        "fabric.semantic_model_definition"
+      ],
+      "table_name": "expression_dependency"
+    },
+    {
+      "classification": "operational_event",
+      "column_count": 15,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "observability",
+        "adoption"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Standardized activity event.",
+      "domain": "activity",
+      "foreign_keys": [
+        {
+          "column": "tenant_id",
+          "ref_column": "tenant_id",
+          "ref_table": "tenant"
+        }
+      ],
+      "historical_behavior": "immutable_event",
+      "implementation_phase": "DE-06E",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "tenant_id",
+        "source_event_id"
+      ],
+      "parent_keys": [
+        "tenant_id"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "activity_event_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one activity event",
+      "sensitivity": "confidential",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "powerbi.activity_events"
+      ],
+      "table_name": "activity_event"
+    },
+    {
+      "classification": "derived_classification",
+      "column_count": 12,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "observability",
+        "adoption"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Reusable activity classification.",
+      "domain": "activity",
+      "foreign_keys": [
+        {
+          "column": "activity_event_id",
+          "ref_column": "activity_event_id",
+          "ref_table": "activity_event"
+        }
+      ],
+      "historical_behavior": "versioned_derived",
+      "implementation_phase": "DE-06E",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "activity_event_id",
+        "taxonomy_version"
+      ],
+      "parent_keys": [
+        "activity_event_id"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "classification_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one classification per event and taxonomy version",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "config.activity-operations"
+      ],
+      "table_name": "activity_classification"
+    },
+    {
+      "classification": "relationship",
+      "column_count": 12,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "observability",
+        "adoption"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Direct or indirect activity attribution.",
+      "domain": "activity",
+      "foreign_keys": [
+        {
+          "column": "activity_event_id",
+          "ref_column": "activity_event_id",
+          "ref_table": "activity_event"
+        }
+      ],
+      "historical_behavior": "versioned_derived",
+      "implementation_phase": "DE-06E",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "activity_event_id",
+        "target_artifact_id",
+        "attribution_kind"
+      ],
+      "parent_keys": [
+        "activity_event_id"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "attribution_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one attribution per event and target",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "powerbi.activity_events"
+      ],
+      "table_name": "activity_attribution"
+    },
+    {
+      "classification": "periodic_observation",
+      "column_count": 11,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "observability"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Activity evidence coverage by day.",
+      "domain": "activity",
+      "foreign_keys": [
+        {
+          "column": "tenant_id",
+          "ref_column": "tenant_id",
+          "ref_table": "tenant"
+        }
+      ],
+      "historical_behavior": "periodic_observation",
+      "implementation_phase": "DE-06E",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "tenant_id",
+        "activity_date"
+      ],
+      "parent_keys": [
+        "tenant_id"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "coverage_period_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one coverage day",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "powerbi.activity_events"
+      ],
+      "table_name": "activity_coverage_period"
+    },
+    {
+      "classification": "reference_dataset",
+      "column_count": 5,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "observability"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Versioned activity taxonomy.",
+      "domain": "activity",
+      "foreign_keys": [],
+      "historical_behavior": "versioned_reference",
+      "implementation_phase": "DE-06E",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "taxonomy_version",
+        "operation_name"
+      ],
+      "parent_keys": [],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "taxonomy_rule_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one operation classification rule",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "config.activity-operations"
+      ],
+      "table_name": "activity_taxonomy"
+    },
+    {
+      "classification": "operational_event",
+      "column_count": 14,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "observability",
+        "operations"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Refresh history event.",
+      "domain": "operations",
+      "foreign_keys": [],
+      "historical_behavior": "immutable_event",
+      "implementation_phase": "DE-06E",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "model_id",
+        "request_id"
+      ],
+      "parent_keys": [],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "refresh_event_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one refresh event",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "powerbi.refresh_history"
+      ],
+      "table_name": "refresh_event"
+    },
+    {
+      "classification": "periodic_observation",
+      "column_count": 10,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "operations"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Refreshables observation.",
+      "domain": "operations",
+      "foreign_keys": [],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06E",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "model_id",
+        "source_observation_id"
+      ],
+      "parent_keys": [],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "refreshable_observation_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one refreshable observation",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "powerbi.refreshables"
+      ],
+      "table_name": "refreshable_observation"
+    },
+    {
+      "classification": "standardized_entity",
+      "column_count": 3,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "operations"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Gateway identity.",
+      "domain": "operations",
+      "foreign_keys": [
+        {
+          "column": "tenant_id",
+          "ref_column": "tenant_id",
+          "ref_table": "tenant"
+        }
+      ],
+      "historical_behavior": "identity",
+      "implementation_phase": "DE-06E",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "tenant_id",
+        "gateway_id"
+      ],
+      "parent_keys": [
+        "tenant_id"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "gateway_key"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one row per gateway",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "powerbi.gateways",
+        "supplementary.gateway_inventory"
+      ],
+      "table_name": "gateway"
+    },
+    {
+      "classification": "entity_observation",
+      "column_count": 11,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "operations"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Gateway inventory observation.",
+      "domain": "operations",
+      "foreign_keys": [
+        {
+          "column": "gateway_key",
+          "ref_column": "gateway_key",
+          "ref_table": "gateway"
+        }
+      ],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06E",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "gateway_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "gateway_key"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "gateway_observation_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one gateway observation",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "powerbi.gateways",
+        "supplementary.gateway_inventory"
+      ],
+      "table_name": "gateway_observation"
+    },
+    {
+      "classification": "periodic_observation",
+      "column_count": 11,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "observability",
+        "operations"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Gateway availability interval.",
+      "domain": "operations",
+      "foreign_keys": [],
+      "historical_behavior": "periodic_observation",
+      "implementation_phase": "DE-06E",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "gateway_id",
+        "interval_start_at"
+      ],
+      "parent_keys": [],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "gateway_interval_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one availability interval",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "supplementary.gateway_availability"
+      ],
+      "table_name": "gateway_availability_interval"
+    },
+    {
+      "classification": "reference_dataset",
+      "column_count": 3,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "observability"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Model gateway architecture classification from supplementary evidence.",
+      "domain": "operations",
+      "foreign_keys": [],
+      "historical_behavior": "effective_dated",
+      "implementation_phase": "DE-06E",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "model_id"
+      ],
+      "parent_keys": [],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "architecture_assignment_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one architecture assignment",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "supplementary.gateway_architecture"
+      ],
+      "table_name": "gateway_architecture_assignment"
+    },
+    {
+      "classification": "periodic_observation",
+      "column_count": 13,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "observability",
+        "finops"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Capacity utilization or throttling observation.",
+      "domain": "capacity",
+      "foreign_keys": [],
+      "historical_behavior": "periodic_observation",
+      "implementation_phase": "DE-06E",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "capacity_id",
+        "interval_start_at",
+        "source_observation_id"
+      ],
+      "parent_keys": [],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "capacity_utilization_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one capacity hour or telemetry observation",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "supplementary.capacity_performance",
+        "telemetry.capacity_overview_events"
+      ],
+      "table_name": "capacity_utilization_observation"
+    },
+    {
+      "classification": "reference_dataset",
+      "column_count": 3,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "finops"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "License SKU inventory.",
+      "domain": "licensing",
+      "foreign_keys": [],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06E",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "sku_id",
+        "source_observation_id"
+      ],
+      "parent_keys": [],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "sku_observation_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one SKU observation",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "graph.subscribed_skus"
+      ],
+      "table_name": "license_sku"
+    },
+    {
+      "classification": "entity_observation",
+      "column_count": 13,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "finops"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "User license assignment.",
+      "domain": "licensing",
+      "foreign_keys": [],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06E",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "principal_id",
+        "sku_id",
+        "source_observation_id"
+      ],
+      "parent_keys": [],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "license_assignment_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one user-SKU assignment observation",
+      "sensitivity": "confidential",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "graph.user_license_assignments",
+        "graph.license_details"
+      ],
+      "table_name": "user_license_assignment"
+    },
+    {
+      "classification": "periodic_observation",
+      "column_count": 12,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "finops"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Commercial license expenditure.",
+      "domain": "licensing",
+      "foreign_keys": [],
+      "historical_behavior": "periodic_observation",
+      "implementation_phase": "DE-06E",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "period_start",
+        "sku_part_number"
+      ],
+      "parent_keys": [],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "license_expenditure_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one expenditure observation",
+      "sensitivity": "confidential",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "supplementary.license_expenditure"
+      ],
+      "table_name": "license_expenditure"
+    },
+    {
+      "classification": "periodic_observation",
+      "column_count": 12,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "finops"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Commercial capacity expenditure.",
+      "domain": "capacity",
+      "foreign_keys": [],
+      "historical_behavior": "periodic_observation",
+      "implementation_phase": "DE-06E",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "period_start",
+        "capacity_id"
+      ],
+      "parent_keys": [],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "capacity_expenditure_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one expenditure observation",
+      "sensitivity": "confidential",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "supplementary.capacity_expenditure"
+      ],
+      "table_name": "capacity_expenditure"
+    },
+    {
+      "classification": "reference_dataset",
+      "column_count": 3,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "finops"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Workload license or capacity requirement.",
+      "domain": "licensing",
+      "foreign_keys": [],
+      "historical_behavior": "effective_dated",
+      "implementation_phase": "DE-06E",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "workload_id"
+      ],
+      "parent_keys": [],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "workload_requirement_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one workload requirement",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "supplementary.workload_requirements"
+      ],
+      "table_name": "workload_requirement"
+    },
+    {
+      "classification": "reference_dataset",
+      "column_count": 3,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "governance"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Governance policy document.",
+      "domain": "governance",
+      "foreign_keys": [],
+      "historical_behavior": "versioned_reference",
+      "implementation_phase": "DE-06E",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "policy_version"
+      ],
+      "parent_keys": [],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "policy_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one policy version",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "supplementary.governance_policy"
+      ],
+      "table_name": "governance_policy"
+    },
+    {
+      "classification": "entity_observation",
+      "column_count": 10,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "governance",
+        "observability"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Content lifecycle observation.",
+      "domain": "governance",
+      "foreign_keys": [],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06E",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "artifact_id",
+        "source_observation_id"
+      ],
+      "parent_keys": [],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "lifecycle_observation_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one lifecycle observation",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "supplementary.content_lifecycle"
+      ],
+      "table_name": "content_lifecycle_observation"
+    },
+    {
+      "classification": "reference_dataset",
+      "column_count": 3,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "observability"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Model freshness requirement.",
+      "domain": "governance",
+      "foreign_keys": [],
+      "historical_behavior": "effective_dated",
+      "implementation_phase": "DE-06E",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "model_id"
+      ],
+      "parent_keys": [],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "freshness_requirement_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one freshness requirement",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "supplementary.freshness_requirements"
+      ],
+      "table_name": "freshness_requirement"
+    },
+    {
+      "classification": "operational_event",
+      "column_count": 11,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "observability"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Operational incident.",
+      "domain": "governance",
+      "foreign_keys": [],
+      "historical_behavior": "immutable_event",
+      "implementation_phase": "DE-06E",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "incident_id"
+      ],
+      "parent_keys": [],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "incident_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one incident",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "supplementary.incidents"
+      ],
+      "table_name": "incident"
+    },
+    {
+      "classification": "reference_dataset",
+      "column_count": 3,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "adoption"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Adoption target.",
+      "domain": "governance",
+      "foreign_keys": [],
+      "historical_behavior": "effective_dated",
+      "implementation_phase": "DE-06E",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "target_scope"
+      ],
+      "parent_keys": [],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "adoption_target_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one adoption target",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "supplementary.adoption_targets"
+      ],
+      "table_name": "adoption_target"
+    },
+    {
+      "classification": "entity_observation",
+      "column_count": 11,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "governance"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Tenant setting observation when acquired.",
+      "domain": "inventory",
+      "foreign_keys": [
+        {
+          "column": "tenant_id",
+          "ref_column": "tenant_id",
+          "ref_table": "tenant"
+        }
+      ],
+      "historical_behavior": "append_observation",
+      "implementation_phase": "DE-06E",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "setting_name",
+        "source_observation_id"
+      ],
+      "parent_keys": [
+        "tenant_id"
+      ],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "tenant_setting_observation_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one tenant setting observation",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "fabric.tenant_settings"
+      ],
+      "table_name": "tenant_setting_observation"
+    },
+    {
+      "classification": "provenance_record",
+      "column_count": 11,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "all"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Compact lineage from Silver rows to Bronze observations.",
+      "domain": "quality",
+      "foreign_keys": [],
+      "historical_behavior": "append_only",
+      "implementation_phase": "DE-06B",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "lineage_id"
+      ],
+      "parent_keys": [],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "lineage_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one lineage record",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "bronze"
+      ],
+      "table_name": "evidence_lineage"
+    },
+    {
+      "classification": "data_quality_record",
+      "column_count": 12,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "quality"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Parser outcome for a definition observation.",
+      "domain": "quality",
+      "foreign_keys": [],
+      "historical_behavior": "append_only",
+      "implementation_phase": "DE-06C",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "source_observation_id",
+        "parser_version"
+      ],
+      "parent_keys": [],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "parser_outcome_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one parser outcome",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "fabric.report_definition",
+        "fabric.semantic_model_definition"
+      ],
+      "table_name": "parser_outcome"
+    },
+    {
+      "classification": "data_quality_record",
+      "column_count": 12,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "quality"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Conflicting source observations for one attribute.",
+      "domain": "quality",
+      "foreign_keys": [],
+      "historical_behavior": "append_only",
+      "implementation_phase": "DE-06D",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "entity_key",
+        "attribute_name",
+        "source_observation_id"
+      ],
+      "parent_keys": [],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "conflict_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one conflict record",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "multiple"
+      ],
+      "table_name": "source_conflict"
+    },
+    {
+      "classification": "data_quality_record",
+      "column_count": 10,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "all"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Completeness at source, resource, entity, or attribute level.",
+      "domain": "quality",
+      "foreign_keys": [],
+      "historical_behavior": "append_only",
+      "implementation_phase": "DE-06B",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "scope_kind",
+        "scope_key",
+        "source_observation_id"
+      ],
+      "parent_keys": [],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "completeness_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one completeness record",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "bronze"
+      ],
+      "table_name": "completeness_record"
+    },
+    {
+      "classification": "data_quality_record",
+      "column_count": 12,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "quality"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Structured data quality issue.",
+      "domain": "quality",
+      "foreign_keys": [],
+      "historical_behavior": "append_only",
+      "implementation_phase": "DE-06F",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "issue_id"
+      ],
+      "parent_keys": [],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "issue_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one issue",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "silver"
+      ],
+      "table_name": "data_quality_issue"
+    },
+    {
+      "classification": "provenance_record",
+      "column_count": 11,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "operations"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Silver transformation run metadata.",
+      "domain": "quality",
+      "foreign_keys": [],
+      "historical_behavior": "append_only",
+      "implementation_phase": "DE-06B",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "transformation_run_id"
+      ],
+      "parent_keys": [],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "transformation_run_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one transformation run",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "silver"
+      ],
+      "table_name": "transformation_run"
+    },
+    {
+      "classification": "data_quality_record",
+      "column_count": 11,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "quality"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Unusable records held out of standardized tables.",
+      "domain": "quality",
+      "foreign_keys": [],
+      "historical_behavior": "append_only",
+      "implementation_phase": "DE-06E",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "source_observation_id",
+        "record_key"
+      ],
+      "parent_keys": [],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "quarantine_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one quarantined record",
+      "sensitivity": "confidential",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "multiple"
+      ],
+      "table_name": "quarantine_record"
+    },
+    {
+      "classification": "reference_dataset",
+      "column_count": 4,
+      "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
+      "consumers": [
+        "gold_compatibility"
+      ],
+      "deduplication_rule": "Keep independent observations. Deduplicate only identical event identities.",
+      "description": "Mapping from proposed Silver tables to current Gold inputs.",
+      "domain": "quality",
+      "foreign_keys": [],
+      "historical_behavior": "versioned_reference",
+      "implementation_phase": "DE-06F",
+      "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
+      "natural_key": [
+        "legacy_table",
+        "proposed_table"
+      ],
+      "parent_keys": [],
+      "partitioning": "none_unless_high_volume",
+      "primary_key": [
+        "compat_map_id"
+      ],
+      "publication": "related_key_csv",
+      "row_grain": "one compatibility mapping",
+      "sensitivity": "operational",
+      "source_authority_rule": "Preserve source observations. Canonical values are selected later by attribute authority.",
+      "source_contracts": [
+        "legacy_silver"
+      ],
+      "table_name": "legacy_silver_compat_map"
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "contract_status": "proposed_de06a_design",
+  "legacy_tables": [
+    "workspace_snapshot",
+    "report_snapshot",
+    "model_snapshot",
+    "fabric_workspace_snapshot",
+    "fabric_item_snapshot",
+    "capacity_snapshot",
+    "gateway_snapshot",
+    "user_snapshot",
+    "license_detail",
+    "access_assignment",
+    "access_extract",
+    "activity_event",
+    "refresh_attempt",
+    "refresh_extract",
+    "ownership",
+    "item_permission",
+    "content_lifecycle",
+    "freshness_requirement",
+    "gateway_architecture",
+    "gateway_interval",
+    "incident",
+    "capacity_hour",
+    "license_expenditure",
+    "capacity_expenditure",
+    "workload_requirement",
+    "governance_exception",
+    "approved_external_admin",
+    "quarantine",
+    "activity_coverage_day",
+    "ingestion_execution"
+  ],
+  "mappings": [
+    {
+      "consumer": "gold.kpis,gold.build",
+      "legacy_table": "workspace_snapshot",
+      "proposed_table": "workspace_observation"
+    },
+    {
+      "consumer": "gold.kpis,gold.build",
+      "legacy_table": "report_snapshot",
+      "proposed_table": "report_observation"
+    },
+    {
+      "consumer": "gold.kpis,gold.build",
+      "legacy_table": "model_snapshot",
+      "proposed_table": "semantic_model_observation"
+    },
+    {
+      "consumer": "gold.kpis",
+      "legacy_table": "fabric_workspace_snapshot",
+      "proposed_table": "workspace_observation"
+    },
+    {
+      "consumer": "gold.build",
+      "legacy_table": "fabric_item_snapshot",
+      "proposed_table": "artifact_observation"
+    },
+    {
+      "consumer": "gold.kpis,gold.build",
+      "legacy_table": "capacity_snapshot",
+      "proposed_table": "capacity_observation"
+    },
+    {
+      "consumer": "gold.build",
+      "legacy_table": "gateway_snapshot",
+      "proposed_table": "gateway_observation"
+    },
+    {
+      "consumer": "gold.kpis,gold.build",
+      "legacy_table": "user_snapshot",
+      "proposed_table": "directory_principal_observation"
+    },
+    {
+      "consumer": "gold.kpis",
+      "legacy_table": "license_detail",
+      "proposed_table": "user_license_assignment"
+    },
+    {
+      "consumer": "gold.kpis,gold.build",
+      "legacy_table": "access_assignment",
+      "proposed_table": "workspace_role_assignment"
+    },
+    {
+      "consumer": "gold.kpis",
+      "legacy_table": "access_extract",
+      "proposed_table": "completeness_record"
+    },
+    {
+      "consumer": "gold.kpis,gold.build,gold.consumption",
+      "legacy_table": "activity_event",
+      "proposed_table": "activity_event"
+    },
+    {
+      "consumer": "gold.kpis,gold.build",
+      "legacy_table": "refresh_attempt",
+      "proposed_table": "refresh_event"
+    },
+    {
+      "consumer": "gold.kpis",
+      "legacy_table": "refresh_extract",
+      "proposed_table": "completeness_record"
+    },
+    {
+      "consumer": "gold.kpis",
+      "legacy_table": "ownership",
+      "proposed_table": "ownership_assignment"
+    },
+    {
+      "consumer": "gold.kpis",
+      "legacy_table": "item_permission",
+      "proposed_table": "artifact_permission_assignment"
+    },
+    {
+      "consumer": "gold.kpis",
+      "legacy_table": "content_lifecycle",
+      "proposed_table": "content_lifecycle_observation"
+    },
+    {
+      "consumer": "gold.kpis",
+      "legacy_table": "freshness_requirement",
+      "proposed_table": "freshness_requirement"
+    },
+    {
+      "consumer": "gold.kpis",
+      "legacy_table": "gateway_architecture",
+      "proposed_table": "gateway_architecture_assignment"
+    },
+    {
+      "consumer": "gold.kpis",
+      "legacy_table": "gateway_interval",
+      "proposed_table": "gateway_availability_interval"
+    },
+    {
+      "consumer": "gold.kpis",
+      "legacy_table": "incident",
+      "proposed_table": "incident"
+    },
+    {
+      "consumer": "gold.kpis",
+      "legacy_table": "capacity_hour",
+      "proposed_table": "capacity_utilization_observation"
+    },
+    {
+      "consumer": "gold.kpis",
+      "legacy_table": "license_expenditure",
+      "proposed_table": "license_expenditure"
+    },
+    {
+      "consumer": "gold.kpis",
+      "legacy_table": "capacity_expenditure",
+      "proposed_table": "capacity_expenditure"
+    },
+    {
+      "consumer": "gold.kpis",
+      "legacy_table": "workload_requirement",
+      "proposed_table": "workload_requirement"
+    },
+    {
+      "consumer": "gold.kpis",
+      "legacy_table": "governance_exception",
+      "proposed_table": "governance_exception"
+    },
+    {
+      "consumer": "gold.kpis",
+      "legacy_table": "approved_external_admin",
+      "proposed_table": "approved_external_admin"
+    },
+    {
+      "consumer": "silver.summary",
+      "legacy_table": "quarantine",
+      "proposed_table": "quarantine_record"
+    },
+    {
+      "consumer": "gold.kpis",
+      "legacy_table": "activity_coverage_day",
+      "proposed_table": "activity_coverage_period"
+    },
+    {
+      "consumer": "operations",
+      "legacy_table": "ingestion_execution",
+      "proposed_table": "transformation_run"
+    }
+  ]
+}

@@ -22,6 +22,7 @@
 **/*.csv
 !**/sample-data/*.csv
 !**/sample-data/bronze/**/*.csv
+!**/sample-data/silver/**/*.csv
 
 # Power BI local settings/cache
 **/.pbi/localSettings.json

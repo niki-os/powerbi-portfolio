@@ -45,7 +45,11 @@ Accommodate optional XMLA runtime statistics, additional Fabric artifact metadat
 
 ## Outstanding decisions
 
-- Parser selection and versioning
-- Historical object identity rules
-- Attribute-level authority rules
-- How unresolved references are stored
+DE-06A recorded proposed resolutions for owner review:
+
+- Parser selection and versioning: format-aware parsers; TMDL as an optional adapter
+- Historical object identity rules: deterministic tenant-scoped keys and parent-scoped subartifact names
+- Attribute-level authority rules: machine-readable source authority matrix
+- Unresolved references: dedicated `unresolved_reference` table
+
+These proposals are not approved implementation until the owner reviews DE-06A.

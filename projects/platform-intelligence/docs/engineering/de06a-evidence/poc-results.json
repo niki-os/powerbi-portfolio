@@ -1,0 +1,253 @@
+{
+  "passed": true,
+  "poc1": {
+    "integrity": {
+      "corrupt": [],
+      "missing": [],
+      "note": "Unreferenced payloads are reported and are not deleted.",
+      "observations": 122,
+      "ok": true,
+      "unreferenced_payloads": [],
+      "verified_payload_references": 122
+    },
+    "model_completeness": "complete",
+    "model_format": "TMDL",
+    "model_observation_id": "obs-0b1878b747e9839c7cf68fc0ce6ed9a4",
+    "model_payload_bytes": 8376,
+    "model_resource_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+    "passed": true,
+    "purpose": "Bronze reader integration",
+    "report_completeness": "complete",
+    "report_format": "PBIR",
+    "report_observation_id": "obs-eeb31b97bcb14d3f85762efc8030f40f",
+    "report_payload_bytes": 13482,
+    "report_resource_id": "ec6c7718-2445-b9e6-1172-c328b7acc143",
+    "scanner_complete": 6,
+    "scanner_observations": 8,
+    "scanner_payload_bytes": 89
+  },
+  "poc10": {
+    "limitations": [
+      "DE-06A does not publish Silver CSV rows.",
+      "This POC only demonstrates a related-key selection strategy."
+    ],
+    "passed": true,
+    "purpose": "Repository sample consistency",
+    "related_keys_preserved": true,
+    "selected_keys": {
+      "column_name": "Amount",
+      "measure_name": "Revenue",
+      "model_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+      "page_name": "salespage000000000001",
+      "report_id": "ec6c7718-2445-b9e6-1172-c328b7acc143",
+      "visual_name": "cardrevenue000000001",
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e"
+    }
+  },
+  "poc2": {
+    "limitations": [
+      "POC decoding uses Base64 part extraction only.",
+      "This is not a production PBIR, TMDL, or TMSL parser."
+    ],
+    "model_formats": [
+      "TMDL",
+      "TMSL"
+    ],
+    "passed": true,
+    "pbir_part_count": 17,
+    "purpose": "Native format parsing feasibility",
+    "results": {
+      "fabric.report_definition:5eb248b4-2697-7727-1ed5-6baef7451786": [
+        {
+          "format": "PBIR-Legacy",
+          "observation_id": "obs-a91be84329cd0af01e1b24de763f0bd3",
+          "part_count": 2,
+          "part_paths": [
+            "definition.pbir",
+            "report.json"
+          ],
+          "unknown_keys": []
+        }
+      ],
+      "fabric.report_definition:ec6c7718-2445-b9e6-1172-c328b7acc143": [
+        {
+          "format": "PBIR",
+          "observation_id": "obs-eeb31b97bcb14d3f85762efc8030f40f",
+          "part_count": 17,
+          "part_paths": [
+            "definition.pbir",
+            "definition/bookmarks/bookmarks.json",
+            "definition/pages/detailpage00000000002/page.json",
+            "definition/pages/drillpage000000000005/page.json",
+            "definition/pages/hiddenpage00000000003/page.json",
+            "definition/pages/pages.json",
+            "definition/pages/salespage000000000001/page.json",
+            "definition/pages/salespage000000000001/visuals/bargrossprofit000002/visual.json",
+            "definition/pages/salespage000000000001/visuals/cardrevenue000000001/visual.json",
+            "definition/pages/salespage000000000001/visuals/linerevenue00000003/visual.json",
+            "definition/pages/salespage000000000001/visuals/matrixmargin0000005/visual.json",
+            "definition/pages/salespage000000000001/visuals/slicerregion0000006/visual.json"
+          ],
+          "unknown_keys": [
+            "simulatorNote"
+          ]
+        }
+      ],
+      "fabric.semantic_model_definition:a16f2a97-234f-0c76-a330-baca31659b4d": [
+        {
+          "format": "TMDL",
+          "observation_id": "obs-0b1878b747e9839c7cf68fc0ce6ed9a4",
+          "part_count": 13,
+          "part_paths": [
+            "definition.pbism",
+            "definition/cultures/en-US.tmdl",
+            "definition/database.tmdl",
+            "definition/expressions.tmdl",
+            "definition/model.tmdl",
+            "definition/relationships.tmdl",
+            "definition/roles/RegionReaders.tmdl",
+            "definition/tables/Calendar.tmdl",
+            "definition/tables/Customer.tmdl",
+            "definition/tables/Product.tmdl",
+            "definition/tables/Sales.tmdl",
+            "definition/tables/Time Intelligence.tmdl"
+          ],
+          "unknown_keys": [
+            "simulatorNote"
+          ]
+        },
+        {
+          "format": "TMSL",
+          "observation_id": "obs-373305581b52926ee7ab1ff442d6b661",
+          "part_count": 2,
+          "part_paths": [
+            "definition.pbism",
+            "model.bim"
+          ],
+          "unknown_keys": []
+        },
+        {
+          "format": "TMSL",
+          "observation_id": "obs-70b5580594976e853e62641130fb6f3b",
+          "part_count": 2,
+          "part_paths": [
+            "definition.pbism",
+            "model.bim"
+          ],
+          "unknown_keys": []
+        }
+      ]
+    }
+  },
+  "poc3": {
+    "column_name_present": true,
+    "identity_notes": [
+      "Page and visual identities use definition names, not display names.",
+      "Measure and column identities are parent-scoped names.",
+      "No immutable Microsoft measure identifier was present."
+    ],
+    "measure_name_present": true,
+    "model_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+    "page_display_name": "Sales Performance",
+    "page_name": "salespage000000000001",
+    "page_order": [
+      "salespage000000000001",
+      "detailpage00000000002",
+      "hiddenpage00000000003",
+      "tooltippage0000000004",
+      "drillpage000000000005"
+    ],
+    "passed": true,
+    "purpose": "Entity identity",
+    "report_id": "ec6c7718-2445-b9e6-1172-c328b7acc143",
+    "table_name_present": true,
+    "visual_name": "cardrevenue000000001",
+    "visual_type": "card"
+  },
+  "poc4": {
+    "definition_binding": "semanticmodelid=a16f2a97-234f-0c76-a330-baca31659b4d",
+    "model_workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+    "passed": true,
+    "purpose": "Cross-workspace binding",
+    "report_id": "8c3a31a8-d63c-6c55-53f0-0cc6a5c14030",
+    "report_workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+    "workspaces_differ": true
+  },
+  "poc5": {
+    "efficiency_runtime": {
+      "current_count": 107,
+      "early_cutoff_count": 32,
+      "later_cutoff_count": 107
+    },
+    "passed": true,
+    "purpose": "Historical selection",
+    "sample_runtime_current_count": 122,
+    "sample_runtime_early_cutoff_count": 122,
+    "sample_runtime_later_cutoff_count": 122,
+    "sample_runtime_note": "The sample acquisition runtime uses one evaluation timestamp, so cutoff selection is demonstrated on the efficiency runtime when available."
+  },
+  "poc6": {
+    "both_observations_retained": true,
+    "definition_observation_id": "obs-0b1878b747e9839c7cf68fc0ce6ed9a4",
+    "definition_tables": [
+      "Calendar",
+      "Customer",
+      "Product",
+      "Sales",
+      "Time Intelligence"
+    ],
+    "limitations": [
+      "This POC preserves both observations. It does not reconcile them."
+    ],
+    "passed": true,
+    "purpose": "Source conflict preservation",
+    "scanner_observation_id": "obs-1dcb2b76cca14d91347d88a6e0e7c5d1",
+    "scanner_tables": []
+  },
+  "poc7": {
+    "join_result": [
+      [
+        "Kinfield Workspace 1",
+        "Sales Performance"
+      ]
+    ],
+    "join_rows": 1,
+    "limitations": [
+      "Temporary POC tables are not Silver implementation output."
+    ],
+    "passed": true,
+    "purpose": "Parquet and DuckDB"
+  },
+  "poc8": {
+    "confirmed_column_token": true,
+    "confirmed_simple_measure": true,
+    "limitations": [
+      "Substring presence is not a dependency parser.",
+      "No DAX, Power Query, or SQL was executed."
+    ],
+    "passed": true,
+    "power_query_present": true,
+    "purpose": "Dependency extraction feasibility",
+    "unsupported_examples": [
+      "Dynamic DAX references",
+      "Complex CALCULATE filter contexts",
+      "Escaped identifiers beyond the demonstrated subset"
+    ]
+  },
+  "poc9": {
+    "general_structural_fields": {
+      "expression_present": true,
+      "measure_name": "Revenue",
+      "table_name": "Sales"
+    },
+    "limitations": [
+      "POC separation is representational. Restricted Silver tables are not implemented."
+    ],
+    "passed": true,
+    "purpose": "Sensitive metadata separation",
+    "restricted_fields_available_separately": {
+      "measure_expression": "SUM(Sales[Amount])",
+      "role_filter_present": true
+    }
+  }
+}

@@ -1,0 +1,290 @@
+{
+  "contract_status": "proposed_de06a_design",
+  "tables": {
+    "activity_attribution": [
+      "powerbi.activity_events"
+    ],
+    "activity_classification": [
+      "config.activity-operations"
+    ],
+    "activity_coverage_period": [
+      "powerbi.activity_events"
+    ],
+    "activity_event": [
+      "powerbi.activity_events"
+    ],
+    "activity_taxonomy": [
+      "config.activity-operations"
+    ],
+    "adoption_target": [
+      "supplementary.adoption_targets"
+    ],
+    "approved_external_admin": [
+      "supplementary.approved_external_admins"
+    ],
+    "artifact": [
+      "powerbi.workspace_scanner",
+      "fabric.items"
+    ],
+    "artifact_observation": [
+      "powerbi.workspace_scanner",
+      "fabric.items"
+    ],
+    "artifact_permission_assignment": [
+      "powerbi.workspace_scanner",
+      "supplementary.item_permissions"
+    ],
+    "capacity": [
+      "powerbi.capacities"
+    ],
+    "capacity_expenditure": [
+      "supplementary.capacity_expenditure"
+    ],
+    "capacity_observation": [
+      "powerbi.capacities"
+    ],
+    "capacity_utilization_observation": [
+      "supplementary.capacity_performance",
+      "telemetry.capacity_overview_events"
+    ],
+    "completeness_record": [
+      "bronze"
+    ],
+    "content_lifecycle_observation": [
+      "supplementary.content_lifecycle"
+    ],
+    "data_quality_issue": [
+      "silver"
+    ],
+    "directory_principal": [
+      "graph.users",
+      "graph.groups",
+      "graph.service_principals"
+    ],
+    "directory_principal_observation": [
+      "graph.users",
+      "graph.groups",
+      "graph.service_principals"
+    ],
+    "employment_status_observation": [
+      "supplementary.employment_status"
+    ],
+    "evidence_lineage": [
+      "bronze"
+    ],
+    "expression_dependency": [
+      "derived.dax_parser",
+      "fabric.semantic_model_definition"
+    ],
+    "freshness_requirement": [
+      "supplementary.freshness_requirements"
+    ],
+    "gateway": [
+      "powerbi.gateways",
+      "supplementary.gateway_inventory"
+    ],
+    "gateway_architecture_assignment": [
+      "supplementary.gateway_architecture"
+    ],
+    "gateway_availability_interval": [
+      "supplementary.gateway_availability"
+    ],
+    "gateway_observation": [
+      "powerbi.gateways",
+      "supplementary.gateway_inventory"
+    ],
+    "governance_exception": [
+      "supplementary.governance_exceptions"
+    ],
+    "governance_policy": [
+      "supplementary.governance_policy"
+    ],
+    "group_membership_observation": [
+      "graph.group_members",
+      "graph.group_transitive_members"
+    ],
+    "incident": [
+      "supplementary.incidents"
+    ],
+    "legacy_silver_compat_map": [
+      "legacy_silver"
+    ],
+    "license_expenditure": [
+      "supplementary.license_expenditure"
+    ],
+    "license_sku": [
+      "graph.subscribed_skus"
+    ],
+    "model_calculation_group": [
+      "fabric.semantic_model_definition"
+    ],
+    "model_calculation_item": [
+      "fabric.semantic_model_definition"
+    ],
+    "model_column": [
+      "powerbi.workspace_scanner",
+      "fabric.semantic_model_definition"
+    ],
+    "model_column_observation": [
+      "powerbi.workspace_scanner",
+      "fabric.semantic_model_definition"
+    ],
+    "model_column_permission": [
+      "fabric.semantic_model_definition"
+    ],
+    "model_data_source": [
+      "powerbi.workspace_scanner",
+      "fabric.semantic_model_definition"
+    ],
+    "model_expression": [
+      "fabric.semantic_model_definition",
+      "powerbi.workspace_scanner"
+    ],
+    "model_hierarchy": [
+      "fabric.semantic_model_definition"
+    ],
+    "model_measure": [
+      "powerbi.workspace_scanner",
+      "fabric.semantic_model_definition"
+    ],
+    "model_measure_observation": [
+      "powerbi.workspace_scanner",
+      "fabric.semantic_model_definition"
+    ],
+    "model_partition": [
+      "fabric.semantic_model_definition"
+    ],
+    "model_partition_observation": [
+      "fabric.semantic_model_definition"
+    ],
+    "model_relationship": [
+      "fabric.semantic_model_definition",
+      "powerbi.workspace_scanner"
+    ],
+    "model_relationship_observation": [
+      "fabric.semantic_model_definition"
+    ],
+    "model_role": [
+      "powerbi.workspace_scanner",
+      "fabric.semantic_model_definition"
+    ],
+    "model_table": [
+      "powerbi.workspace_scanner",
+      "fabric.semantic_model_definition"
+    ],
+    "model_table_observation": [
+      "powerbi.workspace_scanner",
+      "fabric.semantic_model_definition"
+    ],
+    "model_table_permission": [
+      "fabric.semantic_model_definition"
+    ],
+    "ownership_assignment": [
+      "supplementary.ownership_registry"
+    ],
+    "parser_outcome": [
+      "fabric.report_definition",
+      "fabric.semantic_model_definition"
+    ],
+    "quarantine_record": [
+      "multiple"
+    ],
+    "refresh_event": [
+      "powerbi.refresh_history"
+    ],
+    "refreshable_observation": [
+      "powerbi.refreshables"
+    ],
+    "relationship_edge": [
+      "multiple"
+    ],
+    "report": [
+      "powerbi.workspace_scanner"
+    ],
+    "report_bookmark": [
+      "fabric.report_definition"
+    ],
+    "report_definition_observation": [
+      "fabric.report_definition"
+    ],
+    "report_filter": [
+      "fabric.report_definition"
+    ],
+    "report_model_binding": [
+      "powerbi.workspace_scanner",
+      "fabric.report_definition"
+    ],
+    "report_observation": [
+      "powerbi.workspace_scanner",
+      "powerbi.admin_reports"
+    ],
+    "report_page": [
+      "fabric.report_definition"
+    ],
+    "report_page_observation": [
+      "fabric.report_definition"
+    ],
+    "report_sort": [
+      "fabric.report_definition"
+    ],
+    "report_visual": [
+      "fabric.report_definition"
+    ],
+    "report_visual_field_reference": [
+      "fabric.report_definition"
+    ],
+    "report_visual_observation": [
+      "fabric.report_definition"
+    ],
+    "semantic_model": [
+      "powerbi.workspace_scanner"
+    ],
+    "semantic_model_definition_observation": [
+      "fabric.semantic_model_definition"
+    ],
+    "semantic_model_observation": [
+      "powerbi.workspace_scanner",
+      "powerbi.admin_datasets"
+    ],
+    "source_conflict": [
+      "multiple"
+    ],
+    "tenant": [
+      "framework"
+    ],
+    "tenant_setting_observation": [
+      "fabric.tenant_settings"
+    ],
+    "transformation_run": [
+      "silver"
+    ],
+    "unresolved_principal": [
+      "multiple"
+    ],
+    "unresolved_reference": [
+      "multiple"
+    ],
+    "user_license_assignment": [
+      "graph.user_license_assignments",
+      "graph.license_details"
+    ],
+    "workload_requirement": [
+      "supplementary.workload_requirements"
+    ],
+    "workspace": [
+      "powerbi.workspace_scanner",
+      "fabric.admin_workspaces"
+    ],
+    "workspace_capacity_assignment": [
+      "powerbi.workspace_scanner",
+      "fabric.admin_workspaces"
+    ],
+    "workspace_observation": [
+      "powerbi.workspace_scanner",
+      "fabric.admin_workspaces"
+    ],
+    "workspace_role_assignment": [
+      "powerbi.workspace_access"
+    ]
+  }
+}
