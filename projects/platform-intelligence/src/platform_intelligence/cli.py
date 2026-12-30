@@ -32,6 +32,7 @@ def _add_ingest_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--size", default="small", choices=["small", "demo"])
     parser.add_argument("--evaluation-time", default="2026-12-15T12:00:00Z")
     parser.add_argument("--enable-report-definitions", action="store_true", help="Enable optional report definition acquisition for this run.")
+    parser.add_argument("--enable-semantic-model-definitions", action="store_true", help="Enable optional semantic model definition acquisition for this run.")
 
 
 def _print_manifests(manifests: list[dict]) -> int:
@@ -190,6 +191,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("inspect-completeness", help="Print acquisition completeness for the latest run.")
     sub.add_parser("inspect-scanner-coverage", help="Print Scanner metadata coverage for the latest run.")
     sub.add_parser("inspect-report-definitions", help="Print report definition coverage for the latest run.")
+    sub.add_parser("inspect-semantic-model-definitions", help="Print semantic model definition coverage for the latest run.")
     de041b = sub.add_parser("run-de041b-scenarios", help="Execute DE-04.1B Scanner metadata scenarios A-T.")
     de041b.add_argument("--output", help="Directory for sanitized scenario evidence.")
     demo_ingest = sub.add_parser("demo-ingest", help="Generate fictional tenant state and run Core discovery and acquisition.")
@@ -197,6 +199,8 @@ def main(argv: list[str] | None = None) -> int:
     demo_ingest.add_argument("--size", default="small", choices=["small", "demo"])
     de041c = sub.add_parser("run-de041c-scenarios", help="Execute DE-04.1C report definition scenarios A-X.")
     de041c.add_argument("--output", help="Directory for sanitized scenario evidence.")
+    de041d = sub.add_parser("run-de041d-scenarios", help="Execute DE-04.1D semantic model definition scenarios A-AE.")
+    de041d.add_argument("--output", help="Directory for sanitized scenario evidence.")
     de04 = sub.add_parser("run-de04-scenarios", help="Execute DE-04 validation scenarios A-S.")
     de04.add_argument("--output", help="Directory for sanitized scenario evidence.")
 
@@ -297,8 +301,10 @@ def main(argv: list[str] | None = None) -> int:
         "inspect-completeness",
         "inspect-scanner-coverage",
         "inspect-report-definitions",
+        "inspect-semantic-model-definitions",
         "run-de041b-scenarios",
         "run-de041c-scenarios",
+        "run-de041d-scenarios",
         "demo-ingest",
         "run-de04-scenarios",
     }:
@@ -534,6 +540,12 @@ def _handle_ingest_command(args, root: Path, runtime: Path) -> int:
             parents = ",".join((source.get("dependencies") or {}).get("depends_on") or []) or "-"
             print(f"{source['id']}\t{parents}\t{source['execution'].get('fanout')}")
         return 0
+    if args.command == "run-de041d-scenarios":
+        sys.path.insert(0, str(root))
+        from validation.run_de041d_scenarios import main as scenario_main
+
+        output = Path(args.output).resolve() if args.output else root / "runtime" / "d"
+        return scenario_main([str(root), str(output)])
     if args.command == "run-de041c-scenarios":
         sys.path.insert(0, str(root))
         from validation.run_de041c_scenarios import main as scenario_main
@@ -552,7 +564,7 @@ def _handle_ingest_command(args, root: Path, runtime: Path) -> int:
 
         output = Path(args.output).resolve() if args.output else root / "runtime" / "de04-scenarios"
         return scenario_main([str(root), str(output)])
-    if args.command in {"inspect-run", "inspect-completeness", "inspect-scanner-coverage", "inspect-report-definitions"}:
+    if args.command in {"inspect-run", "inspect-completeness", "inspect-scanner-coverage", "inspect-report-definitions", "inspect-semantic-model-definitions"}:
         path = runtime / "execution-state.json"
         if not path.is_file():
             print("No ingestion run state is available.", file=sys.stderr)
@@ -563,6 +575,9 @@ def _handle_ingest_command(args, root: Path, runtime: Path) -> int:
             payload = {"status": payload.get("status"), "status_counts": payload.get("status_counts"), "tasks": payload.get("tasks")}
         if args.command == "inspect-report-definitions":
             coverage_path = runtime / "bronze" / "manifests" / "report-definition-coverage.json"
+            payload = {"coverage": json.loads(coverage_path.read_text(encoding="utf-8")) if coverage_path.is_file() else None}
+        if args.command == "inspect-semantic-model-definitions":
+            coverage_path = runtime / "bronze" / "manifests" / "semantic-model-definition-coverage.json"
             payload = {"coverage": json.loads(coverage_path.read_text(encoding="utf-8")) if coverage_path.is_file() else None}
         if args.command == "inspect-scanner-coverage":
             coverage_files = sorted((runtime / "bronze" / "manifests").glob("*-scanner-coverage.json"))
@@ -617,6 +632,7 @@ def _handle_ingest_command(args, root: Path, runtime: Path) -> int:
         batch_size=getattr(args, "batch_size", None),
         evaluation_time=evaluation,
         report_definitions={"enabled": True} if getattr(args, "enable_report_definitions", False) else None,
+        semantic_model_definitions={"enabled": True} if getattr(args, "enable_semantic_model_definitions", False) else None,
     )
     if args.command == "resume-ingest":
         result = engine.resume()

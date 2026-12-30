@@ -1,0 +1,659 @@
+{
+  "generated_at": "2026-12-15T12:00:00+00:00",
+  "microsoft_endpoints_contacted": false,
+  "passed": true,
+  "scenarios": [
+    {
+      "actual": {
+        "model_posts": 0,
+        "model_status": "disabled",
+        "report_complete": true
+      },
+      "expected": {
+        "model_posts": 0,
+        "model_status": "disabled",
+        "report_complete": true
+      },
+      "id": "A",
+      "limitations": [
+        "Scanner and report definition acquisition remain available when model definitions are disabled."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Capability disabled"
+    },
+    {
+      "actual": {
+        "complete": 7,
+        "discovered": 9,
+        "posts": 8
+      },
+      "expected": {
+        "complete_gt": 0,
+        "posts_gt": 0
+      },
+      "id": "B",
+      "limitations": [
+        "Local simulation request counts are not enterprise performance measurements."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Initial definition acquisition"
+    },
+    {
+      "actual": {
+        "format": "TMDL",
+        "parts": true
+      },
+      "expected": {
+        "parts": true,
+        "status": 200
+      },
+      "id": "C",
+      "limitations": [
+        "Immediate 200 is documented."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Immediate definition response"
+    },
+    {
+      "actual": {
+        "async_complete": true,
+        "polls": 3,
+        "requests": 4
+      },
+      "expected": {
+        "complete": true,
+        "polls_gt": 0
+      },
+      "id": "D",
+      "limitations": [
+        "Simulator polls Running then Succeeded. That sequence is a simulator convention."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Asynchronous definition response"
+    },
+    {
+      "actual": {
+        "paths": [
+          "definition.pbism",
+          "definition/cultures/en-US.tmdl",
+          "definition/database.tmdl",
+          "definition/expressions.tmdl",
+          "definition/model.tmdl",
+          "definition/relationships.tmdl",
+          "definition/roles/RegionReaders.tmdl",
+          "definition/tables/Calendar.tmdl",
+          "definition/tables/Customer.tmdl",
+          "definition/tables/Product.tmdl",
+          "definition/tables/Sales.tmdl",
+          "definition/tables/Time Intelligence.tmdl",
+          "definition/unknownPart.tmdl"
+        ],
+        "sales_has_revenue": true
+      },
+      "expected": {
+        "paths": [
+          "definition/model.tmdl",
+          "definition/tables/Sales.tmdl",
+          "definition/relationships.tmdl"
+        ]
+      },
+      "id": "E",
+      "limitations": [
+        "Decoded inspection is not a production TMDL parser."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "TMDL definition evidence"
+    },
+    {
+      "actual": {
+        "format": "TMSL",
+        "has_bim": true
+      },
+      "expected": {
+        "format": "TMSL",
+        "model.bim": true
+      },
+      "id": "F",
+      "limitations": [
+        "TMSL was acquired independently and was not converted from TMDL."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "TMSL definition evidence"
+    },
+    {
+      "actual": {
+        "calculated_column": true,
+        "calculated_table": true,
+        "calculation_item": true,
+        "dynamic_format": true,
+        "measure": true
+      },
+      "expected": {
+        "calculated_column": "Gross Amount",
+        "calculated_table": "CALENDAR",
+        "calculation_item": "Year-to-Date",
+        "dynamic_format": "formatStringDefinition",
+        "measure": "Gross Profit"
+      },
+      "id": "G",
+      "limitations": [
+        "Expressions were preserved and not executed."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Advanced calculations"
+    },
+    {
+      "actual": {
+        "active": true,
+        "hierarchy": true,
+        "inactive": true
+      },
+      "expected": {
+        "active": "relationship sales-date",
+        "hierarchy": "hierarchy Calendar",
+        "inactive": "isActive: false"
+      },
+      "id": "H",
+      "limitations": [
+        "Relationship isActive syntax follows TOM property naming used by TMDL. Live tenant confirmation was not performed."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Relationships and hierarchies"
+    },
+    {
+      "actual": {
+        "archive": true,
+        "expression": true,
+        "import": true
+      },
+      "expected": {
+        "expression": "expression SalesSource",
+        "partitions": 2
+      },
+      "id": "I",
+      "limitations": [
+        "Partition queries and shared expressions were not executed."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Partitions and Power Query"
+    },
+    {
+      "actual": {
+        "ols": true,
+        "rls": true,
+        "role": true
+      },
+      "expected": {
+        "ols": "metadataPermission: none",
+        "rls": "[Region] = \"North\"",
+        "role": "role RegionReaders"
+      },
+      "id": "J",
+      "limitations": [
+        "Role definitions are not effective access. Role membership was not inferred."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Security definitions"
+    },
+    {
+      "actual": {
+        "cross_dataset": "a16f2a97-234f-0c76-a330-baca31659b4d",
+        "cross_workspace": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "posts_for_shared_model": 1
+      },
+      "expected": {
+        "cross_workspace_dataset": "a16f2a97-234f-0c76-a330-baca31659b4d",
+        "posts_for_shared_model": 1
+      },
+      "id": "K",
+      "limitations": [
+        "The model is acquired from semantic model inventory, not once per referencing report."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Shared and cross-workspace models"
+    },
+    {
+      "actual": {
+        "orphan_id": "22029be0-0c14-64a3-9fa5-aa231aa78744",
+        "orphan_status": "complete"
+      },
+      "expected": {
+        "orphan_status": "complete"
+      },
+      "id": "L",
+      "limitations": [
+        "Report discovery is not a prerequisite for model definition acquisition. The Scanner orphan named Model 1 is the fictional RealTime unsupported model."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Model without reports"
+    },
+    {
+      "actual": {
+        "complete": 2,
+        "ids": [
+          "574edcf1-7844-540b-386e-745cc0ac5c40",
+          "a16f2a97-234f-0c76-a330-baca31659b4d"
+        ]
+      },
+      "expected": {
+        "distinct_ids": 2
+      },
+      "id": "M",
+      "limitations": [
+        "Models are not deduplicated by name."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Duplicate names"
+    },
+    {
+      "actual": {
+        "complete": 7,
+        "unauthorized": "0c3c9d75-06b5-d6d8-29a8-ff801b7f11c6"
+      },
+      "expected": {
+        "other_complete": true,
+        "unauthorized": 1
+      },
+      "id": "N",
+      "limitations": [
+        "An inaccessible definition is not an empty model."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Resource access restriction"
+    },
+    {
+      "actual": {
+        "detail": "RealTime or otherwise unsupported semantic model types are not definition-acquisition candidates.",
+        "unsupported": "b541db2e-edf1-0f6e-f563-d207e69c2ceb"
+      },
+      "expected": {
+        "posts_for_unsupported": 0,
+        "unsupported": true
+      },
+      "id": "O",
+      "limitations": [
+        "RealTime skip is a simulator convention based on Scanner schema retrieval failure. The API documents OperationNotSupportedForItem."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Unsupported model or format"
+    },
+    {
+      "actual": {
+        "detail": "comparison=changed; format=TMDL; inspection=complete"
+      },
+      "expected": {
+        "comparison": "changed"
+      },
+      "id": "P",
+      "limitations": [
+        "Workspace modification is a conservative candidate signal, not proof that every model changed."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Incremental definition change"
+    },
+    {
+      "actual": {
+        "first": "comparison=no_prior; format=TMDL; inspection=complete",
+        "second": "comparison=unchanged; format=TMDL; inspection=complete"
+      },
+      "expected": {
+        "comparison": "unchanged"
+      },
+      "id": "Q",
+      "limitations": [
+        "Independent acquisition observations are retained when content is unchanged."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Unchanged definition"
+    },
+    {
+      "actual": {
+        "incremental_detail": null,
+        "reconciliation_detail": "comparison=changed; format=TMDL; inspection=complete"
+      },
+      "expected": {
+        "incremental_missed": true,
+        "reconciliation": "changed"
+      },
+      "id": "R",
+      "limitations": [
+        "The missed incremental signal is a simulator convention, not documented Microsoft behavior."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Reconciliation"
+    },
+    {
+      "actual": {
+        "complete": [
+          "a16f2a97-234f-0c76-a330-baca31659b4d"
+        ],
+        "other_checkpoint_unchanged": true
+      },
+      "expected": {
+        "only": "a16f2a97-234f-0c76-a330-baca31659b4d"
+      },
+      "id": "S",
+      "limitations": [
+        "Targeted acquisition does not advance unrelated checkpoints."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Targeted acquisition"
+    },
+    {
+      "actual": {
+        "disabled_posts": 0,
+        "expanded_complete": 7
+      },
+      "expected": {
+        "baseline_without_new_signal": true
+      },
+      "id": "T",
+      "limitations": [
+        "Enabling the capability establishes a baseline without requiring a new modification signal."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Capability and scope expansion"
+    },
+    {
+      "actual": {
+        "partial": "Interrupted after operation acceptance op-20261229-2.",
+        "resume_status": "complete",
+        "submits_after": 6,
+        "submits_before": 6
+      },
+      "expected": {
+        "submits_unchanged": true
+      },
+      "id": "U",
+      "limitations": [
+        "Resume continues the accepted operation and does not submit a second definition request."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Interrupted long-running operation"
+    },
+    {
+      "actual": {
+        "detail": "comparison=no_prior; format=TMDL; inspection=complete",
+        "status": "complete"
+      },
+      "expected": {
+        "eventual_complete": true
+      },
+      "id": "V",
+      "limitations": [
+        "GET result retries are bounded. A successful status is not acquisition success until the result is preserved."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Result retrieval failure"
+    },
+    {
+      "actual": {
+        "acquisition": "complete",
+        "inspection": "partial",
+        "limitations": [
+          "invalid_base64",
+          "malformed_tmdl",
+          "unsupported_payload_type"
+        ]
+      },
+      "expected": {
+        "acquisition": "complete",
+        "inspection": "partial"
+      },
+      "id": "W",
+      "limitations": [
+        "Original evidence is preserved when decoded inspection fails."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Malformed definition part"
+    },
+    {
+      "actual": {
+        "escaped": false,
+        "limitations": [
+          "unsafe_path:traversal"
+        ],
+        "path_check": "traversal"
+      },
+      "expected": {
+        "escaped": false,
+        "unsafe": "traversal"
+      },
+      "id": "X",
+      "limitations": [
+        "Unsafe paths cannot write outside the designated inspection location."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Unsafe definition part path"
+    },
+    {
+      "actual": {
+        "logs_omit": true,
+        "original_retains_sentinel": true,
+        "summary_omit": true
+      },
+      "expected": {
+        "logs_and_summary_omit_sentinel": true,
+        "original_retains_sentinel": true
+      },
+      "id": "Y",
+      "limitations": [
+        "Sanitized scenario output replaces the fictional sentinel."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Sensitive metadata protection"
+    },
+    {
+      "actual": {
+        "combinations": [
+          {
+            "model": false,
+            "model_posts": 0,
+            "profile": "core",
+            "report": false,
+            "report_posts": 0,
+            "status": "complete"
+          },
+          {
+            "model": false,
+            "model_posts": 0,
+            "profile": "core",
+            "report": true,
+            "report_posts": 12,
+            "status": "partial_success"
+          },
+          {
+            "model": true,
+            "model_posts": 8,
+            "profile": "core",
+            "report": false,
+            "report_posts": 0,
+            "status": "partial_success"
+          },
+          {
+            "model": true,
+            "model_posts": 8,
+            "profile": "core",
+            "report": true,
+            "report_posts": 12,
+            "status": "partial_success"
+          },
+          {
+            "model": false,
+            "model_posts": 0,
+            "profile": "extended",
+            "report": false,
+            "report_posts": 0,
+            "status": "complete"
+          },
+          {
+            "model": false,
+            "model_posts": 0,
+            "profile": "extended",
+            "report": true,
+            "report_posts": 12,
+            "status": "partial_success"
+          },
+          {
+            "model": true,
+            "model_posts": 8,
+            "profile": "extended",
+            "report": false,
+            "report_posts": 0,
+            "status": "partial_success"
+          },
+          {
+            "model": true,
+            "model_posts": 8,
+            "profile": "extended",
+            "report": true,
+            "report_posts": 12,
+            "status": "partial_success"
+          }
+        ]
+      },
+      "expected": {
+        "independent": true
+      },
+      "id": "Z",
+      "limitations": [
+        "Core and Extended Preview behavior remains independent of definition capabilities."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Capability independence"
+    },
+    {
+      "actual": {
+        "method": "POST",
+        "status": "failed",
+        "untrusted_calls": 0,
+        "url": "https://api.fabric.microsoft.com/v1/workspaces/7930c796-dbd1-71c8-1adf-e1bce68539ca/semanticModels/e4c060c4-0d70-24b4-2b1a-f979b4ad1ebd/getDefinition"
+      },
+      "expected": {
+        "audience_host": "api.fabric.microsoft.com",
+        "method": "POST",
+        "untrusted_forwarded": false
+      },
+      "id": "AA",
+      "limitations": [
+        "Mock authentication and a local transport were used. No live Microsoft endpoint was contacted."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Enterprise request construction"
+    },
+    {
+      "actual": {
+        "conflict": true,
+        "cross_dataset_workspace": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "cross_workspace_report": "8c3a31a8-d63c-6c55-53f0-0cc6a5c14030",
+        "dataset": "a16f2a97-234f-0c76-a330-baca31659b4d",
+        "definition_description": "Kinfield Sales definition",
+        "model_has_revenue": true,
+        "report_has_revenue": true,
+        "scanner_description": "Fictional semantic model Model 1",
+        "scanner_report": "ec6c7718-2445-b9e6-1172-c328b7acc143"
+      },
+      "expected": {
+        "conflict_preserved": true,
+        "cross_workspace": true,
+        "model_measure": "measure Revenue",
+        "report_measure": "Revenue"
+      },
+      "id": "AB",
+      "limitations": [
+        "Associations were established by validation matching on stable identifiers. This is not a production dependency graph. Conflicting descriptions were preserved independently."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Cross-source consistency"
+    },
+    {
+      "actual": {
+        "attempted": 8,
+        "changed": 0,
+        "complete": 7,
+        "discovered": 9,
+        "eligible": 8,
+        "failed": 0,
+        "not_due": 0,
+        "out_of_scope": 0,
+        "pending": 0,
+        "unauthorized": 1,
+        "unchanged": 0,
+        "unsupported": 1
+      },
+      "expected": {
+        "complete_gt": 0,
+        "fully_covered": false,
+        "unauthorized_gt": 0,
+        "unsupported_gt": 0
+      },
+      "id": "AC",
+      "limitations": [
+        "Successful retrieval among attempted models is not tenant-wide coverage. Pending outcomes are demonstrated by interrupted acquisition."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Partial acquisition"
+    },
+    {
+      "actual": {
+        "executed_in_this_suite": false,
+        "recorded_separately": true
+      },
+      "expected": {
+        "note": "Verified separately against evidence-4",
+        "score": 71.64272297979521
+      },
+      "id": "AD",
+      "limitations": [
+        "Historical evidence-4 replay is executed separately and is not rewritten by this suite."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Historical compatibility"
+    },
+    {
+      "actual": {
+        "exit_code": 0
+      },
+      "expected": {
+        "de041c_passed": true
+      },
+      "id": "AE",
+      "limitations": [
+        "DE-04.1C scenarios A-X were rerun after the shared definition refactor."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Shared infrastructure regression"
+    }
+  ]
+}

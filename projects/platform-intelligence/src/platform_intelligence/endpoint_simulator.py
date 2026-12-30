@@ -159,6 +159,7 @@ class StatefulSimulator:
             ("fabric", "GET", r"^/v1/workspaces/([^/]+)/items$", self._fabric_items),
             ("fabric", "GET", r"^/v1/admin/items$", self._fabric_admin_items),
             ("fabric", "POST", r"^/v1/workspaces/([^/]+)/reports/([^/]+)/getDefinition$", self._report_definition),
+            ("fabric", "POST", r"^/v1/workspaces/([^/]+)/semanticModels/([^/]+)/getDefinition$", self._semantic_model_definition),
             ("fabric", "GET", r"^/v1/operations/([^/]+)$", self._operation_state),
             ("fabric", "GET", r"^/v1/operations/([^/]+)/result$", self._operation_result),
             ("fabric", "GET", r"^/v1/admin/tenantsettings$", self._tenant_settings),
@@ -295,7 +296,7 @@ class StatefulSimulator:
             for item in self.state.datasets:
                 if item["workspaceId"] != workspace["id"]:
                     continue
-                dataset = {key: value for key, value in item.items() if key != "workspaceId"}
+                dataset = {key: value for key, value in item.items() if key not in {"workspaceId", "definitionProfile"}}
                 if not flags["dataset_schema"] or not detailed:
                     for key in ("tables", "expressions", "roles", "schemaRetrievalError", "schemaMayNotBeUpToDate", "relationships"):
                         dataset.pop(key, None)
@@ -401,10 +402,57 @@ class StatefulSimulator:
             return _json(202, None, headers, request)
         return _json(200, definition, request=request)
 
+    def _dataset_for(self, workspace_id: str, dataset_id: str) -> dict | None:
+        for item in self.state.datasets:
+            if item["id"] == dataset_id and item["workspaceId"] == workspace_id:
+                return item
+        return None
+
+    def _semantic_model_definition(self, request: ApiRequest, match) -> ApiResponse:
+        workspace_id, semantic_model_id = match.group(1), match.group(2)
+        dataset = self._dataset_for(workspace_id, semantic_model_id)
+        if dataset is None:
+            return _error(404, "ItemNotFound", "The semantic model identifier is unknown.", request)
+        profile = dataset.get("definitionProfile") or {}
+        response_kind = profile.get("response", "immediate")
+        if response_kind == "unauthorized":
+            return _error(403, "InsufficientPermissions", "Read and write permission is required for semantic model definition retrieval.", request)
+        if response_kind == "unsupported":
+            return _error(400, "OperationNotSupportedForItem", "Operation not supported for requested item.", request)
+        requested = _query(request).get("format")
+        definition = json.loads(json.dumps(profile.get("definition") or {"definition": {"parts": []}}))
+        if requested and definition.get("definition", {}).get("format") and requested != definition["definition"]["format"]:
+            return _error(400, "OperationNotSupportedForItem", "The requested definition format is not the stored format.", request)
+        if response_kind == "async":
+            self._scan_seq += 1
+            operation_id = f"op-{self.state.seed}-{self._scan_seq}"
+            self.scan_jobs[operation_id] = {
+                "id": operation_id,
+                "kind": "semantic_model_definition",
+                "status": "NotStarted",
+                "polls": 0,
+                "failed": profile.get("operation_failed", False),
+                "result": definition,
+                "result_failures": int(profile.get("result_failures") or 0),
+                "semantic_model_id": semantic_model_id,
+                "workspace_id": workspace_id,
+            }
+            location = f"https://api.fabric.microsoft.com/v1/operations/{operation_id}"
+            if profile.get("untrusted_location"):
+                location = f"https://untrusted.example/v1/operations/{operation_id}"
+            headers = {
+                "Content-Type": "application/json",
+                "Location": location,
+                "x-ms-operation-id": operation_id,
+                "Retry-After": "0",
+            }
+            return _json(202, None, headers, request)
+        return _json(200, definition, request=request)
+
     def _operation_state(self, request: ApiRequest, match) -> ApiResponse:
         operation_id = match.group(1)
         job = self.scan_jobs.get(operation_id)
-        if job is None or job.get("kind") != "report_definition":
+        if job is None or job.get("kind") not in {"report_definition", "semantic_model_definition"}:
             return _error(404, "UnknownError", "The operation identifier is unknown.", request)
         job["polls"] += 1
         if job.get("failed"):
@@ -432,7 +480,7 @@ class StatefulSimulator:
     def _operation_result(self, request: ApiRequest, match) -> ApiResponse:
         operation_id = match.group(1)
         job = self.scan_jobs.get(operation_id)
-        if job is None or job.get("kind") != "report_definition":
+        if job is None or job.get("kind") not in {"report_definition", "semantic_model_definition"}:
             return _error(404, "UnknownError", "The operation identifier is unknown.", request)
         if job.get("status") != "Succeeded":
             return _error(400, "UnknownError", "The operation result is not available.", request)

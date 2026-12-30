@@ -24,6 +24,7 @@ from platform_intelligence.rate_limit import RateLimiter
 from platform_intelligence.retry import RetryPolicy, TransportError
 from platform_intelligence.report_definition_capabilities import load_report_definition_capabilities
 from platform_intelligence.report_definition_evidence import content_fingerprint, inspect_definition, response_checksum
+from platform_intelligence.semantic_model_definition_capabilities import load_semantic_model_definition_capabilities
 from platform_intelligence.scanner_capabilities import load_scanner_capabilities
 from platform_intelligence.scanner_completeness import assess_scan_payload, merge_assessments
 from platform_intelligence.source_contracts import ContractError
@@ -135,6 +136,7 @@ class IngestionEngine:
         run_id: str | None = None,
         scanner_capabilities: dict | None = None,
         report_definitions: dict | None = None,
+        semantic_model_definitions: dict | None = None,
     ):
         self.project_root = project_root
         self.runtime_root = runtime_root
@@ -155,6 +157,7 @@ class IngestionEngine:
                 "query": query_pairs(resolved),
             }
         self.report_definitions = load_report_definition_capabilities(project_root, self.profile, report_definitions)
+        self.semantic_model_definitions = load_semantic_model_definition_capabilities(project_root, self.profile, semantic_model_definitions)
         self.catalog = load_executable_catalog(project_root)
         preview = set(self.profile.get("preview_sources_enabled") or [])
         self.runtime = CatalogRuntime(self.catalog, preview_enabled=preview)
@@ -180,6 +183,7 @@ class IngestionEngine:
         self.scan_jobs: dict[str, dict] = {}
         self.definition_operations: dict[str, dict] = {}
         self.report_inventory: dict[str, dict] = self._load_report_inventory()
+        self.model_inventory: dict[str, dict] = self._load_model_inventory()
         self.interrupt_after_definition_accept = False
         self.interrupt_after_pages: int | None = None
         self.interrupt_after_scanner_submit = False
@@ -290,12 +294,13 @@ class IngestionEngine:
                     pending["id"],
                     {
                         "id": pending["id"],
-                        "kind": "report_definition",
+                        "kind": pending.get("kind") or "report_definition",
                         "status": pending.get("status") or "NotStarted",
                         "polls": 1,
                         "failed": False,
                         "result": None,
                         "report_id": pending.get("report_id"),
+                        "semantic_model_id": pending.get("semantic_model_id"),
                         "workspace_id": pending.get("workspace_id"),
                     },
                 )
@@ -309,21 +314,23 @@ class IngestionEngine:
                 tasks.append(resumed)
                 if resumed.status in COMPLETE_STATUSES:
                     job["status"] = "complete"
-        source = self.sources.get("fabric.report_definition")
-        if source is not None:
-            for pending in list(self.definition_operations.values()):
-                if pending.get("status") not in {"Succeeded", "Failed", "complete"}:
-                    task = Task(pending["id"], source["id"], pending["report_id"], "", "resume")
-                    resumed = self._resume_definition(source, pending, task)
-                    tasks.append(resumed)
-                    if resumed.status in COMPLETE_STATUSES:
-                        pending["status"] = "complete"
+        for pending in list(self.definition_operations.values()):
+            source_id = pending.get("source_id") or "fabric.report_definition"
+            source = self.sources.get(source_id)
+            if source is None or pending.get("status") in {"Succeeded", "Failed", "complete"}:
+                continue
+            resource_id = pending.get("resource_id") or pending.get("report_id") or pending.get("semantic_model_id")
+            task = Task(pending["id"], source["id"], resource_id, "", "resume")
+            resumed = self._resume_definition(source, pending, task)
+            tasks.append(resumed)
+            if resumed.status in COMPLETE_STATUSES:
+                pending["status"] = "complete"
         if self.scan_jobs and "powerbi.modified_workspaces" in self.discovered:
             source = self.sources["powerbi.workspace_scanner"]
             tasks.append(self._execute_scanner(source, list(self.discovered["powerbi.modified_workspaces"]), "full"))
         pending = [item for item in state.get("tasks", []) if item.get("status") in {"partial", "failed", "running"}]
         for item in pending:
-            if item.get("source_id") in {"powerbi.workspace_scanner", "fabric.report_definition"}:
+            if item.get("source_id") in {"powerbi.workspace_scanner", "fabric.report_definition", "fabric.semantic_model_definition"}:
                 continue
             source = self.sources[item["source_id"]]
             tasks.append(self._execute_source(source, item.get("mode", "full"), None, item.get("resource_id", "")))
@@ -383,6 +390,8 @@ class IngestionEngine:
         execution = source["execution"]
         if source["id"] == "fabric.report_definition" and not self.report_definitions["capabilities"]["enabled"]:
             return "disabled"
+        if source["id"] == "fabric.semantic_model_definition" and not self.semantic_model_definitions["capabilities"]["enabled"]:
+            return "disabled"
         if execution["strategy"] == "unsupported" or source["id"] in {"graph.license_details", "powerbi.gateways"}:
             return "unsupported"
         if source["classification"] == "api":
@@ -438,8 +447,8 @@ class IngestionEngine:
                 scanner_tasks = [self._execute_scanner(source, resources, mode)]
                 self.discovery_status[source["id"]] = scanner_tasks[0].status
                 return scanner_tasks
-            if source["id"] == "fabric.report_definition":
-                return self._execute_report_definitions(source, mode, resource_ids)
+            if source["id"] in {"fabric.report_definition", "fabric.semantic_model_definition"}:
+                return self._execute_definitions(source, mode, resource_ids)
             fanout = execution.get("fanout") or "none"
             if fanout in {"none", ""}:
                 return [self._execute_source(source, mode, window, "")]
@@ -472,6 +481,13 @@ class IngestionEngine:
             if parent in self.discovery_status and self.discovery_status.get(parent) not in COMPLETE_STATUSES | {"partial"}:
                 return None
             return [item["reportId"] for item in self.report_inventory.values()]
+        if source["id"] == "fabric.semantic_model_definition":
+            parent = "powerbi.workspace_scanner"
+            if parent not in self.discovery_status and not self.model_inventory:
+                return None
+            if parent in self.discovery_status and self.discovery_status.get(parent) not in COMPLETE_STATUSES | {"partial"}:
+                return None
+            return [item["semanticModelId"] for item in self.model_inventory.values()]
         fanout = source["execution"].get("fanout") or "none"
         if fanout in {"none", ""}:
             parents = (source.get("dependencies") or {}).get("depends_on") or []
@@ -783,6 +799,7 @@ class IngestionEngine:
             json.dumps(coverage, indent=2, sort_keys=True).encode("utf-8"),
         )
         self._harvest_reports(artifacts)
+        self._harvest_models(artifacts)
         return task
 
     def _load_report_inventory(self) -> dict[str, dict]:
@@ -823,19 +840,88 @@ class IngestionEngine:
                     }
         self._save_report_inventory()
 
-    def _definition_due(self, candidate: dict, mode: str, targeted: list[str] | None) -> str:
-        config = self.report_definitions["capabilities"]
-        report_id = candidate["reportId"]
+    def _load_model_inventory(self) -> dict[str, dict]:
+        path = self.runtime_root / "model-inventory.json"
+        if not path.is_file():
+            return {}
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    def _save_model_inventory(self) -> None:
+        path = self.runtime_root / "model-inventory.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        atomic_write_text(path, json.dumps(self.model_inventory, indent=2, sort_keys=True) + "\n")
+
+    def _harvest_models(self, artifacts: list[dict]) -> None:
+        for artifact in artifacts:
+            if artifact.get("kind") != "result":
+                continue
+            path = self.runtime_root / artifact["path"]
+            if not path.is_file():
+                continue
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            for workspace in payload.get("workspaces") or []:
+                if not isinstance(workspace, dict):
+                    continue
+                for dataset in workspace.get("datasets") or []:
+                    if not isinstance(dataset, dict) or not dataset.get("id"):
+                        continue
+                    key = f"{workspace.get('id')}|{dataset.get('id')}"
+                    self.model_inventory[key] = {
+                        "workspaceId": workspace.get("id"),
+                        "semanticModelId": dataset.get("id"),
+                        "name": dataset.get("name"),
+                        "contentProviderType": dataset.get("contentProviderType"),
+                        "description": dataset.get("description"),
+                        "discovery_source": "powerbi.workspace_scanner",
+                        "modifiedDateTime": dataset.get("modifiedDateTime") or workspace.get("modifiedDateTime"),
+                    }
+        self._save_model_inventory()
+
+    def _definition_context(self, source_id: str) -> dict:
+        if source_id == "fabric.semantic_model_definition":
+            return {
+                "capabilities": self.semantic_model_definitions,
+                "inventory": self.model_inventory,
+                "id_field": "semanticModelId",
+                "allowlist": "semantic_model_allowlist",
+                "noun": "semantic model",
+                "kind": "semantic_model_definition",
+                "coverage": "semantic-model-definition-coverage.json",
+                "path_params": lambda candidate: {"workspaceId": candidate["workspaceId"], "semanticModelId": candidate["semanticModelId"]},
+                "unsupported": lambda candidate: str(candidate.get("contentProviderType") or "") == "RealTime",
+                "unsupported_detail": "RealTime or otherwise unsupported semantic model types are not definition-acquisition candidates.",
+                "limitation": "Semantic model definition retrieval requires read and write permission and does not modify the model.",
+                "operation_key": lambda resource_id: f"semantic_model:{resource_id}",
+            }
+        return {
+            "capabilities": self.report_definitions,
+            "inventory": self.report_inventory,
+            "id_field": "reportId",
+            "allowlist": "report_allowlist",
+            "noun": "report",
+            "kind": "report_definition",
+            "coverage": "report-definition-coverage.json",
+            "path_params": lambda candidate: {"workspaceId": candidate["workspaceId"], "reportId": candidate["reportId"]},
+            "unsupported": lambda candidate: str(candidate.get("reportType") or "") == "PaginatedReport",
+            "unsupported_detail": "Paginated or otherwise unsupported report types are not definition-acquisition candidates.",
+            "limitation": "Report definition retrieval requires read and write permission and does not modify the report.",
+            "operation_key": lambda resource_id: resource_id,
+        }
+
+    def _definition_due(self, source: dict, candidate: dict, mode: str, targeted: list[str] | None) -> str:
+        context = self._definition_context(source["id"])
+        config = context["capabilities"]["capabilities"]
+        resource_id = candidate[context["id_field"]]
         if targeted or mode == "targeted" or config["acquisition_mode"] == "targeted":
             selected = targeted or []
-            return "targeted" if report_id in selected or f"{candidate['workspaceId']}|{report_id}" in selected else "out_of_scope"
+            return "targeted" if resource_id in selected or f"{candidate['workspaceId']}|{resource_id}" in selected else "out_of_scope"
         if candidate["workspaceId"] and config["workspace_allowlist"] and candidate["workspaceId"] not in config["workspace_allowlist"]:
             return "out_of_scope"
-        if config["report_allowlist"] and report_id not in config["report_allowlist"]:
+        if config[context["allowlist"]] and resource_id not in config[context["allowlist"]]:
             return "out_of_scope"
-        if str(candidate.get("reportType") or "") == "PaginatedReport":
+        if context["unsupported"](candidate):
             return "unsupported_type"
-        checkpoint = self._checkpoint("fabric.report_definition", report_id)
+        checkpoint = self._checkpoint(source["id"], resource_id)
         prior = checkpoint.commits[-1] if checkpoint.commits else {}
         acquisition_mode = mode if mode in {"initial", "incremental", "reconciliation", "targeted"} else config["acquisition_mode"]
         if mode == "full" and acquisition_mode == "incremental" and not prior:
@@ -844,7 +930,7 @@ class IngestionEngine:
             if prior.get("status") == "unsupported":
                 return "unsupported_type"
             return "due"
-        if prior.get("capability_fingerprint") != self.report_definitions["fingerprint"]:
+        if prior.get("capability_fingerprint") != context["capabilities"]["fingerprint"]:
             return "due"
         if not prior or prior.get("status") not in COMPLETE_STATUSES | {"unsupported"}:
             return "due"
@@ -854,12 +940,14 @@ class IngestionEngine:
             return "due"
         return "not_due"
 
-    def _execute_report_definitions(self, source: dict, mode: str, resource_ids: list[str] | None) -> list[Task]:
-        if not self.report_inventory and "powerbi.workspace_scanner" not in self.discovery_status:
-            return [self._terminal(source, "blocked", "Required report inventory did not complete.", optional=True)]
+    def _execute_definitions(self, source: dict, mode: str, resource_ids: list[str] | None) -> list[Task]:
+        context = self._definition_context(source["id"])
+        inventory = context["inventory"]
+        if not inventory and "powerbi.workspace_scanner" not in self.discovery_status:
+            return [self._terminal(source, "blocked", f"Required {context['noun']} inventory did not complete.", optional=True)]
         tasks = []
         coverage = {
-            "discovered": len(self.report_inventory),
+            "discovered": len(inventory),
             "eligible": 0,
             "out_of_scope": 0,
             "not_due": 0,
@@ -872,8 +960,9 @@ class IngestionEngine:
             "unchanged": 0,
             "changed": 0,
         }
-        for candidate in sorted(self.report_inventory.values(), key=lambda item: (item["workspaceId"], item["reportId"])):
-            decision = self._definition_due(candidate, mode, resource_ids)
+        id_field = context["id_field"]
+        for candidate in sorted(inventory.values(), key=lambda item: (item["workspaceId"], item[id_field])):
+            decision = self._definition_due(source, candidate, mode, resource_ids)
             if decision == "out_of_scope":
                 coverage["out_of_scope"] += 1
                 continue
@@ -882,8 +971,8 @@ class IngestionEngine:
                 continue
             if decision == "unsupported_type":
                 coverage["unsupported"] = coverage.get("unsupported", 0) + 1
-                tasks.append(self._terminal(source, "unsupported", "Paginated or otherwise unsupported report types are not definition-acquisition candidates.", optional=True))
-                tasks[-1].resource_id = candidate["reportId"]
+                tasks.append(self._terminal(source, "unsupported", context["unsupported_detail"], optional=True))
+                tasks[-1].resource_id = candidate[id_field]
                 continue
             coverage["eligible"] += 1
             coverage["attempted"] += 1
@@ -897,40 +986,46 @@ class IngestionEngine:
             if "comparison=changed" in task.detail:
                 coverage["changed"] += 1
             tasks.append(task)
-        self.store.write_bytes(("manifests", "report-definition-coverage.json"), json.dumps(coverage, indent=2, sort_keys=True).encode("utf-8"))
+        self.store.write_bytes(("manifests", context["coverage"]), json.dumps(coverage, indent=2, sort_keys=True).encode("utf-8"))
         if not tasks:
-            tasks.append(self._terminal(source, "complete_empty" if not self.report_inventory else "not_due", "No report definitions were due.", optional=True))
+            tasks.append(self._terminal(source, "complete_empty" if not inventory else "not_due", f"No {context['noun']} definitions were due.", optional=True))
         return tasks
 
+    def _execute_report_definitions(self, source: dict, mode: str, resource_ids: list[str] | None) -> list[Task]:
+        return self._execute_definitions(source, mode, resource_ids)
+
     def _execute_one_definition(self, source: dict, candidate: dict, mode: str) -> Task:
-        report_id = candidate["reportId"]
+        context = self._definition_context(source["id"])
+        capabilities = context["capabilities"]
+        resource_id = candidate[context["id_field"]]
         workspace_id = candidate["workspaceId"]
-        logical = logical_task_id(source["id"], report_id, mode, mode, self.catalog["catalog_version"], self.profile_id, f"{self.observation}:{self.report_definitions['fingerprint']}")
-        task = Task(logical, source["id"], report_id, mode, mode, limitations=["Report definition retrieval requires read and write permission and does not modify the report."])
-        pending = self.definition_operations.get(report_id)
+        logical = logical_task_id(source["id"], resource_id, mode, mode, self.catalog["catalog_version"], self.profile_id, f"{self.observation}:{capabilities['fingerprint']}")
+        task = Task(logical, source["id"], resource_id, mode, mode, limitations=[context["limitation"]])
+        operation_key = context["operation_key"](resource_id)
+        pending = self.definition_operations.get(operation_key)
         query = ()
-        requested = self.report_definitions["capabilities"].get("requested_format")
+        requested = capabilities["capabilities"].get("requested_format")
         if requested:
             query = (("format", requested),)
         if pending and pending.get("status") not in {"Succeeded", "Failed", "complete"}:
-            if pending.get("fingerprint") != self.report_definitions["fingerprint"]:
+            if pending.get("fingerprint") != capabilities["fingerprint"]:
                 task.limitations.append("The existing operation keeps its original configuration. The new configuration is not applied.")
             return self._resume_definition(source, pending, task)
         try:
-            response, _, _ = self._send(source, {"workspaceId": workspace_id, "reportId": report_id}, query, None)
+            response, _, _ = self._send(source, context["path_params"](candidate), query, None)
         except TransportError:
             task.status = "failed"
-            task.detail = "Ambiguous report definition submission outcome. The request was not retried."
+            task.detail = f"Ambiguous {context['noun']} definition submission outcome. The request was not retried."
             return task
         if response.status_code in {500, 502, 503, 504}:
             task.status = "failed"
-            task.detail = "Ambiguous report definition submission outcome. The POST was not retried."
+            task.detail = f"Ambiguous {context['noun']} definition submission outcome. The POST was not retried."
             task.requests += 1
-            task.artifacts.append(self._persist(source, response, task.requests, query=query, resource_id=report_id))
+            task.artifacts.append(self._persist(source, response, task.requests, query=query, resource_id=resource_id))
             return task
         task.requests += 1
-        artifact = self._persist(source, response, task.requests, query=query, resource_id=report_id)
-        artifact["report_id"] = report_id
+        artifact = self._persist(source, response, task.requests, query=query, resource_id=resource_id)
+        artifact[context["id_field"]] = resource_id
         artifact["workspace_id"] = workspace_id
         task.artifacts.append(artifact)
         if response.status_code == 202:
@@ -942,20 +1037,24 @@ class IngestionEngine:
                 return task
             pending = {
                 "id": operation_id,
-                "report_id": report_id,
+                "source_id": source["id"],
+                "kind": context["kind"],
+                "resource_id": resource_id,
+                "report_id": resource_id if source["id"] == "fabric.report_definition" else None,
+                "semantic_model_id": resource_id if source["id"] == "fabric.semantic_model_definition" else None,
                 "workspace_id": workspace_id,
                 "status": "accepted",
                 "query": list(query),
-                "fingerprint": self.report_definitions["fingerprint"],
+                "fingerprint": capabilities["fingerprint"],
                 "location": location,
                 "headers": {
                     "Location": location,
                     "x-ms-operation-id": operation_id,
                     "Retry-After": response.headers.get("Retry-After") or response.headers.get("retry-after"),
                 },
-                "configuration": dict(self.report_definitions["capabilities"]),
+                "configuration": dict(capabilities["capabilities"]),
             }
-            self.definition_operations[report_id] = pending
+            self.definition_operations[operation_key] = pending
             retry_after = pending["headers"].get("Retry-After")
             if retry_after:
                 try:
@@ -968,7 +1067,7 @@ class IngestionEngine:
                 self._persist_state({"status": "interrupted", "run_id": self.run_id, "definition_operations": self.definition_operations, "tasks": [asdict(task)], "scan_jobs": self.scan_jobs, "discovered": self.discovered, "discovery_status": self.discovery_status})
                 return task
             return self._resume_definition(source, pending, task)
-        return self._classify_definition_response(source, task, response, report_id)
+        return self._classify_definition_response(source, task, response, resource_id)
 
     def _trusted_operation_location(self, location: str | None, operation_id: str | None) -> bool:
         if not location or not operation_id:
@@ -979,7 +1078,9 @@ class IngestionEngine:
         return parsed.path.rstrip("/") in {f"/v1/operations/{operation_id}", f"/v1/operations/{operation_id}/result"}
 
     def _resume_definition(self, source: dict, pending: dict, task: Task) -> Task:
+        context = self._definition_context(source["id"])
         operation_id = pending["id"]
+        resource_id = pending.get("resource_id") or pending.get("report_id") or pending.get("semantic_model_id")
         status_url = f"https://api.fabric.microsoft.com/v1/operations/{operation_id}"
         for _poll in range(8):
             response, _, _ = self._send_request(source, ApiRequest("GET", status_url, (), None, source["id"], family="fabric"))
@@ -989,7 +1090,7 @@ class IngestionEngine:
                 response, _, _ = self._send_request(source, ApiRequest("GET", status_url, (), None, source["id"], family="fabric"))
                 attempts += 1
             task.requests += attempts
-            task.artifacts.append(self._persist(source, response, task.requests, resource_id=pending["report_id"]))
+            task.artifacts.append(self._persist(source, response, task.requests, resource_id=resource_id))
             if response.status_code >= 400:
                 task.status = classify_http(response.status_code, False, False)
                 task.detail = f"Operation status HTTP {response.status_code}."
@@ -1005,11 +1106,11 @@ class IngestionEngine:
                 break
             if status == "Failed":
                 task.status = "failed"
-                task.detail = "Report definition operation failed."
+                task.detail = f"{context['noun'].capitalize()} definition operation failed."
                 return task
             if status not in {"NotStarted", "Running", "Undefined"}:
                 task.status = "failed"
-                task.detail = "Report definition operation returned an unrecognized status."
+                task.detail = f"{context['noun'].capitalize()} definition operation returned an unrecognized status."
                 return task
             retry_after = response.headers.get("Retry-After") or response.headers.get("retry-after") or "0"
             try:
@@ -1018,7 +1119,7 @@ class IngestionEngine:
                 self.sleeper.sleep(0)
         else:
             task.status = "partial"
-            task.detail = "Report definition polling did not reach a terminal state."
+            task.detail = f"{context['noun'].capitalize()} definition polling did not reach a terminal state."
             return task
         result_location = response.headers.get("Location") or response.headers.get("location") or f"{status_url}/result"
         if not self._trusted_operation_location(result_location, operation_id):
@@ -1033,17 +1134,18 @@ class IngestionEngine:
             result, _, _ = self._send_request(source, result_request)
             attempts += 1
         task.requests += attempts
-        return self._classify_definition_response(source, task, result, pending["report_id"])
+        return self._classify_definition_response(source, task, result, resource_id)
 
-    def _classify_definition_response(self, source: dict, task: Task, response, report_id: str) -> Task:
-        artifact = self._persist(source, response, task.requests, resource_id=report_id)
+    def _classify_definition_response(self, source: dict, task: Task, response, resource_id: str) -> Task:
+        context = self._definition_context(source["id"])
+        artifact = self._persist(source, response, task.requests, resource_id=resource_id)
         artifact["kind"] = "definition"
-        artifact["report_id"] = report_id
+        artifact[context["id_field"]] = resource_id
         artifact["checksum"] = response_checksum(response.body)
         task.artifacts.append(artifact)
         if response.status_code in {401, 403}:
             task.status = "unauthorized"
-            task.detail = "Report definition access is restricted. This is not an empty report."
+            task.detail = f"{context['noun'].capitalize()} definition access is restricted. This is not an empty {context['noun']}."
             return task
         if response.status_code >= 400:
             try:
@@ -1053,35 +1155,35 @@ class IngestionEngine:
                 code = None
             if code == "OperationNotSupportedForItem":
                 task.status = "unsupported"
-                task.detail = "Report definition retrieval is unsupported for this item."
-                self._commit(source["id"], report_id, task.logical_id, task, artifact["checksum"])
+                task.detail = f"{context['noun'].capitalize()} definition retrieval is unsupported for this item."
+                self._commit(source["id"], resource_id, task.logical_id, task, artifact["checksum"])
                 return task
             task.status = "failed"
-            task.detail = f"Report definition HTTP {response.status_code}."
+            task.detail = f"{context['noun'].capitalize()} definition HTTP {response.status_code}."
             return task
         try:
             payload = response.json_body()
         except Exception:
             task.status = "failed"
-            task.detail = "Report definition response could not be parsed. The original payload was preserved."
+            task.detail = f"{context['noun'].capitalize()} definition response could not be parsed. The original payload was preserved."
             return task
         fingerprint = content_fingerprint(payload)
         inspection = inspect_definition(payload)
-        prior = self._checkpoint(source["id"], report_id)
+        prior = self._checkpoint(source["id"], resource_id)
         previous = prior.commits[-1].get("content_fingerprint") if prior.commits else None
         comparison = "no_prior" if not previous else ("unchanged" if previous == fingerprint["fingerprint"] else "changed")
         task.status = "complete"
-        task.detail = f"comparison={comparison}; format={payload.get('definition', {}).get('format')}"
-        self._commit(source["id"], report_id, task.logical_id, task, artifact["checksum"])
-        checkpoint = self._checkpoint(source["id"], report_id)
+        task.detail = f"comparison={comparison}; format={payload.get('definition', {}).get('format')}; inspection={inspection['status']}"
+        self._commit(source["id"], resource_id, task.logical_id, task, artifact["checksum"])
+        checkpoint = self._checkpoint(source["id"], resource_id)
         if checkpoint.commits:
             checkpoint.commits[-1]["content_fingerprint"] = fingerprint["fingerprint"]
-            checkpoint.commits[-1]["capability_fingerprint"] = self.report_definitions["fingerprint"]
+            checkpoint.commits[-1]["capability_fingerprint"] = context["capabilities"]["fingerprint"]
             checkpoint.commits[-1]["status"] = "complete"
             checkpoint.commits[-1]["comparison"] = comparison
             self.checkpoints.save(checkpoint)
         self.store.write_bytes(
-            ("manifests", f"{report_id}-definition-inspection.json"),
+            ("manifests", f"{resource_id}-definition-inspection.json"),
             json.dumps({"inspection": {"status": inspection["status"], "format": inspection["format"], "limitations": inspection["limitations"]}, "fingerprint": fingerprint, "checksum": artifact["checksum"], "label": "decoded_inspection"}, indent=2, sort_keys=True).encode("utf-8"),
         )
         return task
@@ -1283,7 +1385,7 @@ class IngestionEngine:
             metadata["config_version"] = self.scanner_capabilities["config_version"]
             if query is not None:
                 metadata["query"] = [{"name": key, "value": value} for key, value in query]
-        if source["id"] == "fabric.report_definition":
+        if source["id"] in {"fabric.report_definition", "fabric.semantic_model_definition"}:
             resource_token = hashlib.sha256((resource_id or "none").encode("utf-8")).hexdigest()[:8]
             folder = f"{resource_token}-{sequence}-{hashlib.sha256(response.body).hexdigest()[:8]}"
         else:
@@ -1295,6 +1397,15 @@ class IngestionEngine:
             metadata["empty_allowlist_policy"] = self.report_definitions["empty_allowlist_policy"]
             if resource_id:
                 metadata["report_id"] = resource_id
+            if query is not None:
+                metadata["query"] = [{"name": key, "value": value} for key, value in query]
+        if source["id"] == "fabric.semantic_model_definition":
+            metadata["semantic_model_definition_capabilities"] = dict(self.semantic_model_definitions["capabilities"])
+            metadata["capability_fingerprint"] = self.semantic_model_definitions["fingerprint"]
+            metadata["config_version"] = self.semantic_model_definitions["config_version"]
+            metadata["empty_allowlist_policy"] = self.semantic_model_definitions["empty_allowlist_policy"]
+            if resource_id:
+                metadata["semantic_model_id"] = resource_id
             if query is not None:
                 metadata["query"] = [{"name": key, "value": value} for key, value in query]
         artifact = self.store.write_payload(source["id"], period, folder, sequence, response.body, metadata, None, response.status_code)
@@ -1420,6 +1531,8 @@ class IngestionEngine:
             "scanner_capability_config_version": self.scanner_capabilities["config_version"],
             "report_definitions_enabled": self.report_definitions["capabilities"]["enabled"],
             "report_definition_fingerprint": self.report_definitions["fingerprint"],
+            "semantic_model_definitions_enabled": self.semantic_model_definitions["capabilities"]["enabled"],
+            "semantic_model_definition_fingerprint": self.semantic_model_definitions["fingerprint"],
             "requests": sum(task.requests for task in tasks),
             "artifacts": sum(len(task.artifacts) for task in tasks),
             "discovered": {key: len(value) for key, value in self.discovered.items()},

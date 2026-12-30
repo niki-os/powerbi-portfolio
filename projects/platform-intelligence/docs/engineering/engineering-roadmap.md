@@ -168,7 +168,7 @@ After DE-02:
 
 ## DE-04.1D — Advanced semantic model metadata
 
-**Status.** Not started. Awaiting decision approval.
+**Status.** Implemented as optional semantic model definition acquisition. See [DE-04.1D-semantic-model-definition-acquisition.md](DE-04.1D-semantic-model-definition-acquisition.md). XMLA remains unimplemented.
 
 ## DE-04.1E — Integration and validation
 

@@ -4358,6 +4358,96 @@
         "completeness": true,
         "capability": "report_definitions"
       }
+    },
+    {
+      "id": "fabric.semantic_model_definition",
+      "name": "Get semantic model definition",
+      "family": "fabric",
+      "domain": "content_inventory",
+      "purpose": "Acquire original semantic model definitions for later structural analysis.",
+      "business_importance": "high_value_enhancement",
+      "acquisition_viability": "supported_unattended_with_prerequisites",
+      "lifecycle_status": "disabled_by_default",
+      "documentation": {
+        "url": "https://learn.microsoft.com/en-us/rest/api/fabric/semanticmodel/items/get-semantic-model-definition",
+        "access_date": "2026-12-30",
+        "status": "generally_available",
+        "notes": "Read and write permission is required. Service principal is supported. If format is omitted, the documented default is TMDL. Sensitivity labels are not part of the definition."
+      },
+      "authentication": {
+        "unattended_supported": true,
+        "delegated_required": false,
+        "service_principal_supported": true,
+        "token_audience": "https://api.fabric.microsoft.com",
+        "application_permissions": [],
+        "tenant_settings": [
+          "Service principals can use Fabric APIs"
+        ],
+        "admin_roles": []
+      },
+      "endpoint": {
+        "base_url": "https://api.fabric.microsoft.com",
+        "api_version": "v1",
+        "method": "POST",
+        "path": "/v1/workspaces/{workspaceId}/semanticModels/{semanticModelId}/getDefinition",
+        "query": {
+          "format": "optional string; documented allowed values TMDL and TMSL; default TMDL when omitted"
+        }
+      },
+      "extraction": {
+        "strategy": "resource_scoped",
+        "pagination": "none",
+        "incremental": "Workspace change signals are conservative and may reacquire multiple semantic models",
+        "retention": "Original definition responses are retained independently",
+        "request_limits": "200 calls per minute; long-running operation polling 500 calls per minute",
+        "checkpoint_unit": "semantic_model_id",
+        "default_frequency": "on_demand",
+        "frequency_class": "capability_disabled_by_default"
+      },
+      "dependencies": {
+        "depends_on": [
+          "powerbi.workspace_scanner"
+        ],
+        "fanout": "per_dataset",
+        "independent": false,
+        "failure_behavior": "A restricted semantic model does not block unrelated models and is not an empty model."
+      },
+      "persistence": {
+        "extraction_unit": "semantic_model_definition",
+        "empty_result": "An empty definition is not inferred from an inaccessible semantic model",
+        "partial_result": "A completed operation without a preserved result is incomplete",
+        "bronze_partition": "source/semantic_model_id",
+        "missing_is_not_empty": true
+      },
+      "simulator": {
+        "required_tenant_state": "Semantic models with fictional TMDL or TMSL definition profiles",
+        "request_validation": "Require workspace and semantic model identifiers; honor stored format",
+        "auth_simulation": "Simulated Fabric audience token",
+        "deterministic": true
+      },
+      "validation": {
+        "request_contract": true,
+        "response_contract": true,
+        "pagination": false,
+        "errors": true,
+        "live_integration": "Not performed"
+      },
+      "disposition": "added",
+      "classification": "api",
+      "execution": {
+        "contract_version": "source-catalog-2",
+        "strategy": "resource_scoped",
+        "discovery_role": "dependent",
+        "resource_type": "semantic_model",
+        "fanout": "per_dataset",
+        "required_parameters": ["workspaceId", "semanticModelId"],
+        "checkpoint_strategy": "semantic_model_id",
+        "rate_limit_policy": "fabric.semantic_model_definition",
+        "profiles": ["core", "extended"],
+        "optional": true,
+        "completeness": true,
+        "capability": "semantic_model_definitions"
+      }
     }
   ],
   "historical_specification": "config/contracts/source-catalog-1.json",

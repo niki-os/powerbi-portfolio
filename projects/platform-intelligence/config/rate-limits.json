@@ -14,6 +14,7 @@
     "fabric.tenant_settings": {"limit": 25, "window_seconds": 60, "documented": true, "source": "https://learn.microsoft.com/en-us/rest/api/fabric/admin/tenants/list-tenant-settings", "access_date": "2026-12-29"},
     "powerbi.default": {"limit": 120, "window_seconds": 60, "documented": false, "source": "framework safety default"},
     "fabric.report_definition": {"limit": 200, "window_seconds": 60, "documented": true, "source": "https://learn.microsoft.com/en-us/rest/api/fabric/report/items/get-report-definition", "access_date": "2026-12-30"},
+    "fabric.semantic_model_definition": {"limit": 200, "window_seconds": 60, "documented": true, "source": "https://learn.microsoft.com/en-us/rest/api/fabric/semanticmodel/items/get-semantic-model-definition", "access_date": "2026-12-30"},
     "fabric.long_running_operations": {"limit": 500, "window_seconds": 60, "documented": true, "source": "https://learn.microsoft.com/en-us/rest/api/fabric/core/long-running-operations/get-operation-state", "access_date": "2026-12-30"},
     "fabric.default": {"limit": 120, "window_seconds": 60, "documented": false, "source": "framework safety default"},
     "graph.default": {"limit": 60, "window_seconds": 60, "documented": false, "source": "framework safety default; Graph throttling is not a single published universal limit"},

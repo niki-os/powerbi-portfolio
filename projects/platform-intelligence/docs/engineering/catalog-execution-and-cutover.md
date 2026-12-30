@@ -20,7 +20,7 @@ Path placeholders use the catalog convention: `{groupId}`, `{datasetId}`, `{work
 
 `validate-catalog` checks catalog-1, the legacy compatibility comparison, and catalog-2. Catalog-2 validation covers unique identifiers, strategy references, required parameters, placeholder consistency, dependency references, cycles, fan-out, checkpoint strategies, Preview restrictions, rate-limit policy references, unsupported sources, and API versus supplementary separation.
 
-After DE-04.1C, catalog-2 contains 50 sources, including optional `fabric.report_definition`. Catalog-1 remains 49 sources. The published portfolio data-source count remains 49 and is not changed by this engineering catalog update.
+After DE-04.1D, catalog-2 contains 51 sources, including optional `fabric.report_definition` and `fabric.semantic_model_definition`. Catalog-1 remains 49 sources. The published portfolio data-source count remains 49 and is not changed by this engineering catalog update.
 
 ## Compatibility gate
 

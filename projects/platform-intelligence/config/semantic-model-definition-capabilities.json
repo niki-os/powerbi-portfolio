@@ -1,0 +1,10 @@
+{
+  "config_version": "semantic-model-definition-capabilities-1",
+  "notes": "Semantic model definition acquisition is disabled by default. It is independent of report definition acquisition and Preview sources. An empty workspace_allowlist or semantic_model_allowlist means no additional restriction beyond discovered semantic model inventory. It does not authorize acquisition outside discovered inventory. requested_format null omits the format query. The documented API default is TMDL. The simulator returns the stored fictional format when format is omitted and does not convert TMDL to TMSL.",
+  "enabled": false,
+  "acquisition_mode": "incremental",
+  "reconciliation_interval_days": 30,
+  "requested_format": null,
+  "workspace_allowlist": [],
+  "semantic_model_allowlist": []
+}

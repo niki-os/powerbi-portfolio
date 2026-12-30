@@ -65,7 +65,7 @@ def generate_tenant_state(
     seed: int = 20261229,
     size: str = "small",
     simulation_time: str = "2026-12-15T12:00:00Z",
-    version: str = "kinfield-tenant-state-3",
+    version: str = "kinfield-tenant-state-4",
 ) -> TenantState:
     workspace_count = 3 if size == "small" else 6
     user_count = 4 if size == "small" else 8
@@ -198,6 +198,7 @@ def generate_tenant_state(
         )
     _attach_scanner_metadata(seed, workspaces, reports, datasets, users, groups, service_principals)
     _attach_report_definitions(seed, workspaces, reports, datasets)
+    _attach_semantic_model_definitions(seed, workspaces, datasets)
     activity = []
     for day_offset in range(3):
         day = (now - timedelta(days=day_offset)).date().isoformat()
@@ -548,6 +549,105 @@ def _attach_report_definitions(seed, workspaces, reports, datasets) -> None:
             "definition": pbir_definition(report["name"], dataset_id),
         }
     _ = existing_names
+
+
+def _attach_semantic_model_definitions(seed, workspaces, datasets) -> None:
+    from platform_intelligence.semantic_model_definition_fixtures import tmdl_definition, tmsl_definition
+
+    if not datasets or not workspaces:
+        return
+    datasets.append(
+        {
+            "id": _id(seed, "dataset-restricted", 1),
+            "name": "Restricted Model",
+            "workspaceId": workspaces[0]["id"],
+            "configuredBy": "restricted",
+            "createdDate": workspaces[0]["createdDateTime"],
+            "description": "Fictional restricted semantic model",
+            "tables": [],
+        }
+    )
+    datasets.append(
+        {
+            "id": _id(seed, "dataset-malformed", 1),
+            "name": "Malformed Model",
+            "workspaceId": workspaces[0]["id"],
+            "configuredBy": "malformed",
+            "createdDate": workspaces[0]["createdDateTime"],
+            "description": "Fictional malformed semantic model",
+            "tables": [],
+        }
+    )
+    datasets.append(
+        {
+            "id": _id(seed, "dataset-unsafe", 1),
+            "name": "Unsafe Model",
+            "workspaceId": workspaces[0]["id"],
+            "configuredBy": "unsafe",
+            "createdDate": workspaces[0]["createdDateTime"],
+            "description": "Fictional unsafe-path semantic model",
+            "tables": [],
+        }
+    )
+    datasets.append(
+        {
+            "id": _id(seed, "dataset-unbound", 1),
+            "name": "Unbound Model",
+            "workspaceId": workspaces[0]["id"],
+            "configuredBy": "unbound",
+            "createdDate": workspaces[0]["createdDateTime"],
+            "description": "Fictional semantic model with no associated reports",
+            "tables": [],
+        }
+    )
+    if len(workspaces) > 1:
+        datasets.append(
+            {
+                "id": _id(seed, "dataset-duplicate-name", 1),
+                "name": "Model 1",
+                "workspaceId": workspaces[1]["id"],
+                "configuredBy": "duplicate",
+                "createdDate": workspaces[1]["createdDateTime"],
+                "description": "Fictional duplicate-name semantic model",
+                "tables": [],
+            }
+        )
+    for index, dataset in enumerate(datasets):
+        name = dataset.get("name") or "Model"
+        if dataset.get("schemaRetrievalError"):
+            dataset["contentProviderType"] = "RealTime"
+            dataset["definitionProfile"] = {"format": "TMDL", "response": "unsupported", "definition": tmdl_definition(name)}
+        elif name == "Restricted Model":
+            dataset["definitionProfile"] = {"format": "TMDL", "response": "unauthorized", "definition": tmdl_definition(name)}
+        elif name == "Malformed Model":
+            dataset["definitionProfile"] = {"format": "TMDL", "response": "immediate", "definition": tmdl_definition(name, malformed=True)}
+        elif name == "Unsafe Model":
+            dataset["definitionProfile"] = {"format": "TMDL", "response": "immediate", "definition": tmdl_definition(name, unsafe=True)}
+        elif index == 1:
+            dataset["definitionProfile"] = {"format": "TMSL", "response": "immediate", "definition": tmsl_definition(name)}
+        elif index == 2:
+            dataset["definitionProfile"] = {"format": "TMDL", "response": "async", "definition": tmdl_definition(name)}
+        else:
+            dataset["definitionProfile"] = {"format": "TMDL", "response": "immediate", "definition": tmdl_definition(name)}
+
+
+def revise_semantic_model_definition(state: TenantState, model_name: str, *, workspace_id: str | None = None, changed: bool = True, touch_workspace: bool = False) -> dict:
+    from platform_intelligence.semantic_model_definition_fixtures import tmdl_definition
+
+    for dataset in state.datasets:
+        if dataset.get("name") != model_name:
+            continue
+        if workspace_id and dataset.get("workspaceId") != workspace_id:
+            continue
+        profile = dataset.setdefault("definitionProfile", {})
+        profile["changed"] = changed
+        profile["definition"] = tmdl_definition(model_name, changed=changed)
+        if touch_workspace:
+            for workspace in state.workspaces:
+                if workspace["id"] == dataset["workspaceId"]:
+                    workspace["modifiedDateTime"] = state.simulation_time
+        return dataset
+    raise KeyError(model_name)
 
 
 def revise_report_definition(state: TenantState, report_name: str, *, workspace_id: str | None = None, changed: bool = True, touch_workspace: bool = False) -> dict:

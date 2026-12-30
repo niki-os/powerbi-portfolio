@@ -26,6 +26,7 @@ CHECKPOINT_STRATEGIES = {
     "snapshot",
     "workspace_id",
     "report_id",
+    "semantic_model_id",
     "user_id",
     "group_id",
     "file_checksum",

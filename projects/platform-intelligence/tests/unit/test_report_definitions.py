@@ -81,7 +81,7 @@ def test_initial_definition_uses_documented_endpoint_and_preserves_parts(tmp_pat
     assert any(task.status == "unauthorized" for task in definitions)
     assert any(task.status == "unsupported" for task in definitions)
     assert unsafe_part_path("../outside.json") == "traversal"
-    assert state.version == "kinfield-tenant-state-3"
+    assert state.version == "kinfield-tenant-state-4"
 
 
 def test_targeted_report_ids_do_not_break_scanner_discovery(tmp_path):

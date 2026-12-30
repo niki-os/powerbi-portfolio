@@ -836,13 +836,13 @@ Existing unresolved gaps are retained. These identifiers record research finding
 | --- | --- |
 | Domain | Semantic model metadata |
 | Type | Missing capability |
-| Current | No definition or XMLA acquisition |
+| Current | Optional TMDL and TMSL definition acquisition is implemented and disabled by default. XMLA remains unimplemented |
 | Target | Optional TMDL or TMSL preservation; XMLA remains optional |
-| Evidence | Catalog-2 source list |
-| Impact | Calculation groups, partitions, calculated columns, and complete relationships remain unavailable |
-| Remediation | DE-04.1D after approval |
+| Evidence | Catalog-2 source `fabric.semantic_model_definition` and DE-04.1D validation |
+| Impact | Definition metadata is available when the capability is enabled and the model is accessible. XMLA runtime statistics remain unavailable |
+| Remediation | DE-04.1D acquisition complete. XMLA remains a separate decision |
 | Priority | P1 |
-| Status | Open |
+| Status | Closed for definition acquisition and original evidence preservation. Silver standardization remains DE-06 |
 
 ### DE-04.1A-G058 — Scanner relationship schema is undocumented
 
@@ -988,7 +988,7 @@ Remaining after DE-04.1A: P0 6, P1 23, P2 19, P3 8, total 56. Live Microsoft val
 
 ## DE-04.1C notes
 
-G056 is closed only for report definition acquisition and original evidence preservation. G059, G060, G066, G043, semantic model definitions, XMLA, field consumption, live tenant validation, and final Bronze and Silver architecture remain open. Newly recorded: Fabric Get Report Definition format enumeration is documented on the definition article rather than the API parameter table; long-running operation `Canceled` is not a documented status; paginated definition retrieval remains unresolved.
+G056 is closed only for report definition acquisition and original evidence preservation. G057 is closed only for semantic model definition acquisition and original evidence preservation. G058 remains open because the Scanner relationship schema is still undocumented. G059, G060, G066, G043, XMLA, field consumption, live tenant validation, and final Bronze and Silver architecture remain open. Newly recorded: omitted semantic model format defaults to TMDL according to the API page, while the simulator returns the stored fictional format; long-running operation polling still uses the 200 per minute definition policy rather than the separately documented 500 per minute operation policy.
 
 ## Defects versus preferences
 

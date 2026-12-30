@@ -166,13 +166,13 @@ Fabric Admin List Items is Preview, returns `itemEntities`, and documents 10 req
 
 ## DE-04.1A proposed metadata sources
 
-These sources began as research proposals. DE-04.1C adds executable catalog source `fabric.report_definition`, disabled by default. The other proposed sources remain unimplemented.
+These sources began as research proposals. DE-04.1C adds executable catalog source `fabric.report_definition`, disabled by default. DE-04.1D adds executable catalog source `fabric.semantic_model_definition`, disabled by default. The other proposed sources remain unimplemented.
 
 | Proposed source | Interface | Unattended classification | Notes |
 | --- | --- | --- | --- |
 | `proposed.powerbi.report_pages` | Get Pages In Group | Unresolved | Returns name, displayName, and order only |
 | `fabric.report_definition` | Get Report Definition | Supported with resource permissions | Implemented as optional acquisition. Read and write permission required. Disabled by default |
-| `proposed.fabric.semantic_model_definition` | Get Semantic Model Definition | Supported with resource permissions | TMDL or TMSL; write permission required |
+| `fabric.semantic_model_definition` | Get Semantic Model Definition | Supported with resource permissions | Implemented as optional acquisition. TMDL or TMSL. Read and write permission required. Disabled by default |
 | `proposed.fabric.item_definition` | Get Item Definition | Unresolved by item type | Admin visibility does not imply definition access |
 | `proposed.fabric.admin_domains` | List Domains | Supported | Tenant-wide domain inventory |
 | `proposed.powerbi.deployment_pipelines` | Get Pipelines | Unresolved | Caller-scoped |
