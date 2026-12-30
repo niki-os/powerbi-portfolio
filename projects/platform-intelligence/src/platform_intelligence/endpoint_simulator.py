@@ -402,6 +402,19 @@ class StatefulSimulator:
             return _json(202, None, headers, request)
         return _json(200, definition, request=request)
 
+    def _select_model_definition(self, profile: dict, requested: str | None) -> dict | None:
+        if requested is not None and requested not in {"TMDL", "TMSL"}:
+            return None
+        chosen = requested or "TMDL"
+        representations = profile.get("representations") or {}
+        if chosen in representations:
+            return json.loads(json.dumps(representations[chosen]))
+        definition = json.loads(json.dumps(profile.get("definition") or {"definition": {"parts": []}}))
+        stored = (definition.get("definition") or {}).get("format")
+        if stored == chosen:
+            return definition
+        return None
+
     def _dataset_for(self, workspace_id: str, dataset_id: str) -> dict | None:
         for item in self.state.datasets:
             if item["id"] == dataset_id and item["workspaceId"] == workspace_id:
@@ -420,9 +433,9 @@ class StatefulSimulator:
         if response_kind == "unsupported":
             return _error(400, "OperationNotSupportedForItem", "Operation not supported for requested item.", request)
         requested = _query(request).get("format")
-        definition = json.loads(json.dumps(profile.get("definition") or {"definition": {"parts": []}}))
-        if requested and definition.get("definition", {}).get("format") and requested != definition["definition"]["format"]:
-            return _error(400, "OperationNotSupportedForItem", "The requested definition format is not the stored format.", request)
+        definition = self._select_model_definition(profile, requested)
+        if definition is None:
+            return _error(400, "OperationNotSupportedForItem", "The requested definition format is not supported for this item.", request)
         if response_kind == "async":
             self._scan_seq += 1
             operation_id = f"op-{self.state.seed}-{self._scan_seq}"

@@ -172,7 +172,7 @@ After DE-02:
 
 ## DE-04.1E — Integration and validation
 
-**Status.** Not started. Awaiting decision approval.
+**Status.** Implemented as deep metadata integration, correction, validation, and closeout. See [DE-04.1E-deep-metadata-integration-closeout.md](DE-04.1E-deep-metadata-integration-closeout.md). XMLA remains deferred optional enrichment.
 
 ## DE-05 — Bronze architecture and evidence management
 

@@ -58,7 +58,7 @@ No supported essential Core source was silently deferred.
 
 ## DE-04.1A deep metadata note
 
-DE-04.1B requests the five documented Scanner detail flags by default and preserves returned nested metadata in Bronze. DE-04.1C adds optional report definition acquisition, disabled by default. DE-04.1D adds optional semantic model definition acquisition, disabled by default. Domains, pipelines, and XMLA remain unimplemented. Live tenant validation remains outstanding. See [deep-metadata-acquisition-matrix.md](deep-metadata-acquisition-matrix.md).
+DE-04.1B requests the five documented Scanner detail flags by default and preserves returned nested metadata in Bronze. DE-04.1C adds optional report definition acquisition, disabled by default. DE-04.1D adds optional semantic model definition acquisition, disabled by default. DE-04.1E integrates those capabilities and closes the deep metadata acquisition workstream. Domains, pipelines, and XMLA remain unimplemented. Live tenant validation remains outstanding. See [deep-metadata-acquisition-matrix.md](deep-metadata-acquisition-matrix.md).
 
 | Proposed source | Status | Notes |
 | --- | --- | --- |

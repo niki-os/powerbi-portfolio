@@ -1,0 +1,21 @@
+{
+  "denominator": 97,
+  "covered": 84,
+  "excluded": 1,
+  "remaining_proposed": 12,
+  "attributes": [
+    {"id": "tenant.setting.record", "disposition": "required later for a specific use case", "phase": "later acquisition if tenant settings become executable", "required_before_silver": false},
+    {"id": "tenant.domain.id", "disposition": "deferred pending documented support", "phase": "later optional acquisition", "required_before_silver": false},
+    {"id": "tenant.pipeline.id", "disposition": "deferred pending documented support", "phase": "later optional acquisition", "required_before_silver": false},
+    {"id": "report.web_url", "disposition": "future optional enrichment", "phase": "later inventory enrichment", "required_before_silver": false},
+    {"id": "report_visual.conditional_formatting", "disposition": "future Silver-derived metadata", "phase": "DE-06 parsing", "required_before_silver": false},
+    {"id": "semantic_model.refresh.is_refreshable", "disposition": "future optional enrichment", "phase": "later refresh metadata", "required_before_silver": false},
+    {"id": "perspective.name", "disposition": "future optional enrichment", "phase": "later definition inspection", "required_before_silver": false},
+    {"id": "fabric_artifact.notebook.definition", "disposition": "deferred pending documented support", "phase": "later Fabric artifact definitions", "required_before_silver": false},
+    {"id": "dependency.dax.parsed", "disposition": "future Silver-derived metadata", "phase": "DE-06", "required_before_silver": false},
+    {"id": "xmla.calculation_dependency", "disposition": "future optional enrichment", "phase": "deferred XMLA", "required_before_silver": false},
+    {"id": "report.bookmark.definition", "disposition": "future Silver-derived metadata", "phase": "DE-06 parsing", "required_before_silver": false},
+    {"id": "workspace.git.connection", "disposition": "deferred pending documented support", "phase": "later if a documented interface is confirmed", "required_before_silver": false},
+    {"id": "usage.field.consumed", "disposition": "excluded", "phase": "excluded", "required_before_silver": false}
+  ]
+}

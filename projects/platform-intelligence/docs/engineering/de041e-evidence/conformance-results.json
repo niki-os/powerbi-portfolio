@@ -1,0 +1,79 @@
+{
+  "jsonschema_installed": false,
+  "limitations": [
+    "jsonschema is not installed. Official schemas were downloaded where reachable and checked for required properties only.",
+    "TMDL was reviewed against documented declarations. No official local TMDL deserializer was available, and XMLA dependencies were not installed.",
+    "Valid JSON is not treated as complete TMSL conformance.",
+    "No semantic model was executed."
+  ],
+  "official_schema_download": {
+    "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json": {
+      "downloaded": true,
+      "schema_id": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json"
+    },
+    "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json": {
+      "downloaded": true,
+      "schema_id": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json"
+    },
+    "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.1.0/schema.json": {
+      "downloaded": true,
+      "schema_id": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.1.0/schema.json"
+    },
+    "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json": {
+      "downloaded": true,
+      "schema_id": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json"
+    },
+    "https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/2.0.0/schema.json": {
+      "downloaded": true,
+      "schema_id": "https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/2.0.0/schema.json"
+    },
+    "https://developer.microsoft.com/json-schemas/fabric/item/semanticModel/definitionProperties/1.0.0/schema.json": {
+      "downloaded": true,
+      "schema_id": "https://developer.microsoft.com/json-schemas/fabric/item/semanticModel/definitionProperties/1.0.0/schema.json"
+    }
+  },
+  "passed": true,
+  "pbir": {
+    "drillthrough_page": true,
+    "hidden_page": true,
+    "json_syntax": true,
+    "page_order": [
+      "salespage000000000001",
+      "detailpage00000000002",
+      "hiddenpage00000000003",
+      "tooltippage0000000004",
+      "drillpage000000000005"
+    ],
+    "required_parts": true,
+    "tooltip_page": true,
+    "visual_measure": true
+  },
+  "pbir_legacy": {
+    "json_syntax": true,
+    "required_parts": true
+  },
+  "required_property_checks": {
+    "definition.pbir": true,
+    "page.json": true,
+    "pages.json": true,
+    "visual.json": true
+  },
+  "research_date": "2026-12-30",
+  "tmdl": {
+    "active_relationship": true,
+    "calculation_group": true,
+    "deserialized": false,
+    "hierarchy_column": true,
+    "inactive_relationship": true,
+    "role": true,
+    "ship_date": true,
+    "syntax_heuristic": true
+  },
+  "tmsl": {
+    "compatibility_level": 1600,
+    "inactive_relationship": true,
+    "json_syntax": true,
+    "relationship_endpoints_exist": true,
+    "role": true
+  }
+}

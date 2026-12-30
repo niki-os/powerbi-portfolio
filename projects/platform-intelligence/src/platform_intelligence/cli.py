@@ -192,6 +192,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("inspect-scanner-coverage", help="Print Scanner metadata coverage for the latest run.")
     sub.add_parser("inspect-report-definitions", help="Print report definition coverage for the latest run.")
     sub.add_parser("inspect-semantic-model-definitions", help="Print semantic model definition coverage for the latest run.")
+    sub.add_parser("inspect-metadata-acquisition", help="Print a consolidated Scanner and definition acquisition summary.")
     de041b = sub.add_parser("run-de041b-scenarios", help="Execute DE-04.1B Scanner metadata scenarios A-T.")
     de041b.add_argument("--output", help="Directory for sanitized scenario evidence.")
     demo_ingest = sub.add_parser("demo-ingest", help="Generate fictional tenant state and run Core discovery and acquisition.")
@@ -201,6 +202,8 @@ def main(argv: list[str] | None = None) -> int:
     de041c.add_argument("--output", help="Directory for sanitized scenario evidence.")
     de041d = sub.add_parser("run-de041d-scenarios", help="Execute DE-04.1D semantic model definition scenarios A-AE.")
     de041d.add_argument("--output", help="Directory for sanitized scenario evidence.")
+    de041e = sub.add_parser("run-de041e-scenarios", help="Execute DE-04.1E integrated metadata scenarios A-AE.")
+    de041e.add_argument("--output", help="Directory for sanitized scenario evidence.")
     de04 = sub.add_parser("run-de04-scenarios", help="Execute DE-04 validation scenarios A-S.")
     de04.add_argument("--output", help="Directory for sanitized scenario evidence.")
 
@@ -302,9 +305,11 @@ def main(argv: list[str] | None = None) -> int:
         "inspect-scanner-coverage",
         "inspect-report-definitions",
         "inspect-semantic-model-definitions",
+        "inspect-metadata-acquisition",
         "run-de041b-scenarios",
         "run-de041c-scenarios",
         "run-de041d-scenarios",
+        "run-de041e-scenarios",
         "demo-ingest",
         "run-de04-scenarios",
     }:
@@ -512,6 +517,38 @@ def main(argv: list[str] | None = None) -> int:
     return _print_manifests(manifests)
 
 
+def _consolidated_metadata_summary(runtime: Path, summary: dict) -> dict:
+    manifests = runtime / "bronze" / "manifests"
+
+    def _coverage(name: str):
+        path = manifests / name
+        return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+
+    tasks = summary.get("tasks") or []
+    return {
+        "run_id": summary.get("run_id"),
+        "catalog_version": summary.get("catalog_version"),
+        "mode": summary.get("mode"),
+        "profile": summary.get("profile"),
+        "scanner_capabilities": summary.get("scanner_capabilities"),
+        "report_definitions_enabled": summary.get("report_definitions_enabled"),
+        "semantic_model_definitions_enabled": summary.get("semantic_model_definitions_enabled"),
+        "status_counts": summary.get("status_counts"),
+        "report_definition_coverage": _coverage("report-definition-coverage.json"),
+        "semantic_model_definition_coverage": _coverage("semantic-model-definition-coverage.json"),
+        "source_outcomes": [
+            {"source_id": task.get("source_id"), "resource_id": task.get("resource_id"), "status": task.get("status"), "detail": task.get("detail")}
+            for task in tasks
+            if task.get("source_id") in {"powerbi.workspace_scanner", "fabric.report_definition", "fabric.semantic_model_definition"}
+        ],
+        "limitations": [
+            "Successful acquisition among attempted resources is not tenant-wide coverage.",
+            "Decoded inspection is not Silver standardization.",
+            "Raw expressions and definition payloads are excluded from this summary.",
+        ],
+    }
+
+
 def _handle_ingest_command(args, root: Path, runtime: Path) -> int:
     from datetime import datetime, timezone
 
@@ -540,6 +577,12 @@ def _handle_ingest_command(args, root: Path, runtime: Path) -> int:
             parents = ",".join((source.get("dependencies") or {}).get("depends_on") or []) or "-"
             print(f"{source['id']}\t{parents}\t{source['execution'].get('fanout')}")
         return 0
+    if args.command == "run-de041e-scenarios":
+        sys.path.insert(0, str(root))
+        from validation.run_de041e_scenarios import main as scenario_main
+
+        output = Path(args.output).resolve() if args.output else root / "runtime" / "e"
+        return scenario_main([str(root), str(output)])
     if args.command == "run-de041d-scenarios":
         sys.path.insert(0, str(root))
         from validation.run_de041d_scenarios import main as scenario_main
@@ -564,7 +607,7 @@ def _handle_ingest_command(args, root: Path, runtime: Path) -> int:
 
         output = Path(args.output).resolve() if args.output else root / "runtime" / "de04-scenarios"
         return scenario_main([str(root), str(output)])
-    if args.command in {"inspect-run", "inspect-completeness", "inspect-scanner-coverage", "inspect-report-definitions", "inspect-semantic-model-definitions"}:
+    if args.command in {"inspect-run", "inspect-completeness", "inspect-scanner-coverage", "inspect-report-definitions", "inspect-semantic-model-definitions", "inspect-metadata-acquisition"}:
         path = runtime / "execution-state.json"
         if not path.is_file():
             print("No ingestion run state is available.", file=sys.stderr)
@@ -579,6 +622,8 @@ def _handle_ingest_command(args, root: Path, runtime: Path) -> int:
         if args.command == "inspect-semantic-model-definitions":
             coverage_path = runtime / "bronze" / "manifests" / "semantic-model-definition-coverage.json"
             payload = {"coverage": json.loads(coverage_path.read_text(encoding="utf-8")) if coverage_path.is_file() else None}
+        if args.command == "inspect-metadata-acquisition":
+            payload = _consolidated_metadata_summary(runtime, payload)
         if args.command == "inspect-scanner-coverage":
             coverage_files = sorted((runtime / "bronze" / "manifests").glob("*-scanner-coverage.json"))
             payload = {

@@ -1173,7 +1173,9 @@ class IngestionEngine:
         previous = prior.commits[-1].get("content_fingerprint") if prior.commits else None
         comparison = "no_prior" if not previous else ("unchanged" if previous == fingerprint["fingerprint"] else "changed")
         task.status = "complete"
-        task.detail = f"comparison={comparison}; format={payload.get('definition', {}).get('format')}; inspection={inspection['status']}"
+        requested = context["capabilities"]["capabilities"].get("requested_format")
+        selection = "explicit" if requested else "default"
+        task.detail = f"comparison={comparison}; format={payload.get('definition', {}).get('format')}; requested={requested or 'default'}; selection={selection}; inspection={inspection['status']}"
         self._commit(source["id"], resource_id, task.logical_id, task, artifact["checksum"])
         checkpoint = self._checkpoint(source["id"], resource_id)
         if checkpoint.commits:
@@ -1321,7 +1323,7 @@ class IngestionEngine:
         return response, retries, throttles
 
     def _send_request(self, source: dict, request: ApiRequest):
-        policy = source["execution"]["rate_limit_policy"]
+        policy = "fabric.long_running_operations" if "/operations/" in request.url else source["execution"]["rate_limit_policy"]
         retries = 0
         throttles = 0
         self.limiter.acquire(policy)

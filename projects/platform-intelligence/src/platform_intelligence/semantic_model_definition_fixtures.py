@@ -24,13 +24,13 @@ def _part(path: str, payload) -> dict:
 
 def tmdl_definition(model_name: str, *, changed: bool = False, malformed: bool = False, unsafe: bool = False) -> dict:
     revenue = "SUM(Sales[Amount])" if not changed else "SUM(Sales[Amount]) + 0"
-    sales = f"""table Sales
-	description: Fictional sales facts
+    sales = f"""/// Fictional sales facts
+table Sales
 
+	/// Fictional revenue
 	measure Revenue = {revenue}
 		formatString: $#,##0.00
 		displayFolder: Sales
-		description: Fictional revenue
 		annotation Sentinel = {SENTINEL}
 
 	measure Cost = SUM(Sales[Amount]) * 0.6
@@ -73,6 +73,12 @@ def tmdl_definition(model_name: str, *, changed: bool = False, malformed: bool =
 		formatString: yyyy-mm-dd
 		summarizeBy: none
 		sourceColumn: OrderDate
+
+	column ShipDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: ShipDate
 
 	column ProductKey
 		dataType: int64
@@ -219,8 +225,8 @@ relationship sales-product
 	crossFilteringBehavior: bothDirections
 	isActive
 
-relationship sales-date-inactive
-	fromColumn: Sales.OrderDate
+relationship sales-ship-date
+	fromColumn: Sales.ShipDate
 	toColumn: Calendar.Date
 	fromCardinality: many
 	toCardinality: one
@@ -317,7 +323,17 @@ def tmsl_definition(model_name: str) -> dict:
                     "fromCardinality": "many",
                     "toCardinality": "one",
                     "isActive": True,
-                }
+                },
+                {
+                    "name": "sales-ship-date",
+                    "fromTable": "Sales",
+                    "fromColumn": "ShipDate",
+                    "toTable": "Calendar",
+                    "toColumn": "Date",
+                    "fromCardinality": "many",
+                    "toCardinality": "one",
+                    "isActive": False,
+                },
             ],
             "roles": [
                 {
@@ -335,6 +351,8 @@ def tmsl_definition(model_name: str) -> dict:
                     "columns": [
                         {"name": "Amount", "dataType": "double", "sourceColumn": "Amount", "summarizeBy": "sum"},
                         {"name": "Region", "dataType": "string", "sourceColumn": "Region", "summarizeBy": "none"},
+                        {"name": "OrderDate", "dataType": "dateTime", "sourceColumn": "OrderDate", "summarizeBy": "none"},
+                        {"name": "ShipDate", "dataType": "dateTime", "sourceColumn": "ShipDate", "summarizeBy": "none"},
                     ],
                     "measures": [{"name": "Revenue", "expression": "SUM(Sales[Amount])", "formatString": "$#,##0.00"}],
                     "partitions": [
@@ -344,7 +362,21 @@ def tmsl_definition(model_name: str) -> dict:
                             "source": {"type": "m", "expression": "let Source = SalesSource in Source"},
                         }
                     ],
-                }
+                },
+                {
+                    "name": "Calendar",
+                    "isHidden": True,
+                    "columns": [
+                        {"name": "Date", "dataType": "dateTime", "sourceColumn": "Date", "summarizeBy": "none", "isKey": True},
+                    ],
+                    "partitions": [
+                        {
+                            "name": "Calendar-Import",
+                            "mode": "import",
+                            "source": {"type": "m", "expression": "let Source = #table({\"Date\"}, {}) in Source"},
+                        }
+                    ],
+                },
             ],
         },
     }

@@ -12,6 +12,8 @@ DE-04.1C update: 14 report-definition attributes that were independently present
 
 DE-04.1D update: 13 semantic-model definition attributes that were independently present in acquired fictional TMDL or TMSL evidence are now `acquired_if_returned`. Before: 71 currently covered. After: 84. Proposed additional remaining: 12. The denominator remains 97. `perspective.name` remains `not_implemented` because perspectives were not independently validated. `xmla.calculation_dependency` remains `not_implemented`. The DE-04.1C coverage snapshot is preserved in `config/contracts/metadata-acquisition-matrix-1-de041c-baseline.json`.
 
+DE-04.1E update: fixture validation did not disprove any previously counted attribute. Final covered attributes remain 84 of 97. Proposed additional remaining: 12. `usage.field.consumed` remains excluded. The DE-04.1D coverage snapshot is preserved in `config/contracts/metadata-acquisition-matrix-1-de041d-baseline.json`. Remaining attribute dispositions are in `docs/engineering/de041e-evidence/remaining-attribute-dispositions.json`.
+
 ## Counting
 
 Each attribute is counted once. Alternative sources are listed on the attribute and are not additional attributes. Proposed sources are not executable catalog entries.

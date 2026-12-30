@@ -81,7 +81,7 @@ def test_initial_model_definition_uses_documented_endpoint_and_preserves_parts(t
     assert any(task.status == "unauthorized" for task in definitions)
     assert any(task.status == "unsupported" for task in definitions)
     assert unsafe_part_path("../outside.tmdl") == "traversal"
-    assert state.version == "kinfield-tenant-state-4"
+    assert state.version == "kinfield-tenant-state-5"
     scanner = next(task for task in result.tasks if task.source_id == "powerbi.workspace_scanner")
     assert scanner.status == "complete"
 

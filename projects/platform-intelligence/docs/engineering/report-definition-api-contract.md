@@ -22,7 +22,7 @@ Sources:
 
 - Required path parameters: `workspaceId`, `reportId`.
 - Optional query parameter: `format`. The Get Report Definition page types this as a string and does not enumerate values.
-- The report definition article states that supported formats are `PBIR` and `PBIR-Legacy`, that a report uses one stored format, and that the stored format is returned. `PBIR` is the default.
+- The report definition article states that supported formats are `PBIR` and `PBIR-Legacy`, that a report uses one stored format, and that the stored format is returned. The same article also says PBIR is the default. The Get Report Definition page does not state an omitted-format default. This documentation does not fully reconcile those statements. The simulator returns the stored report format when format is omitted and does not convert formats.
 - The framework omits `format` unless `requested_format` is explicitly configured. It does not convert formats.
 - No request body is documented.
 

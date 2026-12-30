@@ -1,0 +1,21 @@
+{
+  "catalog_1_sources": 49,
+  "catalog_2_sources": 51,
+  "published_portfolio_sources": 49,
+  "catalog_2_lifecycle": {
+    "current_executable": 27,
+    "proposed": 19,
+    "optional": 3,
+    "disabled_by_default": 2
+  },
+  "optional_definition_sources": [
+    "fabric.report_definition",
+    "fabric.semantic_model_definition"
+  ],
+  "supporting_operation_endpoints_counted_as_business_sources": false,
+  "notes": [
+    "Long-running operation status and result endpoints are supporting operations, not additional business data sources.",
+    "Not every cataloged source is executable in an unattended enterprise deployment.",
+    "The published portfolio source count was not changed."
+  ]
+}

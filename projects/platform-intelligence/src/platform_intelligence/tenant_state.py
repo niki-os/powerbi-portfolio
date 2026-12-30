@@ -65,7 +65,7 @@ def generate_tenant_state(
     seed: int = 20261229,
     size: str = "small",
     simulation_time: str = "2026-12-15T12:00:00Z",
-    version: str = "kinfield-tenant-state-4",
+    version: str = "kinfield-tenant-state-5",
 ) -> TenantState:
     workspace_count = 3 if size == "small" else 6
     user_count = 4 if size == "small" else 8
@@ -430,6 +430,7 @@ def _model_tables(index: int) -> list[dict]:
                 {"name": "Amount", "dataType": "Double", "isHidden": False, "formatString": "$#,##0.00", "dataCategory": None, "summarizeBy": "sum"},
                 {"name": "Region", "dataType": "String", "isHidden": False, "summarizeBy": "none"},
                 {"name": "OrderDate", "dataType": "DateTime", "isHidden": False, "formatString": "yyyy-mm-dd", "summarizeBy": "none"},
+                {"name": "ShipDate", "dataType": "DateTime", "isHidden": False, "formatString": "yyyy-mm-dd", "summarizeBy": "none"},
             ],
             "measures": [
                 {"name": "Revenue", "expression": "SUM(Sales[Amount])", "description": "Fictional revenue", "formatString": "$#,##0.00", "isHidden": False},
@@ -614,25 +615,30 @@ def _attach_semantic_model_definitions(seed, workspaces, datasets) -> None:
         )
     for index, dataset in enumerate(datasets):
         name = dataset.get("name") or "Model"
+        tmdl = tmdl_definition(name)
+        tmsl = tmsl_definition(name)
+        representations = {"TMDL": tmdl, "TMSL": tmsl}
         if dataset.get("schemaRetrievalError"):
             dataset["contentProviderType"] = "RealTime"
-            dataset["definitionProfile"] = {"format": "TMDL", "response": "unsupported", "definition": tmdl_definition(name)}
+            dataset["definitionProfile"] = {"format": "TMDL", "response": "unsupported", "definition": tmdl, "representations": representations}
         elif name == "Restricted Model":
-            dataset["definitionProfile"] = {"format": "TMDL", "response": "unauthorized", "definition": tmdl_definition(name)}
+            dataset["definitionProfile"] = {"format": "TMDL", "response": "unauthorized", "definition": tmdl, "representations": representations}
         elif name == "Malformed Model":
-            dataset["definitionProfile"] = {"format": "TMDL", "response": "immediate", "definition": tmdl_definition(name, malformed=True)}
+            malformed = tmdl_definition(name, malformed=True)
+            dataset["definitionProfile"] = {"format": "TMDL", "response": "immediate", "definition": malformed, "representations": {"TMDL": malformed}}
         elif name == "Unsafe Model":
-            dataset["definitionProfile"] = {"format": "TMDL", "response": "immediate", "definition": tmdl_definition(name, unsafe=True)}
+            unsafe = tmdl_definition(name, unsafe=True)
+            dataset["definitionProfile"] = {"format": "TMDL", "response": "immediate", "definition": unsafe, "representations": {"TMDL": unsafe}}
         elif index == 1:
-            dataset["definitionProfile"] = {"format": "TMSL", "response": "immediate", "definition": tmsl_definition(name)}
+            dataset["definitionProfile"] = {"format": "TMSL", "response": "immediate", "definition": tmsl, "representations": representations}
         elif index == 2:
-            dataset["definitionProfile"] = {"format": "TMDL", "response": "async", "definition": tmdl_definition(name)}
+            dataset["definitionProfile"] = {"format": "TMDL", "response": "async", "definition": tmdl, "representations": representations}
         else:
-            dataset["definitionProfile"] = {"format": "TMDL", "response": "immediate", "definition": tmdl_definition(name)}
+            dataset["definitionProfile"] = {"format": "TMDL", "response": "immediate", "definition": tmdl, "representations": representations}
 
 
 def revise_semantic_model_definition(state: TenantState, model_name: str, *, workspace_id: str | None = None, changed: bool = True, touch_workspace: bool = False) -> dict:
-    from platform_intelligence.semantic_model_definition_fixtures import tmdl_definition
+    from platform_intelligence.semantic_model_definition_fixtures import tmdl_definition, tmsl_definition
 
     for dataset in state.datasets:
         if dataset.get("name") != model_name:
@@ -641,7 +647,9 @@ def revise_semantic_model_definition(state: TenantState, model_name: str, *, wor
             continue
         profile = dataset.setdefault("definitionProfile", {})
         profile["changed"] = changed
-        profile["definition"] = tmdl_definition(model_name, changed=changed)
+        tmdl = tmdl_definition(model_name, changed=changed)
+        profile["definition"] = tmdl
+        profile["representations"] = {"TMDL": tmdl, "TMSL": tmsl_definition(model_name)}
         if touch_workspace:
             for workspace in state.workspaces:
                 if workspace["id"] == dataset["workspaceId"]:

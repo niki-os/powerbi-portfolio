@@ -180,10 +180,13 @@ def main(argv: list[str] | None = None) -> int:
         ["Decoded inspection is not a production TMDL parser."],
     )
 
-    tmsl_task = next(task for task in complete_b if "format=TMSL" in task.detail)
-    payload_f = _payload(engine_b, tmsl_task)
+    engine_f, _, _ = _engine(root, output / "F", capabilities={**ENABLED, "requested_format": "TMSL"})
+    result_f = _run(engine_f)
+    tmsl_task = next(task for task in _model_tasks(result_f) if task.status == "complete" and "format=TMSL" in task.detail)
+    payload_f = _payload(engine_f, tmsl_task)
     texts_f = _texts(payload_f)
-    _record(results, "F", "TMSL definition evidence", {"format": "TMSL", "model.bim": True}, {"format": payload_f["definition"]["format"], "has_bim": "model.bim" in texts_f}, payload_f["definition"]["format"] == "TMSL" and "model.bim" in texts_f, ["TMSL was acquired independently and was not converted from TMDL."])
+    omitted_formats = {(_payload(engine_b, task) or {}).get("definition", {}).get("format") for task in complete_b}
+    _record(results, "F", "TMSL definition evidence", {"format": "TMSL", "model.bim": True, "omitted_default": "TMDL"}, {"format": payload_f["definition"]["format"], "has_bim": "model.bim" in texts_f, "omitted_formats": sorted(item for item in omitted_formats if item)}, payload_f["definition"]["format"] == "TMSL" and "model.bim" in texts_f and omitted_formats == {"TMDL"}, ["TMSL was acquired from an independently authored representation. Omitted format returns the documented TMDL default."])
 
     _record(
         results,

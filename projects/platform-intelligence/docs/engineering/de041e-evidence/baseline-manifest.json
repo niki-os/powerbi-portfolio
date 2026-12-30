@@ -1,0 +1,41 @@
+{
+  "baseline_id": "kinfield-metadata-acquisition-1",
+  "catalog_version": "source-catalog-2",
+  "limitations": [
+    "This baseline is not the official Kinfield evidence-4 analytical baseline.",
+    "No live tenant validation was performed."
+  ],
+  "model_coverage": {
+    "attempted": 8,
+    "changed": 0,
+    "complete": 7,
+    "discovered": 9,
+    "eligible": 8,
+    "failed": 0,
+    "not_due": 0,
+    "out_of_scope": 0,
+    "pending": 0,
+    "unauthorized": 1,
+    "unchanged": 0,
+    "unsupported": 1
+  },
+  "report_coverage": {
+    "attempted": 12,
+    "changed": 0,
+    "complete": 11,
+    "discovered": 13,
+    "eligible": 12,
+    "failed": 0,
+    "not_due": 0,
+    "out_of_scope": 0,
+    "pending": 0,
+    "unauthorized": 1,
+    "unchanged": 0,
+    "unsupported": 1
+  },
+  "reports": 13,
+  "seed": 20261229,
+  "semantic_models": 9,
+  "tenant_state_version": "kinfield-tenant-state-5",
+  "workspaces": 3
+}

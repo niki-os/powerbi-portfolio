@@ -24,12 +24,14 @@ class RateLimiter:
         self._buckets: dict[str, Bucket] = {}
         self._lock = threading.Lock()
         self.waits = 0
+        self.selections: list[str] = []
 
     def acquire(self, policy_name: str) -> None:
         policy = self.policies.get(policy_name) or self.policies.get("framework.default")
         if not policy:
             return
         name = policy_name if policy_name in self.policies else "framework.default"
+        self.selections.append(name)
         with self._lock:
             bucket = self._buckets.setdefault(name, Bucket(int(policy["limit"]), float(policy["window_seconds"])))
             now = self.clock.now().timestamp()

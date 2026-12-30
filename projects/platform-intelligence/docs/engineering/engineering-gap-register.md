@@ -988,7 +988,11 @@ Remaining after DE-04.1A: P0 6, P1 23, P2 19, P3 8, total 56. Live Microsoft val
 
 ## DE-04.1C notes
 
-G056 is closed only for report definition acquisition and original evidence preservation. G057 is closed only for semantic model definition acquisition and original evidence preservation. G058 remains open because the Scanner relationship schema is still undocumented. G059, G060, G066, G043, XMLA, field consumption, live tenant validation, and final Bronze and Silver architecture remain open. Newly recorded: omitted semantic model format defaults to TMDL according to the API page, while the simulator returns the stored fictional format; long-running operation polling still uses the 200 per minute definition policy rather than the separately documented 500 per minute operation policy.
+G056 is closed only for report definition acquisition and original evidence preservation. G057 is closed only for semantic model definition acquisition and original evidence preservation. G058 remains open because the Scanner relationship schema is still undocumented. Model definitions provide another relationship source and do not close G058. G059, G060, G066, G043, XMLA, field consumption, live tenant validation, and final Bronze and Silver architecture remain open.
+
+## DE-04.1E notes
+
+The omitted semantic model format discrepancy and the definition-polling rate-limit discrepancy are closed by implementation and validation. XMLA is approved as optional future enrichment and remains unimplemented. Remaining gaps do not block DE-05. Get Pages unattended authentication, undocumented Scanner relationship schema, field-consumption telemetry, other Fabric artifact definitions, live tenant validation, restricted evidence storage, final Bronze architecture, final Silver architecture, production definition parsing, production dependency resolution, historical model object identity, comprehensive test isolation, and remaining acquisition contract uncertainty stay open with later phase assignments.
 
 ## Defects versus preferences
 

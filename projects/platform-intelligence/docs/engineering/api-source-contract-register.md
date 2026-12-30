@@ -172,7 +172,7 @@ These sources began as research proposals. DE-04.1C adds executable catalog sour
 | --- | --- | --- | --- |
 | `proposed.powerbi.report_pages` | Get Pages In Group | Unresolved | Returns name, displayName, and order only |
 | `fabric.report_definition` | Get Report Definition | Supported with resource permissions | Implemented as optional acquisition. Read and write permission required. Disabled by default |
-| `fabric.semantic_model_definition` | Get Semantic Model Definition | Supported with resource permissions | Implemented as optional acquisition. TMDL or TMSL. Read and write permission required. Disabled by default |
+| `fabric.semantic_model_definition` | Get Semantic Model Definition | Supported with resource permissions | Implemented as optional acquisition. TMDL or TMSL. Omitted format defaults to TMDL. Read and write permission required. Disabled by default |
 | `proposed.fabric.item_definition` | Get Item Definition | Unresolved by item type | Admin visibility does not imply definition access |
 | `proposed.fabric.admin_domains` | List Domains | Supported | Tenant-wide domain inventory |
 | `proposed.powerbi.deployment_pipelines` | Get Pipelines | Unresolved | Caller-scoped |

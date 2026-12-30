@@ -14,6 +14,7 @@ The capability remains disabled unless `--enable-semantic-model-definitions` is 
 
 ```text
 python -m platform_intelligence inspect-semantic-model-definitions
+python -m platform_intelligence inspect-metadata-acquisition
 ```
 
 ## Initial, incremental, reconciliation, and targeted runs

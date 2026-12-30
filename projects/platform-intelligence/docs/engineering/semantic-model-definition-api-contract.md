@@ -41,7 +41,7 @@ Long-running operation status values documented: `Undefined`, `NotStarted`, `Run
 
 A succeeded operation is not successful acquisition until the result is retrieved and preserved.
 
-Documented throttling: 200 calls per minute for the definition API and 500 calls per minute for operation status and result retrieval. The engine currently polls with the 200 per minute definition policy. That discrepancy remains open for DE-04.1E.
+Documented throttling: 200 calls per minute for the definition API and 500 calls per minute for operation status and result retrieval. Definition submission uses the 200 per minute policy. Operation status and result retrieval use the 500 per minute long-running operation policy.
 
 ## Formats
 
@@ -61,8 +61,9 @@ Role members in a definition, when present, are definition membership. They are 
 
 These are not Microsoft behavior:
 
-- When `format` is omitted, the simulator returns the stored fictional format and does not convert formats
-- An explicit format that differs from the stored fictional format returns `OperationNotSupportedForItem`
+- When `format` is omitted, the simulator returns an independently authored TMDL representation, matching the documented default
+- Explicit `TMDL` or `TMSL` selects the independently authored representation for that format. The simulator does not convert formats
+- An unsupported format string returns `OperationNotSupportedForItem`
 - The first operation poll returns `Running`, then `Succeeded`
 - `Retry-After` is `0`
 - Unauthorized responses use `403` and `InsufficientPermissions`

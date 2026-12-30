@@ -1,0 +1,17 @@
+{
+  "denominator": 97,
+  "before_de041a_covered": 34,
+  "after_de041b_covered": 57,
+  "after_de041c_covered": 71,
+  "after_de041d_covered": 84,
+  "after_de041e_covered": 84,
+  "proposed_additional": 12,
+  "excluded": 1,
+  "coverage_percent": 86.6,
+  "corrected_prior_classifications": [],
+  "notes": [
+    "Coverage is simulated acquisition coverage, not live tenant coverage.",
+    "Definition retrieval is not Silver standardization.",
+    "No previously counted attribute was disproved by fixture validation."
+  ]
+}
