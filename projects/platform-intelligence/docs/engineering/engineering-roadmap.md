@@ -6,7 +6,8 @@ DE-03 update: 29 December 2026.
 DE-04 update: 29 December 2026.  
 DE-04P update: 29 December 2026.  
 DE-04P.3 update: 29 December 2026.  
-DE-04P.7 update: 29 December 2026.
+DE-04P.7 update: 29 December 2026.  
+DE-04.1A update: 29 December 2026.
 
 This roadmap revises the starting DE-02 through DE-13 workstreams from the audit findings. It does not authorize implementation. Report work, including Prompt 28H, remains suspended until the data engineering workstream is complete.
 
@@ -36,7 +37,7 @@ No starting workstream is removed. DE-04 is narrowed because retry, daily activi
 ## Critical path
 
 ```text
-DE-02 -> DE-03 -> DE-04 -> DE-04P -> DE-05 -> DE-06 -> DE-07 -> DE-07P -> DE-12
+DE-02 -> DE-03 -> DE-04 -> DE-04P -> DE-04.1A -> DE-04.1B -> DE-04.1C -> DE-04.1D -> DE-04.1E -> DE-05 -> DE-06 -> DE-07 -> DE-07P -> DE-12
 ```
 
 DE-08 can start after DE-04. DE-09 should start with DE-03 and continue through DE-07. DE-10 needs DE-05 and DE-06. DE-11 can start after DE-03. DE-13 is last.
@@ -127,7 +128,45 @@ After DE-02:
 
 **Validation.** The live homepage and all four case studies loaded. The six Platform Intelligence GitHub links resolved on `main`. The temporary `release/de-04p-portfolio` branch is deleted and is no longer required.
 
-**Continuation.** `feature/de-04.1` is prepared from verified `main` at `c84d9e3c362a0ead83567640724e3b98cad7d432`. DE-04.1 and DE-05 are not started.
+**Continuation.** `feature/de-04.1` was prepared from verified `main`. After the DE-04P closeout merge, the continuation worktree started DE-04.1A from `ea59edcd31010a3e3d4171fc55f0a86d7dea9b39`.
+
+## DE-04.1A — Deep metadata discovery and acquisition strategy
+
+**Status.** Research complete. Implementation not started.
+
+**Objective.** Establish the broadest practical metadata acquisition scope before additional collection or Bronze and Silver redesign.
+
+**Scope.** Official documentation research, attribute-level acquisition matrix, interface and authentication assessment, authority and provenance recommendations, workload model, security boundaries, simulator requirements, use-case coverage, and decision gate.
+
+**Dependencies.** DE-04 and DE-04P closeout.
+
+**Expected changes.** Documentation and research contracts only. No executable catalog or runtime changes.
+
+**Deliverables.** See [DE-04.1A-metadata-discovery.md](DE-04.1A-metadata-discovery.md) and [DE-04.1-implementation-plan.md](DE-04.1-implementation-plan.md).
+
+**Acceptance.** Matrix schema validation, unresolved claims explicit, no live tenant calls, no deep metadata implementation.
+
+**Validation.** Matrix validation and existing catalog and ingestion regression tests.
+
+**Approvals.** D-04.1A-01 through D-04.1A-11 remain awaiting approval.
+
+## DE-04.1B — Scanner API enhancement
+
+**Status.** Not started. Awaiting decision approval.
+
+**Objective.** Acquire and preserve detailed scanner metadata.
+
+## DE-04.1C — Report metadata acquisition
+
+**Status.** Not started. Awaiting decision approval.
+
+## DE-04.1D — Advanced semantic model metadata
+
+**Status.** Not started. Awaiting decision approval.
+
+## DE-04.1E — Integration and validation
+
+**Status.** Not started. Awaiting decision approval.
 
 ## DE-05 — Bronze architecture and evidence management
 
@@ -135,7 +174,7 @@ After DE-02:
 
 **Scope.** Persist request URL, headers with redaction, response metadata, availability timestamps, storage interface, local implementation, retention notes.
 
-**Dependencies.** DE-04.
+**Dependencies.** DE-04.1E after approval of the DE-04.1A decisions. DE-04 remains the ingestion foundation.
 
 **Expected changes.** Bronze envelope and store interface. Keep atomic writes and checksums.
 

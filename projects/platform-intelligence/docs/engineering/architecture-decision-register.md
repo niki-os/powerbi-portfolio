@@ -3,7 +3,8 @@
 Audit date: 29 December 2026.  
 DE-02 update: 29 December 2026.  
 DE-03 update: 29 December 2026.  
-DE-04 update: 29 December 2026.
+DE-04 update: 29 December 2026.  
+DE-04.1A update: 29 December 2026.
 
 DE-01 recommendations remain below. ADR-15 through ADR-20 record the six decisions approved by the project owner for DE-02. Those approved decisions do not implement transport, simulator, Silver, Gold, or scoring changes. Approved KPI definitions and `kinfield-score-1` remain unchanged unless a later decision explicitly revises them.
 
@@ -345,6 +346,26 @@ Related documents: [target architecture](target-architecture.md), [gap register]
 | Legacy registry | May remain as a frozen historical compatibility artifact for reproducing previous evidence versions |
 | Prohibition | After successful cutover, the legacy registry must not serve as a competing active registry for new ingestion runs |
 | Status | Approved. Cutover gate passed for new catalog-driven ingestion |
+
+## DE-04.1A recommended decisions awaiting approval
+
+These recommendations do not reopen ADR-15 through ADR-28. They are not approved.
+
+| Identifier | Recommendation | Status |
+| --- | --- | --- |
+| D-04.1A-01 | Request all five scanner detail flags in core acquisition, with tenant-setting prerequisites and completeness handling | Awaiting approval |
+| D-04.1A-02 | Use report definitions as the structural page source. Keep Get Pages optional pending unattended validation | Awaiting approval |
+| D-04.1A-03 | Acquire report definitions optionally, not by default | Awaiting approval |
+| D-04.1A-04 | Acquire semantic model definitions optionally. Keep scanner schema as the tenant-wide core | Awaiting approval |
+| D-04.1A-05 | Treat XMLA as an optional separately deployable adapter | Awaiting approval |
+| D-04.1A-06 | Preserve returned definition formats. Do not convert in Bronze | Awaiting approval |
+| D-04.1A-07 | Use attribute-level source authority and preserve overlapping observations | Awaiting approval |
+| D-04.1A-08 | Prefer change-driven definition acquisition with hash comparison and periodic reconciliation | Awaiting approval |
+| D-04.1A-09 | Represent resource-scoped failures as restricted, unauthorized, unsupported, or incomplete | Awaiting approval |
+| D-04.1A-10 | Keep original sensitive evidence restricted and sanitize only separate representations | Awaiting approval |
+| D-04.1A-11 | Express later deep-metadata capabilities as flags inside Core and Extended profiles | Awaiting approval |
+
+Detail is in [DE-04.1-implementation-plan.md](DE-04.1-implementation-plan.md).
 
 ## Remaining decisions requiring later approval
 

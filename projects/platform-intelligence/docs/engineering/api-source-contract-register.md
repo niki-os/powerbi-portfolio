@@ -1,6 +1,7 @@
 # API source contract register
 
-Documentation access date: 29 December 2026.
+Documentation access date: 29 December 2026.  
+DE-04.1A update: 29 December 2026. Proposed metadata sources below are not executable catalog entries.
 
 This is the DE-02 endpoint-level register. Machine-readable contracts are authoritative for identifiers, classification, dependencies, and validation: `config/contracts/source-catalog-1.json`. This document records documented behavior, authentication constraints, and unresolved points. It does not claim live tenant validation.
 
@@ -44,6 +45,8 @@ Scanner run guide: full scan first, then incremental scans with `modifiedSince` 
 Body: `{ "workspaces": [uuid, ...] }` with 1 to 100 ids. Query flags: `lineage`, `datasourceDetails`, `datasetSchema`, `datasetExpressions`, `getArtifactUsers`. Schema and expressions require metadata scanning to be fully enabled. Maximum 500 getInfo requests/hour and 16 simultaneous requests. Result remains available 24 hours. The run guide documents a Location header for the next step.
 
 Disposition: corrected. Simulator must bind submit, status, and result to the submitted workspace subset.
+
+DE-04.1A finding: catalog-driven `IngestionEngine` currently submits `getInfo` without these query flags. Legacy `sources.json` still sends `lineage=false`, `datasourceDetails=true`, `datasetSchema=false`, `datasetExpressions=false`, and `getArtifactUsers=true`. Omitted-flag defaults are undocumented and require live validation. This research does not change executable scanner behavior.
 
 ### `powerbi.activity_events`
 
@@ -160,3 +163,20 @@ Fabric Admin List Items is Preview, returns `itemEntities`, and documents 10 req
 | Invoice-grade cost from Graph or capacity APIs | Not available |
 | Multi-year activity from the live Activity Events API | 28-day retention |
 | Capacity event backfill | Real-Time hub does not backfill history |
+
+## DE-04.1A proposed metadata sources
+
+These sources are research proposals. They are not in `source-catalog-2.json` and are not executable.
+
+| Proposed source | Interface | Unattended classification | Notes |
+| --- | --- | --- | --- |
+| `proposed.powerbi.report_pages` | Get Pages In Group | Unresolved | Returns name, displayName, and order only |
+| `proposed.fabric.report_definition` | Get Report Definition | Supported with resource permissions | Read and write permission required |
+| `proposed.fabric.semantic_model_definition` | Get Semantic Model Definition | Supported with resource permissions | TMDL or TMSL; write permission required |
+| `proposed.fabric.item_definition` | Get Item Definition | Unresolved by item type | Admin visibility does not imply definition access |
+| `proposed.fabric.admin_domains` | List Domains | Supported | Tenant-wide domain inventory |
+| `proposed.powerbi.deployment_pipelines` | Get Pipelines | Unresolved | Caller-scoped |
+| `proposed.xmla.semantic_model_metadata` | XMLA / DMV / TOM | Supported with capacity or licensing | Separate adapter, not HTTP |
+| `proposed.fabric.paginated_report_definition` | Paginated report definition | Unresolved | Dedicated definition page was not retrieved |
+
+Attribute-level coverage is in [deep-metadata-acquisition-matrix.md](deep-metadata-acquisition-matrix.md).

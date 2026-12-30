@@ -3,7 +3,8 @@
 Audit date: 29 December 2026. HEAD at DE-01: `438e578b502a259618787f12241e5b65162293dd`.  
 DE-02 update: 29 December 2026. Starting commit `d7b73ef13177adc2af6bf177d39ccb9f7f1b652c`.  
 DE-03 update: 29 December 2026. Starting commit `a28af00c2b58c22d1c5a2263103128b9de331ca1`.  
-DE-04 update: 29 December 2026. Starting commit `8c5992c683c0cd398a0dd7923761284948b23340`.
+DE-04 update: 29 December 2026. Starting commit `8c5992c683c0cd398a0dd7923761284948b23340`.  
+DE-04.1A update: 29 December 2026. Starting commit `ea59edcd31010a3e3d4171fc55f0a86d7dea9b39`.
 
 Priorities:
 
@@ -20,13 +21,13 @@ Related documents: [DE-01 architecture audit](DE-01-architecture-audit.md), [roa
 
 DE-01 counts are preserved below. DE-02 does not close transport, simulator, extraction, or deployment gaps merely because the intended design is documented.
 
-| Priority | DE-01 | DE-02 | DE-03 remaining | DE-04 remaining |
-| --- | --- | --- | --- | --- |
-| P0 | 8 | 8 | 5 | 4 |
-| P1 | 17 | 21 | 20 | 16 |
-| P2 | 13 | 16 | 18 | 16 |
-| P3 | 6 | 6 | 6 | 6 |
-| Total remaining | 44 | 51 | 49 | 42 |
+| Priority | DE-01 | DE-02 | DE-03 remaining | DE-04 remaining | DE-04.1A remaining |
+| --- | --- | --- | --- | --- | --- |
+| P0 | 8 | 8 | 5 | 4 | 6 |
+| P1 | 17 | 21 | 20 | 16 | 23 |
+| P2 | 13 | 16 | 18 | 16 | 19 |
+| P3 | 6 | 6 | 6 | 6 | 8 |
+| Total remaining | 44 | 51 | 49 | 42 | 56 |
 
 DE-03 remaining counts keep a gap remaining unless implementation and validation closed the original defect. Live Microsoft validation is still outstanding and is not treated as closed by mocks. New DE-03 identifiers: G052 and G053.
 
@@ -781,6 +782,208 @@ Opening remaining gaps: P0 5, P1 20, P2 18, P3 6, total 49. No newly discovered 
 Critical path is now DE-04 complete, then DE-05 Bronze architecture. Live Microsoft validation remains open and is not closed by simulated or mock execution.
 
 Remaining after DE-04: P0 4, P1 16, P2 16, P3 6, total 42.
+
+## DE-04.1A new gaps
+
+Existing unresolved gaps are retained. These identifiers record research findings only. They are not closed by documentation.
+
+### DE-04.1A-G054 — DE-04 scanner omits documented detail flags
+
+| Field | Value |
+| --- | --- |
+| Domain | Scanner acquisition |
+| Type | Missing capability |
+| Current | `IngestionEngine` submits `getInfo` with an empty query. Catalog-2 has no executable scan-query fields. Legacy `sources.json` still requests datasource details and artifact users |
+| Target | Approved scanner flags requested, preserved, and simulated |
+| Evidence | `ingest.py` `_execute_scanner`; `source-catalog-2.json` `powerbi.workspace_scanner`; `sources.json` `scan_query` |
+| Impact | Tables, columns, measures, expressions, lineage, datasources, and artifact users are not reliably acquired by catalog-driven ingestion |
+| Remediation | DE-04.1B after D-04.1A-01 approval |
+| Priority | P0 |
+| Status | Open |
+
+### DE-04.1A-G055 — Scanner simulator lacks nested metadata and flag fidelity
+
+| Field | Value |
+| --- | --- |
+| Domain | Simulator |
+| Type | Missing capability |
+| Current | Stateful simulator ignores scan flags and emits shallow inventory |
+| Target | Flag-dependent nested scanner responses, including incompleteness fields |
+| Evidence | `endpoint_simulator.py` `_scan_submit` and `_scan_result` |
+| Impact | Demonstration cannot validate detailed metadata acquisition |
+| Remediation | DE-04.1B simulator work |
+| Priority | P0 |
+| Status | Open |
+
+### DE-04.1A-G056 — Report pages, visuals, and definitions are not acquired
+
+| Field | Value |
+| --- | --- |
+| Domain | Report metadata |
+| Type | Missing capability |
+| Current | No catalog source for Get Pages or report definitions |
+| Target | Optional definition acquisition after approval |
+| Evidence | Catalog-2 source list; interface assessment |
+| Impact | Page and visual intelligence cannot be supported |
+| Remediation | DE-04.1C after approval |
+| Priority | P1 |
+| Status | Open |
+
+### DE-04.1A-G057 — Semantic model definitions and advanced model objects are not acquired
+
+| Field | Value |
+| --- | --- |
+| Domain | Semantic model metadata |
+| Type | Missing capability |
+| Current | No definition or XMLA acquisition |
+| Target | Optional TMDL or TMSL preservation; XMLA remains optional |
+| Evidence | Catalog-2 source list |
+| Impact | Calculation groups, partitions, calculated columns, and complete relationships remain unavailable |
+| Remediation | DE-04.1D after approval |
+| Priority | P1 |
+| Status | Open |
+
+### DE-04.1A-G058 — Scanner relationship schema is undocumented
+
+| Field | Value |
+| --- | --- |
+| Domain | Relationships |
+| Type | Documentation uncertainty |
+| Current | GetScanResult sample includes `relationships`, but the API definitions do not describe a Relationship object |
+| Target | Confirmed scanner relationship properties or explicit reliance on definitions and XMLA |
+| Evidence | GetScanResult documentation accessed 29 December 2026 |
+| Impact | Relationship completeness cannot be claimed from scanner alone |
+| Remediation | Later live validation or definition acquisition |
+| Priority | P1 |
+| Status | Open |
+
+### DE-04.1A-G059 — Get Pages service principal support is unresolved
+
+| Field | Value |
+| --- | --- |
+| Domain | Authentication |
+| Type | Documentation uncertainty |
+| Current | Get Pages In Group documents service principal profiles, not regular service principals |
+| Target | Documented or live-validated unattended classification |
+| Evidence | Get Pages In Group API page |
+| Impact | Page listing cannot be treated as a core unattended source |
+| Remediation | Documentation follow-up and later live validation |
+| Priority | P1 |
+| Status | Open |
+
+### DE-04.1A-G060 — Definition APIs require write permission
+
+| Field | Value |
+| --- | --- |
+| Domain | Access |
+| Type | Permission or access limitation |
+| Current | Get Report Definition and Get Semantic Model Definition require read and write permissions |
+| Target | Optional acquisition with explicit restricted outcomes |
+| Evidence | Fabric definition API pages |
+| Impact | Least-privilege read-only identities cannot retrieve definitions |
+| Remediation | Keep definitions optional; report coverage |
+| Priority | P1 |
+| Status | Open |
+
+### DE-04.1A-G061 — Silver does not standardize nested scanner metadata
+
+| Field | Value |
+| --- | --- |
+| Domain | Silver |
+| Type | Metadata preserved but not standardized |
+| Current | Silver projects inventory fields from scanner results |
+| Target | Later Silver support for nested metadata after Bronze preservation |
+| Evidence | `silver/build.py` |
+| Impact | Even if scanner later returns schema, current Silver will not expose it |
+| Remediation | DE-06 after acquisition and Bronze work |
+| Priority | P1 |
+| Status | Open |
+
+### DE-04.1A-G062 — Field, visual, and page consumption evidence is unsupported
+
+| Field | Value |
+| --- | --- |
+| Domain | Usage |
+| Type | Unsupported acquisition interface |
+| Current | Reviewed activity events document report-level operations, not field or visual consumption |
+| Target | Keep unused-field conclusions from treating missing references as proof |
+| Evidence | Activity Events API page |
+| Impact | Potentially unused field analysis cannot claim consumption evidence |
+| Remediation | Preserve the limitation |
+| Priority | P2 |
+| Status | Open |
+
+### DE-04.1A-G063 — XMLA is not an HTTP acquisition source
+
+| Field | Value |
+| --- | --- |
+| Domain | XMLA |
+| Type | Architectural limitation |
+| Current | No XMLA adapter |
+| Target | Optional separately deployable adapter if approved |
+| Evidence | XMLA and DMV documentation |
+| Impact | Advanced model enrichment is unavailable |
+| Remediation | DE-04.1D or later adapter phase |
+| Priority | P2 |
+| Status | Open |
+
+### DE-04.1A-G064 — Domain inventory is not cataloged
+
+| Field | Value |
+| --- | --- |
+| Domain | Tenant platform |
+| Type | Source not cataloged |
+| Current | Workspace `domainId` is acquired; domain inventory is not |
+| Target | Optional Fabric admin domains source after approval |
+| Evidence | Fabric Admin List Domains |
+| Impact | Domain names and hierarchy are unavailable |
+| Remediation | DE-04.1E if approved |
+| Priority | P2 |
+| Status | Open |
+
+### DE-04.1A-G065 — Git integration metadata remains unresolved
+
+| Field | Value |
+| --- | --- |
+| Domain | Workspace |
+| Type | Documentation uncertainty |
+| Current | No confirmed Git API assessment in this phase |
+| Target | Documented source or explicit deferral |
+| Evidence | Matrix attribute `workspace.git.connection` |
+| Impact | Git governance metadata is unavailable |
+| Remediation | Later research |
+| Priority | P3 |
+| Status | Open |
+
+### DE-04.1A-G066 — Paginated report definition documentation was not retrieved
+
+| Field | Value |
+| --- | --- |
+| Domain | Reports |
+| Type | Documentation uncertainty |
+| Current | Dedicated paginated report definition page returned 404 during research |
+| Target | Confirmed definition contract |
+| Evidence | Research fetch on 29 December 2026 |
+| Impact | Paginated report structure acquisition remains unresolved |
+| Remediation | Later documentation follow-up |
+| Priority | P3 |
+| Status | Open |
+
+### DE-04.1A-G067 — Scanner flag defaults are undocumented
+
+| Field | Value |
+| --- | --- |
+| Domain | Scanner acquisition |
+| Type | Documentation uncertainty |
+| Current | PostWorkspaceInfo documents optional flags but not omitted-flag defaults |
+| Target | Live validation of omitted-flag behavior |
+| Evidence | PostWorkspaceInfo API page |
+| Impact | Current empty-query DE-04 scans cannot be assumed to return datasource or user metadata |
+| Remediation | Later live validation |
+| Priority | P1 |
+| Status | Open |
+
+Remaining after DE-04.1A: P0 6, P1 23, P2 19, P3 8, total 56. Live Microsoft validation remains open.
 
 ## Defects versus preferences
 

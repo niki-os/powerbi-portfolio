@@ -55,3 +55,16 @@ Statuses describe catalog-driven acquisition after DE-04. Simulator availability
 | `supplementary.gateway_inventory` | Deferred implementation | Required later because Get Gateways is caller-scoped. |
 
 No supported essential Core source was silently deferred.
+
+## DE-04.1A deep metadata note
+
+DE-04.1A does not change executable acquisition. Catalog-driven scanner acquisition remains inventory-oriented because `getInfo` is submitted without detail flags. Detailed scanner metadata, report definitions, semantic model definitions, domains, pipelines, and XMLA are proposed in [deep-metadata-acquisition-matrix.md](deep-metadata-acquisition-matrix.md) and are not current executable sources.
+
+| Proposed source | Status | Notes |
+| --- | --- | --- |
+| Detailed scanner flags | Proposed enhancement of `powerbi.workspace_scanner` | Not currently requested by DE-04 |
+| `proposed.fabric.report_definition` | Proposed | Optional; write permission required |
+| `proposed.fabric.semantic_model_definition` | Proposed | Optional; write permission required |
+| `proposed.powerbi.report_pages` | Proposed | Service principal support unresolved |
+| `proposed.fabric.admin_domains` | Proposed | Not cataloged |
+| `proposed.xmla.semantic_model_metadata` | Proposed optional adapter | Not an HTTP source |
