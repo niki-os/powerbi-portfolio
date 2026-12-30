@@ -4,7 +4,7 @@ The demonstration simulator generates API responses from tenant state. It does n
 
 ## Version
 
-DE-03 introduces `kinfield-tenant-state-1` for simulator development. It is not the official analytical baseline. `kinfield-evidence-4` remains the reproducible analytical evidence version.
+DE-03 introduces `kinfield-tenant-state-1` for simulator development. DE-04.1C expands the default simulator state to `kinfield-tenant-state-3` with fictional report definitions. Earlier tenant-state versions remain loadable. Expanded tenant state is not the official analytical baseline. `kinfield-evidence-4` remains the reproducible analytical evidence version.
 
 Generation defaults:
 

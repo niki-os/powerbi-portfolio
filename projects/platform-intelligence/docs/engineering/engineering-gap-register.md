@@ -4,7 +4,8 @@ Audit date: 29 December 2026. HEAD at DE-01: `438e578b502a259618787f12241e5b6516
 DE-02 update: 29 December 2026. Starting commit `d7b73ef13177adc2af6bf177d39ccb9f7f1b652c`.  
 DE-03 update: 29 December 2026. Starting commit `a28af00c2b58c22d1c5a2263103128b9de331ca1`.  
 DE-04 update: 29 December 2026. Starting commit `8c5992c683c0cd398a0dd7923761284948b23340`.  
-DE-04.1A update: 29 December 2026. Starting commit `ea59edcd31010a3e3d4171fc55f0a86d7dea9b39`.
+DE-04.1A update: 29 December 2026. Starting commit `ea59edcd31010a3e3d4171fc55f0a86d7dea9b39`.  
+DE-04.1C update: 30 December 2026. Starting commit `2af352dd9fd6e18798d48abcd929874062cff74f`.
 
 Priorities:
 
@@ -21,13 +22,13 @@ Related documents: [DE-01 architecture audit](DE-01-architecture-audit.md), [roa
 
 DE-01 counts are preserved below. DE-02 does not close transport, simulator, extraction, or deployment gaps merely because the intended design is documented.
 
-| Priority | DE-01 | DE-02 | DE-03 remaining | DE-04 remaining | DE-04.1A remaining | DE-04.1B remaining |
-| --- | --- | --- | --- | --- | --- | --- |
-| P0 | 8 | 8 | 5 | 4 | 6 | 4 |
-| P1 | 17 | 21 | 20 | 16 | 23 | 23 |
-| P2 | 13 | 16 | 18 | 16 | 19 | 19 |
-| P3 | 6 | 6 | 6 | 6 | 8 | 8 |
-| Total remaining | 44 | 51 | 49 | 42 | 56 | 54 |
+| Priority | DE-01 | DE-02 | DE-03 remaining | DE-04 remaining | DE-04.1A remaining | DE-04.1B remaining | DE-04.1C remaining |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| P0 | 8 | 8 | 5 | 4 | 6 | 4 | 4 |
+| P1 | 17 | 21 | 20 | 16 | 23 | 23 | 22 |
+| P2 | 13 | 16 | 18 | 16 | 19 | 19 | 19 |
+| P3 | 6 | 6 | 6 | 6 | 8 | 8 | 8 |
+| Total remaining | 44 | 51 | 49 | 42 | 56 | 54 | 53 |
 
 DE-03 remaining counts keep a gap remaining unless implementation and validation closed the original defect. Live Microsoft validation is still outstanding and is not treated as closed by mocks. New DE-03 identifiers: G052 and G053.
 
@@ -821,13 +822,13 @@ Existing unresolved gaps are retained. These identifiers record research finding
 | --- | --- |
 | Domain | Report metadata |
 | Type | Missing capability |
-| Current | No catalog source for Get Pages or report definitions |
+| Current | Report definition acquisition is implemented as optional `fabric.report_definition`. Get Pages remains unimplemented |
 | Target | Optional definition acquisition after approval |
 | Evidence | Catalog-2 source list; interface assessment |
 | Impact | Page and visual intelligence cannot be supported |
 | Remediation | DE-04.1C after approval |
 | Priority | P1 |
-| Status | Open |
+| Status | Closed for acquisition and preservation. Page and visual Silver standardization remains DE-06. Get Pages remains unimplemented |
 
 ### DE-04.1A-G057 — Semantic model definitions and advanced model objects are not acquired
 
@@ -984,6 +985,10 @@ Existing unresolved gaps are retained. These identifiers record research finding
 | Status | Open |
 
 Remaining after DE-04.1A: P0 6, P1 23, P2 19, P3 8, total 56. Live Microsoft validation remains open.
+
+## DE-04.1C notes
+
+G056 is closed only for report definition acquisition and original evidence preservation. G059, G060, G066, G043, semantic model definitions, XMLA, field consumption, live tenant validation, and final Bronze and Silver architecture remain open. Newly recorded: Fabric Get Report Definition format enumeration is documented on the definition article rather than the API parameter table; long-running operation `Canceled` is not a documented status; paginated definition retrieval remains unresolved.
 
 ## Defects versus preferences
 

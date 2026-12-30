@@ -13,7 +13,7 @@ python -m platform_intelligence generate-tenant-state --size demo --output runti
 python -m platform_intelligence ingest --mode full --profile core --source powerbi.modified_workspaces --source powerbi.workspace_scanner --runtime runtime/scanner-demo
 ```
 
-`ingest` reads `tenant-state.json` from the selected runtime directory and generates current `kinfield-tenant-state-2` state when that file is absent.
+`ingest` reads `tenant-state.json` from the selected runtime directory and generates current `kinfield-tenant-state-3` state when that file is absent.
 
 ## Inspect outcomes
 

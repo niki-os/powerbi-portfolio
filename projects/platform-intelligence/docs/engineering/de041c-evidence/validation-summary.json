@@ -1,0 +1,38 @@
+{
+  "phase": "DE-04.1C",
+  "microsoft_endpoints_contacted": false,
+  "live_tenant_validation": false,
+  "scenarios_passed": true,
+  "catalog_2_sources": 50,
+  "metadata_attributes": 97,
+  "currently_covered": 71,
+  "proposed_additional_remaining": 25,
+  "excluded": 1,
+  "unit_integration": {
+    "passed": 111,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 522.43
+  },
+  "analytics_scoring_export": {
+    "first_run_exit_code": 1,
+    "first_run_note": "Captured output was truncated and did not retain failure names.",
+    "rerun_passed": 50,
+    "rerun_failed": 0,
+    "rerun_duration_seconds": 435.89
+  },
+  "historical_compatibility": {
+    "activity_events": 19932,
+    "refreshes": 2881,
+    "snapshots": 44,
+    "replay_manifests": 4423,
+    "silver_activity": 19997,
+    "kpi_rows": 176,
+    "kpi_scores": 176,
+    "subject_scores": 48,
+    "platform_assessments": 8,
+    "critical_conditions": 32,
+    "improvement_opportunities": 171,
+    "december_15_official_platform_score": 71.64272297979521
+  }
+}

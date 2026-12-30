@@ -65,7 +65,7 @@ def generate_tenant_state(
     seed: int = 20261229,
     size: str = "small",
     simulation_time: str = "2026-12-15T12:00:00Z",
-    version: str = "kinfield-tenant-state-2",
+    version: str = "kinfield-tenant-state-3",
 ) -> TenantState:
     workspace_count = 3 if size == "small" else 6
     user_count = 4 if size == "small" else 8
@@ -197,6 +197,7 @@ def generate_tenant_state(
             }
         )
     _attach_scanner_metadata(seed, workspaces, reports, datasets, users, groups, service_principals)
+    _attach_report_definitions(seed, workspaces, reports, datasets)
     activity = []
     for day_offset in range(3):
         day = (now - timedelta(days=day_offset)).date().isoformat()
@@ -448,3 +449,122 @@ def _model_tables(index: int) -> list[dict]:
             "measures": [],
         },
     ]
+
+
+def _attach_report_definitions(seed, workspaces, reports, datasets) -> None:
+    from platform_intelligence.report_definition_fixtures import pbir_definition, pbir_legacy_definition
+
+    if len(workspaces) < 2 or not datasets:
+        return
+    model = datasets[0]
+    other_model = datasets[1] if len(datasets) > 1 else model
+    extras = [
+        ("Sales Performance", workspaces[0]["id"], model["id"], "pbir", "immediate"),
+        ("Profitability Analysis", workspaces[0]["id"], model["id"], "pbir", "async"),
+        ("Customer Overview", workspaces[0]["id"], model["id"], "pbir-legacy", "immediate"),
+        ("Operational Performance", workspaces[1]["id"], model["id"], "pbir", "immediate"),
+        ("Report 1", workspaces[1]["id"], other_model["id"], "pbir", "immediate"),
+        ("Restricted Report", workspaces[0]["id"], model["id"], "pbir", "unauthorized"),
+        ("Paginated Inventory", workspaces[0]["id"], model["id"], "unsupported", "unsupported"),
+        ("Malformed Definition", workspaces[0]["id"], model["id"], "malformed", "immediate"),
+        ("Unsafe Path Report", workspaces[0]["id"], model["id"], "unsafe", "immediate"),
+    ]
+    existing_names = {item["name"] for item in reports}
+    for name, workspace_id, dataset_id, kind, response in extras:
+        report_id = next((item["id"] for item in reports if item["name"] == name and item["workspaceId"] == workspace_id), None)
+        if report_id is None:
+            report_id = _id(seed, "report-def", len(reports) + 1)
+            report = {
+                "id": report_id,
+                "name": name,
+                "workspaceId": workspace_id,
+                "datasetId": dataset_id,
+                "datasetWorkspaceId": model["workspaceId"] if workspace_id != model["workspaceId"] else None,
+                "createdDateTime": workspaces[0]["createdDateTime"],
+                "reportType": "PaginatedReport" if kind == "unsupported" else "PowerBIReport",
+                "format": "RDL" if kind == "unsupported" else "PBIR",
+            }
+            if report["datasetWorkspaceId"] is None:
+                report.pop("datasetWorkspaceId")
+            reports.append(report)
+        profile = {"kind": kind, "response": response, "datasetId": dataset_id, "changed": False}
+        if kind == "pbir":
+            profile["definition"] = pbir_definition(name, dataset_id)
+        elif kind == "pbir-legacy":
+            profile["definition"] = pbir_legacy_definition(dataset_id)
+        elif kind == "malformed":
+            profile["definition"] = {
+                "definition": {
+                    "format": "PBIR",
+                    "parts": [
+                        {"path": "definition/report.json", "payload": "not-base64", "payloadType": "InlineBase64"},
+                        {"path": "definition/binary.bin", "payload": "QQ==", "payloadType": "ExternalFile"},
+                    ],
+                }
+            }
+        elif kind == "unsafe":
+            profile["definition"] = {
+                "definition": {
+                    "format": "PBIR",
+                    "parts": [{"path": "../outside.json", "payload": "e30=", "payloadType": "InlineBase64"}],
+                }
+            }
+        for report in reports:
+            if report["id"] == report_id:
+                report["definitionProfile"] = profile
+                if kind == "unsupported":
+                    report["reportType"] = "PaginatedReport"
+                    report["format"] = "RDL"
+    duplicate_id = _id(seed, "report-def", 99)
+    reports.append(
+        {
+            "id": duplicate_id,
+            "name": "Sales Performance",
+            "workspaceId": workspaces[1]["id"],
+            "datasetId": other_model["id"],
+            "createdDateTime": workspaces[1]["createdDateTime"],
+            "reportType": "PowerBIReport",
+            "format": "PBIR",
+            "definitionProfile": {
+                "kind": "pbir",
+                "response": "immediate",
+                "datasetId": other_model["id"],
+                "changed": False,
+                "definition": pbir_definition("Sales Performance", other_model["id"]),
+            },
+        }
+    )
+    for report in reports:
+        if report.get("definitionProfile"):
+            continue
+        dataset_id = report.get("datasetId") or model["id"]
+        report["reportType"] = report.get("reportType") or "PowerBIReport"
+        report["format"] = report.get("format") or "PBIR"
+        report["definitionProfile"] = {
+            "kind": "pbir",
+            "response": "immediate",
+            "datasetId": dataset_id,
+            "changed": False,
+            "definition": pbir_definition(report["name"], dataset_id),
+        }
+    _ = existing_names
+
+
+def revise_report_definition(state: TenantState, report_name: str, *, workspace_id: str | None = None, changed: bool = True, touch_workspace: bool = False) -> dict:
+    from platform_intelligence.report_definition_fixtures import pbir_definition
+
+    for report in state.reports:
+        if report.get("name") != report_name:
+            continue
+        if workspace_id and report.get("workspaceId") != workspace_id:
+            continue
+        profile = report.setdefault("definitionProfile", {})
+        dataset_id = profile.get("datasetId") or report.get("datasetId")
+        profile["changed"] = changed
+        profile["definition"] = pbir_definition(report_name, dataset_id, changed=changed)
+        if touch_workspace:
+            for workspace in state.workspaces:
+                if workspace["id"] == report["workspaceId"]:
+                    workspace["modifiedDateTime"] = state.simulation_time
+        return report
+    raise KeyError(report_name)

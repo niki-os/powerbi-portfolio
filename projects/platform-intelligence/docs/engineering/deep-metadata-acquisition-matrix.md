@@ -6,7 +6,9 @@ This is the human-readable representation of `config/contracts/metadata-acquisit
 
 Related documents: [DE-04.1A research report](DE-04.1A-metadata-discovery.md), [interface assessment](metadata-interface-assessment.md), [authority and provenance](metadata-authority-and-provenance.md).
 
-DE-04.1B update: Scanner detail attributes that were `not_requested` are now `acquired_if_returned` when the documented flag is enabled and the property is returned. Before: 34 currently covered attributes. After: 57. `usage.field.consumed` remains excluded. The DE-04.1A research baseline is preserved in `config/contracts/metadata-acquisition-matrix-1-research-baseline.json`. Raw preservation is not Silver standardization. Simulator validation is not live tenant validation.
+DE-04.1B update: Scanner detail attributes that were `not_requested` are now `acquired_if_returned` when the documented flag is enabled and the property is returned. Before: 34 currently covered attributes. After: 57. `usage.field.consumed` remains excluded. The DE-04.1A research baseline is preserved in `config/contracts/metadata-acquisition-matrix-1-research-baseline.json`. The DE-04.1B coverage snapshot is preserved in `config/contracts/metadata-acquisition-matrix-1-de041b-baseline.json`.
+
+DE-04.1C update: 14 report-definition attributes that were independently present in acquired fictional PBIR evidence are now `acquired_if_returned`. Before: 57 currently covered. After: 71. Proposed additional remaining: 25. `report.bookmark.definition` and `report_visual.conditional_formatting` remain `not_implemented` because they were not independently validated. Get Pages remains unimplemented. Raw preservation is not Silver standardization. Simulator validation is not live tenant validation.
 
 ## Counting
 
@@ -21,7 +23,7 @@ Unknown, unresolved, unsupported, and not-investigated values are explicit. Empt
 | Proposed source | Interface | Service principal | Status |
 | --- | --- | --- | --- |
 | `proposed.powerbi.report_pages` | Power BI REST Get Pages In Group | unresolved | proposed |
-| `proposed.fabric.report_definition` | Fabric Get Report Definition | supported_with_resource_permissions | proposed |
+| `proposed.fabric.report_definition` | Fabric Get Report Definition | supported_with_resource_permissions | implemented as `fabric.report_definition` |
 | `proposed.fabric.semantic_model_definition` | Fabric Get Semantic Model Definition | supported_with_resource_permissions | proposed |
 | `proposed.fabric.item_definition` | Fabric Get Item Definition | unresolved | proposed |
 | `proposed.fabric.admin_domains` | Fabric Admin List Domains | supported | proposed |
@@ -55,19 +57,19 @@ Unknown, unresolved, unsupported, and not-investigated values are explicit. Empt
 | `report.endorsement` | report | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P0 | already_implemented | supported_with_tenant_settings | high |
 | `report.user.access_right` | security | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P1 | already_implemented | supported_with_tenant_settings | medium |
 | `report.web_url` | report | `powerbi.admin_reports` | direct_api_metadata | not_implemented | P1 | DE-04.1E | supported_with_tenant_settings | high |
-| `report_page.name` | report_page | `proposed.powerbi.report_pages` | direct_api_metadata | not_implemented | P1 | DE-04.1C | unresolved | medium |
-| `report_page.display_name` | report_page | `proposed.powerbi.report_pages` | direct_api_metadata | not_implemented | P1 | DE-04.1C | unresolved | medium |
-| `report_page.order` | report_page | `proposed.powerbi.report_pages` | direct_api_metadata | not_implemented | P1 | DE-04.1C | unresolved | medium |
-| `report_page.hidden` | report_page | `proposed.fabric.report_definition` | definition_metadata | not_implemented | P1 | DE-04.1C | supported_with_resource_permissions | medium |
-| `report_page.width` | report_page | `proposed.fabric.report_definition` | definition_metadata | not_implemented | P1 | DE-04.1C | supported_with_resource_permissions | medium |
-| `report_page.height` | report_page | `proposed.fabric.report_definition` | definition_metadata | not_implemented | P1 | DE-04.1C | supported_with_resource_permissions | medium |
-| `report_page.filters` | report_page | `proposed.fabric.report_definition` | definition_metadata | not_implemented | P1 | DE-04.1C | supported_with_resource_permissions | medium |
-| `report_visual.name` | report_visual | `proposed.fabric.report_definition` | definition_metadata | not_implemented | P1 | DE-04.1C | supported_with_resource_permissions | high |
-| `report_visual.visual_type` | report_visual | `proposed.fabric.report_definition` | definition_metadata | not_implemented | P1 | DE-04.1C | supported_with_resource_permissions | high |
-| `report_visual.position` | report_visual | `proposed.fabric.report_definition` | definition_metadata | not_implemented | P1 | DE-04.1C | supported_with_resource_permissions | high |
-| `report_visual.field_bindings` | report_visual | `proposed.fabric.report_definition` | parsed_metadata | not_implemented | P1 | DE-04.1C | supported_with_resource_permissions | high |
-| `report_visual.filters` | report_visual | `proposed.fabric.report_definition` | definition_metadata | not_implemented | P1 | DE-04.1C | supported_with_resource_permissions | high |
-| `report_visual.sort` | report_visual | `proposed.fabric.report_definition` | definition_metadata | not_implemented | P1 | DE-04.1C | supported_with_resource_permissions | high |
+| `report_page.name` | report_page | `fabric.report_definition` | definition_metadata | acquired_if_returned | P1 | already_implemented | supported_with_resource_permissions | medium |
+| `report_page.display_name` | report_page | `fabric.report_definition` | definition_metadata | acquired_if_returned | P1 | already_implemented | supported_with_resource_permissions | medium |
+| `report_page.order` | report_page | `fabric.report_definition` | definition_metadata | acquired_if_returned | P1 | already_implemented | supported_with_resource_permissions | medium |
+| `report_page.hidden` | report_page | `fabric.report_definition` | definition_metadata | acquired_if_returned | P1 | already_implemented | supported_with_resource_permissions | medium |
+| `report_page.width` | report_page | `fabric.report_definition` | definition_metadata | acquired_if_returned | P1 | already_implemented | supported_with_resource_permissions | medium |
+| `report_page.height` | report_page | `fabric.report_definition` | definition_metadata | acquired_if_returned | P1 | already_implemented | supported_with_resource_permissions | medium |
+| `report_page.filters` | report_page | `fabric.report_definition` | definition_metadata | acquired_if_returned | P1 | already_implemented | supported_with_resource_permissions | medium |
+| `report_visual.name` | report_visual | `fabric.report_definition` | definition_metadata | acquired_if_returned | P1 | already_implemented | supported_with_resource_permissions | high |
+| `report_visual.visual_type` | report_visual | `fabric.report_definition` | definition_metadata | acquired_if_returned | P1 | already_implemented | supported_with_resource_permissions | high |
+| `report_visual.position` | report_visual | `fabric.report_definition` | definition_metadata | acquired_if_returned | P1 | already_implemented | supported_with_resource_permissions | high |
+| `report_visual.field_bindings` | report_visual | `fabric.report_definition` | parsed_metadata | acquired_if_returned | P1 | already_implemented | supported_with_resource_permissions | high |
+| `report_visual.filters` | report_visual | `fabric.report_definition` | definition_metadata | acquired_if_returned | P1 | already_implemented | supported_with_resource_permissions | high |
+| `report_visual.sort` | report_visual | `fabric.report_definition` | definition_metadata | acquired_if_returned | P1 | already_implemented | supported_with_resource_permissions | high |
 | `report_visual.conditional_formatting` | report_visual | `proposed.fabric.report_definition` | parsed_metadata | not_implemented | P2 | DE-04.1C | supported_with_resource_permissions | low |
 | `semantic_model.id` | semantic_model | `powerbi.workspace_scanner` | direct_api_metadata | acquired | P0 | already_implemented | supported_with_tenant_settings | high |
 | `semantic_model.name` | semantic_model | `powerbi.workspace_scanner` | direct_api_metadata | acquired | P0 | already_implemented | supported_with_tenant_settings | high |
@@ -112,7 +114,7 @@ Unknown, unresolved, unsupported, and not-investigated values are explicit. Empt
 | `report.report_type` | report | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P1 | DE-04.1B | supported_with_tenant_settings | high |
 | `report.sensitivity_label` | security | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P1 | DE-04.1B | supported_with_tenant_settings | high |
 | `report.created_by` | report | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P1 | DE-04.1B | supported_with_tenant_settings | high |
-| `report.definition.parts` | report | `proposed.fabric.report_definition` | definition_metadata | not_implemented | P1 | DE-04.1C | supported_with_resource_permissions | high |
+| `report.definition.parts` | report | `fabric.report_definition` | definition_metadata | acquired_if_returned | P1 | already_implemented | supported_with_resource_permissions | high |
 | `report.bookmark.definition` | report | `proposed.fabric.report_definition` | definition_metadata | not_implemented | P2 | DE-04.1C | supported_with_resource_permissions | high |
 | `semantic_model.description` | semantic_model | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P1 | DE-04.1B | supported_with_tenant_settings | high |
 | `semantic_model.schema_may_not_be_up_to_date` | semantic_model | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P0 | already_implemented | supported_with_tenant_settings | high |

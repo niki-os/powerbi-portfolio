@@ -20,6 +20,9 @@ SENSITIVE = (
     "filterexpression",
     "body",
     "payload",
+    "definition",
+    "parts",
+    "connectionstring",
 )
 
 

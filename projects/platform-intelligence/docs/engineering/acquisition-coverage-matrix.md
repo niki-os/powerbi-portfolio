@@ -58,12 +58,12 @@ No supported essential Core source was silently deferred.
 
 ## DE-04.1A deep metadata note
 
-DE-04.1B requests the five documented Scanner detail flags by default and preserves returned nested metadata in Bronze. Report definitions, semantic model definitions, domains, pipelines, and XMLA remain unimplemented. Live tenant validation remains outstanding. See [deep-metadata-acquisition-matrix.md](deep-metadata-acquisition-matrix.md).
+DE-04.1B requests the five documented Scanner detail flags by default and preserves returned nested metadata in Bronze. DE-04.1C adds optional report definition acquisition, disabled by default. Semantic model definitions, domains, pipelines, and XMLA remain unimplemented. Live tenant validation remains outstanding. See [deep-metadata-acquisition-matrix.md](deep-metadata-acquisition-matrix.md).
 
 | Proposed source | Status | Notes |
 | --- | --- | --- |
 | Detailed scanner flags | Implemented enhancement of `powerbi.workspace_scanner` | Requested by default and independently configurable. Not live-validated |
-| `proposed.fabric.report_definition` | Proposed | Optional; write permission required |
+| `fabric.report_definition` | Optional, disabled by default | Write permission required. Live validation outstanding |
 | `proposed.fabric.semantic_model_definition` | Proposed | Optional; write permission required |
 | `proposed.powerbi.report_pages` | Proposed | Service principal support unresolved |
 | `proposed.fabric.admin_domains` | Proposed | Not cataloged |

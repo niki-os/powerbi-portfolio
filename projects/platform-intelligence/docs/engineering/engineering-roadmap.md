@@ -160,7 +160,11 @@ After DE-02:
 
 ## DE-04.1C — Report metadata acquisition
 
-**Status.** Not started. Awaiting decision approval.
+**Status.** Implemented for fictional report definition acquisition. Live tenant validation remains outstanding.
+
+**Objective.** Acquire and preserve original report definitions.
+
+**Deliverables.** See [DE-04.1C-report-definition-acquisition.md](DE-04.1C-report-definition-acquisition.md).
 
 ## DE-04.1D — Advanced semantic model metadata
 

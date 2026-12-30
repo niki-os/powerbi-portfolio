@@ -349,18 +349,18 @@ Related documents: [target architecture](target-architecture.md), [gap register]
 
 ## DE-04.1A approved decisions
 
-These decisions do not reopen ADR-15 through ADR-28. DE-04.1B implements the scanner portions only.
+These decisions do not reopen ADR-15 through ADR-28. DE-04.1B implements the scanner portions. DE-04.1C implements optional report definition acquisition.
 
 | Identifier | Approved decision | Status |
 | --- | --- | --- |
 | D-04.1A-01 | Enable all five Scanner detail flags by default. Each flag is independently configurable. Core capability does not override organizational policy | Approved and implemented for Scanner acquisition |
-| D-04.1A-02 | Use report definitions as the primary structural source. Defer Get Pages until unattended authentication is confirmed. Do not implement page acquisition in DE-04.1B | Approved. Implementation deferred |
-| D-04.1A-03 | Implement report definition acquisition later as an independently configurable capability, disabled by default. Do not grant elevated permissions merely to maximize coverage | Approved. Implementation deferred |
+| D-04.1A-02 | Use report definitions as the primary structural source. Defer Get Pages until unattended authentication is confirmed. Do not implement page acquisition in DE-04.1B | Approved. Definition acquisition implemented in DE-04.1C. Get Pages remains deferred |
+| D-04.1A-03 | Implement report definition acquisition later as an independently configurable capability, disabled by default. Do not grant elevated permissions merely to maximize coverage | Approved and implemented as a disabled-by-default capability |
 | D-04.1A-04 | Implement semantic model definition acquisition later as an independently configurable capability, disabled by default. Scanner schema remains the tenant-wide core | Approved. Implementation deferred |
 | D-04.1A-05 | Establish XMLA as a potential optional, separately deployable enrichment adapter. Defer implementation until after definition acquisition and a gap reassessment. No XMLA dependency in this phase | Approved with modification. Implementation deferred |
 | D-04.1A-06 | Preserve exactly what acquisition interfaces return, including format, version, and original content. Prefer native formats. Do not convert definitions in Bronze | Approved with clarification. Applied to Scanner evidence now |
 | D-04.1A-07 | Preserve independent, historically versioned source observations. Use attribute-level authority later in Silver. Do not silently overwrite conflicting observations | Approved. Preservation implemented. Reconciliation deferred |
-| D-04.1A-08 | Future definition acquisition must support initial, incremental, periodic reconciliation, and targeted forced retrieval. Use reliable change signals and content hashes. Do not assume modified timestamps capture every definition change | Approved with modification. Definition-specific implementation deferred |
+| D-04.1A-08 | Future definition acquisition must support initial, incremental, periodic reconciliation, and targeted forced retrieval. Use reliable change signals and content hashes. Do not assume modified timestamps capture every definition change | Approved with modification. Implemented for report definitions in DE-04.1C |
 | D-04.1A-09 | Record unauthorized, restricted, unsupported, unavailable, incomplete, disabled, and genuinely empty outcomes independently | Approved and applied to Scanner completeness |
 | D-04.1A-10 | Preserve restricted original evidence and separate sanitized representations. Do not redact originals in place. Basic protection begins in DE-04.1B | Approved with modification. Basic protection implemented |
 | D-04.1A-11 | Use independent metadata capabilities within Core and Extended. Do not create additional executable profiles. Scanner flags are configurable now. Preserve Preview behavior | Approved and implemented for Scanner flags |

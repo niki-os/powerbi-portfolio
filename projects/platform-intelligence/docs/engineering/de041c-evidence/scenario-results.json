@@ -1,0 +1,519 @@
+{
+  "generated_at": "2026-12-15T12:00:00+00:00",
+  "microsoft_endpoints_contacted": false,
+  "passed": true,
+  "scenarios": [
+    {
+      "actual": {
+        "definition": "disabled",
+        "getDefinition_requests": 0,
+        "scanner": "complete"
+      },
+      "expected": {
+        "definition": "disabled",
+        "getDefinition_requests": 0,
+        "scanner": "complete"
+      },
+      "id": "A",
+      "limitations": [
+        "Disabled capability must not block Scanner inventory."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Capability disabled"
+    },
+    {
+      "actual": {
+        "complete": 11,
+        "discovered": 13,
+        "requests": 12,
+        "unauthorized": 1,
+        "unsupported": 1
+      },
+      "expected": {
+        "complete_gt": 0,
+        "discovered": 13,
+        "requests_gt": 0
+      },
+      "id": "B",
+      "limitations": [
+        "Initial acquisition is not tenant-wide completeness."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Initial definition acquisition"
+    },
+    {
+      "actual": {
+        "format": "PBIR",
+        "method": "POST",
+        "path": "/v1/workspaces/3152c861-3637-3245-b441-7dcc35ff534e/reports/ec6c7718-2445-b9e6-1172-c328b7acc143/getDefinition",
+        "status": "complete"
+      },
+      "expected": {
+        "format": "PBIR",
+        "http": 200,
+        "status": "complete"
+      },
+      "id": "C",
+      "limitations": [
+        "Immediate 200 is documented for Get Report Definition."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Immediate definition response"
+    },
+    {
+      "actual": {
+        "operation_calls": 3,
+        "result_calls": 1,
+        "status": "complete"
+      },
+      "expected": {
+        "polled": true,
+        "result_retrieved": true,
+        "status": "complete"
+      },
+      "id": "D",
+      "limitations": [
+        "Simulator polls Running then Succeeded. That sequence is a simulator convention."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Asynchronous definition response"
+    },
+    {
+      "actual": {
+        "display_names": [
+          "Sales Performance",
+          "Detail",
+          "Hidden Notes [sentinel]",
+          "Revenue Tooltip",
+          "Region Drillthrough"
+        ],
+        "hidden": [
+          "AlwaysVisible",
+          "AlwaysVisible",
+          "HiddenInViewMode",
+          "AlwaysVisible",
+          "AlwaysVisible"
+        ],
+        "page_names": [
+          "salespage000000000001",
+          "detailpage00000000002",
+          "hiddenpage00000000003",
+          "tooltippage0000000004",
+          "drillpage000000000005"
+        ],
+        "page_order": [
+          "salespage000000000001",
+          "detailpage00000000002",
+          "hiddenpage00000000003",
+          "tooltippage0000000004",
+          "drillpage000000000005"
+        ],
+        "positions": [
+          {
+            "height": 240,
+            "tabOrder": 1000,
+            "width": 320,
+            "x": 20,
+            "y": 20,
+            "z": 1000
+          }
+        ],
+        "visual_types": [
+          "card",
+          "barChart",
+          "lineChart",
+          "tableEx",
+          "pivotTable",
+          "slicer"
+        ]
+      },
+      "expected": {
+        "column": "Region",
+        "hidden": true,
+        "measure": "Revenue",
+        "pages_gte": 5,
+        "visuals_gte": 6
+      },
+      "id": "E",
+      "limitations": [
+        "Decoded inspection is not a Silver parser."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "PBIR structural evidence"
+    },
+    {
+      "actual": {
+        "format": "PBIR-Legacy",
+        "paths": [
+          "report.json",
+          "definition.pbir"
+        ]
+      },
+      "expected": {
+        "format": "PBIR-Legacy",
+        "paths": [
+          "report.json",
+          "definition.pbir"
+        ]
+      },
+      "id": "F",
+      "limitations": [
+        "PBIR-Legacy is preserved without conversion."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "PBIR-Legacy evidence"
+    },
+    {
+      "actual": {
+        "connection": "semanticmodelid=a16f2a97-234f-0c76-a330-baca31659b4d",
+        "datasetWorkspaceId": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "status": "complete"
+      },
+      "expected": {
+        "dataset_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+        "report_workspace": "c7b24231-a67a-37f8-b7ae-73792043a613"
+      },
+      "id": "G",
+      "limitations": [
+        "Cross-workspace association is preserved from inventory and definition.pbir."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Cross-workspace model binding"
+    },
+    {
+      "actual": {
+        "complete": 2,
+        "count": 2,
+        "ids": [
+          "ec6c7718-2445-b9e6-1172-c328b7acc143",
+          "b1c9bc25-f508-4abe-5b3e-caf893d53fcc"
+        ]
+      },
+      "expected": {
+        "count": 2,
+        "distinct_ids": true
+      },
+      "id": "H",
+      "limitations": [
+        "Reports are deduplicated by identifier, not name."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Duplicate report names"
+    },
+    {
+      "actual": {
+        "complete": 11,
+        "detail": "Report definition access is restricted. This is not an empty report.",
+        "restricted": "unauthorized"
+      },
+      "expected": {
+        "others_complete": true,
+        "restricted": "unauthorized"
+      },
+      "id": "I",
+      "limitations": [
+        "Unauthorized is not classified as an empty report."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Resource access restriction"
+    },
+    {
+      "actual": {
+        "requests": 0,
+        "status": "unsupported"
+      },
+      "expected": {
+        "status": "unsupported"
+      },
+      "id": "J",
+      "limitations": [
+        "Paginated definition documentation remains unresolved. Simulator returns OperationNotSupportedForItem or the engine skips the unsupported type."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Unsupported report or format"
+    },
+    {
+      "actual": {
+        "detail": "comparison=changed; format=PBIR",
+        "observations": 36,
+        "visuals": 7
+      },
+      "expected": {
+        "comparison": "changed",
+        "visuals_gte": 7
+      },
+      "id": "K",
+      "limitations": [
+        "Workspace modification is a conservative signal and may reacquire multiple reports."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Incremental definition change"
+    },
+    {
+      "actual": {
+        "detail": "comparison=unchanged; format=PBIR",
+        "status": "complete"
+      },
+      "expected": {
+        "comparison": "unchanged"
+      },
+      "id": "L",
+      "limitations": [
+        "Unchanged content still retains an independent observation."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Unchanged definition"
+    },
+    {
+      "actual": {
+        "incremental_detail": null,
+        "reconciliation_detail": "comparison=changed; format=PBIR"
+      },
+      "expected": {
+        "incremental_missed": true,
+        "reconciliation": "changed"
+      },
+      "id": "M",
+      "limitations": [
+        "The missed incremental signal is a simulator scenario, not established Microsoft behavior."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Reconciliation"
+    },
+    {
+      "actual": {
+        "after_other": "f146a2a0acd4521e5a8820e54bc1203b9b9444d600e5e9e4a33535de9ec73e4e",
+        "before_other": "f146a2a0acd4521e5a8820e54bc1203b9b9444d600e5e9e4a33535de9ec73e4e",
+        "targeted_ids": [
+          "ec6c7718-2445-b9e6-1172-c328b7acc143"
+        ]
+      },
+      "expected": {
+        "target": "ec6c7718-2445-b9e6-1172-c328b7acc143",
+        "unrelated_checkpoint_unchanged": true
+      },
+      "id": "N",
+      "limitations": [
+        "Targeted acquisition uses stable report identifiers."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Targeted acquisition"
+    },
+    {
+      "actual": {
+        "disabled_requests": 0,
+        "later_complete": 11
+      },
+      "expected": {
+        "disabled_requests": 0,
+        "later_complete_gt": 0
+      },
+      "id": "O",
+      "limitations": [
+        "Newly enabled capability baselines previously discovered reports."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Capability or scope expansion"
+    },
+    {
+      "actual": {
+        "interrupted_status": "partial_success",
+        "operations": [
+          "e18a9d52-e807-1fd9-140f-6f62047513a9"
+        ],
+        "resume_status": "complete",
+        "submits_after": 6,
+        "submits_before": 6
+      },
+      "expected": {
+        "duplicate_submit": false,
+        "interrupted": true
+      },
+      "id": "P",
+      "limitations": [
+        "Resume continues the original operation identifier."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Interrupted long-running operation"
+    },
+    {
+      "actual": {
+        "result_attempts": 2,
+        "status": "complete"
+      },
+      "expected": {
+        "result_attempts_gte": 2,
+        "status": "complete"
+      },
+      "id": "Q",
+      "limitations": [
+        "GET result retries recoverable 5xx. POST submission is not retried after an ambiguous failure."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Result retrieval failure"
+    },
+    {
+      "actual": {
+        "acquisition": "complete",
+        "interpretation": "partial",
+        "limitations": [
+          "invalid_base64",
+          "unsupported_payload_type"
+        ]
+      },
+      "expected": {
+        "acquisition": "complete",
+        "interpretation": "partial"
+      },
+      "id": "R",
+      "limitations": [
+        "Acquisition success is distinct from interpretation success."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Malformed definition part"
+    },
+    {
+      "actual": {
+        "escaped": false,
+        "preserved": true,
+        "status": "complete",
+        "unsafe": "traversal"
+      },
+      "expected": {
+        "escaped": false,
+        "preserved": true,
+        "unsafe": "traversal"
+      },
+      "id": "S",
+      "limitations": [
+        "Unsafe paths cannot write outside the inspection location."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Unsafe definition part path"
+    },
+    {
+      "actual": {
+        "logs_expose": false,
+        "original_retains": true,
+        "summary_expose": false
+      },
+      "expected": {
+        "logs_expose": false,
+        "original_retains": true,
+        "summary_expose": false
+      },
+      "id": "T",
+      "limitations": [
+        "Fictional sentinel only. Original evidence remains restricted runtime data."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Sensitive metadata protection"
+    },
+    {
+      "actual": {
+        "core_disabled_requests": 0,
+        "extended_complete": 11,
+        "preview_tasks": []
+      },
+      "expected": {
+        "core_disabled_requests": 0,
+        "extended_definitions": true
+      },
+      "id": "U",
+      "limitations": [
+        "Preview enablement is independent of report definition capability."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Profile independence"
+    },
+    {
+      "actual": {
+        "audience": "https://api.fabric.microsoft.com",
+        "failed_untrusted": true,
+        "forwarded": 0,
+        "method": "POST",
+        "untrusted_blocked": true,
+        "url": "https://api.fabric.microsoft.com/v1/workspaces/3152c861-3637-3245-b441-7dcc35ff534e/reports/0692b304-977c-03e5-40ba-71e6d9b1c399/getDefinition"
+      },
+      "expected": {
+        "audience_host": "api.fabric.microsoft.com",
+        "method": "POST",
+        "untrusted_forwarded": false
+      },
+      "id": "V",
+      "limitations": [
+        "Mock authentication and local transport only. No live tenant connectivity."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Enterprise request construction"
+    },
+    {
+      "actual": {
+        "executed_in_this_suite": false,
+        "recorded_separately": true
+      },
+      "expected": {
+        "note": "Verified separately against evidence-4",
+        "score": 71.64272297979521
+      },
+      "id": "W",
+      "limitations": [
+        "Historical evidence-4 replay is executed separately and is not rewritten by this suite."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Historical compatibility"
+    },
+    {
+      "actual": {
+        "attempted": 12,
+        "changed": 0,
+        "complete": 11,
+        "discovered": 13,
+        "eligible": 12,
+        "failed": 0,
+        "not_due": 0,
+        "out_of_scope": 0,
+        "pending": 0,
+        "unauthorized": 1,
+        "unchanged": 0,
+        "unsupported": 1
+      },
+      "expected": {
+        "complete_gt": 0,
+        "fully_covered": false,
+        "unauthorized_gt": 0,
+        "unsupported_gt": 0
+      },
+      "id": "X",
+      "limitations": [
+        "Successful retrieval among attempted reports is not tenant-wide coverage."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Partial acquisition"
+    }
+  ]
+}

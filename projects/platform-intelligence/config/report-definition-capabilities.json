@@ -1,0 +1,10 @@
+{
+  "config_version": "report-definition-capabilities-1",
+  "notes": "Report definition acquisition is disabled by default and independent of Preview sources. An empty workspace_allowlist or report_allowlist means no additional restriction beyond discovered report inventory. It does not authorize acquisition outside discovered inventory.",
+  "enabled": false,
+  "acquisition_mode": "incremental",
+  "reconciliation_interval_days": 30,
+  "requested_format": null,
+  "workspace_allowlist": [],
+  "report_allowlist": []
+}
