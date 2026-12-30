@@ -31,9 +31,15 @@ def _reject_if_unsafe(observation: dict, payload: bytes | None) -> None:
 
 def export_samples(runtime_root: Path, destination: Path, *, baseline_id: str) -> dict:
     layer = BronzeEvidenceLayer(runtime_root)
+    readme_text = None
+    readme_path = destination / "README.md"
+    if readme_path.is_file():
+        readme_text = readme_path.read_text(encoding="utf-8")
     if destination.exists():
         shutil.rmtree(destination)
     destination.mkdir(parents=True, exist_ok=True)
+    if readme_text:
+        (destination / "README.md").write_text(readme_text, encoding="utf-8")
     observations = layer.store.list_observations()
     if not observations:
         raise BronzePublicationError("No Bronze observations are available to export.")
@@ -273,6 +279,15 @@ def export_samples(runtime_root: Path, destination: Path, *, baseline_id: str) -
         writer = csv.DictWriter(handle, fieldnames=list(index_rows[0].keys()) if index_rows else ["source_id"])
         writer.writeheader()
         writer.writerows(index_rows)
+    readme = destination / "README.md"
+    if not readme.is_file():
+        readme.write_text(
+            "# Fictional Bronze evidence samples\n\n"
+            "These files are representative fictional evidence from an actual acquisition run. "
+            "They are not a live Microsoft tenant extract, and they are not the official `kinfield-evidence-4` analytical baseline.\n\n"
+            "Start with [source-index.csv](source-index.csv) and [sample-manifest.json](sample-manifest.json).\n",
+            encoding="utf-8",
+        )
     return manifest
 
 
