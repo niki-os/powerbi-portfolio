@@ -1,0 +1,21 @@
+{
+  "contract_version": "bronze-observation-1",
+  "evidence_contract_version": "bronze-evidence-1",
+  "required": [
+    "observation_id",
+    "run_id",
+    "acquisition_execution_id",
+    "source_id",
+    "timing",
+    "response",
+    "outcome",
+    "provenance"
+  ],
+  "identities": {
+    "payload_id": "SHA-256 of exact stored bytes",
+    "observation_id": "Hash of run, source, sequence, resource, checksum, period, configuration fingerprint, requested format, acquisition time, and acquisition execution identifier",
+    "resource_id": "Source resource identifier when present",
+    "definition_content_fingerprint": "Existing definition content fingerprint. It does not replace the original response checksum"
+  },
+  "nullable_unknown_fields": true
+}

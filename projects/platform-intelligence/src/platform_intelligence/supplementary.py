@@ -103,7 +103,11 @@ def intake_file(source: SourceSpec, project_root: Path, store: BronzeStore, log:
     except (UnicodeDecodeError, json.JSONDecodeError):
         payload = None
     period = _period(payload) if isinstance(payload, dict) else "invalid"
-    copied = store.write_bytes((source.id, period, run_id, "original.json"), original)
+    copied = store.write_bytes(
+        (source.id, period, run_id, "original.json"),
+        original,
+        metadata={"run_id": run_id, "acquisition_execution_id": run_id, "extracted_at": clock.now().isoformat(), "evidence_availability_time": clock.now().isoformat(), "origin": "supplementary", "evidence_origin": "supplementary"},
+    )
     artifact = StoredArtifact(copied, checksum, None, 200, len(original))
     if not isinstance(payload, dict):
         quarantine = {"reason": "The file is not a JSON object.", "source_id": source.id}

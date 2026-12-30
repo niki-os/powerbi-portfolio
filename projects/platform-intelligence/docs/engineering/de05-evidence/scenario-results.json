@@ -1,0 +1,617 @@
+{
+  "generated_at": "2026-12-15T12:00:00+00:00",
+  "microsoft_endpoints_contacted": false,
+  "passed": true,
+  "scenarios": [
+    {
+      "actual": {
+        "checksum": "6c2a2f13ca66443fca1a754817b913cfe36dae695f80ceab88a486e7d8e5a3ea",
+        "equal": true
+      },
+      "expected": {
+        "bytes": true
+      },
+      "id": "A",
+      "limitations": [
+        "Checksum is SHA-256 of the exact stored bytes."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Original byte preservation"
+    },
+    {
+      "actual": {
+        "duplicate_payload_references": 1,
+        "logical_observations": 2,
+        "logical_payload_bytes": 98,
+        "manifest_bytes": 0,
+        "observation_bytes": 4832,
+        "payload_deduplication_percent": 50.0,
+        "payload_references": 2,
+        "physical_storage_bytes": 4881,
+        "stored_payload_bytes": 49,
+        "unique_payload_bytes": 49,
+        "unique_payloads": 1
+      },
+      "expected": {
+        "observations": 2,
+        "unique": 1
+      },
+      "id": "B",
+      "limitations": [
+        "Legacy per-run copies remain for analytical compatibility and are excluded from this payload-only measurement."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Identical payload deduplication"
+    },
+    {
+      "actual": {
+        "both": true,
+        "unique": 2
+      },
+      "expected": {
+        "both": true
+      },
+      "id": "C",
+      "limitations": [
+        "Previous payloads are not overwritten."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Changed payload history"
+    },
+    {
+      "actual": {
+        "fingerprint_equal": true,
+        "payloads": 2
+      },
+      "expected": {
+        "distinct_payloads": true,
+        "same_fingerprint": true
+      },
+      "id": "D",
+      "limitations": [
+        "A shared definition fingerprint does not replace the original response checksum."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Definition fingerprint separation"
+    },
+    {
+      "actual": {
+        "pages": 2
+      },
+      "expected": {
+        "pages": 2
+      },
+      "id": "E",
+      "limitations": [
+        "Pages remain separate original responses."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Multi-page acquisition"
+    },
+    {
+      "actual": {
+        "partial": "partial",
+        "recovered": "complete"
+      },
+      "expected": {
+        "distinct": true
+      },
+      "id": "F",
+      "limitations": [
+        "Recovered evidence is a separate observation."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Interrupted pagination"
+    },
+    {
+      "actual": {
+        "observations": 3
+      },
+      "expected": {
+        "observations": 3
+      },
+      "id": "G",
+      "limitations": [
+        "Submission is not result acquisition."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Scanner operation evidence"
+    },
+    {
+      "actual": {
+        "count": 2
+      },
+      "expected": {
+        "accepted": true
+      },
+      "id": "H",
+      "limitations": [
+        "Accepted operations remain pending until result retrieval."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Fabric definition operation evidence"
+    },
+    {
+      "actual": {
+        "legacy": true,
+        "pbir": true,
+        "tmdl": true,
+        "tmsl": true
+      },
+      "expected": {
+        "legacy": true,
+        "pbir": true,
+        "tmdl": true,
+        "tmsl": true
+      },
+      "id": "I",
+      "limitations": [
+        "Native formats are not converted."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Native definition preservation"
+    },
+    {
+      "actual": {
+        "label": "derived_inspection",
+        "payload": "8b6c4e3a962cfb8bb8e83ad40a26b12ef264a5dd8a1e1fefa1904657981bebf0"
+      },
+      "expected": {
+        "derived": true
+      },
+      "id": "J",
+      "limitations": [
+        "Inspection artifacts are derived."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Safe decoded inspection"
+    },
+    {
+      "actual": {
+        "origin": "supplementary"
+      },
+      "expected": {
+        "origin": "supplementary"
+      },
+      "id": "K",
+      "limitations": [
+        "Supplementary evidence is not labeled as an HTTP response."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Supplementary evidence"
+    },
+    {
+      "actual": {
+        "obs-empty": "complete_empty",
+        "obs-failed": "failed",
+        "obs-unauthorized": "unauthorized",
+        "obs-unsupported": "unsupported"
+      },
+      "expected": {
+        "distinct": true
+      },
+      "id": "L",
+      "limitations": [
+        "An empty or failed outcome does not invent a payload."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Complete empty versus missing"
+    },
+    {
+      "actual": {
+        "count": 2,
+        "payloads": [
+          "598b8a3e97899f98f8c96c536f2f702165f207871698271d792604db45b37314",
+          "7048c6323d80a4ef40baacad27bab33213dd940d0a4a546c8faf6364671527ea"
+        ],
+        "sources": [
+          "fabric.semantic_model_definition",
+          "powerbi.workspace_scanner"
+        ]
+      },
+      "expected": {
+        "independent": 2
+      },
+      "id": "M",
+      "limitations": [
+        "Scanner and definition observations remain independently accessible."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Conflicting source observations"
+    },
+    {
+      "actual": {
+        "early": 1,
+        "later": 3
+      },
+      "expected": {
+        "earlier_smaller": true
+      },
+      "id": "N",
+      "limitations": [
+        "Later evidence is excluded by the cutoff."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Point-in-time selection"
+    },
+    {
+      "actual": {
+        "included_on_december_15": 1,
+        "included_on_december_17": 3
+      },
+      "expected": {
+        "excluded": true
+      },
+      "id": "O",
+      "limitations": [
+        "Late-arriving evidence is available only after its availability time."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Late-arriving evidence"
+    },
+    {
+      "actual": {
+        "equal": true
+      },
+      "expected": {
+        "equal": true
+      },
+      "id": "P",
+      "limitations": [
+        "Replay does not create a new live acquisition."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Replay determinism"
+    },
+    {
+      "actual": {
+        "corrupt": 2
+      },
+      "expected": {
+        "detected": true
+      },
+      "id": "Q",
+      "limitations": [
+        "Corrupt payloads are not repaired."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Payload corruption"
+    },
+    {
+      "actual": {
+        "ok": false,
+        "payload_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "status": "missing"
+      },
+      "expected": {
+        "status": "missing"
+      },
+      "id": "R",
+      "limitations": [
+        "Missing payloads are reported explicitly."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Missing payload"
+    },
+    {
+      "actual": {
+        "removed": true
+      },
+      "expected": {
+        "removed_tmp": true
+      },
+      "id": "S",
+      "limitations": [
+        "Incomplete temporary files are discarded. Committed payloads are not deleted."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Interrupted payload persistence"
+    },
+    {
+      "actual": {
+        "unreferenced": true
+      },
+      "expected": {
+        "unreferenced": true
+      },
+      "id": "T",
+      "limitations": [
+        "Unreferenced payloads are reported and not deleted."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Interrupted observation persistence"
+    },
+    {
+      "actual": {
+        "payload_exists": true,
+        "watermark": "2026-12-15T12:00:00Z"
+      },
+      "expected": {
+        "advanced_after_payload": true
+      },
+      "id": "U",
+      "limitations": [
+        "The checkpoint advances only after the payload exists."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Checkpoint safety"
+    },
+    {
+      "actual": {
+        "errors": [],
+        "exists": true
+      },
+      "expected": {
+        "errors": 0
+      },
+      "id": "V",
+      "limitations": [
+        "Concurrent identical writes verify existing bytes."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Concurrent duplicate writes"
+    },
+    {
+      "actual": {
+        "first": 25,
+        "second": 25
+      },
+      "expected": {
+        "stable": true
+      },
+      "id": "W",
+      "limitations": [
+        "Repeated verification does not create observations."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Recovery idempotency"
+    },
+    {
+      "actual": {
+        "public_contains_payloads": false,
+        "restricted": true
+      },
+      "expected": {
+        "separated": true
+      },
+      "id": "X",
+      "limitations": [
+        "Restricted payloads are stored separately from publication output."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Restricted evidence separation"
+    },
+    {
+      "actual": {
+        "original": true,
+        "summary_clean": true
+      },
+      "expected": {
+        "original_intact": true,
+        "summary_clean": true
+      },
+      "id": "Y",
+      "limitations": [
+        "Ordinary summaries reference payload identity and do not copy credentials."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Sensitive information protection"
+    },
+    {
+      "actual": {
+        "escaped": false
+      },
+      "expected": {
+        "escaped": false
+      },
+      "id": "Z",
+      "limitations": [
+        "Inspection paths cannot leave the designated location."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Unsafe paths"
+    },
+    {
+      "actual": {
+        "sources": [
+          "powerbi.capacities"
+        ]
+      },
+      "expected": {
+        "exported": true
+      },
+      "id": "AA",
+      "limitations": [
+        "Export reads persisted Bronze evidence."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Fictional sample export"
+    },
+    {
+      "actual": {
+        "rejected": [
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "rejected": true
+      },
+      "id": "AB",
+      "limitations": [
+        "Enterprise and unknown origins are rejected."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Publication rejection"
+    },
+    {
+      "actual": {
+        "baseline_id": "kinfield-metadata-acquisition-1",
+        "failures": [],
+        "ok": true,
+        "sources": 51
+      },
+      "expected": {
+        "ok": true
+      },
+      "id": "AC",
+      "limitations": [
+        "Checksums are verified against exported original bytes."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Repository sample integrity"
+    },
+    {
+      "actual": {
+        "duplicate_payload_references": 4,
+        "logical_observations": 26,
+        "logical_payload_bytes": 1153,
+        "manifest_bytes": 1224,
+        "observation_bytes": 56842,
+        "payload_deduplication_percent": 17.78,
+        "payload_references": 22,
+        "physical_storage_bytes": 59551,
+        "stored_payload_bytes": 982,
+        "unique_payload_bytes": 948,
+        "unique_payloads": 18
+      },
+      "expected": {
+        "measured": true
+      },
+      "id": "AD",
+      "limitations": [
+        "Measurements are local filesystem bytes, not enterprise savings."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Storage efficiency"
+    },
+    {
+      "actual": {
+        "imported": 1,
+        "legacy_extracts": 1,
+        "modified": false
+      },
+      "expected": {
+        "imported": true,
+        "modified": false
+      },
+      "id": "AE",
+      "limitations": [
+        "Legacy files are copied, imported, and not rewritten."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Legacy evidence compatibility"
+    },
+    {
+      "actual": {
+        "executed_in_this_suite": false,
+        "recorded_separately": true
+      },
+      "expected": {
+        "score": 71.64272297979521
+      },
+      "id": "AF",
+      "limitations": [
+        "Historical evidence-4 replay is executed separately."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Historical analytical regression"
+    },
+    {
+      "actual": {
+        "observations": 31,
+        "tenant_state": "kinfield-tenant-state-5"
+      },
+      "expected": {
+        "observations": true,
+        "tenant_state": "kinfield-tenant-state-5"
+      },
+      "id": "AG",
+      "limitations": [
+        "The metadata baseline remains separate from evidence-4."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Integrated metadata baseline"
+    },
+    {
+      "actual": {
+        "count": 11,
+        "path_free": true
+      },
+      "expected": {
+        "path_free": true
+      },
+      "id": "AH",
+      "limitations": [
+        "The reader returns observation contracts, not filesystem paths."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Silver reader contract"
+    },
+    {
+      "actual": {
+        "b": 0,
+        "c": 0,
+        "d": 0,
+        "e": 0
+      },
+      "expected": {
+        "passed": true
+      },
+      "id": "AI",
+      "limitations": [
+        "Previous acquisition suites were rerun."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Previous acquisition regression"
+    }
+  ],
+  "storage": {
+    "duplicate_payload_references": 4,
+    "logical_observations": 26,
+    "logical_payload_bytes": 1153,
+    "manifest_bytes": 1224,
+    "observation_bytes": 56842,
+    "payload_deduplication_percent": 17.78,
+    "payload_references": 22,
+    "physical_storage_bytes": 59551,
+    "stored_payload_bytes": 982,
+    "unique_payload_bytes": 948,
+    "unique_payloads": 18
+  }
+}

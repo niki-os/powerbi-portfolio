@@ -22,6 +22,8 @@ Path placeholders use the catalog convention: `{groupId}`, `{datasetId}`, `{work
 
 After DE-04.1D, catalog-2 contains 51 sources, including optional `fabric.report_definition` and `fabric.semantic_model_definition`. Catalog-1 remains 49 sources. The published portfolio data-source count remains 49 and is not changed by this engineering catalog update.
 
+DE-05 dual-writes catalog-driven acquisition into the legacy Bronze layout and the versioned `bronze-v2` evidence store. Evidence-4 replay continues to use the legacy layout.
+
 ## Compatibility gate
 
 The cutover gate required:

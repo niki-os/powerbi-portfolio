@@ -1,0 +1,81 @@
+{
+  "acquisition_execution_id": "20261215T120000Z-ingest-1",
+  "catalog_version": "source-catalog-2",
+  "contract_version": "bronze-observation-1",
+  "evidence_contract_version": "bronze-evidence-1",
+  "observation_id": "obs-2b64b2805ee43c410621c6d9ac77947c",
+  "outcome": {
+    "acquisition_status": "complete",
+    "completeness": "complete",
+    "error_classification": null,
+    "historical_comparison": null,
+    "limitations": [],
+    "recovery": null,
+    "restriction": null,
+    "retry": null
+  },
+  "page": {
+    "continuation_reference": null,
+    "parent_task_id": null,
+    "sequence": 1
+  },
+  "parent_resource_id": null,
+  "provenance": {
+    "external_telemetry_source_id": null,
+    "legacy_path": "bronze/powerbi.refresh_history/2026-12-15/20261215T120000Z-ingest-powerbi.refresh_history-1-d99e3915/payload-0001.json",
+    "operation_id": null,
+    "origin": "simulated_api",
+    "reconstruction_limitation": null,
+    "simulator_version": null,
+    "supplementary_source_id": null,
+    "tenant_state_version": "kinfield-tenant-state-5"
+  },
+  "request": {
+    "acquisition_mode": null,
+    "api_family": "powerbi",
+    "authentication_audience": "https://analysis.windows.net/powerbi/api",
+    "body_reference": null,
+    "capability_configuration": null,
+    "configuration_fingerprint": null,
+    "destination": "https://api.powerbi.com/v1.0/myorg/groups/3152c861-3637-3245-b441-7dcc35ff534e/datasets/22029be0-0c14-64a3-9fa5-aa231aa78744/refreshes",
+    "headers": {
+      "Authorization": "[redacted]",
+      "x-correlation-id": "150eaee291d4419a9f9d1e62bf0fcc9c"
+    },
+    "method": "GET",
+    "parameters": [],
+    "sanitized_url": "https://api.powerbi.com/v1.0/myorg/groups/3152c861-3637-3245-b441-7dcc35ff534e/datasets/22029be0-0c14-64a3-9fa5-aa231aa78744/refreshes"
+  },
+  "resource_id": "22029be0-0c14-64a3-9fa5-aa231aa78744",
+  "resource_type": null,
+  "response": {
+    "content_type": "application/json",
+    "definition_content_fingerprint": null,
+    "definition_format": null,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "original_byte_checksum": "d99e3915c858bec3687991f7937ba16a715c61aface25f1f2378e94d48a1f23b",
+    "payload_id": "d99e3915c858bec3687991f7937ba16a715c61aface25f1f2378e94d48a1f23b",
+    "payload_length": 303,
+    "payload_reference": "payload:sha256:d99e3915c858bec3687991f7937ba16a715c61aface25f1f2378e94d48a1f23b",
+    "requested_format": null,
+    "status_code": 200
+  },
+  "run_id": "20261215T120000Z-ingest",
+  "source_contract_version": null,
+  "source_id": "powerbi.refresh_history",
+  "task_id": "powerbi.refresh_history:22029be0-0c14-64a3-9fa5-aa231aa78744",
+  "tenant_id": "kinfield-fictional",
+  "timing": {
+    "acquisition_completion_time": "2026-12-15T12:00:00Z",
+    "duration_ms": null,
+    "evidence_availability_time": "2026-12-15T12:00:00Z",
+    "persistence_time": "2026-12-15T12:00:00Z",
+    "request_start_time": null,
+    "response_receipt_time": null,
+    "source_observation_time": null,
+    "source_observation_time_origin": null
+  },
+  "workspace_id": null
+}

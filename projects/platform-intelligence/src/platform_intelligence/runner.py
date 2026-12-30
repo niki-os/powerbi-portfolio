@@ -251,6 +251,9 @@ def execute_source(
         manifest["error_detail"] = "Manifest persistence failed."
         return manifest
     if logical == "committed":
+        for artifact in result.artifacts:
+            if artifact.sha256 and not store.evidence.store.payload_exists(artifact.sha256):
+                raise RuntimeError("Checkpoint cannot advance before required Bronze evidence is persisted.")
         checkpoints.save(checkpoint)
         log.event("checkpoint_committed", source_id=source.id, watermark=committed, payload_sha256=result.payload_sha256)
     manifest["manifest_path"] = manifest_path

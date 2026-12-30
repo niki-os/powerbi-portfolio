@@ -1,6 +1,8 @@
 # DE-05 Bronze handoff
 
-DE-04 added narrowly scoped persistence needed for ingestion recovery. Comprehensive Bronze architecture remains DE-05.
+Status: implemented for the approved local scope. See [DE-05-bronze-architecture-implementation.md](DE-05-bronze-architecture-implementation.md).
+
+DE-04 added narrowly scoped persistence needed for ingestion recovery. DE-05 added the versioned Bronze evidence architecture while retaining the legacy analytical layout.
 
 ## What DE-04 persists
 

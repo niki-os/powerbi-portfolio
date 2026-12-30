@@ -1,0 +1,13 @@
+{
+  "source_id": "supplementary.capacity_expenditure",
+  "classification": "supplementary_financial",
+  "contract": "original_demonstration",
+  "records": [
+    {
+      "capacity_id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+      "period_start": "2026-04-01",
+      "period_end": "2026-04-30",
+      "amount_demonstration_dollars": 250.0
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+/// Fictional sales facts
+table Sales
+
+	/// Fictional revenue
+	measure Revenue = SUM(Sales[Amount])
+		formatString: $#,##0.00
+		displayFolder: Sales
+		annotation Sentinel = KINFIELD-MODEL-SENTINEL-4e1c
+
+	measure Cost = SUM(Sales[Amount]) * 0.6
+		formatString: $#,##0.00
+		displayFolder: Sales
+
+	measure 'Gross Profit' = [Revenue] - [Cost]
+		formatString: $#,##0.00
+		displayFolder: Sales
+
+	measure 'Gross Margin' = DIVIDE([Gross Profit], [Revenue])
+		formatString: 0.00%
+		formatStringDefinition = "0.00%"
+
+	measure 'Order Count' = DISTINCTCOUNT(Sales[OrderId])
+		formatString: #,##0
+
+	measure 'Prior Period Revenue' = CALCULATE([Revenue], DATEADD(Sales[OrderDate], -1, MONTH))
+		formatString: $#,##0.00
+
+	column OrderId
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: OrderId
+
+	column Amount
+		dataType: double
+		formatString: $#,##0.00
+		summarizeBy: sum
+		sourceColumn: Amount
+
+	column Region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Region
+
+	column OrderDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+	column ShipDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: ShipDate
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column 'Gross Amount' = Sales[Amount]
+		dataType: double
+		formatString: $#,##0.00
+		summarizeBy: sum
+
+	partition Sales-Import = m
+		mode: import
+		source =
+			let
+			    Source = SalesSource
+			in
+			    Source
+
+	partition Sales-Archive = m
+		mode: import
+		source =
+			let
+			    Source = SalesSource,
+			    Filtered = Table.SelectRows(Source, each [Amount] <> null)
+			in
+			    Filtered

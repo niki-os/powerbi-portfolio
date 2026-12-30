@@ -19,7 +19,7 @@ from platform_intelligence.checkpoints import Checkpoint, CheckpointStore
 from platform_intelligence.clock import Clock, Sleeper
 from platform_intelligence.completeness import STATUSES, classify_http
 from platform_intelligence.logbook import ExecutionLog
-from platform_intelligence.models import ApiRequest
+from platform_intelligence.models import ApiRequest, request_context_from_response
 from platform_intelligence.rate_limit import RateLimiter
 from platform_intelligence.retry import RetryPolicy, TransportError
 from platform_intelligence.report_definition_capabilities import load_report_definition_capabilities
@@ -176,6 +176,8 @@ class IngestionEngine:
         self.policy = RetryPolicy(3, 0, 30)
         self.sources = {item["id"]: item for item in self.catalog["sources"]}
         self.run_id = run_id or (self.clock.now().strftime("%Y%m%dT%H%M%SZ") + "-ingest")
+        self._execution_seq = 0
+        self.acquisition_execution_id = self.run_id
         self.log = ExecutionLog(runtime_root, self.run_id, self.clock, origin=getattr(client, "origin", "simulated_api"))
         self.discovered: dict[str, list[str]] = {}
         self.discovery_status: dict[str, str] = {}
@@ -245,7 +247,9 @@ class IngestionEngine:
             return RunResult(self.run_id, "planned", [], plan)
         self.scan_jobs = {}
         self.definition_operations = {}
-        self._persist_state({"status": "running", "run_id": self.run_id, "plan": plan, "tasks": [], "scan_jobs": {}, "definition_operations": {}})
+        self._execution_seq += 1
+        self.acquisition_execution_id = f"{self.run_id}-{self._execution_seq}"
+        self._persist_state({"status": "running", "run_id": self.run_id, "acquisition_execution_id": self.acquisition_execution_id, "plan": plan, "tasks": [], "scan_jobs": {}, "definition_operations": {}})
         selected = self._selected(source_ids)
         roots = [item for item in selected if item["execution"]["discovery_role"] != "dependent"]
         dependents = [item for item in selected if item["execution"]["discovery_role"] == "dependent"]
@@ -257,6 +261,7 @@ class IngestionEngine:
             {
                 "status": status,
                 "run_id": self.run_id,
+                "acquisition_execution_id": self.acquisition_execution_id,
                 "summary": summary,
                 "tasks": [asdict(task) for task in tasks],
                 "scan_jobs": self.scan_jobs,
@@ -266,11 +271,23 @@ class IngestionEngine:
             }
         )
         self.store.write_bytes(("runs", self.run_id, "summary.json"), json.dumps(summary, indent=2, sort_keys=True).encode("utf-8"))
+        self.store.evidence.write_run_manifest(
+            self.acquisition_execution_id,
+            {
+                "status": status,
+                "complete": status == "complete",
+                "run_id": self.run_id,
+                "acquisition_execution_id": self.acquisition_execution_id,
+                "summary": summary,
+                "task_ids": [task.logical_id for task in tasks],
+            },
+        )
         return RunResult(self.run_id, status, tasks, summary)
 
     def resume(self) -> RunResult:
         state = self._load_state()
         self.run_id = state.get("run_id") or self.run_id
+        self.acquisition_execution_id = state.get("acquisition_execution_id") or self.acquisition_execution_id
         self.scan_jobs = dict(state.get("scan_jobs") or {})
         self.definition_operations = dict(state.get("definition_operations") or {})
         self.discovered = {key: list(value) for key, value in (state.get("discovered") or {}).items()}
@@ -343,6 +360,7 @@ class IngestionEngine:
             {
                 "status": status,
                 "run_id": self.run_id,
+                "acquisition_execution_id": self.acquisition_execution_id,
                 "summary": summary,
                 "tasks": [asdict(task) for task in tasks],
                 "scan_jobs": self.scan_jobs,
@@ -543,7 +561,7 @@ class IngestionEngine:
             task.detail = str(exc)
             task.artifacts = exc.artifacts
             task.requests = exc.requests
-            self._persist_state({"status": "interrupted", "run_id": self.run_id, "tasks": [asdict(task)], "scan_jobs": self.scan_jobs, "discovered": self.discovered, "discovery_status": self.discovery_status})
+            self._persist_state({"status": "interrupted", "run_id": self.run_id, "acquisition_execution_id": self.acquisition_execution_id, "tasks": [asdict(task)], "scan_jobs": self.scan_jobs, "discovered": self.discovered, "discovery_status": self.discovery_status})
             return task
         except (ContractError, TransportError) as exc:
             task.status = "failed"
@@ -586,9 +604,9 @@ class IngestionEngine:
             return self._modified(source, mode)
         query = tuple((key, str(value)) for key, value in (source["execution"].get("query") or {}).items())
         path_params = self._path_params(source, resource_id)
-        return self._pages(source, path_params, query, None)
+        return self._pages(source, path_params, query, None, resource_id=resource_id)
 
-    def _pages(self, source: dict, path_params: dict, query: tuple[tuple[str, str], ...], body: dict | None) -> dict:
+    def _pages(self, source: dict, path_params: dict, query: tuple[tuple[str, str], ...], body: dict | None, resource_id: str = "") -> dict:
         artifacts = []
         requests = 0
         retries = 0
@@ -600,7 +618,7 @@ class IngestionEngine:
         while response is not None:
             requests += 1
             self._pages_seen += 1
-            artifact = self._persist(source, response, requests)
+            artifact = self._persist(source, response, requests, resource_id=resource_id)
             artifacts.append(artifact)
             if response.status_code >= 400:
                 status = classify_http(response.status_code, False, False)
@@ -751,13 +769,13 @@ class IngestionEngine:
                     "capabilities": dict(self.scanner_capabilities["capabilities"]),
                 }
                 self.scan_jobs[scan_id] = pending
-                self._persist_state({"status": "running", "run_id": self.run_id, "scan_jobs": self.scan_jobs, "tasks": [], "discovered": self.discovered})
+                self._persist_state({"status": "running", "run_id": self.run_id, "acquisition_execution_id": self.acquisition_execution_id, "scan_jobs": self.scan_jobs, "tasks": [], "discovered": self.discovered})
             if self.interrupt_after_scanner_submit:
                 task.status = "partial"
                 task.detail = f"Interrupted after scan submission {scan_id}."
                 task.artifacts = artifacts
                 task.requests = requests
-                self._persist_state({"status": "interrupted", "run_id": self.run_id, "scan_jobs": self.scan_jobs, "tasks": [asdict(task)], "discovered": self.discovered})
+                self._persist_state({"status": "interrupted", "run_id": self.run_id, "acquisition_execution_id": self.acquisition_execution_id, "scan_jobs": self.scan_jobs, "tasks": [asdict(task)], "discovered": self.discovered})
                 return task
             if pending.get("status") == "complete" and pending.get("returned"):
                 returned.extend(pending.get("returned") or [])
@@ -1064,7 +1082,7 @@ class IngestionEngine:
             if self.interrupt_after_definition_accept:
                 task.status = "partial"
                 task.detail = f"Interrupted after operation acceptance {operation_id}."
-                self._persist_state({"status": "interrupted", "run_id": self.run_id, "definition_operations": self.definition_operations, "tasks": [asdict(task)], "scan_jobs": self.scan_jobs, "discovered": self.discovered, "discovery_status": self.discovery_status})
+                self._persist_state({"status": "interrupted", "run_id": self.run_id, "acquisition_execution_id": self.acquisition_execution_id, "definition_operations": self.definition_operations, "tasks": [asdict(task)], "scan_jobs": self.scan_jobs, "discovered": self.discovered, "discovery_status": self.discovery_status})
                 return task
             return self._resume_definition(source, pending, task)
         return self._classify_definition_response(source, task, response, resource_id)
@@ -1281,7 +1299,7 @@ class IngestionEngine:
             f"{self.run_id}-{task.logical_id}",
             1,
             body,
-            {"source_id": source["id"], "origin": "supplementary", "evidence_origin": "supplementary", "simulated": False},
+            {"source_id": source["id"], "run_id": self.run_id, "acquisition_execution_id": self.acquisition_execution_id, "origin": "supplementary", "evidence_origin": "supplementary", "simulated": False, "extracted_at": self.observation, "evidence_availability_time": self.observation, "completeness": "complete"},
             None,
             200,
         )
@@ -1375,12 +1393,22 @@ class IngestionEngine:
         metadata = {
             "source_id": source["id"],
             "run_id": self.run_id,
+            "acquisition_execution_id": self.acquisition_execution_id,
             "sequence": sequence,
             "status_code": response.status_code,
             "origin": getattr(response, "origin", "simulated_api"),
             "evidence_origin": getattr(response, "origin", "simulated_api"),
             "simulated": bool(getattr(response, "simulated", True)),
+            "extracted_at": self.observation,
+            "evidence_availability_time": self.observation,
+            "request_context": request_context_from_response(response),
+            "response_headers": dict(getattr(response, "headers", {}) or {}),
+            "duration_ms": getattr(response, "elapsed_ms", None),
+            "tenant_state_version": getattr(getattr(self.client, "transport", None), "tenant_state_version", None) or getattr(getattr(getattr(self.client, "transport", None), "state", None), "version", None),
+            "catalog_version": (self.runtime.catalog.get("catalog_version") if getattr(self.runtime, "catalog", None) else None),
         }
+        if resource_id:
+            metadata["resource_id"] = resource_id
         if source["id"] == "powerbi.workspace_scanner":
             metadata["scanner_capabilities"] = dict(self.scanner_capabilities["capabilities"])
             metadata["capability_fingerprint"] = self.scanner_capabilities["fingerprint"]
@@ -1418,6 +1446,10 @@ class IngestionEngine:
         return self.checkpoints.load(key)
 
     def _commit(self, source_id: str, resource_id: str, logical: str, task: Task, watermark: str | None = None) -> None:
+        for artifact in task.artifacts:
+            checksum = artifact.get("sha256") if isinstance(artifact, dict) else None
+            if checksum and not self.store.evidence.store.payload_exists(checksum):
+                raise ContractError("Checkpoint cannot advance before required Bronze evidence is persisted.")
         checkpoint = self._checkpoint(source_id, resource_id)
         checkpoint.committed_watermark = watermark or self.evaluation_time.strftime("%Y-%m-%dT%H:%M:%SZ")
         checkpoint.commits.append(
@@ -1463,6 +1495,7 @@ class IngestionEngine:
     def _write_manifest(self, task: Task) -> None:
         payload = asdict(task)
         self.store.write_bytes(("manifests", f"{task.logical_id}.json"), json.dumps(payload, indent=2, sort_keys=True, default=str).encode("utf-8"))
+        self.store.evidence.store.put_manifest("tasks", task.logical_id, {"immutable": True, "task": payload})
 
     def _window_text(self, source: dict, window: tuple[date, date] | None, mode: str) -> str:
         if window:

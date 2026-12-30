@@ -994,6 +994,18 @@ G056 is closed only for report definition acquisition and original evidence pres
 
 The omitted semantic model format discrepancy and the definition-polling rate-limit discrepancy are closed by implementation and validation. XMLA is approved as optional future enrichment and remains unimplemented. Remaining gaps do not block DE-05. Get Pages unattended authentication, undocumented Scanner relationship schema, field-consumption telemetry, other Fabric artifact definitions, live tenant validation, restricted evidence storage, final Bronze architecture, final Silver architecture, production definition parsing, production dependency resolution, historical model object identity, comprehensive test isolation, and remaining acquisition contract uncertainty stay open with later phase assignments.
 
+## DE-05 notes
+
+Closed or locally resolved by implementation and validation:
+
+- DE-01-G010 request metadata is stored on versioned observations. Legacy Silver still reconstructs request text from logs until DE-06 consumes the Bronze reader.
+- DE-01-G019 storage abstraction exists as `EvidenceStore` with a local backend. Cloud adapters remain unimplemented.
+- Restricted original payloads are stored separately from sanitized inspection and repository samples. Enterprise encryption, RBAC, retention, and audit remain open.
+
+Remain open and do not block DE-06: live tenant validation, production definition parsing, production dependency resolution, G043 analytical test runtime coupling, G058 Scanner relationship schema, XMLA, Get Pages, field-consumption telemetry, comprehensive test isolation, and the intermittent `test_scanner_resume_polls_existing_job` failure.
+
+No remaining Bronze correctness gap blocks DE-06 if Silver consumes observation contracts rather than physical paths.
+
 ## Defects versus preferences
 
 Actual defects: G008, G009, G043, G044.

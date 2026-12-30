@@ -1,0 +1,109 @@
+{
+  "acquisition_execution_id": "20261215T120000Z-ingest-tmsl-1",
+  "catalog_version": "source-catalog-2",
+  "contract_version": "bronze-observation-1",
+  "evidence_contract_version": "bronze-evidence-1",
+  "observation_id": "obs-81d681d48db4fe50d6f3dd3820b2fd92",
+  "outcome": {
+    "acquisition_status": "pending",
+    "completeness": "pending",
+    "error_classification": null,
+    "historical_comparison": null,
+    "limitations": [],
+    "recovery": null,
+    "restriction": null,
+    "retry": null
+  },
+  "page": {
+    "continuation_reference": null,
+    "parent_task_id": null,
+    "sequence": 1
+  },
+  "parent_resource_id": null,
+  "provenance": {
+    "external_telemetry_source_id": null,
+    "legacy_path": "bronze/powerbi.workspace_scanner/2026-12-15/20261215T120000Z-ingest-tmsl-powerbi.workspace_scanner-1-07a1856b/payload-0001.json",
+    "operation_id": null,
+    "origin": "simulated_api",
+    "reconstruction_limitation": null,
+    "simulator_version": null,
+    "supplementary_source_id": null,
+    "tenant_state_version": "kinfield-tenant-state-5"
+  },
+  "request": {
+    "acquisition_mode": null,
+    "api_family": "powerbi",
+    "authentication_audience": "https://analysis.windows.net/powerbi/api",
+    "body_reference": null,
+    "capability_configuration": {
+      "artifact_users": true,
+      "dataset_expressions": true,
+      "dataset_schema": true,
+      "datasource_details": true,
+      "lineage": true
+    },
+    "configuration_fingerprint": "b4102e698685cd73af8c33a27e50287af801e445d7c0ef3e59d4ba39848440a4",
+    "destination": "https://api.powerbi.com/v1.0/myorg/admin/workspaces/getInfo?lineage=True&datasourceDetails=True&datasetSchema=True&datasetExpressions=True&getArtifactUsers=True",
+    "headers": {
+      "Authorization": "[redacted]",
+      "x-correlation-id": "a33a18bff68c4589b527ac9fc4b760ec"
+    },
+    "method": "POST",
+    "parameters": [
+      {
+        "name": "lineage",
+        "value": "True"
+      },
+      {
+        "name": "datasourceDetails",
+        "value": "True"
+      },
+      {
+        "name": "datasetSchema",
+        "value": "True"
+      },
+      {
+        "name": "datasetExpressions",
+        "value": "True"
+      },
+      {
+        "name": "getArtifactUsers",
+        "value": "True"
+      }
+    ],
+    "sanitized_url": "https://api.powerbi.com/v1.0/myorg/admin/workspaces/getInfo?lineage=True&datasourceDetails=True&datasetSchema=True&datasetExpressions=True&getArtifactUsers=True"
+  },
+  "resource_id": null,
+  "resource_type": null,
+  "response": {
+    "content_type": "application/json",
+    "definition_content_fingerprint": null,
+    "definition_format": null,
+    "headers": {
+      "Content-Type": "application/json",
+      "Location": "/v1.0/myorg/admin/workspaces/scanStatus/scan-20261229-4"
+    },
+    "original_byte_checksum": "07a1856badb491ebbed983eae08ce442c570a8acd3ac9b45f0f8ffdb21067c1b",
+    "payload_id": "07a1856badb491ebbed983eae08ce442c570a8acd3ac9b45f0f8ffdb21067c1b",
+    "payload_length": 25,
+    "payload_reference": "payload:sha256:07a1856badb491ebbed983eae08ce442c570a8acd3ac9b45f0f8ffdb21067c1b",
+    "requested_format": null,
+    "status_code": 202
+  },
+  "run_id": "20261215T120000Z-ingest-tmsl",
+  "source_contract_version": null,
+  "source_id": "powerbi.workspace_scanner",
+  "task_id": "powerbi.workspace_scanner:1",
+  "tenant_id": "kinfield-fictional",
+  "timing": {
+    "acquisition_completion_time": "2026-12-15T12:00:00Z",
+    "duration_ms": null,
+    "evidence_availability_time": "2026-12-15T12:00:00Z",
+    "persistence_time": "2026-12-15T12:00:00Z",
+    "request_start_time": null,
+    "response_receipt_time": null,
+    "source_observation_time": null,
+    "source_observation_time_origin": null
+  },
+  "workspace_id": null
+}

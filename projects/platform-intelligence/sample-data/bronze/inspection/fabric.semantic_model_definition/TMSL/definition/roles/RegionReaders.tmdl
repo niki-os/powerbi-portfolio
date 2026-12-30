@@ -1,0 +1,8 @@
+role RegionReaders
+	modelPermission: read
+
+	tablePermission Sales = [Region] = "North"
+	annotation Sentinel = KINFIELD-MODEL-SENTINEL-4e1c
+
+	tablePermission Customer
+		metadataPermission: none

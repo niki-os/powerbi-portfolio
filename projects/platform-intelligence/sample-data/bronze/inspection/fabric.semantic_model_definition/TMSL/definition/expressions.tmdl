@@ -1,0 +1,5 @@
+expression SalesSource = let Source = Sql.Database("sentinel-sql.kinfield.example", "KinfieldSales") in Source meta [IsParameterQuery=false]
+
+expression ProductSource = let Source = Sql.Database("sentinel-sql.kinfield.example", "KinfieldSales") in Source
+
+expression CustomerSource = let Source = Sql.Database("sentinel-sql.kinfield.example", "KINFIELD-MODEL-SENTINEL-4e1c") in Source

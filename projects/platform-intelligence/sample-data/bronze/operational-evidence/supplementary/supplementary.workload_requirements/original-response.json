@@ -1,0 +1,12 @@
+{
+  "source_id": "supplementary.workload_requirements",
+  "classification": "configuration",
+  "contract": "original_demonstration",
+  "records": [
+    {
+      "workspace_id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+      "license_requirement": "named_user_power_bi",
+      "capacity_placement": "dedicated"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "activityEventEntities": [
+    {
+      "Activity": "ViewReport",
+      "CreationTime": "2026-12-15T02:15:00",
+      "DatasetId": "7d80da8d-051b-e529-b637-796328910224",
+      "Id": "347f205d-a476-7b68-6ac0-55827499e9fa",
+      "Operation": "ViewReport",
+      "ReportId": "e4e25f9b-c66e-4139-5b2f-880e560ba2bd",
+      "UserId": "user2@kinfield.example",
+      "WorkspaceId": "c7b24231-a67a-37f8-b7ae-73792043a613"
+    },
+    {
+      "Activity": "CreateReport",
+      "CreationTime": "2026-12-15T11:05:00",
+      "Id": "f5a82349-c9dc-c25e-9f7e-cae3f4a8eb55",
+      "Operation": "CreateReport",
+      "ReportId": "e4e25f9b-c66e-4139-5b2f-880e560ba2bd",
+      "UserId": "user1@kinfield.example",
+      "WorkspaceId": "c7b24231-a67a-37f8-b7ae-73792043a613"
+    }
+  ],
+  "publication_note": "Derived publication copy. Continuation fields were removed from the original acquired response."
+}

@@ -1,0 +1,8 @@
+{
+  "ok": true,
+  "baseline_id": "kinfield-metadata-acquisition-1",
+  "sources": 59,
+  "failures": [],
+  "independent_checked_samples": 44,
+  "runtime_observations": 122
+}

@@ -365,6 +365,10 @@ These decisions do not reopen ADR-15 through ADR-28. DE-04.1B implements the sca
 | D-04.1A-09 | Record unauthorized, restricted, unsupported, unavailable, incomplete, disabled, and genuinely empty outcomes independently | Approved and applied to Scanner completeness |
 | D-04.1A-10 | Preserve restricted original evidence and separate sanitized representations. Do not redact originals in place. Basic protection begins in DE-04.1B | Approved with modification. Basic protection implemented |
 | D-04.1A-11 | Use independent metadata capabilities within Core and Extended. Do not create additional executable profiles. Scanner flags are configurable now. Preserve Preview behavior | Approved and implemented for Scanner flags |
+| D-05-01 | Keep the legacy Bronze layout for analytical compatibility and add a versioned content-addressable evidence store beside it | Approved by DE-05 principles. Implemented |
+| D-05-02 | Use SHA-256 of exact stored bytes as payload identity. Keep definition fingerprints separate | Approved by DE-05 principles. Implemented |
+| D-05-03 | Deduplicate identical payloads only within one security boundary and retain independent observations | Approved by DE-05 principles. Implemented |
+| D-05-04 | Publish only approved fictional samples through an explicit exporter. Full runtime evidence remains unpublished | Approved by DE-05 principles. Implemented |
 
 Detail is in [DE-04.1-implementation-plan.md](DE-04.1-implementation-plan.md).
 

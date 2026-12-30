@@ -206,6 +206,36 @@ def main(argv: list[str] | None = None) -> int:
     de041e.add_argument("--output", help="Directory for sanitized scenario evidence.")
     de04 = sub.add_parser("run-de04-scenarios", help="Execute DE-04 validation scenarios A-S.")
     de04.add_argument("--output", help="Directory for sanitized scenario evidence.")
+    de05 = sub.add_parser("run-de05-scenarios", help="Execute DE-05 Bronze evidence scenarios A-AI.")
+    de05.add_argument("--output", help="Directory for sanitized scenario evidence.")
+    sub.add_parser("inspect-bronze", help="Print a sanitized Bronze evidence summary.")
+    list_obs = sub.add_parser("list-bronze-observations", help="List sanitized Bronze observations.")
+    list_obs.add_argument("--source", help="Optional source identifier.")
+    inspect_obs = sub.add_parser("inspect-bronze-observation", help="Print one sanitized Bronze observation.")
+    inspect_obs.add_argument("--observation", required=True)
+    inspect_run = sub.add_parser("inspect-bronze-run", help="Select evidence for one acquisition run.")
+    inspect_run.add_argument("--run", required=True)
+    inspect_resource = sub.add_parser("inspect-bronze-resource", help="List evidence history for one resource.")
+    inspect_resource.add_argument("--resource", required=True)
+    sub.add_parser("verify-bronze-integrity", help="Verify payload integrity and report missing or corrupt payloads.")
+    sub.add_parser("inspect-bronze-storage", help="Print local Bronze storage statistics.")
+    select_evidence = sub.add_parser("select-bronze-evidence", help="Select evidence available at an explicit cutoff.")
+    select_evidence.add_argument("--cutoff", required=True)
+    select_evidence.add_argument("--source")
+    select_evidence.add_argument("--resource")
+    replay_evidence = sub.add_parser("replay-bronze-evidence", help="Replay a logical evidence selection without contacting Microsoft.")
+    replay_evidence.add_argument("--cutoff")
+    replay_evidence.add_argument("--source")
+    replay_evidence.add_argument("--run")
+    export_samples = sub.add_parser("export-bronze-samples", help="Export approved fictional Bronze samples.")
+    export_samples.add_argument("--destination", required=True)
+    export_samples.add_argument("--baseline", required=True)
+    verify_samples = sub.add_parser("verify-bronze-samples", help="Verify exported fictional Bronze samples.")
+    verify_samples.add_argument("--destination", required=True)
+    import_legacy = sub.add_parser("import-legacy-bronze", help="Import legacy Bronze evidence without modifying originals.")
+    restricted = sub.add_parser("inspect-bronze-payload", help="Print a restricted original payload. Requires --restricted.")
+    restricted.add_argument("--observation", required=True)
+    restricted.add_argument("--restricted", action="store_true")
 
     args = parser.parse_args(_hoist_globals(list(argv) if argv is not None else sys.argv[1:]))
     if args.version:
@@ -312,6 +342,20 @@ def main(argv: list[str] | None = None) -> int:
         "run-de041e-scenarios",
         "demo-ingest",
         "run-de04-scenarios",
+        "run-de05-scenarios",
+        "inspect-bronze",
+        "list-bronze-observations",
+        "inspect-bronze-observation",
+        "inspect-bronze-run",
+        "inspect-bronze-resource",
+        "verify-bronze-integrity",
+        "inspect-bronze-storage",
+        "select-bronze-evidence",
+        "replay-bronze-evidence",
+        "export-bronze-samples",
+        "verify-bronze-samples",
+        "import-legacy-bronze",
+        "inspect-bronze-payload",
     }:
         return _handle_ingest_command(args, root, runtime)
     output = Path(args.output).resolve() if getattr(args, "output", None) else runtime / "analytics"
@@ -549,6 +593,82 @@ def _consolidated_metadata_summary(runtime: Path, summary: dict) -> dict:
     }
 
 
+def _handle_bronze_command(args, runtime: Path) -> int:
+    from platform_intelligence.bronze_layer import BronzeEvidenceLayer
+    from platform_intelligence.bronze_legacy import import_legacy_bronze
+    from platform_intelligence.bronze_observations import sanitized_observation
+    from platform_intelligence.bronze_publication import export_samples, verify_samples
+
+    layer = BronzeEvidenceLayer(runtime)
+    if args.command == "inspect-bronze":
+        stats = layer.storage_statistics()
+        integrity = layer.verify()
+        print(json.dumps({"storage": stats, "integrity_ok": integrity["ok"], "observations": integrity["observations"]}, indent=2, sort_keys=True))
+        return 0 if integrity["ok"] else 1
+    if args.command == "list-bronze-observations":
+        rows = []
+        for observation in layer.store.list_observations():
+            if args.source and observation.get("source_id") != args.source:
+                continue
+            rows.append(
+                {
+                    "observation_id": observation["observation_id"],
+                    "source_id": observation.get("source_id"),
+                    "resource_id": observation.get("resource_id"),
+                    "payload_id": (observation.get("response") or {}).get("payload_id"),
+                    "completeness": (observation.get("outcome") or {}).get("completeness"),
+                    "available": (observation.get("timing") or {}).get("evidence_availability_time"),
+                }
+            )
+        print(json.dumps(rows, indent=2, sort_keys=True))
+        return 0
+    if args.command == "inspect-bronze-observation":
+        print(json.dumps(sanitized_observation(layer.store.get_observation(args.observation)), indent=2, sort_keys=True))
+        return 0
+    if args.command == "inspect-bronze-run":
+        print(json.dumps({"observation_ids": layer.select(run_id=args.run)["manifest"]["observation_ids"]}, indent=2, sort_keys=True))
+        return 0
+    if args.command == "inspect-bronze-resource":
+        print(json.dumps({"observation_ids": layer.select(resource_id=args.resource)["manifest"]["observation_ids"]}, indent=2, sort_keys=True))
+        return 0
+    if args.command == "verify-bronze-integrity":
+        result = layer.verify()
+        print(json.dumps(result, indent=2, sort_keys=True))
+        return 0 if result["ok"] else 1
+    if args.command == "inspect-bronze-storage":
+        print(json.dumps(layer.storage_statistics(), indent=2, sort_keys=True))
+        return 0
+    if args.command == "select-bronze-evidence":
+        selection = layer.select(cutoff=args.cutoff, source_id=args.source, resource_id=args.resource)
+        print(json.dumps(selection["manifest"], indent=2, sort_keys=True))
+        return 0
+    if args.command == "replay-bronze-evidence":
+        selection = layer.select(cutoff=args.cutoff, source_id=args.source, run_id=args.run)
+        print(json.dumps(selection["manifest"], indent=2, sort_keys=True))
+        return 0
+    if args.command == "export-bronze-samples":
+        manifest = export_samples(runtime, Path(args.destination), baseline_id=args.baseline)
+        print(json.dumps(manifest, indent=2, sort_keys=True))
+        return 0
+    if args.command == "verify-bronze-samples":
+        result = verify_samples(Path(args.destination))
+        print(json.dumps(result, indent=2, sort_keys=True))
+        return 0 if result["ok"] else 1
+    if args.command == "import-legacy-bronze":
+        print(json.dumps(import_legacy_bronze(runtime), indent=2, sort_keys=True))
+        return 0
+    if args.command == "inspect-bronze-payload":
+        if not args.restricted:
+            print("Restricted payload inspection requires --restricted.", file=sys.stderr)
+            return 2
+        observation = layer.store.get_observation(args.observation)
+        payload_id = (observation.get("response") or {}).get("payload_id")
+        payload = layer.store.get_payload(payload_id)
+        sys.stdout.buffer.write(payload)
+        return 0
+    return 2
+
+
 def _handle_ingest_command(args, root: Path, runtime: Path) -> int:
     from datetime import datetime, timezone
 
@@ -577,6 +697,28 @@ def _handle_ingest_command(args, root: Path, runtime: Path) -> int:
             parents = ",".join((source.get("dependencies") or {}).get("depends_on") or []) or "-"
             print(f"{source['id']}\t{parents}\t{source['execution'].get('fanout')}")
         return 0
+    if args.command == "run-de05-scenarios":
+        sys.path.insert(0, str(root))
+        from validation.run_de05_scenarios import main as scenario_main
+
+        output = Path(args.output).resolve() if args.output else root / "runtime" / "de05"
+        return scenario_main([str(root), str(output)])
+    if args.command in {
+        "inspect-bronze",
+        "list-bronze-observations",
+        "inspect-bronze-observation",
+        "inspect-bronze-run",
+        "inspect-bronze-resource",
+        "verify-bronze-integrity",
+        "inspect-bronze-storage",
+        "select-bronze-evidence",
+        "replay-bronze-evidence",
+        "export-bronze-samples",
+        "verify-bronze-samples",
+        "import-legacy-bronze",
+        "inspect-bronze-payload",
+    }:
+        return _handle_bronze_command(args, runtime)
     if args.command == "run-de041e-scenarios":
         sys.path.insert(0, str(root))
         from validation.run_de041e_scenarios import main as scenario_main

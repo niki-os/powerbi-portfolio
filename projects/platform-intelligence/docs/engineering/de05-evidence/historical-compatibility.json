@@ -1,0 +1,23 @@
+{
+  "baseline": "kinfield-evidence-4",
+  "runtime": "%TEMP%/de05-baseline-runtime",
+  "analytics": "%TEMP%/de05-baseline-analytics",
+  "activity_events": 19932,
+  "refresh_records": 2881,
+  "snapshots": 44,
+  "legacy_replay_manifests": 4423,
+  "incomplete_replay_manifests": 0,
+  "silver_activity_after_recovery": 19997,
+  "kpi_actual_rows": 176,
+  "kpi_score_rows": 176,
+  "subject_score_rows": 48,
+  "platform_assessment_rows": 8,
+  "critical_condition_rows": 32,
+  "improvement_opportunity_rows": 171,
+  "december_15_official_platform_score": 71.64272297979521,
+  "expected_analytics_sha256": "8F5E0ABED6E04A20F319BE7F561B0E9ED5D3507983D56AFB117DE94A0A084F59",
+  "expected_scoring_sha256": "33D7B5526239ABB75F2BC3F1DA48130ABEA7A6B48D8F5A933BDEA2D3ACD4BF22",
+  "v2_observations_after_replay_and_recovery": 5133,
+  "v2_integrity_ok": true,
+  "microsoft_endpoints_contacted": false
+}

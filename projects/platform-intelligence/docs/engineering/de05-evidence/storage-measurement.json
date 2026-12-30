@@ -1,0 +1,25 @@
+{
+  "comparable_overall_storage_reduction_percent": -34.61,
+  "duplicate_payload_references": 58,
+  "integrity_ok": true,
+  "integrity_seconds": 1.5466,
+  "legacy_bronze_bytes": 598532,
+  "limitations": [
+    "Legacy Bronze keeps per-run copies. The versioned store is additional, not a replacement, so overall reduction is not claimed from this dual-write layout.",
+    "Measurements are local filesystem bytes for this fictional scenario. They are not enterprise savings."
+  ],
+  "logical_observations": 107,
+  "logical_payload_bytes": 717325,
+  "manifest_bytes": 64019,
+  "observation_bytes": 353253,
+  "payload_deduplication_percent": 45.85,
+  "payload_references": 107,
+  "physical_storage_bytes": 805705,
+  "scenario": "repeated identical acquisition, changed definition, TMDL/TMSL envelopes, repeated supplementary snapshot",
+  "selection_count": 107,
+  "selection_seconds": 0.1838,
+  "stored_payload_bytes": 388433,
+  "unique_payload_bytes": 388433,
+  "unique_payloads": 49,
+  "v2_physical_storage_bytes": 805705
+}

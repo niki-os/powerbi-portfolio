@@ -104,6 +104,22 @@ Until those tests exist, the framework must not be described as production-valid
 
 DE-02 added [enterprise-api-prerequisites.md](enterprise-api-prerequisites.md). That matrix is a configuration checklist, not evidence of a live connection. The demonstration remains credential-free.
 
+## DE-05 Bronze transferability
+
+Implemented and validated locally: content-addressable payload storage, independent observations, integrity verification, point-in-time selection, sanitized inspection, and controlled fictional publication.
+
+Architecturally supported but not implemented: Azure Data Lake, Blob Storage, and OneLake adapters.
+
+Requires an enterprise storage adapter: conditional object creation, listing consistency, and object versioning.
+
+Requires enterprise security configuration: encryption, managed identity, RBAC, retention, legal hold, and audit logs.
+
+Requires additional engineering: distributed execution, garbage collection, and production Silver parsers.
+
+Requires live validation: enterprise HTTP acquisition and tenant permission enforcement.
+
+The local Bronze store is transferable as an architecture. It is not a production deployment.
+
 ## Demonstration independence
 
 The demonstration environment must remain usable with:

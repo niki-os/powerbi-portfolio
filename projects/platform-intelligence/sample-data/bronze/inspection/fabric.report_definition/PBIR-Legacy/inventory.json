@@ -1,0 +1,22 @@
+{
+  "decoding_method": "base64-inline",
+  "format": "PBIR-Legacy",
+  "label": "derived_inspection",
+  "original_observation_id": "obs-a91be84329cd0af01e1b24de763f0bd3",
+  "original_payload_id": "f146a2a0acd4521e5a8820e54bc1203b9b9444d600e5e9e4a33535de9ec73e4e",
+  "parts": [
+    {
+      "decoded": true,
+      "path": "report.json",
+      "payloadType": "InlineBase64",
+      "sha256": "f7e282fed0357a7b0260019eecb0fbc0a75c1d04c0e043825bba3fd1037749b7"
+    },
+    {
+      "decoded": true,
+      "path": "definition.pbir",
+      "payloadType": "InlineBase64",
+      "sha256": "4e09de41f78888303dc2938b14fbd2408ce76d7583c4cbdb118c43d24a402e6c"
+    }
+  ],
+  "status": "complete"
+}

@@ -1,0 +1,21 @@
+table Customer
+	isHidden
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column Customer
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Customer
+
+	partition Customer-Import = m
+		mode: import
+		source =
+			let
+			    Source = CustomerSource
+			in
+			    Source

@@ -1,0 +1,22 @@
+{
+  "decoding_method": "base64-inline",
+  "format": "TMSL",
+  "label": "derived_inspection",
+  "original_observation_id": "obs-70b5580594976e853e62641130fb6f3b",
+  "original_payload_id": "b980e439c5cf953079f5edeb5e269a8d7b82974c6a6007b47c0586335b336b02",
+  "parts": [
+    {
+      "decoded": true,
+      "path": "model.bim",
+      "payloadType": "InlineBase64",
+      "sha256": "2d1c89fe0ca5c948434c71cddff4369701800c3b0b3114bff4e4e42722b3cf86"
+    },
+    {
+      "decoded": true,
+      "path": "definition.pbism",
+      "payloadType": "InlineBase64",
+      "sha256": "b30f139c68be727cc192508e9bc5738e0eee47820ac483bfe46fa95ad36c15e2"
+    }
+  ],
+  "status": "complete"
+}

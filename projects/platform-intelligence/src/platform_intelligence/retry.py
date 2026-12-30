@@ -6,7 +6,7 @@ import random
 from dataclasses import dataclass
 
 from platform_intelligence.clock import Clock, Sleeper
-from platform_intelligence.models import ApiRequest, ApiResponse
+from platform_intelligence.models import ApiRequest, ApiResponse, attach_request_context
 
 RETRYABLE_STATUS = {429, 500, 502, 503, 504}
 
@@ -75,7 +75,7 @@ def send_with_retry(transport, request: ApiRequest, policy: RetryPolicy, sleeper
             if elapsed > policy.max_elapsed_seconds:
                 return SendOutcome(None, attempt - 1, max(0, attempt - 2), throttles, "retry_exhausted", "Maximum retry duration elapsed.")
         try:
-            response = transport.send(request)
+            response = attach_request_context(transport.send(request), request)
         except TransportError as exc:
             last_detail = str(exc)
             if not idempotent or attempt == policy.max_attempts:

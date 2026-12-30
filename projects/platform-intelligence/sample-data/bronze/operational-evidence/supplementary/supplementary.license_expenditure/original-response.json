@@ -1,0 +1,12 @@
+{
+  "source_id": "supplementary.license_expenditure",
+  "classification": "supplementary_financial",
+  "contract": "original_demonstration",
+  "records": [
+    {
+      "period_start": "2026-04-01",
+      "period_end": "2026-04-30",
+      "amount_demonstration_dollars": 100.0
+    }
+  ]
+}

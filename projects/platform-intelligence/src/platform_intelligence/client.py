@@ -8,7 +8,7 @@ from urllib.parse import urlparse
 from platform_intelligence.auth import AccessToken, AuthenticationError, AuthenticationProvider
 from platform_intelligence.catalog_runtime import CatalogRuntime
 from platform_intelligence.destinations import FAMILY_AUDIENCES, DestinationError, family_for_host, validate_continuation_url, validate_destination
-from platform_intelligence.models import ApiRequest, ApiResponse, redact_headers
+from platform_intelligence.models import ApiRequest, ApiResponse, attach_request_context, redact_headers
 from platform_intelligence.retry import TransportError
 
 
@@ -44,6 +44,8 @@ class ApiClient:
             token = self.auth.renew(family, audience)
             retried = prepared.with_headers({"Authorization": f"{token.token_type} {token.token}"})
             response = self.transport.send(retried)
+            prepared = retried
+        attach_request_context(response, prepared)
         if self.log is not None:
             self.log.event(
                 "api_response",

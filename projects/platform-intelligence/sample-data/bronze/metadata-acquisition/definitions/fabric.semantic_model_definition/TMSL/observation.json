@@ -1,0 +1,93 @@
+{
+  "acquisition_execution_id": "20261215T120000Z-ingest-tmsl-1",
+  "catalog_version": "source-catalog-2",
+  "contract_version": "bronze-observation-1",
+  "evidence_contract_version": "bronze-evidence-1",
+  "observation_id": "obs-70b5580594976e853e62641130fb6f3b",
+  "outcome": {
+    "acquisition_status": "complete",
+    "completeness": "complete",
+    "error_classification": null,
+    "historical_comparison": null,
+    "limitations": [],
+    "recovery": null,
+    "restriction": null,
+    "retry": null
+  },
+  "page": {
+    "continuation_reference": null,
+    "parent_task_id": null,
+    "sequence": 1
+  },
+  "parent_resource_id": null,
+  "provenance": {
+    "external_telemetry_source_id": null,
+    "legacy_path": "bronze/fabric.semantic_model_definition/2026-12-15/1790695f-1-b980e439/payload-0001.json",
+    "operation_id": null,
+    "origin": "simulated_api",
+    "reconstruction_limitation": null,
+    "simulator_version": null,
+    "supplementary_source_id": null,
+    "tenant_state_version": "kinfield-tenant-state-5"
+  },
+  "request": {
+    "acquisition_mode": null,
+    "api_family": "fabric",
+    "authentication_audience": "https://api.fabric.microsoft.com",
+    "body_reference": null,
+    "capability_configuration": {
+      "acquisition_mode": "reconciliation",
+      "enabled": true,
+      "reconciliation_interval_days": 30,
+      "requested_format": "TMSL",
+      "semantic_model_allowlist": [],
+      "workspace_allowlist": []
+    },
+    "configuration_fingerprint": "02df9bb809b9bba4c4d082b577fa57992e3d46323e8fc80fde23dd30823f4df6",
+    "destination": "https://api.fabric.microsoft.com/v1/workspaces/3152c861-3637-3245-b441-7dcc35ff534e/semanticModels/a16f2a97-234f-0c76-a330-baca31659b4d/getDefinition?format=TMSL",
+    "headers": {
+      "Authorization": "[redacted]",
+      "x-correlation-id": "52e31edd3fc34d5b870f2dbf1a7ada4f"
+    },
+    "method": "POST",
+    "parameters": [
+      {
+        "name": "format",
+        "value": "TMSL"
+      }
+    ],
+    "sanitized_url": "https://api.fabric.microsoft.com/v1/workspaces/3152c861-3637-3245-b441-7dcc35ff534e/semanticModels/a16f2a97-234f-0c76-a330-baca31659b4d/getDefinition?format=TMSL"
+  },
+  "resource_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+  "resource_type": null,
+  "response": {
+    "content_type": "application/json",
+    "definition_content_fingerprint": "e21c8ba2fa3b6a2ce7fcab9f9a1e76ac97eef0b8aa16788f9968d941641a4333",
+    "definition_format": "TMSL",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "original_byte_checksum": "b980e439c5cf953079f5edeb5e269a8d7b82974c6a6007b47c0586335b336b02",
+    "payload_id": "b980e439c5cf953079f5edeb5e269a8d7b82974c6a6007b47c0586335b336b02",
+    "payload_length": 2798,
+    "payload_reference": "payload:sha256:b980e439c5cf953079f5edeb5e269a8d7b82974c6a6007b47c0586335b336b02",
+    "requested_format": "TMSL",
+    "status_code": 200
+  },
+  "run_id": "20261215T120000Z-ingest-tmsl",
+  "source_contract_version": null,
+  "source_id": "fabric.semantic_model_definition",
+  "task_id": "fabric.semantic_model_definition:a16f2a97-234f-0c76-a330-baca31659b4d",
+  "tenant_id": "kinfield-fictional",
+  "timing": {
+    "acquisition_completion_time": "2026-12-15T12:00:00Z",
+    "duration_ms": null,
+    "evidence_availability_time": "2026-12-15T12:00:00Z",
+    "persistence_time": "2026-12-15T12:00:00Z",
+    "request_start_time": null,
+    "response_receipt_time": null,
+    "source_observation_time": null,
+    "source_observation_time_origin": null
+  },
+  "workspace_id": null
+}

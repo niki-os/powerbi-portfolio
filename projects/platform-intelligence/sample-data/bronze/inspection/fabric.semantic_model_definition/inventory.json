@@ -1,0 +1,88 @@
+{
+  "decoding_method": "base64-inline",
+  "format": "TMDL",
+  "label": "derived_inspection",
+  "original_observation_id": "obs-0b1878b747e9839c7cf68fc0ce6ed9a4",
+  "original_payload_id": "53ed5750d8ab64cab23bf95b7826f34f0d1f68f44b4fc720917ddc1c139fd322",
+  "parts": [
+    {
+      "decoded": true,
+      "path": "definition/database.tmdl",
+      "payloadType": "InlineBase64",
+      "sha256": "71bbba8bc0dd61900dc629a69a3d8c62918e3a2f94878e08867319d6e8c356c1"
+    },
+    {
+      "decoded": true,
+      "path": "definition/model.tmdl",
+      "payloadType": "InlineBase64",
+      "sha256": "58e132834a7b0f25109d82720b3895b5dcf0b515ce01c49701651e7fdf86bcb3"
+    },
+    {
+      "decoded": true,
+      "path": "definition/relationships.tmdl",
+      "payloadType": "InlineBase64",
+      "sha256": "664da3056a1aaf41287508fbb0a264ef9882f7c503f5fceb97e4f4f7c273c2ee"
+    },
+    {
+      "decoded": true,
+      "path": "definition/expressions.tmdl",
+      "payloadType": "InlineBase64",
+      "sha256": "5af77c1b8842335a1dbebd095a2153114d2565b4eef9da2c7df40b68d68c9a84"
+    },
+    {
+      "decoded": true,
+      "path": "definition/tables/Sales.tmdl",
+      "payloadType": "InlineBase64",
+      "sha256": "21cd73ffce23b317215adb9f13c32e15ddc97a2068df941c105c1f8e99e9722e"
+    },
+    {
+      "decoded": true,
+      "path": "definition/tables/Calendar.tmdl",
+      "payloadType": "InlineBase64",
+      "sha256": "b482edd37c8a1c005af47b11f3076dc73edf812416fbdadb959bd9ba66032c0a"
+    },
+    {
+      "decoded": true,
+      "path": "definition/tables/Product.tmdl",
+      "payloadType": "InlineBase64",
+      "sha256": "230a436f83b35866aca1397603a0c84251afc848842309aec171e9d5b1d4d500"
+    },
+    {
+      "decoded": true,
+      "path": "definition/tables/Customer.tmdl",
+      "payloadType": "InlineBase64",
+      "sha256": "5c85ce9821b66a681a839b66c0778a539f039d3bda31dfba3af5259c1cef1d43"
+    },
+    {
+      "decoded": true,
+      "path": "definition/tables/Time Intelligence.tmdl",
+      "payloadType": "InlineBase64",
+      "sha256": "5c48c1a2afdd4b56ae0c29b8f20a34f865ff17a341ee5c46dd05ba46ca1f0db3"
+    },
+    {
+      "decoded": true,
+      "path": "definition/roles/RegionReaders.tmdl",
+      "payloadType": "InlineBase64",
+      "sha256": "c8b6f119cfc5ddef98943d51febe8a69a63f29123755275b496638952970446e"
+    },
+    {
+      "decoded": true,
+      "path": "definition/cultures/en-US.tmdl",
+      "payloadType": "InlineBase64",
+      "sha256": "a995d477a1d573696686ae8d71e4e145e6f59a77effcace88992a3491440c77a"
+    },
+    {
+      "decoded": true,
+      "path": "definition.pbism",
+      "payloadType": "InlineBase64",
+      "sha256": "44cef1d1f2f2dc5c44e0f5a629fa24409ae8da91b0e7ecda9a6e770aaa9f5f7d"
+    },
+    {
+      "decoded": true,
+      "path": "definition/unknownPart.tmdl",
+      "payloadType": "InlineBase64",
+      "sha256": "bfd31f0b5ea092ba3083d217532cb8fd0bce16900d5c63f66bf4f464635bf873"
+    }
+  ],
+  "status": "complete"
+}

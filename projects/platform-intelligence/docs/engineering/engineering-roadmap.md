@@ -114,7 +114,7 @@ After DE-02:
 
 **Approvals.** None beyond DE-03.
 
-**DE-04 status.** Catalog-driven ingestion, discovery, fan-out, incremental processing, recovery, rate limiting, and completeness are implemented and locally validated. Evidence-4 remains the official analytical baseline. DE-04P is complete. DE-05 is next and is not started.
+**DE-04 status.** Catalog-driven ingestion, discovery, fan-out, incremental processing, recovery, rate limiting, and completeness are implemented and locally validated. Evidence-4 remains the official analytical baseline. DE-04P is complete. DE-05 follows.
 
 ## DE-04P — Initial engineering portfolio publication
 
@@ -189,6 +189,8 @@ After DE-02:
 **Acceptance.** A historical extraction can be reconstructed from Bronze alone. Incomplete runs remain distinguishable from complete runs.
 
 **Validation.** Checksum, atomicity, incomplete-run, and replay tests.
+
+**Status.** Implemented as a versioned Bronze evidence layer with legacy analytical compatibility, integrity verification, point-in-time replay, and repository-browsable fictional samples. See [DE-05-bronze-architecture-implementation.md](DE-05-bronze-architecture-implementation.md).
 
 **Effort.** Medium.
 
@@ -386,6 +388,6 @@ The public project communicates one journey: Collect, Transform, Understand.
 
 ## Recommended next implementation phase
 
-DE-05 — Bronze architecture.
+DE-06 — Silver architecture and operational data model.
 
-DE-04P is complete. DE-05 is the next implementation phase and is not started. Report development, including Prompt 28H, remains suspended.
+DE-05 Bronze architecture is implemented for the approved local scope. Report development, including Prompt 28H, remains suspended. DE-06 must consume the Bronze reader contract and must not begin from physical storage paths.

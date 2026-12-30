@@ -1,6 +1,8 @@
 # DE-05 Bronze requirements handoff
 
-This is a requirements document. It is not the final Bronze design.
+Status: implemented. See [DE-05-bronze-architecture-implementation.md](DE-05-bronze-architecture-implementation.md).
+
+This handoff remains the requirements record for the Bronze phase.
 
 ## Original evidence
 

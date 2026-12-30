@@ -2,6 +2,8 @@
 
 Silver must become a reusable operational intelligence layer. This document does not design final tables.
 
+DE-05 Bronze handoff: consume evidence through [bronze-silver-input-contract.md](bronze-silver-input-contract.md). Do not depend on content-addressed paths. Do not infer completeness from missing files. XMLA remains optional future enrichment.
+
 ## Resource identity
 
 Silver needs stable identities for tenant, capacity, workspace, Fabric item, report, semantic model, report page, visual, table, column, measure, relationship, partition, calculation group, calculation item, hierarchy, role, data source, gateway, user, group, and service principal.

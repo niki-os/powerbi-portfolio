@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 
 
 SENSITIVE_HEADERS = {"authorization", "proxy-authorization", "cookie", "set-cookie"}
+SENSITIVE_QUERY = {"continuationtoken", "continuationuri", "skiptoken", "$skiptoken", "access_token", "token"}
 
 
 @dataclass(frozen=True)
@@ -64,6 +65,44 @@ class ApiResponse:
         import json
 
         return json.loads(self.body.decode("utf-8"))
+
+
+def sanitize_url(url: str, query: tuple[tuple[str, str], ...] = ()) -> str:
+    from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
+    parts = urlsplit(url)
+    pairs = list(parse_qsl(parts.query, keep_blank_values=True))
+    pairs.extend(query)
+    cleaned = []
+    for key, value in pairs:
+        cleaned.append((key, "[redacted]" if key.lower() in SENSITIVE_QUERY else value))
+    return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(cleaned), parts.fragment))
+
+
+def attach_request_context(response: "ApiResponse", request: "ApiRequest") -> "ApiResponse":
+    response.request_method = request.method
+    response.request_url = request.url
+    response.request_query = request.query
+    response.request_headers = redact_headers(request.header_map())
+    response.request_family = request.family
+    response.request_audience = request.auth_audience
+    response.sanitized_url = sanitize_url(request.url, request.query)
+    return response
+
+
+def request_context_from_response(response) -> dict | None:
+    if not getattr(response, "request_method", None):
+        return None
+    return {
+        "method": response.request_method,
+        "destination": response.request_url,
+        "sanitized_url": getattr(response, "sanitized_url", None),
+        "parameters": [{"name": key, "value": "[redacted]" if key.lower() in SENSITIVE_QUERY else value} for key, value in (getattr(response, "request_query", ()) or ())],
+        "headers": getattr(response, "request_headers", None),
+        "body_reference": None,
+        "api_family": getattr(response, "request_family", None),
+        "authentication_audience": getattr(response, "request_audience", None),
+    }
 
 
 def redact_headers(headers: dict[str, str]) -> dict[str, str]:

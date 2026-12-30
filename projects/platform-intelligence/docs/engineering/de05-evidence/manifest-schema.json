@@ -1,0 +1,7 @@
+{
+  "contract_version": "bronze-manifest-1",
+  "kinds": ["runs", "tasks", "replay"],
+  "immutable_records": ["runs", "tasks", "observations", "payloads"],
+  "mutable_operational_state": ["checkpoints", "execution-state"],
+  "replay_manifest_fields": ["cutoff", "source_id", "resource_id", "run_id", "count", "microsoft_endpoints_contacted", "original_evidence_modified"]
+}

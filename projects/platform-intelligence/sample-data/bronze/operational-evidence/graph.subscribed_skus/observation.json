@@ -1,0 +1,81 @@
+{
+  "acquisition_execution_id": "20261215T120000Z-ingest-1",
+  "catalog_version": "source-catalog-2",
+  "contract_version": "bronze-observation-1",
+  "evidence_contract_version": "bronze-evidence-1",
+  "observation_id": "obs-1a85ec08323336efa4721f13f7497d78",
+  "outcome": {
+    "acquisition_status": "complete",
+    "completeness": "complete",
+    "error_classification": null,
+    "historical_comparison": null,
+    "limitations": [],
+    "recovery": null,
+    "restriction": null,
+    "retry": null
+  },
+  "page": {
+    "continuation_reference": null,
+    "parent_task_id": null,
+    "sequence": 1
+  },
+  "parent_resource_id": null,
+  "provenance": {
+    "external_telemetry_source_id": null,
+    "legacy_path": "bronze/graph.subscribed_skus/2026-12-15/20261215T120000Z-ingest-graph.subscribed_skus-1-e67cfb30/payload-0001.json",
+    "operation_id": null,
+    "origin": "simulated_api",
+    "reconstruction_limitation": null,
+    "simulator_version": null,
+    "supplementary_source_id": null,
+    "tenant_state_version": "kinfield-tenant-state-5"
+  },
+  "request": {
+    "acquisition_mode": null,
+    "api_family": "graph",
+    "authentication_audience": "https://graph.microsoft.com",
+    "body_reference": null,
+    "capability_configuration": null,
+    "configuration_fingerprint": null,
+    "destination": "https://graph.microsoft.com/v1.0/subscribedSkus",
+    "headers": {
+      "Authorization": "[redacted]",
+      "x-correlation-id": "83ee35615b434d64885ce21a92b05a51"
+    },
+    "method": "GET",
+    "parameters": [],
+    "sanitized_url": "https://graph.microsoft.com/v1.0/subscribedSkus"
+  },
+  "resource_id": null,
+  "resource_type": null,
+  "response": {
+    "content_type": "application/json",
+    "definition_content_fingerprint": null,
+    "definition_format": null,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "original_byte_checksum": "e67cfb30bb5b9005b43af5f0cb914a7135d9ac6dc2821c329b6712789b89bca2",
+    "payload_id": "e67cfb30bb5b9005b43af5f0cb914a7135d9ac6dc2821c329b6712789b89bca2",
+    "payload_length": 254,
+    "payload_reference": "payload:sha256:e67cfb30bb5b9005b43af5f0cb914a7135d9ac6dc2821c329b6712789b89bca2",
+    "requested_format": null,
+    "status_code": 200
+  },
+  "run_id": "20261215T120000Z-ingest",
+  "source_contract_version": null,
+  "source_id": "graph.subscribed_skus",
+  "task_id": "graph.subscribed_skus:1",
+  "tenant_id": "kinfield-fictional",
+  "timing": {
+    "acquisition_completion_time": "2026-12-15T12:00:00Z",
+    "duration_ms": null,
+    "evidence_availability_time": "2026-12-15T12:00:00Z",
+    "persistence_time": "2026-12-15T12:00:00Z",
+    "request_start_time": null,
+    "response_receipt_time": null,
+    "source_observation_time": null,
+    "source_observation_time_origin": null
+  },
+  "workspace_id": null
+}

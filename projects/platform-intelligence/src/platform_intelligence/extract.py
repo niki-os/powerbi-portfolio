@@ -10,7 +10,7 @@ from platform_intelligence.clock import Clock, Sleeper
 from platform_intelligence.config import ProjectConfig, SourceSpec
 from platform_intelligence.destinations import DestinationError, validate_continuation_url
 from platform_intelligence.logbook import ExecutionLog
-from platform_intelligence.models import ApiRequest, ExtractionResult, StoredArtifact
+from platform_intelligence.models import ApiRequest, ExtractionResult, StoredArtifact, request_context_from_response
 from platform_intelligence.retry import RetryPolicy, send_with_retry
 
 COLLECTION_KEYS = ("activityEventEntities", "value", "workspaces", "items")
@@ -97,14 +97,20 @@ def _persist(ctx: ExtractionContext, source: SourceSpec, period: str, sequence: 
     metadata = {
         "source_id": source.id,
         "run_id": ctx.run_id,
+        "acquisition_execution_id": ctx.run_id,
         "sequence": sequence,
         "status_code": response.status_code,
         "extracted_at": ctx.clock.now().isoformat(),
         "scenario": ctx.scenario,
         "simulated": bool(getattr(response, "simulated", True)),
-        "origin": getattr(ctx.transport, "origin", getattr(response, "origin", "simulator")),
-        "evidence_origin": getattr(response, "origin", getattr(ctx.transport, "origin", "simulator")),
+        "origin": getattr(ctx.transport, "evidence_origin", getattr(ctx.transport, "origin", getattr(response, "origin", "simulator"))),
+        "evidence_origin": getattr(ctx.transport, "evidence_origin", getattr(response, "origin", getattr(ctx.transport, "origin", "simulator"))),
         "correlation_id": getattr(response, "correlation_id", ""),
+        "observation_at": ctx.observation_at,
+        "evidence_availability_time": ctx.clock.now().isoformat(),
+        "request_context": request_context_from_response(response),
+        "response_headers": dict(getattr(response, "headers", {}) or {}),
+        "duration_ms": getattr(response, "elapsed_ms", None),
     }
     count = record_count(payload_for_count) if payload_for_count is not None else None
     artifact = ctx.store.write_payload(

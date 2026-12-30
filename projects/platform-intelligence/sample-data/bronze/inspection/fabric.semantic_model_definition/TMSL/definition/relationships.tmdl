@@ -1,0 +1,22 @@
+relationship sales-date
+	fromColumn: Sales.OrderDate
+	toColumn: Calendar.Date
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+	isActive
+
+relationship sales-product
+	fromColumn: Sales.ProductKey
+	toColumn: Product.ProductKey
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: bothDirections
+	isActive
+
+relationship sales-ship-date
+	fromColumn: Sales.ShipDate
+	toColumn: Calendar.Date
+	fromCardinality: many
+	toCardinality: one
+	isActive: false

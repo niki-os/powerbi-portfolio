@@ -1,0 +1,88 @@
+{
+  "acquisition_execution_id": "20261215T120000Z-ingest-1",
+  "catalog_version": "source-catalog-2",
+  "contract_version": "bronze-observation-1",
+  "evidence_contract_version": "bronze-evidence-1",
+  "observation_id": "obs-eeb31b97bcb14d3f85762efc8030f40f",
+  "outcome": {
+    "acquisition_status": "complete",
+    "completeness": "complete",
+    "error_classification": null,
+    "historical_comparison": null,
+    "limitations": [],
+    "recovery": null,
+    "restriction": null,
+    "retry": null
+  },
+  "page": {
+    "continuation_reference": null,
+    "parent_task_id": null,
+    "sequence": 1
+  },
+  "parent_resource_id": null,
+  "provenance": {
+    "external_telemetry_source_id": null,
+    "legacy_path": "bronze/fabric.report_definition/2026-12-15/5c6f9e8c-1-4ee714ba/payload-0001.json",
+    "operation_id": null,
+    "origin": "simulated_api",
+    "reconstruction_limitation": null,
+    "simulator_version": null,
+    "supplementary_source_id": null,
+    "tenant_state_version": "kinfield-tenant-state-5"
+  },
+  "request": {
+    "acquisition_mode": null,
+    "api_family": "fabric",
+    "authentication_audience": "https://api.fabric.microsoft.com",
+    "body_reference": null,
+    "capability_configuration": {
+      "acquisition_mode": "initial",
+      "enabled": true,
+      "reconciliation_interval_days": 30,
+      "report_allowlist": [],
+      "requested_format": null,
+      "workspace_allowlist": []
+    },
+    "configuration_fingerprint": "60a70fc3e55e06622a875b7452f1fde94485dc8e70101fd4269b1be04a08f5d0",
+    "destination": "https://api.fabric.microsoft.com/v1/workspaces/3152c861-3637-3245-b441-7dcc35ff534e/reports/ec6c7718-2445-b9e6-1172-c328b7acc143/getDefinition",
+    "headers": {
+      "Authorization": "[redacted]",
+      "x-correlation-id": "c8559d3df895426fbab089bdc64450ed"
+    },
+    "method": "POST",
+    "parameters": [],
+    "sanitized_url": "https://api.fabric.microsoft.com/v1/workspaces/3152c861-3637-3245-b441-7dcc35ff534e/reports/ec6c7718-2445-b9e6-1172-c328b7acc143/getDefinition"
+  },
+  "resource_id": "ec6c7718-2445-b9e6-1172-c328b7acc143",
+  "resource_type": null,
+  "response": {
+    "content_type": "application/json",
+    "definition_content_fingerprint": "d93f703cfa759fec1b82d9791c3f69ff89b11d783ac885b7934a538d04a59793",
+    "definition_format": "PBIR",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "original_byte_checksum": "4ee714ba1a2436df11e5ec412a53ed9880366bc966f2c9401314e0139e20865b",
+    "payload_id": "4ee714ba1a2436df11e5ec412a53ed9880366bc966f2c9401314e0139e20865b",
+    "payload_length": 13482,
+    "payload_reference": "payload:sha256:4ee714ba1a2436df11e5ec412a53ed9880366bc966f2c9401314e0139e20865b",
+    "requested_format": null,
+    "status_code": 200
+  },
+  "run_id": "20261215T120000Z-ingest",
+  "source_contract_version": null,
+  "source_id": "fabric.report_definition",
+  "task_id": "fabric.report_definition:ec6c7718-2445-b9e6-1172-c328b7acc143",
+  "tenant_id": "kinfield-fictional",
+  "timing": {
+    "acquisition_completion_time": "2026-12-15T12:00:00Z",
+    "duration_ms": null,
+    "evidence_availability_time": "2026-12-15T12:00:00Z",
+    "persistence_time": "2026-12-15T12:00:00Z",
+    "request_start_time": null,
+    "response_receipt_time": null,
+    "source_observation_time": null,
+    "source_observation_time_origin": null
+  },
+  "workspace_id": null
+}

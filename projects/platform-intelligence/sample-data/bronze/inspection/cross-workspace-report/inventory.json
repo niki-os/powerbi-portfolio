@@ -1,0 +1,112 @@
+{
+  "decoding_method": "base64-inline",
+  "format": "PBIR",
+  "label": "derived_inspection",
+  "original_observation_id": "obs-6f233abeb0102a1ba5b33989dac42d76",
+  "original_payload_id": "45bdaec4bf7aa0b6b84f7c995b9dba237c96aa2493ee6d099018c08334b0f2ea",
+  "parts": [
+    {
+      "decoded": true,
+      "path": "definition.pbir",
+      "payloadType": "InlineBase64",
+      "sha256": "6aae755c27194bfccd2b0e76efab1529a6a1eab933731c903519c5c086f5fb19"
+    },
+    {
+      "decoded": true,
+      "path": "definition/report.json",
+      "payloadType": "InlineBase64",
+      "sha256": "a27a97edf152a8efd5d580423025d3f2a54f923b794ecf2f3e589e469ed546bb"
+    },
+    {
+      "decoded": true,
+      "path": "definition/version.json",
+      "payloadType": "InlineBase64",
+      "sha256": "6933f29e34df8176b09393906557dd2710c7a8e2c22f48755c3817c51fb7e0e8"
+    },
+    {
+      "decoded": true,
+      "path": "definition/pages/pages.json",
+      "payloadType": "InlineBase64",
+      "sha256": "d5f0ee2c3d843f8e303d7d0b361612831bae5467ea11146e24f1bb6b10716215"
+    },
+    {
+      "decoded": true,
+      "path": "definition/pages/salespage000000000001/page.json",
+      "payloadType": "InlineBase64",
+      "sha256": "c6f50982f6b1d0549f4d482a159a34058d4d4ad7c74db8149f7659aeffdb5d76"
+    },
+    {
+      "decoded": true,
+      "path": "definition/pages/salespage000000000001/visuals/cardrevenue000000001/visual.json",
+      "payloadType": "InlineBase64",
+      "sha256": "cf60e01880da6e547b019f049349911755bb87b15e2ccff71eac15b5553780ae"
+    },
+    {
+      "decoded": true,
+      "path": "definition/pages/salespage000000000001/visuals/bargrossprofit000002/visual.json",
+      "payloadType": "InlineBase64",
+      "sha256": "68ba3e37d08e3b0ef281cf4a2fe8ea465e6dc7b53cf92f1bb3941ffda0f204cd"
+    },
+    {
+      "decoded": true,
+      "path": "definition/pages/salespage000000000001/visuals/linerevenue00000003/visual.json",
+      "payloadType": "InlineBase64",
+      "sha256": "cdcc8c1f0eacff710f58c7b1f912c12b043632bc11d23a217f0294880307a8a5"
+    },
+    {
+      "decoded": true,
+      "path": "definition/pages/salespage000000000001/visuals/tablesales000000004/visual.json",
+      "payloadType": "InlineBase64",
+      "sha256": "02d274570071aa1cf84c84d27dc80b791137e6cb55c3e80b5b59b28061ce067f"
+    },
+    {
+      "decoded": true,
+      "path": "definition/pages/salespage000000000001/visuals/matrixmargin0000005/visual.json",
+      "payloadType": "InlineBase64",
+      "sha256": "42fc5b2bf2f0093eba41cfdf7e8afae07d0c3fb9c5a46479e1916d137920d67f"
+    },
+    {
+      "decoded": true,
+      "path": "definition/pages/salespage000000000001/visuals/slicerregion0000006/visual.json",
+      "payloadType": "InlineBase64",
+      "sha256": "b924ba1af6d72d17cf7be65697d41e6ad8a8cd65b1c94b5704af35ecdb9f87db"
+    },
+    {
+      "decoded": true,
+      "path": "definition/pages/detailpage00000000002/page.json",
+      "payloadType": "InlineBase64",
+      "sha256": "963114be3bdbd92230ab096178e326ac54747c1373c443b5cff7c2025703b164"
+    },
+    {
+      "decoded": true,
+      "path": "definition/pages/hiddenpage00000000003/page.json",
+      "payloadType": "InlineBase64",
+      "sha256": "eb8595efca0c6b821a5bedea978d24c139af74bb50f03e6a6ff77af0ee8c3f75"
+    },
+    {
+      "decoded": true,
+      "path": "definition/pages/tooltippage0000000004/page.json",
+      "payloadType": "InlineBase64",
+      "sha256": "c95cc1e0a22884846d4c1659d2f643f477169671054b0b28012ac9a837973149"
+    },
+    {
+      "decoded": true,
+      "path": "definition/pages/drillpage000000000005/page.json",
+      "payloadType": "InlineBase64",
+      "sha256": "ac8b956103229e83e2734ff3635b2de2b016bd306aac110feb36785f24f83e3e"
+    },
+    {
+      "decoded": true,
+      "path": "definition/bookmarks/bookmarks.json",
+      "payloadType": "InlineBase64",
+      "sha256": "66f23efd90ddc93b79eb5630e99fc8919ca34df02013aacc5f3d3c1fb1df5200"
+    },
+    {
+      "decoded": true,
+      "path": "definition/unknownPart.json",
+      "payloadType": "InlineBase64",
+      "sha256": "a2d8bc9c449b00b8d1b9c6e37b0d1292e742bbb047c3a587ea3c1b5b51dbbd69"
+    }
+  ],
+  "status": "complete"
+}
