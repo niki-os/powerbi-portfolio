@@ -1,0 +1,493 @@
+{
+  "baseline_id": "kinfield-metadata-acquisition-1",
+  "publication_status": "published",
+  "schema_version": "silver-schema-0",
+  "source_runtime_manifest": {
+    "authority_version": "silver-authority-1",
+    "baseline_id": "kinfield-metadata-acquisition-1",
+    "cutoff": null,
+    "elapsed_seconds": 0.892,
+    "identity_version": "silver-identity-1",
+    "microsoft_endpoints_contacted": false,
+    "mode": "full",
+    "observations_selected": 122,
+    "origins": [
+      "simulated_api",
+      "supplementary"
+    ],
+    "parsed_reuse": 0,
+    "payloads_read": 36,
+    "publication_eligible": true,
+    "run_id": "sv2-b2e1847db3feab7c",
+    "run_status": "complete",
+    "schema_version": "silver-schema-0",
+    "tables": {
+      "artifact": {
+        "columns": [
+          "artifact_key",
+          "tenant_id",
+          "artifact_id",
+          "artifact_type"
+        ],
+        "path": "artifact.parquet",
+        "row_count": 25,
+        "sha256": "03085b3b464489e3ea55ac130b09112b341348a1773e1683f2e81c77ba780cb7"
+      },
+      "artifact_observation": {
+        "columns": [
+          "artifact_observation_id",
+          "artifact_key",
+          "workspace_key",
+          "artifact_name",
+          "source_id",
+          "tenant_id",
+          "source_observation_id",
+          "evidence_availability_at",
+          "acquired_at",
+          "completeness_status",
+          "lineage_id",
+          "transformation_run_id"
+        ],
+        "path": "artifact_observation.parquet",
+        "row_count": 81,
+        "sha256": "973ebd1da2d9a1f411403ad49ee03180ebd1703e3acd8bc9438f1ff8413fcafe"
+      },
+      "artifact_permission_assignment": {
+        "columns": [
+          "permission_assignment_id",
+          "artifact_key",
+          "principal_id",
+          "access_right",
+          "evidence_source",
+          "tenant_id",
+          "source_observation_id",
+          "evidence_availability_at",
+          "acquired_at",
+          "completeness_status",
+          "lineage_id",
+          "transformation_run_id"
+        ],
+        "path": "artifact_permission_assignment.parquet",
+        "row_count": 57,
+        "sha256": "bd3251eb943cca88b66b4bf179dac24fbd514766f4707e0c4404dc6e4f955979"
+      },
+      "capacity": {
+        "columns": [
+          "capacity_key",
+          "tenant_id",
+          "capacity_id"
+        ],
+        "path": "capacity.parquet",
+        "row_count": 1,
+        "sha256": "dc373f6f2b8803de676d96cfe9b9b85e4c07d6b3a8174c25119860e85b6b7873"
+      },
+      "capacity_observation": {
+        "columns": [
+          "capacity_observation_id",
+          "capacity_key",
+          "capacity_name",
+          "sku_name",
+          "capacity_state",
+          "region_name",
+          "tenant_id",
+          "source_observation_id",
+          "evidence_availability_at",
+          "acquired_at",
+          "completeness_status",
+          "lineage_id",
+          "transformation_run_id"
+        ],
+        "path": "capacity_observation.parquet",
+        "row_count": 1,
+        "sha256": "b198ebfb1355322437a397cb0b5cc6919406d859b0529fd27b8831602768b2ff"
+      },
+      "completeness_record": {
+        "columns": [
+          "completeness_id",
+          "scope_kind",
+          "scope_key",
+          "completeness_status",
+          "tenant_id",
+          "source_observation_id",
+          "evidence_availability_at",
+          "acquired_at",
+          "lineage_id",
+          "transformation_run_id"
+        ],
+        "path": "completeness_record.parquet",
+        "row_count": 148,
+        "sha256": "a94f4fc3299c17953571677d3d18c6cf1939f19d6ae91956833a5615d2e1edc2"
+      },
+      "data_quality_issue": {
+        "columns": [
+          "issue_id",
+          "table_name",
+          "rule_name",
+          "severity",
+          "observed_condition",
+          "tenant_id",
+          "source_observation_id",
+          "evidence_availability_at",
+          "acquired_at",
+          "completeness_status",
+          "lineage_id",
+          "transformation_run_id"
+        ],
+        "path": "data_quality_issue.parquet",
+        "row_count": 2,
+        "sha256": "8c279dfdea05384f3c64a280cb32d58b1710575d5c9deee37b195e68d26d4bf2"
+      },
+      "directory_principal": {
+        "columns": [
+          "principal_key",
+          "tenant_id",
+          "principal_id",
+          "principal_type"
+        ],
+        "path": "directory_principal.parquet",
+        "row_count": 7,
+        "sha256": "3ed6d11bf8253306dc5801405d5945e8951a1d32bf2b85db98796cd961123f87"
+      },
+      "directory_principal_observation": {
+        "columns": [
+          "principal_observation_id",
+          "principal_key",
+          "display_name",
+          "user_principal_name",
+          "account_enabled",
+          "user_type",
+          "tenant_id",
+          "source_observation_id",
+          "evidence_availability_at",
+          "acquired_at",
+          "completeness_status",
+          "lineage_id",
+          "transformation_run_id"
+        ],
+        "path": "directory_principal_observation.parquet",
+        "row_count": 7,
+        "sha256": "5b0f496fc5a3096db1d42b9b51f0f8666e6f2aed26e3e5e16226c6feb7ca8d81"
+      },
+      "evidence_lineage": {
+        "columns": [
+          "lineage_id",
+          "source_observation_id",
+          "payload_id",
+          "source_id",
+          "definition_part_path",
+          "origin",
+          "tenant_id",
+          "evidence_availability_at",
+          "acquired_at",
+          "completeness_status",
+          "transformation_run_id"
+        ],
+        "path": "evidence_lineage.parquet",
+        "row_count": 122,
+        "sha256": "28ead632331e6c502dccd9b17c4a528727cdce8e13cf9fe8cb6a2ac1794039af"
+      },
+      "group_membership_observation": {
+        "columns": [
+          "membership_observation_id",
+          "group_principal_key",
+          "member_principal_key",
+          "member_principal_id",
+          "membership_kind",
+          "tenant_id",
+          "source_observation_id",
+          "evidence_availability_at",
+          "acquired_at",
+          "completeness_status",
+          "lineage_id",
+          "transformation_run_id"
+        ],
+        "path": "group_membership_observation.parquet",
+        "row_count": 8,
+        "sha256": "9419c780d3d74f7fac2e673b331b34ce632cc00327cff2d15cf580ce252741dd"
+      },
+      "report": {
+        "columns": [
+          "report_key",
+          "artifact_key",
+          "tenant_id",
+          "report_id"
+        ],
+        "path": "report.parquet",
+        "row_count": 13,
+        "sha256": "b1c7ff40d8226224e6d11faf74bf5173e15efa8fe173a55ced76630b9cda4806"
+      },
+      "report_observation": {
+        "columns": [
+          "report_observation_id",
+          "report_key",
+          "workspace_key",
+          "report_name",
+          "dataset_id",
+          "dataset_workspace_id",
+          "report_format",
+          "report_type",
+          "endorsement",
+          "created_by",
+          "created_at",
+          "modified_by",
+          "sensitivity_label",
+          "web_url",
+          "tenant_id",
+          "source_observation_id",
+          "evidence_availability_at",
+          "acquired_at",
+          "completeness_status",
+          "lineage_id",
+          "transformation_run_id"
+        ],
+        "path": "report_observation.parquet",
+        "row_count": 40,
+        "sha256": "d2457412868b68614a99ff12781315923f2bf3df294f2134fd67e0707ca3097e"
+      },
+      "semantic_model": {
+        "columns": [
+          "model_key",
+          "artifact_key",
+          "tenant_id",
+          "model_id"
+        ],
+        "path": "semantic_model.parquet",
+        "row_count": 9,
+        "sha256": "63da4d0cf91f7a66081b9d3c7a0be0d8db98590e68589238eaf91d0b14701169"
+      },
+      "semantic_model_observation": {
+        "columns": [
+          "model_observation_id",
+          "model_key",
+          "workspace_key",
+          "model_name",
+          "model_description",
+          "configured_by",
+          "target_storage_mode",
+          "schema_retrieval_error",
+          "schema_may_not_be_up_to_date",
+          "is_refreshable",
+          "tenant_id",
+          "source_observation_id",
+          "evidence_availability_at",
+          "acquired_at",
+          "completeness_status",
+          "lineage_id",
+          "transformation_run_id"
+        ],
+        "path": "semantic_model_observation.parquet",
+        "row_count": 37,
+        "sha256": "8842f8a4bf1f5f5ee3f951a40372632fd92cd65262a3736d2bdeea32428b8fa6"
+      },
+      "tenant": {
+        "columns": [
+          "tenant_id",
+          "tenant_display_name"
+        ],
+        "path": "tenant.parquet",
+        "row_count": 1,
+        "sha256": "0c5f9b43b5b46e0679df390243968fb107f77022707188cfdf98f22c544379f4"
+      },
+      "transformation_run": {
+        "columns": [
+          "transformation_run_id",
+          "schema_version",
+          "started_at",
+          "completed_at",
+          "run_status",
+          "tenant_id",
+          "source_observation_id",
+          "evidence_availability_at",
+          "acquired_at",
+          "completeness_status",
+          "lineage_id"
+        ],
+        "path": "transformation_run.parquet",
+        "row_count": 1,
+        "sha256": "7b0a2e650870de869f95171b8ca19e8ee78a9795634882ca94d0e970cb2fd08c"
+      },
+      "unresolved_principal": {
+        "columns": [
+          "unresolved_principal_id",
+          "principal_reference",
+          "resolution_status",
+          "tenant_id",
+          "source_observation_id",
+          "evidence_availability_at",
+          "acquired_at",
+          "completeness_status",
+          "lineage_id",
+          "transformation_run_id"
+        ],
+        "path": "unresolved_principal.parquet",
+        "row_count": 1,
+        "sha256": "43a9307fce41154204b6a5e7610aa8c93de03b6a9f1bd90f647272b0741a8fee"
+      },
+      "workspace": {
+        "columns": [
+          "workspace_key",
+          "tenant_id",
+          "workspace_id"
+        ],
+        "path": "workspace.parquet",
+        "row_count": 3,
+        "sha256": "503155fb7b111be96762fc7487b81610ca474cfdd7e00e372a7b0c7bab75fec5"
+      },
+      "workspace_observation": {
+        "columns": [
+          "workspace_observation_id",
+          "workspace_key",
+          "workspace_name",
+          "workspace_type",
+          "workspace_state",
+          "capacity_id",
+          "workspace_description",
+          "domain_id",
+          "is_on_dedicated_capacity",
+          "workspace_tags",
+          "source_id",
+          "tenant_id",
+          "source_observation_id",
+          "evidence_availability_at",
+          "acquired_at",
+          "completeness_status",
+          "lineage_id",
+          "transformation_run_id"
+        ],
+        "path": "workspace_observation.parquet",
+        "row_count": 9,
+        "sha256": "ff0c91ed84c3ef2ae65dd39fe9298e2ba0bf00035205a6237bdbd1ef651c1b0d"
+      },
+      "workspace_role_assignment": {
+        "columns": [
+          "role_assignment_id",
+          "workspace_key",
+          "principal_key",
+          "principal_id",
+          "principal_type",
+          "workspace_role",
+          "tenant_id",
+          "source_observation_id",
+          "evidence_availability_at",
+          "acquired_at",
+          "completeness_status",
+          "lineage_id",
+          "transformation_run_id"
+        ],
+        "path": "workspace_role_assignment.parquet",
+        "row_count": 16,
+        "sha256": "835c74232ee2b5a33059f744a44955124134d59f58426bbdef241e7f2dc2c89d"
+      }
+    },
+    "transform_version": "silver-v2-de06b-1",
+    "unique_payloads": 36
+  },
+  "tables": {
+    "artifact": {
+      "csv": "inventory/artifact.csv",
+      "rows": 25,
+      "sha256": "e708ff03fc704a7210ee632fc2d4c80d9a5226547f98e91ae821ea06d2634ff2"
+    },
+    "artifact_observation": {
+      "csv": "inventory/artifact_observation.csv",
+      "rows": 81,
+      "sha256": "a90f0ec6dca7f9dd67b4a1b141b30a91d29c7ffb0e03cd4d51bc340453c9a8fa"
+    },
+    "artifact_permission_assignment": {
+      "csv": "access/artifact_permission_assignment.csv",
+      "rows": 57,
+      "sha256": "853af431039479d46053d759932d98cf1e70c940ef34504ec1aed7a1f1078fe6"
+    },
+    "capacity": {
+      "csv": "inventory/capacity.csv",
+      "rows": 1,
+      "sha256": "3f5f03bcc0d8627a5ebc8f08f992c5b1689824515f78368880b689713f531941"
+    },
+    "capacity_observation": {
+      "csv": "inventory/capacity_observation.csv",
+      "rows": 1,
+      "sha256": "e1e516814be270d56ac8fb80e485e0ba26334eb2a215d2529c31505e0daf06f9"
+    },
+    "completeness_record": {
+      "csv": "quality/completeness_record.csv",
+      "rows": 148,
+      "sha256": "e082fd6096b3a5ac74a3d1c63c62efc904bd88f83a2f24c886deaa8c4919fc80"
+    },
+    "data_quality_issue": {
+      "csv": "quality/data_quality_issue.csv",
+      "rows": 2,
+      "sha256": "bc4510814db9387d2f88c9017da90639798a13e774f96aa03f4dce85f4ccc710"
+    },
+    "directory_principal": {
+      "csv": "identity/directory_principal.csv",
+      "rows": 7,
+      "sha256": "d24f6fd8ed9c71902e60d47a5c91923f188ec4ce5f1919029be47fe60b85e0c3"
+    },
+    "directory_principal_observation": {
+      "csv": "identity/directory_principal_observation.csv",
+      "rows": 7,
+      "sha256": "3a897677cb110067895b5dc94e5cc31fd4d4e21f93e320f994788004271184ff"
+    },
+    "evidence_lineage": {
+      "csv": "quality/evidence_lineage.csv",
+      "rows": 122,
+      "sha256": "c97d6495db429682fbd404bb4f13587a052f6bba3418b7fb521fc4f2e48739d3"
+    },
+    "group_membership_observation": {
+      "csv": "identity/group_membership_observation.csv",
+      "rows": 8,
+      "sha256": "caded5ea1f7e74e87948bbaf1e2fa20aa1277107786c941cc7aa29f79fcd3556"
+    },
+    "report": {
+      "csv": "report_structure/report.csv",
+      "rows": 13,
+      "sha256": "b280a048cebc3dff9312a09dd4681bff9206503d076d2d47f1f1fb1ea784a370"
+    },
+    "report_observation": {
+      "csv": "report_structure/report_observation.csv",
+      "rows": 40,
+      "sha256": "60c4332694964cb8ca0ec8e33340704429eff1a2e7b548474efc7e10581a75f8"
+    },
+    "semantic_model": {
+      "csv": "model_structure/semantic_model.csv",
+      "rows": 9,
+      "sha256": "8fd76556e40b9abe31f078394660012539bd04fc07fe46ce39de55a54918f975"
+    },
+    "semantic_model_observation": {
+      "csv": "model_structure/semantic_model_observation.csv",
+      "rows": 37,
+      "sha256": "cf73be4dc4ad97d994732b9d8a4f1f8eb31b3c86b4f634493834740ce10d660a"
+    },
+    "tenant": {
+      "csv": "inventory/tenant.csv",
+      "rows": 1,
+      "sha256": "df0d5d3c3173cc1aa024df059d00db559727441744e2d3dd87d80fec12ed0f10"
+    },
+    "transformation_run": {
+      "csv": "quality/transformation_run.csv",
+      "rows": 1,
+      "sha256": "e41b0ebc96b2436cdecb31ce7b3dbcd5c30aaf2738c3fc915332773122ba53a3"
+    },
+    "unresolved_principal": {
+      "csv": "identity/unresolved_principal.csv",
+      "rows": 1,
+      "sha256": "44f2cd0cd5225dc638c1636999daa443ac723999ee6d796b8320ce8caaf731dd"
+    },
+    "workspace": {
+      "csv": "inventory/workspace.csv",
+      "rows": 3,
+      "sha256": "37cac2fdab6f419a3cb8214b3204ca07a41202df813cec83b2384e2626e9a8b2"
+    },
+    "workspace_observation": {
+      "csv": "inventory/workspace_observation.csv",
+      "rows": 9,
+      "sha256": "09891589a50d1495b843c57398698b37876709384426a009cc16c0f96c3b4980"
+    },
+    "workspace_role_assignment": {
+      "csv": "access/workspace_role_assignment.csv",
+      "rows": 16,
+      "sha256": "c0d75f092c02de17b8f4c64c918311ac42ee8ac0dba20ea35de303f49bcff6d3"
+    }
+  },
+  "transform_version": "silver-v2-de06b-1"
+}

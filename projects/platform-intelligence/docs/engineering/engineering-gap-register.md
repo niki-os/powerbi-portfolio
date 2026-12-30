@@ -1012,20 +1012,24 @@ DE-06A designed the Silver architecture and contracts. Design completion does no
 
 | Identifier | Description | Priority | Current status | Architectural resolution | Implementation phase | Acceptance condition | Remaining limitation |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| DE-01-G010 | Legacy Silver reconstructs request context | P1 | Design completed. Implementation pending | Consume Bronze observation context | DE-06B | New Silver reads reader context without log reconstruction | Legacy pipeline remains |
+| DE-01-G010 | Legacy Silver reconstructs request context | P1 | Closed for Silver v2 | Consume Bronze observation context | DE-06B | New Silver reads reader context without log reconstruction | Legacy pipeline remains |
 | DE-01-G015 | Hardcoded Kinfield coverage window | P1 | Design completed. Implementation pending | Coverage from configuration and observations | DE-06E | Non-Kinfield window works | Legacy builder unchanged |
 | DE-01-G016 | Activity classification lives in Gold | P1 | Design completed. Implementation pending | Silver classification tables | DE-06E | Taxonomy compatibility validated | Gold still classifies until cutover |
-| DE-01-G029 | No explicit Silver schema enforcement | P2 | Design completed. Implementation pending | Machine-readable contracts and explicit Parquet schemas | DE-06B | Schema validation on write | Contracts are proposed |
-| DE-01-G030 | Group membership incomplete | P2 | Design completed. Implementation pending | Directory and membership tables | DE-06B | Membership observations standardized | Acquisition limits remain |
+| DE-01-G029 | No explicit Silver schema enforcement | P2 | Closed for Silver v2 | Machine-readable contracts and explicit Parquet schemas | DE-06B | Schema validation on write | Legacy Silver writer unchanged |
+| DE-01-G030 | Group membership incomplete | P2 | Closed for Silver v2 standardization | Directory and membership tables | DE-06B | Membership observations standardized | Graph v1.0 service principal membership limits remain |
 | DE-04.1A-G061 | Nested scanner metadata not standardized | P1 | Design completed. Implementation pending | Structural Silver tables | DE-06C | Scanner schema objects standardized | Parser limits remain |
 | DE-04.1A-G058 | Scanner relationship schema undocumented | P1 | Open | Prefer definition relationships; preserve Scanner evidence | DE-06D | Conflicts preserved | Scanner schema still undocumented |
 | DE-06A-G068 | Native definition parsing unimplemented | P1 | Design completed. Implementation pending | Format-aware parser architecture | DE-06C | Parser outcomes independently validated | TMDL and DAX subsets remain limited |
-| DE-06A-G069 | Cross-workspace bindings not standardized | P1 | Design completed. Implementation pending | `report_model_binding` with independent workspaces | DE-06D | Cross-workspace binding resolved | Historical binding completeness depends on evidence |
+| DE-06A-G069 | Cross-workspace bindings not standardized | P1 | Partially prepared | Preserve `dataset_id` and `dataset_workspace_id` | DE-06D | Cross-workspace binding resolved | Binding table unimplemented |
 | DE-06A-G070 | Sensitive expressions not separated in Silver | P1 | Design completed. Implementation pending | Restricted expression and data-source tables | DE-06C | Restricted tables isolated | Enterprise access control unimplemented |
-| DE-06A-G071 | Silver repository samples unpublished | P2 | Design completed. Implementation pending | Related-key CSV publication | DE-06B onward | Actual transformed samples committed | DE-06A publishes contracts only |
-| DE-06A-G072 | Incremental Silver processing unimplemented | P2 | Design completed. Implementation pending | Separate Silver checkpoints and rebuild rules | DE-06F | Idempotent incremental runs | Scale unmeasured |
+| DE-06A-G071 | Silver repository samples unpublished | P2 | Closed for DE-06B tables | Related-key CSV publication | DE-06B onward | Actual transformed samples committed | Later-phase tables unpublished |
+| DE-06A-G072 | Incremental Silver processing unimplemented | P2 | Partially resolved | Separate Silver checkpoints and rebuild rules | DE-06F | Idempotent incremental runs | Scale unmeasured. Incremental reuse was not faster on this baseline |
 
-No DE-06A design item closes an implementation gap. DE-06B remains blocked on owner approval of the proposed architecture.
+## DE-06B notes
+
+DE-06B implemented Silver v2 foundation tables for inventory, directory identity, and access. Closed or locally resolved: G010 for Silver v2, G029 for Silver v2, G030 for Silver v2 membership standardization, and G071 for implemented DE-06B samples.
+
+Remain open: G061, G068, G069, G070, G072 scale measurement, live tenant validation, XMLA, Get Pages, enterprise security, Gold cutover, and the intermittent `test_scanner_resume_polls_existing_job` failure.
 
 ## Defects versus preferences
 

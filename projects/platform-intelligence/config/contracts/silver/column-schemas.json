@@ -1,5 +1,5 @@
 {
-  "contract_status": "proposed_de06a_design",
+  "contract_status": "approved_de06b",
   "schema_version": "silver-schema-0",
   "tables": {
     "activity_attribution": [

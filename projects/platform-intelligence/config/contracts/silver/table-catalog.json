@@ -1,6 +1,6 @@
 {
-  "approval_required": true,
-  "contract_status": "proposed_de06a_design",
+  "approval_required": false,
+  "contract_status": "approved_de06b",
   "schema_version": "silver-schema-0",
   "tables": [
     {
@@ -3103,7 +3103,7 @@
       "domain": "quality",
       "foreign_keys": [],
       "historical_behavior": "append_only",
-      "implementation_phase": "DE-06F",
+      "implementation_phase": "DE-06B",
       "incremental_strategy": "Append new observations. Recompute affected current-state rows.",
       "natural_key": [
         "issue_id"

@@ -1,6 +1,6 @@
 # Silver table catalog
 
-Status: proposed DE-06A design. Owner approval is required before implementation.
+Status: approved architecture. DE-06B implemented the tables assigned to that phase.
 
 Machine-readable catalog: `config/contracts/silver/table-catalog.json`.
 
@@ -89,7 +89,7 @@ Proposed table count: 85.
 | `parser_outcome` | quality | one parser outcome | `parser_outcome_id` | append_only | DE-06C | data_quality_record |
 | `source_conflict` | quality | one conflict record | `conflict_id` | append_only | DE-06D | data_quality_record |
 | `completeness_record` | quality | one completeness record | `completeness_id` | append_only | DE-06B | data_quality_record |
-| `data_quality_issue` | quality | one issue | `issue_id` | append_only | DE-06F | data_quality_record |
+| `data_quality_issue` | quality | one issue | `issue_id` | append_only | DE-06B | data_quality_record |
 | `transformation_run` | quality | one transformation run | `transformation_run_id` | append_only | DE-06B | provenance_record |
 | `quarantine_record` | quality | one quarantined record | `quarantine_id` | append_only | DE-06E | data_quality_record |
 | `legacy_silver_compat_map` | quality | one compatibility mapping | `compat_map_id` | versioned_reference | DE-06F | reference_dataset |
@@ -111,4 +111,4 @@ Proposed table count: 85.
 
 ## Publication
 
-Every proposed table has a publication disposition of related-key CSV after the implementing phase produces actual transformed rows. DE-06A publishes contracts only.
+Every approved table has a publication disposition of related-key CSV after the implementing phase produces actual transformed rows. DE-06B published the implemented tables under `sample-data/silver/`. Later-phase tables remain unpublished.

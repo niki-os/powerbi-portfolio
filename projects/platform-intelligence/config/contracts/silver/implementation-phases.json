@@ -1,5 +1,5 @@
 {
-  "contract_status": "proposed_de06a_design",
+  "contract_status": "approved_de06b",
   "phases": {
     "activity_attribution": "DE-06E",
     "activity_classification": "DE-06E",
@@ -17,7 +17,7 @@
     "capacity_utilization_observation": "DE-06E",
     "completeness_record": "DE-06B",
     "content_lifecycle_observation": "DE-06E",
-    "data_quality_issue": "DE-06F",
+    "data_quality_issue": "DE-06B",
     "directory_principal": "DE-06B",
     "directory_principal_observation": "DE-06B",
     "employment_status_observation": "DE-06E",
@@ -86,5 +86,14 @@
     "workspace_capacity_assignment": "DE-06D",
     "workspace_observation": "DE-06B",
     "workspace_role_assignment": "DE-06B"
-  }
+  },
+  "phase_corrections": [
+    {
+      "table_name": "data_quality_issue",
+      "from_phase": "DE-06F",
+      "to_phase": "DE-06B",
+      "reason": "DE-06B requires reusable quality infrastructure and published quality records. Grain and columns are unchanged.",
+      "breaking": false
+    }
+  ]
 }

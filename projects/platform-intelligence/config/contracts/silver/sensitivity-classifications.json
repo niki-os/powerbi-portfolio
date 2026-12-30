@@ -4,7 +4,7 @@
     "confidential",
     "secret_risk"
   ],
-  "contract_status": "proposed_de06a_design",
+  "contract_status": "approved_de06b",
   "restricted_tables": [
     "model_expression",
     "model_data_source",

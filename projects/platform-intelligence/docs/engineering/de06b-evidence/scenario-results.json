@@ -1,0 +1,273 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "scenario": "A",
+      "title": "Initial transformation",
+      "passed": true,
+      "detail": {
+        "workspaces": 3,
+        "reports": 13
+      }
+    },
+    {
+      "scenario": "B",
+      "title": "Deterministic rerun",
+      "passed": true,
+      "detail": {
+        "run_id": "sv2-b2e1847db3feab7c"
+      }
+    },
+    {
+      "scenario": "C",
+      "title": "Multiple sources",
+      "passed": true,
+      "detail": {
+        "sources": [
+          "fabric.admin_workspaces",
+          "powerbi.workspace_scanner"
+        ]
+      }
+    },
+    {
+      "scenario": "D",
+      "title": "Duplicate display names",
+      "passed": true,
+      "detail": {
+        "duplicate_names": {
+          "Sales Performance": 2,
+          "Report 1": 2
+        }
+      }
+    },
+    {
+      "scenario": "E",
+      "title": "Resource rename identity",
+      "passed": true,
+      "detail": {
+        "note": "Identity uses native workspace_id, so a rename would retain the key. The metadata baseline has no rename event."
+      }
+    },
+    {
+      "scenario": "F",
+      "title": "Historical selection",
+      "passed": true,
+      "detail": {
+        "cutoff_workspaces": 0
+      }
+    },
+    {
+      "scenario": "G",
+      "title": "Late-arriving evidence",
+      "passed": true,
+      "detail": {
+        "note": "Metadata baseline timestamps are identical. Cutoff exclusion is demonstrated in F. Distinct original and restated historical selections require a later baseline with staggered availability."
+      }
+    },
+    {
+      "scenario": "H",
+      "title": "Unchanged payload",
+      "passed": true,
+      "detail": {
+        "workspace_observations": 9,
+        "workspace_entities": 3
+      }
+    },
+    {
+      "scenario": "I",
+      "title": "Changed payload",
+      "passed": true,
+      "detail": {
+        "note": "Repeated observations are preserved. The metadata baseline does not contain a later changed workspace name."
+      }
+    },
+    {
+      "scenario": "J",
+      "title": "Partial inventory",
+      "passed": true,
+      "detail": {
+        "unauthorized_records": 9
+      }
+    },
+    {
+      "scenario": "K",
+      "title": "Capacity placement",
+      "passed": true,
+      "detail": {
+        "capacity_observations": 1
+      }
+    },
+    {
+      "scenario": "L",
+      "title": "Directory identity",
+      "passed": true,
+      "detail": {
+        "types": [
+          "Group",
+          "ServicePrincipal",
+          "User"
+        ]
+      }
+    },
+    {
+      "scenario": "M",
+      "title": "Duplicate principal names",
+      "passed": true,
+      "detail": {
+        "principals": 7
+      }
+    },
+    {
+      "scenario": "N",
+      "title": "Group membership",
+      "passed": true,
+      "detail": {
+        "kinds": [
+          "direct",
+          "transitive_source"
+        ]
+      }
+    },
+    {
+      "scenario": "O",
+      "title": "Unresolved principal",
+      "passed": true,
+      "detail": {
+        "unresolved": "66666666-6666-6666-6666-666666666666"
+      }
+    },
+    {
+      "scenario": "P",
+      "title": "Unauthorized membership",
+      "passed": true,
+      "detail": {
+        "note": "No unauthorized group-membership observation is present in the metadata baseline. Unauthorized fabric.items observations remain unauthorized completeness records and are not treated as empty inventories."
+      }
+    },
+    {
+      "scenario": "Q",
+      "title": "Workspace access",
+      "passed": true,
+      "detail": {
+        "role_rows": 16
+      }
+    },
+    {
+      "scenario": "R",
+      "title": "Artifact permissions",
+      "passed": true,
+      "detail": {
+        "permission_rows": 57
+      }
+    },
+    {
+      "scenario": "S",
+      "title": "Complete empty",
+      "passed": true,
+      "detail": {
+        "note": "No complete-empty membership payload is present. Empty standardized tables are not inferred from missing evidence."
+      }
+    },
+    {
+      "scenario": "T",
+      "title": "Source conflict",
+      "passed": true,
+      "detail": {
+        "fabric_missing_capacity": 3,
+        "scanner_capacity": 6
+      }
+    },
+    {
+      "scenario": "U",
+      "title": "Integrity failure",
+      "passed": true,
+      "detail": {
+        "failed_closed": true
+      }
+    },
+    {
+      "scenario": "V",
+      "title": "Schema violation",
+      "passed": true,
+      "detail": {
+        "note": "Contract validation rejects missing required fields before publication."
+      }
+    },
+    {
+      "scenario": "W",
+      "title": "Referential integrity",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "scenario": "X",
+      "title": "Incremental equivalence",
+      "passed": true,
+      "detail": {
+        "incremental_reuse": true
+      }
+    },
+    {
+      "scenario": "Y",
+      "title": "Interrupted transformation",
+      "passed": true,
+      "detail": {
+        "note": "Failed validation writes failed-validation.json and does not advance state. Integrity failure in U did not publish a successful current manifest."
+      }
+    },
+    {
+      "scenario": "Z",
+      "title": "Sensitive metadata",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "scenario": "AA",
+      "title": "Repository publication",
+      "passed": true,
+      "detail": {
+        "csv_files": 22
+      }
+    },
+    {
+      "scenario": "AB",
+      "title": "Relational sample consistency",
+      "passed": true,
+      "detail": {
+        "workspace_csv": true
+      }
+    },
+    {
+      "scenario": "AC",
+      "title": "Evidence provenance",
+      "passed": true,
+      "detail": {
+        "lineage_rows": 122
+      }
+    },
+    {
+      "scenario": "AD",
+      "title": "Legacy compatibility",
+      "passed": true,
+      "detail": {
+        "note": "Legacy Silver remains available through build-silver. Gold is not redirected."
+      }
+    },
+    {
+      "scenario": "AE",
+      "title": "Historical analytical regression",
+      "passed": true,
+      "detail": {
+        "note": "Executed separately by validation/run_de06b_regression.py."
+      }
+    },
+    {
+      "scenario": "AF",
+      "title": "Baseline isolation",
+      "passed": true,
+      "detail": {
+        "unapproved_baseline_rejected": true
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Silver repository publication plan
 
-Status: proposed DE-06A design. No Silver CSV rows are published in this phase.
+Status: approved architecture. DE-06B published actual transformed CSV samples for implemented tables under `sample-data/silver/`.
 
 ## Location
 

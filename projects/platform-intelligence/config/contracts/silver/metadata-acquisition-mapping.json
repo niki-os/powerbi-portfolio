@@ -1,6 +1,6 @@
 {
   "acquisition_coverage": "84_of_97",
-  "contract_status": "proposed_de06a_design",
+  "contract_status": "approved_de06b",
   "mappings": [
     {
       "acquisition_status": "acquired_if_returned",
@@ -10,7 +10,7 @@
       "proposed_column": "capacity_id",
       "proposed_table": "capacity",
       "sensitivity": "operational",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_independently_validated"
     },
     {
       "acquisition_status": "not_implemented",
@@ -50,7 +50,7 @@
       "proposed_column": "workspace_id",
       "proposed_table": "workspace",
       "sensitivity": "operational",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_independently_validated"
     },
     {
       "acquisition_status": "acquired",
@@ -60,7 +60,7 @@
       "proposed_column": "workspace_name",
       "proposed_table": "workspace_observation",
       "sensitivity": "operational",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_implemented"
     },
     {
       "acquisition_status": "acquired",
@@ -70,7 +70,7 @@
       "proposed_column": "workspace_type",
       "proposed_table": "workspace_observation",
       "sensitivity": "operational",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_implemented"
     },
     {
       "acquisition_status": "acquired",
@@ -80,7 +80,7 @@
       "proposed_column": "workspace_state",
       "proposed_table": "workspace_observation",
       "sensitivity": "operational",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_implemented"
     },
     {
       "acquisition_status": "acquired",
@@ -90,7 +90,7 @@
       "proposed_column": "capacity_id",
       "proposed_table": "workspace_observation",
       "sensitivity": "operational",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_implemented"
     },
     {
       "acquisition_status": "acquired_if_returned",
@@ -100,7 +100,7 @@
       "proposed_column": "workspace_description",
       "proposed_table": "workspace_observation",
       "sensitivity": "operational",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_implemented"
     },
     {
       "acquisition_status": "acquired",
@@ -110,7 +110,7 @@
       "proposed_column": "domain_id",
       "proposed_table": "workspace_observation",
       "sensitivity": "operational",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_implemented"
     },
     {
       "acquisition_status": "acquired",
@@ -120,7 +120,7 @@
       "proposed_column": "workspace_role",
       "proposed_table": "workspace_role_assignment",
       "sensitivity": "confidential",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_independently_validated"
     },
     {
       "acquisition_status": "acquired",
@@ -130,7 +130,7 @@
       "proposed_column": "report_id",
       "proposed_table": "report",
       "sensitivity": "operational",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_independently_validated"
     },
     {
       "acquisition_status": "acquired",
@@ -140,7 +140,7 @@
       "proposed_column": "report_name",
       "proposed_table": "report_observation",
       "sensitivity": "operational",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_implemented"
     },
     {
       "acquisition_status": "acquired",
@@ -150,7 +150,7 @@
       "proposed_column": "dataset_id",
       "proposed_table": "report_observation",
       "sensitivity": "operational",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_implemented"
     },
     {
       "acquisition_status": "acquired",
@@ -160,7 +160,7 @@
       "proposed_column": "created_at",
       "proposed_table": "report_observation",
       "sensitivity": "operational",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_implemented"
     },
     {
       "acquisition_status": "acquired",
@@ -170,7 +170,7 @@
       "proposed_column": "modified_by",
       "proposed_table": "report_observation",
       "sensitivity": "operational",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_implemented"
     },
     {
       "acquisition_status": "acquired_if_returned",
@@ -180,7 +180,7 @@
       "proposed_column": "dataset_workspace_id",
       "proposed_table": "report_observation",
       "sensitivity": "operational",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_implemented"
     },
     {
       "acquisition_status": "acquired_if_returned",
@@ -190,7 +190,7 @@
       "proposed_column": "report_format",
       "proposed_table": "report_observation",
       "sensitivity": "operational",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_implemented"
     },
     {
       "acquisition_status": "acquired_if_returned",
@@ -200,7 +200,7 @@
       "proposed_column": "endorsement",
       "proposed_table": "report_observation",
       "sensitivity": "operational",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_implemented"
     },
     {
       "acquisition_status": "acquired_if_returned",
@@ -210,7 +210,7 @@
       "proposed_column": "access_right",
       "proposed_table": "artifact_permission_assignment",
       "sensitivity": "confidential",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_implemented"
     },
     {
       "acquisition_status": "not_implemented",
@@ -370,7 +370,7 @@
       "proposed_column": "model_id",
       "proposed_table": "semantic_model",
       "sensitivity": "operational",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_independently_validated"
     },
     {
       "acquisition_status": "acquired",
@@ -380,7 +380,7 @@
       "proposed_column": "model_name",
       "proposed_table": "semantic_model_observation",
       "sensitivity": "operational",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_implemented"
     },
     {
       "acquisition_status": "acquired",
@@ -390,7 +390,7 @@
       "proposed_column": "configured_by",
       "proposed_table": "semantic_model_observation",
       "sensitivity": "operational",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_implemented"
     },
     {
       "acquisition_status": "acquired_if_returned",
@@ -400,7 +400,7 @@
       "proposed_column": "target_storage_mode",
       "proposed_table": "semantic_model_observation",
       "sensitivity": "operational",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_implemented"
     },
     {
       "acquisition_status": "acquired_if_returned",
@@ -410,7 +410,7 @@
       "proposed_column": "schema_retrieval_error",
       "proposed_table": "semantic_model_observation",
       "sensitivity": "operational",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_implemented"
     },
     {
       "acquisition_status": "not_implemented",
@@ -680,7 +680,7 @@
       "proposed_column": "artifact_id",
       "proposed_table": "artifact",
       "sensitivity": "operational",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_implemented"
     },
     {
       "acquisition_status": "not_implemented",
@@ -740,7 +740,7 @@
       "proposed_column": "sku_name",
       "proposed_table": "capacity_observation",
       "sensitivity": "operational",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_implemented"
     },
     {
       "acquisition_status": "acquired_if_returned",
@@ -750,7 +750,7 @@
       "proposed_column": "is_on_dedicated_capacity",
       "proposed_table": "workspace_observation",
       "sensitivity": "operational",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_implemented"
     },
     {
       "acquisition_status": "acquired_if_returned",
@@ -760,7 +760,7 @@
       "proposed_column": "workspace_tags",
       "proposed_table": "workspace_observation",
       "sensitivity": "operational",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_implemented"
     },
     {
       "acquisition_status": "acquired_if_returned",
@@ -770,7 +770,7 @@
       "proposed_column": "report_type",
       "proposed_table": "report_observation",
       "sensitivity": "operational",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_implemented"
     },
     {
       "acquisition_status": "acquired_if_returned",
@@ -780,7 +780,7 @@
       "proposed_column": "sensitivity_label",
       "proposed_table": "report_observation",
       "sensitivity": "confidential",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_implemented"
     },
     {
       "acquisition_status": "acquired_if_returned",
@@ -790,7 +790,7 @@
       "proposed_column": "created_by",
       "proposed_table": "report_observation",
       "sensitivity": "operational",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_implemented"
     },
     {
       "acquisition_status": "acquired_if_returned",
@@ -820,7 +820,7 @@
       "proposed_column": "model_description",
       "proposed_table": "semantic_model_observation",
       "sensitivity": "operational",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_implemented"
     },
     {
       "acquisition_status": "acquired_if_returned",
@@ -830,7 +830,7 @@
       "proposed_column": "schema_may_not_be_up_to_date",
       "proposed_table": "semantic_model_observation",
       "sensitivity": "operational",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_implemented"
     },
     {
       "acquisition_status": "acquired_if_returned",
@@ -930,7 +930,7 @@
       "proposed_column": "artifact_id",
       "proposed_table": "artifact",
       "sensitivity": "operational",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_implemented"
     },
     {
       "acquisition_status": "acquired",
@@ -940,7 +940,7 @@
       "proposed_column": "artifact_id",
       "proposed_table": "artifact",
       "sensitivity": "operational",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_implemented"
     },
     {
       "acquisition_status": "not_implemented",
@@ -970,7 +970,10 @@
       "proposed_column": "principal_id",
       "proposed_table": "directory_principal",
       "sensitivity": "confidential",
-      "standardization_status": "standardization_designed"
+      "standardization_status": "standardization_independently_validated"
     }
-  ]
+  ],
+  "standardization_implemented": 35,
+  "standardization_independently_validated": 6,
+  "standardization_designed_remaining": 49
 }

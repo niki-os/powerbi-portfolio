@@ -1,0 +1,80 @@
+"""Parquet persistence for Silver v2."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import shutil
+from datetime import datetime, timezone
+from pathlib import Path
+
+import pyarrow as pa
+import pyarrow.parquet as pq
+
+from platform_intelligence.silver_v2.contracts import arrow_schema
+
+
+def parse_timestamp(value):
+    if value is None or value == "":
+        return None
+    if isinstance(value, datetime):
+        return value if value.tzinfo else value.replace(tzinfo=timezone.utc)
+    text = str(value).replace("Z", "+00:00")
+    parsed = datetime.fromisoformat(text)
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc)
+
+
+def rows_to_table(contracts: dict, table_name: str, rows: list[dict]) -> pa.Table:
+    schema = arrow_schema(contracts, table_name)
+    columns = []
+    for field in schema:
+        values = []
+        for row in rows:
+            value = row.get(field.name)
+            if pa.types.is_timestamp(field.type):
+                value = parse_timestamp(value)
+            values.append(value)
+        columns.append(pa.array(values, type=field.type))
+    return pa.Table.from_arrays(columns, schema=schema)
+
+
+def write_tables(contracts: dict, tables: dict[str, list[dict]], destination: Path, implemented: list[str]) -> dict:
+    destination.mkdir(parents=True, exist_ok=True)
+    manifests = {}
+    for name in implemented:
+        table = rows_to_table(contracts, name, tables.get(name, []))
+        path = destination / f"{name}.parquet"
+        pq.write_table(table, path, compression="zstd")
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        manifests[name] = {"path": path.name, "row_count": table.num_rows, "sha256": digest, "columns": table.column_names}
+    return manifests
+
+
+def promote(staging: Path, current: Path) -> None:
+    if current.exists():
+        shutil.rmtree(current)
+    staging.replace(current)
+
+
+def write_json(path: Path, payload: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, indent=2, sort_keys=True, default=str) + "\n", encoding="utf-8")
+
+
+def table_to_rows(table: pa.Table) -> list[dict]:
+    converted = table
+    for field in table.schema:
+        if pa.types.is_timestamp(field.type):
+            converted = converted.set_column(
+                converted.schema.get_field_index(field.name),
+                field.name,
+                converted[field.name].cast(pa.string()),
+            )
+    columns = converted.column_names
+    values = [converted[name].to_pylist() for name in columns]
+    rows = []
+    for index in range(converted.num_rows):
+        rows.append({name: values[col][index] for col, name in enumerate(columns)})
+    return rows

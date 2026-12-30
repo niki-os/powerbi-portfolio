@@ -1,0 +1,2637 @@
+{
+  "Example A. Workspace inventory": [
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "workspace_name": "Kinfield Workspace 1",
+      "workspace_type": "Workspace",
+      "workspace_state": "Active",
+      "capacity_id": "6d0e541e-6b60-8ca6-2409-f11dc553b7b3",
+      "source_id": "fabric.admin_workspaces",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+      "workspace_name": "Kinfield Workspace 2",
+      "workspace_type": "Workspace",
+      "workspace_state": "Active",
+      "capacity_id": "6d0e541e-6b60-8ca6-2409-f11dc553b7b3",
+      "source_id": "fabric.admin_workspaces",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+      "workspace_name": "Kinfield Workspace 3",
+      "workspace_type": "Workspace",
+      "workspace_state": "Active",
+      "capacity_id": "6d0e541e-6b60-8ca6-2409-f11dc553b7b3",
+      "source_id": "fabric.admin_workspaces",
+      "completeness_status": "complete"
+    }
+  ],
+  "Example B. Workspace artifact inventory": [
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "06ee99b0-fcaa-df84-eb27-daf8e33d0acf",
+      "artifact_name": "Ops Dashboard",
+      "artifact_type": "Dashboard",
+      "source_observation_id": "obs-b05a5594484b4f5d6950cfc985e59ba1",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "06ee99b0-fcaa-df84-eb27-daf8e33d0acf",
+      "artifact_name": "Ops Dashboard",
+      "artifact_type": "Dashboard",
+      "source_observation_id": "obs-9d7032704f846506c8b397a752d17b24",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "a3cda4e6-0014-36e5-fcc0-65444be0b08f",
+      "artifact_name": "Prep Flow",
+      "artifact_type": "Dataflow",
+      "source_observation_id": "obs-b05a5594484b4f5d6950cfc985e59ba1",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "a3cda4e6-0014-36e5-fcc0-65444be0b08f",
+      "artifact_name": "Prep Flow",
+      "artifact_type": "Dataflow",
+      "source_observation_id": "obs-9d7032704f846506c8b397a752d17b24",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "5eb248b4-2697-7727-1ed5-6baef7451786",
+      "artifact_name": "Customer Overview",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-9d7032704f846506c8b397a752d17b24",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "5eb248b4-2697-7727-1ed5-6baef7451786",
+      "artifact_name": "Customer Overview",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-b05a5594484b4f5d6950cfc985e59ba1",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "5eb248b4-2697-7727-1ed5-6baef7451786",
+      "artifact_name": "Customer Overview",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-23009d7ef34813669091426de428e836",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "bf140288-f151-cf9f-e00b-b8a7a7f72d43",
+      "artifact_name": "Malformed Definition",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-b05a5594484b4f5d6950cfc985e59ba1",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "bf140288-f151-cf9f-e00b-b8a7a7f72d43",
+      "artifact_name": "Malformed Definition",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-0e32b5b0b291a9fe9958e33aec586b76",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "bf140288-f151-cf9f-e00b-b8a7a7f72d43",
+      "artifact_name": "Malformed Definition",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-9d7032704f846506c8b397a752d17b24",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "54cc2696-25e0-ae94-d822-bec662e5ba35",
+      "artifact_name": "Paginated Inventory",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-ef0e27ad93bb24057affc862bc920904",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "54cc2696-25e0-ae94-d822-bec662e5ba35",
+      "artifact_name": "Paginated Inventory",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-b05a5594484b4f5d6950cfc985e59ba1",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "54cc2696-25e0-ae94-d822-bec662e5ba35",
+      "artifact_name": "Paginated Inventory",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-9d7032704f846506c8b397a752d17b24",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "e18a9d52-e807-1fd9-140f-6f62047513a9",
+      "artifact_name": "Profitability Analysis",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-dc889ab631abf33b342c227424b1eb82",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "e18a9d52-e807-1fd9-140f-6f62047513a9",
+      "artifact_name": "Profitability Analysis",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-9d7032704f846506c8b397a752d17b24",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "e18a9d52-e807-1fd9-140f-6f62047513a9",
+      "artifact_name": "Profitability Analysis",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-b05a5594484b4f5d6950cfc985e59ba1",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "0692b304-977c-03e5-40ba-71e6d9b1c399",
+      "artifact_name": "Report 1",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-b05a5594484b4f5d6950cfc985e59ba1",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "0692b304-977c-03e5-40ba-71e6d9b1c399",
+      "artifact_name": "Report 1",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-47a1ca21fa231e153385c6ce744881eb",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "0692b304-977c-03e5-40ba-71e6d9b1c399",
+      "artifact_name": "Report 1",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-c600fa8a57a59a0ff82f8ae18856fdb7",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "0692b304-977c-03e5-40ba-71e6d9b1c399",
+      "artifact_name": "Report 1",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-9d7032704f846506c8b397a752d17b24",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "bc2d6091-5813-02b5-8b3e-c6b2469b3072",
+      "artifact_name": "Restricted Report",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-ef0e27ad93bb24057affc862bc920904",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "bc2d6091-5813-02b5-8b3e-c6b2469b3072",
+      "artifact_name": "Restricted Report",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-9d7032704f846506c8b397a752d17b24",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "bc2d6091-5813-02b5-8b3e-c6b2469b3072",
+      "artifact_name": "Restricted Report",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-b05a5594484b4f5d6950cfc985e59ba1",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "ec6c7718-2445-b9e6-1172-c328b7acc143",
+      "artifact_name": "Sales Performance",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-dc889ab631abf33b342c227424b1eb82",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "ec6c7718-2445-b9e6-1172-c328b7acc143",
+      "artifact_name": "Sales Performance",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-9d7032704f846506c8b397a752d17b24",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "ec6c7718-2445-b9e6-1172-c328b7acc143",
+      "artifact_name": "Sales Performance",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-b05a5594484b4f5d6950cfc985e59ba1",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "b0328991-9d41-ee52-a5be-65dd2e01505b",
+      "artifact_name": "Unsafe Path Report",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-0e32b5b0b291a9fe9958e33aec586b76",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "b0328991-9d41-ee52-a5be-65dd2e01505b",
+      "artifact_name": "Unsafe Path Report",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-b05a5594484b4f5d6950cfc985e59ba1",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "b0328991-9d41-ee52-a5be-65dd2e01505b",
+      "artifact_name": "Unsafe Path Report",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-9d7032704f846506c8b397a752d17b24",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "d9ac5a1e-6b46-581a-3868-e492850b1ae6",
+      "artifact_name": "Malformed Model",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-e523f2231b474b73d12da180ed3870c8",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "d9ac5a1e-6b46-581a-3868-e492850b1ae6",
+      "artifact_name": "Malformed Model",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-e41a87c19e24038813913e46d1ec9375",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "d9ac5a1e-6b46-581a-3868-e492850b1ae6",
+      "artifact_name": "Malformed Model",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-b05a5594484b4f5d6950cfc985e59ba1",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "d9ac5a1e-6b46-581a-3868-e492850b1ae6",
+      "artifact_name": "Malformed Model",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-9d7032704f846506c8b397a752d17b24",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "b541db2e-edf1-0f6e-f563-d207e69c2ceb",
+      "artifact_name": "Model 1",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-324e7aff4fe80ab5b940e4c4df64c0f7",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+      "artifact_name": "Model 1",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-9d7032704f846506c8b397a752d17b24",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+      "artifact_name": "Model 1",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-107029100fb4aed9252b94f95cd8afc9",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "b541db2e-edf1-0f6e-f563-d207e69c2ceb",
+      "artifact_name": "Model 1",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-4f13d4d97902c387132b60afc9df9bea",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+      "artifact_name": "Model 1",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-c600fa8a57a59a0ff82f8ae18856fdb7",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+      "artifact_name": "Model 1",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-7b6a05046dfe9ad182e3262ecbd62bf8",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+      "artifact_name": "Model 1",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-b05a5594484b4f5d6950cfc985e59ba1",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "b541db2e-edf1-0f6e-f563-d207e69c2ceb",
+      "artifact_name": "Model 1",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-b05a5594484b4f5d6950cfc985e59ba1",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "b541db2e-edf1-0f6e-f563-d207e69c2ceb",
+      "artifact_name": "Model 1",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-9d7032704f846506c8b397a752d17b24",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "0c3c9d75-06b5-d6d8-29a8-ff801b7f11c6",
+      "artifact_name": "Restricted Model",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-e523f2231b474b73d12da180ed3870c8",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "0c3c9d75-06b5-d6d8-29a8-ff801b7f11c6",
+      "artifact_name": "Restricted Model",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-e41a87c19e24038813913e46d1ec9375",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "0c3c9d75-06b5-d6d8-29a8-ff801b7f11c6",
+      "artifact_name": "Restricted Model",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-b05a5594484b4f5d6950cfc985e59ba1",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "0c3c9d75-06b5-d6d8-29a8-ff801b7f11c6",
+      "artifact_name": "Restricted Model",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-9d7032704f846506c8b397a752d17b24",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "22029be0-0c14-64a3-9fa5-aa231aa78744",
+      "artifact_name": "Unbound Model",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-9d7032704f846506c8b397a752d17b24",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "22029be0-0c14-64a3-9fa5-aa231aa78744",
+      "artifact_name": "Unbound Model",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-6b6c0d6ef96c6579465f166420d6781e",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "22029be0-0c14-64a3-9fa5-aa231aa78744",
+      "artifact_name": "Unbound Model",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-6b9ea484162f4e561facd095b29d728b",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "22029be0-0c14-64a3-9fa5-aa231aa78744",
+      "artifact_name": "Unbound Model",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-b05a5594484b4f5d6950cfc985e59ba1",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "e40f9075-db46-c6dd-fcba-8dc5736cc318",
+      "artifact_name": "Unsafe Model",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-9d7032704f846506c8b397a752d17b24",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "e40f9075-db46-c6dd-fcba-8dc5736cc318",
+      "artifact_name": "Unsafe Model",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-6b6c0d6ef96c6579465f166420d6781e",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "e40f9075-db46-c6dd-fcba-8dc5736cc318",
+      "artifact_name": "Unsafe Model",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-b05a5594484b4f5d6950cfc985e59ba1",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "artifact_id": "e40f9075-db46-c6dd-fcba-8dc5736cc318",
+      "artifact_name": "Unsafe Model",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-6b9ea484162f4e561facd095b29d728b",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+      "artifact_id": "1bca0e88-af40-b0f1-31ac-91a88deed5f0",
+      "artifact_name": "Report 3",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-e00e83ebe5e0432f0b9b0fb50b5267f2",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+      "artifact_id": "1bca0e88-af40-b0f1-31ac-91a88deed5f0",
+      "artifact_name": "Report 3",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-9d7032704f846506c8b397a752d17b24",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+      "artifact_id": "1bca0e88-af40-b0f1-31ac-91a88deed5f0",
+      "artifact_name": "Report 3",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-b05a5594484b4f5d6950cfc985e59ba1",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+      "artifact_id": "e4c060c4-0d70-24b4-2b1a-f979b4ad1ebd",
+      "artifact_name": "Model 3",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-9d7032704f846506c8b397a752d17b24",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+      "artifact_id": "e4c060c4-0d70-24b4-2b1a-f979b4ad1ebd",
+      "artifact_name": "Model 3",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-4f13d4d97902c387132b60afc9df9bea",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+      "artifact_id": "e4c060c4-0d70-24b4-2b1a-f979b4ad1ebd",
+      "artifact_name": "Model 3",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-324e7aff4fe80ab5b940e4c4df64c0f7",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+      "artifact_id": "e4c060c4-0d70-24b4-2b1a-f979b4ad1ebd",
+      "artifact_name": "Model 3",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-b05a5594484b4f5d6950cfc985e59ba1",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+      "artifact_id": "8c3a31a8-d63c-6c55-53f0-0cc6a5c14030",
+      "artifact_name": "Operational Performance",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-23009d7ef34813669091426de428e836",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+      "artifact_id": "8c3a31a8-d63c-6c55-53f0-0cc6a5c14030",
+      "artifact_name": "Operational Performance",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-9d7032704f846506c8b397a752d17b24",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+      "artifact_id": "8c3a31a8-d63c-6c55-53f0-0cc6a5c14030",
+      "artifact_name": "Operational Performance",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-b05a5594484b4f5d6950cfc985e59ba1",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+      "artifact_id": "620f5a58-b77c-1805-fede-83221c3db520",
+      "artifact_name": "Report 1",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-9d7032704f846506c8b397a752d17b24",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+      "artifact_id": "620f5a58-b77c-1805-fede-83221c3db520",
+      "artifact_name": "Report 1",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-b05a5594484b4f5d6950cfc985e59ba1",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+      "artifact_id": "620f5a58-b77c-1805-fede-83221c3db520",
+      "artifact_name": "Report 1",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-e00e83ebe5e0432f0b9b0fb50b5267f2",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+      "artifact_id": "e4e25f9b-c66e-4139-5b2f-880e560ba2bd",
+      "artifact_name": "Report 2",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-47a1ca21fa231e153385c6ce744881eb",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+      "artifact_id": "e4e25f9b-c66e-4139-5b2f-880e560ba2bd",
+      "artifact_name": "Report 2",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-9d7032704f846506c8b397a752d17b24",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+      "artifact_id": "e4e25f9b-c66e-4139-5b2f-880e560ba2bd",
+      "artifact_name": "Report 2",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-b05a5594484b4f5d6950cfc985e59ba1",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+      "artifact_id": "b1c9bc25-f508-4abe-5b3e-caf893d53fcc",
+      "artifact_name": "Sales Performance",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-9d7032704f846506c8b397a752d17b24",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+      "artifact_id": "b1c9bc25-f508-4abe-5b3e-caf893d53fcc",
+      "artifact_name": "Sales Performance",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-b05a5594484b4f5d6950cfc985e59ba1",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+      "artifact_id": "b1c9bc25-f508-4abe-5b3e-caf893d53fcc",
+      "artifact_name": "Sales Performance",
+      "artifact_type": "Report",
+      "source_observation_id": "obs-1162b91907f992a236f392eb25c0f9fd",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+      "artifact_id": "574edcf1-7844-540b-386e-745cc0ac5c40",
+      "artifact_name": "Model 1",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-2f78bcbbeea9e6d7d69724be871fea7a",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+      "artifact_id": "574edcf1-7844-540b-386e-745cc0ac5c40",
+      "artifact_name": "Model 1",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-6926c12f40e81d15206fdb7cb79510e0",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+      "artifact_id": "574edcf1-7844-540b-386e-745cc0ac5c40",
+      "artifact_name": "Model 1",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-9d7032704f846506c8b397a752d17b24",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+      "artifact_id": "574edcf1-7844-540b-386e-745cc0ac5c40",
+      "artifact_name": "Model 1",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-b05a5594484b4f5d6950cfc985e59ba1",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+      "artifact_id": "7d80da8d-051b-e529-b637-796328910224",
+      "artifact_name": "Model 2",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-9d7032704f846506c8b397a752d17b24",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+      "artifact_id": "7d80da8d-051b-e529-b637-796328910224",
+      "artifact_name": "Model 2",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-7b6a05046dfe9ad182e3262ecbd62bf8",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+      "artifact_id": "7d80da8d-051b-e529-b637-796328910224",
+      "artifact_name": "Model 2",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-b05a5594484b4f5d6950cfc985e59ba1",
+      "completeness_status": "complete"
+    },
+    {
+      "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+      "artifact_id": "7d80da8d-051b-e529-b637-796328910224",
+      "artifact_name": "Model 2",
+      "artifact_type": "SemanticModel",
+      "source_observation_id": "obs-107029100fb4aed9252b94f95cd8afc9",
+      "completeness_status": "complete"
+    }
+  ],
+  "Example C. Capacity placement": [
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "workspace_name": "Kinfield Workspace 1",
+      "capacity_id": "6d0e541e-6b60-8ca6-2409-f11dc553b7b3",
+      "capacity_name": "Kinfield Shared",
+      "placement_kind": "dedicated"
+    },
+    {
+      "workspace_id": "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+      "workspace_name": "Kinfield Workspace 3",
+      "capacity_id": "6d0e541e-6b60-8ca6-2409-f11dc553b7b3",
+      "capacity_name": "Kinfield Shared",
+      "placement_kind": "dedicated"
+    },
+    {
+      "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+      "workspace_name": "Kinfield Workspace 2",
+      "capacity_id": "6d0e541e-6b60-8ca6-2409-f11dc553b7b3",
+      "capacity_name": "Kinfield Shared",
+      "placement_kind": "dedicated"
+    }
+  ],
+  "Example D. Directory principals": [
+    {
+      "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+      "principal_type": "Group",
+      "display_name": "Kinfield Analysts",
+      "user_principal_name": null,
+      "account_enabled": null
+    },
+    {
+      "principal_id": "61effb86-7cd4-e562-a50d-8d237cef3f77",
+      "principal_type": "Group",
+      "display_name": "Kinfield Nested",
+      "user_principal_name": null,
+      "account_enabled": null
+    },
+    {
+      "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+      "principal_type": "ServicePrincipal",
+      "display_name": "Kinfield Ingestion App",
+      "user_principal_name": null,
+      "account_enabled": null
+    },
+    {
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "principal_type": "User",
+      "display_name": "Kinfield User 1",
+      "user_principal_name": "user1@kinfield.example",
+      "account_enabled": true
+    },
+    {
+      "principal_id": "a90508f0-a332-b28b-71cb-f64f29905a46",
+      "principal_type": "User",
+      "display_name": "Kinfield User 2",
+      "user_principal_name": "user2@kinfield.example",
+      "account_enabled": true
+    },
+    {
+      "principal_id": "c60d5c4e-4ff4-09e8-0cd7-0ed86af85241",
+      "principal_type": "User",
+      "display_name": "Kinfield User 3",
+      "user_principal_name": "user3@kinfield.example",
+      "account_enabled": true
+    },
+    {
+      "principal_id": "a211c8b3-1ef7-177b-a4ff-d52389828db4",
+      "principal_type": "User",
+      "display_name": "Kinfield User 4",
+      "user_principal_name": "user4@kinfield.example",
+      "account_enabled": true
+    }
+  ],
+  "Example E. Group membership": [
+    {
+      "membership_kind": "direct",
+      "group_principal_key": "060300057a98650a16f18d4f00f38583af2dd410f891a074649c2ebadacec523",
+      "member_principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "completeness_status": "complete"
+    },
+    {
+      "membership_kind": "direct",
+      "group_principal_key": "060300057a98650a16f18d4f00f38583af2dd410f891a074649c2ebadacec523",
+      "member_principal_id": "61effb86-7cd4-e562-a50d-8d237cef3f77",
+      "completeness_status": "complete"
+    },
+    {
+      "membership_kind": "direct",
+      "group_principal_key": "060300057a98650a16f18d4f00f38583af2dd410f891a074649c2ebadacec523",
+      "member_principal_id": "a90508f0-a332-b28b-71cb-f64f29905a46",
+      "completeness_status": "complete"
+    },
+    {
+      "membership_kind": "direct",
+      "group_principal_key": "28f2fa23470f01e92f5b484229d46c6c7cc2417992a15a9eb933fe2f818c4836",
+      "member_principal_id": "c60d5c4e-4ff4-09e8-0cd7-0ed86af85241",
+      "completeness_status": "complete"
+    },
+    {
+      "membership_kind": "transitive_source",
+      "group_principal_key": "060300057a98650a16f18d4f00f38583af2dd410f891a074649c2ebadacec523",
+      "member_principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "completeness_status": "complete"
+    },
+    {
+      "membership_kind": "transitive_source",
+      "group_principal_key": "060300057a98650a16f18d4f00f38583af2dd410f891a074649c2ebadacec523",
+      "member_principal_id": "a90508f0-a332-b28b-71cb-f64f29905a46",
+      "completeness_status": "complete"
+    },
+    {
+      "membership_kind": "transitive_source",
+      "group_principal_key": "28f2fa23470f01e92f5b484229d46c6c7cc2417992a15a9eb933fe2f818c4836",
+      "member_principal_id": "c60d5c4e-4ff4-09e8-0cd7-0ed86af85241",
+      "completeness_status": "complete"
+    },
+    {
+      "membership_kind": "transitive_source",
+      "group_principal_key": "060300057a98650a16f18d4f00f38583af2dd410f891a074649c2ebadacec523",
+      "member_principal_id": "c60d5c4e-4ff4-09e8-0cd7-0ed86af85241",
+      "completeness_status": "complete"
+    }
+  ],
+  "Example F. Workspace access": [
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "principal_key": "97d8c2a360535e06e9a6d4851c0802425f1b723ef92ea3c7b5dd836eb41bc583",
+      "principal_type": "User",
+      "workspace_role": "Admin"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "principal_key": "97d8c2a360535e06e9a6d4851c0802425f1b723ef92ea3c7b5dd836eb41bc583",
+      "principal_type": "User",
+      "workspace_role": "Admin"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "principal_key": "97d8c2a360535e06e9a6d4851c0802425f1b723ef92ea3c7b5dd836eb41bc583",
+      "principal_type": "User",
+      "workspace_role": "Admin"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+      "principal_key": "66d84f5ee88610d3405a4f50d44cf551f779a2063a4667de68495c98f3ef0ae2",
+      "principal_type": "App",
+      "workspace_role": "Admin"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+      "principal_key": "66d84f5ee88610d3405a4f50d44cf551f779a2063a4667de68495c98f3ef0ae2",
+      "principal_type": "App",
+      "workspace_role": "Admin"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+      "principal_key": "66d84f5ee88610d3405a4f50d44cf551f779a2063a4667de68495c98f3ef0ae2",
+      "principal_type": "App",
+      "workspace_role": "Admin"
+    },
+    {
+      "workspace_id": "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "principal_key": "97d8c2a360535e06e9a6d4851c0802425f1b723ef92ea3c7b5dd836eb41bc583",
+      "principal_type": "User",
+      "workspace_role": "Admin"
+    },
+    {
+      "workspace_id": "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "principal_key": "97d8c2a360535e06e9a6d4851c0802425f1b723ef92ea3c7b5dd836eb41bc583",
+      "principal_type": "User",
+      "workspace_role": "Admin"
+    },
+    {
+      "workspace_id": "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "principal_key": "97d8c2a360535e06e9a6d4851c0802425f1b723ef92ea3c7b5dd836eb41bc583",
+      "principal_type": "User",
+      "workspace_role": "Admin"
+    },
+    {
+      "workspace_id": "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+      "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+      "principal_key": "66d84f5ee88610d3405a4f50d44cf551f779a2063a4667de68495c98f3ef0ae2",
+      "principal_type": "App",
+      "workspace_role": "None"
+    },
+    {
+      "workspace_id": "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+      "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+      "principal_key": "66d84f5ee88610d3405a4f50d44cf551f779a2063a4667de68495c98f3ef0ae2",
+      "principal_type": "App",
+      "workspace_role": "None"
+    },
+    {
+      "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "principal_key": "97d8c2a360535e06e9a6d4851c0802425f1b723ef92ea3c7b5dd836eb41bc583",
+      "principal_type": "User",
+      "workspace_role": "Admin"
+    },
+    {
+      "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "principal_key": "97d8c2a360535e06e9a6d4851c0802425f1b723ef92ea3c7b5dd836eb41bc583",
+      "principal_type": "User",
+      "workspace_role": "Admin"
+    },
+    {
+      "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "principal_key": "97d8c2a360535e06e9a6d4851c0802425f1b723ef92ea3c7b5dd836eb41bc583",
+      "principal_type": "User",
+      "workspace_role": "Admin"
+    },
+    {
+      "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+      "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+      "principal_key": "66d84f5ee88610d3405a4f50d44cf551f779a2063a4667de68495c98f3ef0ae2",
+      "principal_type": "App",
+      "workspace_role": "None"
+    },
+    {
+      "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+      "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+      "principal_key": "66d84f5ee88610d3405a4f50d44cf551f779a2063a4667de68495c98f3ef0ae2",
+      "principal_type": "App",
+      "workspace_role": "None"
+    }
+  ],
+  "Example G. Artifact permissions": [
+    {
+      "artifact_id": "0692b304-977c-03e5-40ba-71e6d9b1c399",
+      "artifact_type": "Report",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "access_right": "ReadWrite",
+      "evidence_source": "powerbi.workspace_scanner",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "0692b304-977c-03e5-40ba-71e6d9b1c399",
+      "artifact_type": "Report",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "access_right": "ReadWrite",
+      "evidence_source": "powerbi.admin_reports",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "0692b304-977c-03e5-40ba-71e6d9b1c399",
+      "artifact_type": "Report",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "access_right": "ReadWrite",
+      "evidence_source": "powerbi.workspace_scanner",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "0692b304-977c-03e5-40ba-71e6d9b1c399",
+      "artifact_type": "Report",
+      "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+      "access_right": "Read",
+      "evidence_source": "powerbi.workspace_scanner",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "0692b304-977c-03e5-40ba-71e6d9b1c399",
+      "artifact_type": "Report",
+      "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+      "access_right": "Read",
+      "evidence_source": "powerbi.admin_reports",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "0692b304-977c-03e5-40ba-71e6d9b1c399",
+      "artifact_type": "Report",
+      "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+      "access_right": "Read",
+      "evidence_source": "powerbi.workspace_scanner",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "1bca0e88-af40-b0f1-31ac-91a88deed5f0",
+      "artifact_type": "Report",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "access_right": "ReadWrite",
+      "evidence_source": "powerbi.admin_reports",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "1bca0e88-af40-b0f1-31ac-91a88deed5f0",
+      "artifact_type": "Report",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "access_right": "ReadWrite",
+      "evidence_source": "powerbi.workspace_scanner",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "1bca0e88-af40-b0f1-31ac-91a88deed5f0",
+      "artifact_type": "Report",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "access_right": "ReadWrite",
+      "evidence_source": "powerbi.workspace_scanner",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "1bca0e88-af40-b0f1-31ac-91a88deed5f0",
+      "artifact_type": "Report",
+      "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+      "access_right": "Read",
+      "evidence_source": "powerbi.workspace_scanner",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "1bca0e88-af40-b0f1-31ac-91a88deed5f0",
+      "artifact_type": "Report",
+      "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+      "access_right": "Read",
+      "evidence_source": "powerbi.admin_reports",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "1bca0e88-af40-b0f1-31ac-91a88deed5f0",
+      "artifact_type": "Report",
+      "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+      "access_right": "Read",
+      "evidence_source": "powerbi.workspace_scanner",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "22222222-2222-2222-2222-222222222222",
+      "artifact_type": "Unknown",
+      "principal_id": "66666666-6666-6666-6666-666666666666",
+      "access_right": "Read",
+      "evidence_source": "supplementary.item_permissions",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "620f5a58-b77c-1805-fede-83221c3db520",
+      "artifact_type": "Report",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "access_right": "ReadWrite",
+      "evidence_source": "powerbi.admin_reports",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "620f5a58-b77c-1805-fede-83221c3db520",
+      "artifact_type": "Report",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "access_right": "ReadWrite",
+      "evidence_source": "powerbi.workspace_scanner",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "620f5a58-b77c-1805-fede-83221c3db520",
+      "artifact_type": "Report",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "access_right": "ReadWrite",
+      "evidence_source": "powerbi.workspace_scanner",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "620f5a58-b77c-1805-fede-83221c3db520",
+      "artifact_type": "Report",
+      "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+      "access_right": "Read",
+      "evidence_source": "powerbi.workspace_scanner",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "620f5a58-b77c-1805-fede-83221c3db520",
+      "artifact_type": "Report",
+      "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+      "access_right": "Read",
+      "evidence_source": "powerbi.workspace_scanner",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "620f5a58-b77c-1805-fede-83221c3db520",
+      "artifact_type": "Report",
+      "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+      "access_right": "Read",
+      "evidence_source": "powerbi.admin_reports",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "7d80da8d-051b-e529-b637-796328910224",
+      "artifact_type": "SemanticModel",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "access_right": "ReadWrite",
+      "evidence_source": "powerbi.workspace_scanner",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "7d80da8d-051b-e529-b637-796328910224",
+      "artifact_type": "SemanticModel",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "access_right": "ReadWrite",
+      "evidence_source": "powerbi.admin_datasets",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "7d80da8d-051b-e529-b637-796328910224",
+      "artifact_type": "SemanticModel",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "access_right": "ReadWrite",
+      "evidence_source": "powerbi.admin_datasets",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "7d80da8d-051b-e529-b637-796328910224",
+      "artifact_type": "SemanticModel",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "access_right": "ReadWrite",
+      "evidence_source": "powerbi.workspace_scanner",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "7d80da8d-051b-e529-b637-796328910224",
+      "artifact_type": "SemanticModel",
+      "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+      "access_right": "Read",
+      "evidence_source": "powerbi.admin_datasets",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "7d80da8d-051b-e529-b637-796328910224",
+      "artifact_type": "SemanticModel",
+      "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+      "access_right": "Read",
+      "evidence_source": "powerbi.admin_datasets",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "7d80da8d-051b-e529-b637-796328910224",
+      "artifact_type": "SemanticModel",
+      "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+      "access_right": "Read",
+      "evidence_source": "powerbi.workspace_scanner",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "7d80da8d-051b-e529-b637-796328910224",
+      "artifact_type": "SemanticModel",
+      "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+      "access_right": "Read",
+      "evidence_source": "powerbi.workspace_scanner",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+      "artifact_type": "SemanticModel",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "access_right": "ReadWrite",
+      "evidence_source": "powerbi.admin_datasets",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+      "artifact_type": "SemanticModel",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "access_right": "ReadWrite",
+      "evidence_source": "powerbi.workspace_scanner",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+      "artifact_type": "SemanticModel",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "access_right": "ReadWrite",
+      "evidence_source": "powerbi.admin_datasets",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+      "artifact_type": "SemanticModel",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "access_right": "ReadWrite",
+      "evidence_source": "powerbi.workspace_scanner",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+      "artifact_type": "SemanticModel",
+      "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+      "access_right": "Read",
+      "evidence_source": "powerbi.workspace_scanner",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+      "artifact_type": "SemanticModel",
+      "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+      "access_right": "Read",
+      "evidence_source": "powerbi.admin_datasets",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+      "artifact_type": "SemanticModel",
+      "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+      "access_right": "Read",
+      "evidence_source": "powerbi.workspace_scanner",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+      "artifact_type": "SemanticModel",
+      "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+      "access_right": "Read",
+      "evidence_source": "powerbi.admin_datasets",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "b541db2e-edf1-0f6e-f563-d207e69c2ceb",
+      "artifact_type": "SemanticModel",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "access_right": "ReadWrite",
+      "evidence_source": "powerbi.workspace_scanner",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "b541db2e-edf1-0f6e-f563-d207e69c2ceb",
+      "artifact_type": "SemanticModel",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "access_right": "ReadWrite",
+      "evidence_source": "powerbi.admin_datasets",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "b541db2e-edf1-0f6e-f563-d207e69c2ceb",
+      "artifact_type": "SemanticModel",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "access_right": "ReadWrite",
+      "evidence_source": "powerbi.workspace_scanner",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "b541db2e-edf1-0f6e-f563-d207e69c2ceb",
+      "artifact_type": "SemanticModel",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "access_right": "ReadWrite",
+      "evidence_source": "powerbi.admin_datasets",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "b541db2e-edf1-0f6e-f563-d207e69c2ceb",
+      "artifact_type": "SemanticModel",
+      "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+      "access_right": "Read",
+      "evidence_source": "powerbi.workspace_scanner",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "b541db2e-edf1-0f6e-f563-d207e69c2ceb",
+      "artifact_type": "SemanticModel",
+      "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+      "access_right": "Read",
+      "evidence_source": "powerbi.admin_datasets",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "b541db2e-edf1-0f6e-f563-d207e69c2ceb",
+      "artifact_type": "SemanticModel",
+      "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+      "access_right": "Read",
+      "evidence_source": "powerbi.workspace_scanner",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "b541db2e-edf1-0f6e-f563-d207e69c2ceb",
+      "artifact_type": "SemanticModel",
+      "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+      "access_right": "Read",
+      "evidence_source": "powerbi.admin_datasets",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "e4c060c4-0d70-24b4-2b1a-f979b4ad1ebd",
+      "artifact_type": "SemanticModel",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "access_right": "ReadWrite",
+      "evidence_source": "powerbi.workspace_scanner",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "e4c060c4-0d70-24b4-2b1a-f979b4ad1ebd",
+      "artifact_type": "SemanticModel",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "access_right": "ReadWrite",
+      "evidence_source": "powerbi.workspace_scanner",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "e4c060c4-0d70-24b4-2b1a-f979b4ad1ebd",
+      "artifact_type": "SemanticModel",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "access_right": "ReadWrite",
+      "evidence_source": "powerbi.admin_datasets",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "e4c060c4-0d70-24b4-2b1a-f979b4ad1ebd",
+      "artifact_type": "SemanticModel",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "access_right": "ReadWrite",
+      "evidence_source": "powerbi.admin_datasets",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "e4c060c4-0d70-24b4-2b1a-f979b4ad1ebd",
+      "artifact_type": "SemanticModel",
+      "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+      "access_right": "Read",
+      "evidence_source": "powerbi.workspace_scanner",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "e4c060c4-0d70-24b4-2b1a-f979b4ad1ebd",
+      "artifact_type": "SemanticModel",
+      "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+      "access_right": "Read",
+      "evidence_source": "powerbi.admin_datasets",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "e4c060c4-0d70-24b4-2b1a-f979b4ad1ebd",
+      "artifact_type": "SemanticModel",
+      "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+      "access_right": "Read",
+      "evidence_source": "powerbi.admin_datasets",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "e4c060c4-0d70-24b4-2b1a-f979b4ad1ebd",
+      "artifact_type": "SemanticModel",
+      "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+      "access_right": "Read",
+      "evidence_source": "powerbi.workspace_scanner",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "e4e25f9b-c66e-4139-5b2f-880e560ba2bd",
+      "artifact_type": "Report",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "access_right": "ReadWrite",
+      "evidence_source": "powerbi.workspace_scanner",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "e4e25f9b-c66e-4139-5b2f-880e560ba2bd",
+      "artifact_type": "Report",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "access_right": "ReadWrite",
+      "evidence_source": "powerbi.admin_reports",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "e4e25f9b-c66e-4139-5b2f-880e560ba2bd",
+      "artifact_type": "Report",
+      "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+      "access_right": "ReadWrite",
+      "evidence_source": "powerbi.workspace_scanner",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "e4e25f9b-c66e-4139-5b2f-880e560ba2bd",
+      "artifact_type": "Report",
+      "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+      "access_right": "Read",
+      "evidence_source": "powerbi.workspace_scanner",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "e4e25f9b-c66e-4139-5b2f-880e560ba2bd",
+      "artifact_type": "Report",
+      "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+      "access_right": "Read",
+      "evidence_source": "powerbi.admin_reports",
+      "completeness_status": "complete"
+    },
+    {
+      "artifact_id": "e4e25f9b-c66e-4139-5b2f-880e560ba2bd",
+      "artifact_type": "Report",
+      "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+      "access_right": "Read",
+      "evidence_source": "powerbi.workspace_scanner",
+      "completeness_status": "complete"
+    }
+  ],
+  "Example H. Historical inventory at cutoff": [
+    {
+      "workspace_key": "0de64a64b3cf730f5275f029d5dd704ec5da3f7c6386b10dd88ae3d90f8298bc",
+      "workspace_name": "Kinfield Workspace 3",
+      "source_id": "powerbi.workspace_scanner",
+      "evidence_availability_at": "2026-12-15 12:00:00.000000Z"
+    },
+    {
+      "workspace_key": "0de64a64b3cf730f5275f029d5dd704ec5da3f7c6386b10dd88ae3d90f8298bc",
+      "workspace_name": "Kinfield Workspace 3",
+      "source_id": "fabric.admin_workspaces",
+      "evidence_availability_at": "2026-12-15 12:00:00.000000Z"
+    },
+    {
+      "workspace_key": "0de64a64b3cf730f5275f029d5dd704ec5da3f7c6386b10dd88ae3d90f8298bc",
+      "workspace_name": "Kinfield Workspace 3",
+      "source_id": "powerbi.workspace_scanner",
+      "evidence_availability_at": "2026-12-15 12:00:00.000000Z"
+    },
+    {
+      "workspace_key": "144a5214aaff8b705bf8b14b0b4229e6388598444812a0ba232a1e2919c1f165",
+      "workspace_name": "Kinfield Workspace 2",
+      "source_id": "powerbi.workspace_scanner",
+      "evidence_availability_at": "2026-12-15 12:00:00.000000Z"
+    },
+    {
+      "workspace_key": "144a5214aaff8b705bf8b14b0b4229e6388598444812a0ba232a1e2919c1f165",
+      "workspace_name": "Kinfield Workspace 2",
+      "source_id": "powerbi.workspace_scanner",
+      "evidence_availability_at": "2026-12-15 12:00:00.000000Z"
+    },
+    {
+      "workspace_key": "144a5214aaff8b705bf8b14b0b4229e6388598444812a0ba232a1e2919c1f165",
+      "workspace_name": "Kinfield Workspace 2",
+      "source_id": "fabric.admin_workspaces",
+      "evidence_availability_at": "2026-12-15 12:00:00.000000Z"
+    },
+    {
+      "workspace_key": "4f8392fcde5741452cd004c9cc44759fee4ebb4028d3a96664e13788b23687f2",
+      "workspace_name": "Kinfield Workspace 1",
+      "source_id": "powerbi.workspace_scanner",
+      "evidence_availability_at": "2026-12-15 12:00:00.000000Z"
+    },
+    {
+      "workspace_key": "4f8392fcde5741452cd004c9cc44759fee4ebb4028d3a96664e13788b23687f2",
+      "workspace_name": "Kinfield Workspace 1",
+      "source_id": "powerbi.workspace_scanner",
+      "evidence_availability_at": "2026-12-15 12:00:00.000000Z"
+    },
+    {
+      "workspace_key": "4f8392fcde5741452cd004c9cc44759fee4ebb4028d3a96664e13788b23687f2",
+      "workspace_name": "Kinfield Workspace 1",
+      "source_id": "fabric.admin_workspaces",
+      "evidence_availability_at": "2026-12-15 12:00:00.000000Z"
+    }
+  ],
+  "Example I. Incomplete evidence": [
+    {
+      "scope_kind": "source",
+      "scope_key": "fabric.semantic_model_definition",
+      "completeness_status": "failed"
+    },
+    {
+      "scope_kind": "source",
+      "scope_key": "fabric.semantic_model_definition",
+      "completeness_status": "failed"
+    },
+    {
+      "scope_kind": "source",
+      "scope_key": "fabric.semantic_model_definition",
+      "completeness_status": "failed"
+    },
+    {
+      "scope_kind": "source",
+      "scope_key": "fabric.semantic_model_definition",
+      "completeness_status": "failed"
+    },
+    {
+      "scope_kind": "source",
+      "scope_key": "fabric.report_definition",
+      "completeness_status": "pending"
+    },
+    {
+      "scope_kind": "source",
+      "scope_key": "fabric.semantic_model_definition",
+      "completeness_status": "pending"
+    },
+    {
+      "scope_kind": "source",
+      "scope_key": "fabric.semantic_model_definition",
+      "completeness_status": "pending"
+    },
+    {
+      "scope_kind": "source",
+      "scope_key": "powerbi.workspace_scanner",
+      "completeness_status": "pending"
+    },
+    {
+      "scope_kind": "source",
+      "scope_key": "powerbi.workspace_scanner",
+      "completeness_status": "pending"
+    },
+    {
+      "scope_kind": "source",
+      "scope_key": "fabric.items",
+      "completeness_status": "unauthorized"
+    },
+    {
+      "scope_kind": "source",
+      "scope_key": "fabric.items",
+      "completeness_status": "unauthorized"
+    },
+    {
+      "scope_kind": "source",
+      "scope_key": "fabric.report_definition",
+      "completeness_status": "unauthorized"
+    },
+    {
+      "scope_kind": "source",
+      "scope_key": "fabric.semantic_model_definition",
+      "completeness_status": "unauthorized"
+    },
+    {
+      "scope_kind": "source",
+      "scope_key": "fabric.semantic_model_definition",
+      "completeness_status": "unauthorized"
+    },
+    {
+      "scope_kind": "source",
+      "scope_key": "fabric.semantic_model_definition",
+      "completeness_status": "unauthorized"
+    },
+    {
+      "scope_kind": "source",
+      "scope_key": "powerbi.refresh_history",
+      "completeness_status": "unauthorized"
+    },
+    {
+      "scope_kind": "source",
+      "scope_key": "powerbi.refresh_history",
+      "completeness_status": "unauthorized"
+    },
+    {
+      "scope_kind": "source",
+      "scope_key": "powerbi.refresh_history",
+      "completeness_status": "unauthorized"
+    }
+  ],
+  "Example J. Source conflicts": [
+    {
+      "workspace_key": "0de64a64b3cf730f5275f029d5dd704ec5da3f7c6386b10dd88ae3d90f8298bc",
+      "source_id": "fabric.admin_workspaces",
+      "workspace_name": "Kinfield Workspace 3",
+      "capacity_id": null
+    },
+    {
+      "workspace_key": "0de64a64b3cf730f5275f029d5dd704ec5da3f7c6386b10dd88ae3d90f8298bc",
+      "source_id": "powerbi.workspace_scanner",
+      "workspace_name": "Kinfield Workspace 3",
+      "capacity_id": "6d0e541e-6b60-8ca6-2409-f11dc553b7b3"
+    },
+    {
+      "workspace_key": "0de64a64b3cf730f5275f029d5dd704ec5da3f7c6386b10dd88ae3d90f8298bc",
+      "source_id": "powerbi.workspace_scanner",
+      "workspace_name": "Kinfield Workspace 3",
+      "capacity_id": "6d0e541e-6b60-8ca6-2409-f11dc553b7b3"
+    },
+    {
+      "workspace_key": "144a5214aaff8b705bf8b14b0b4229e6388598444812a0ba232a1e2919c1f165",
+      "source_id": "fabric.admin_workspaces",
+      "workspace_name": "Kinfield Workspace 2",
+      "capacity_id": null
+    },
+    {
+      "workspace_key": "144a5214aaff8b705bf8b14b0b4229e6388598444812a0ba232a1e2919c1f165",
+      "source_id": "powerbi.workspace_scanner",
+      "workspace_name": "Kinfield Workspace 2",
+      "capacity_id": "6d0e541e-6b60-8ca6-2409-f11dc553b7b3"
+    },
+    {
+      "workspace_key": "144a5214aaff8b705bf8b14b0b4229e6388598444812a0ba232a1e2919c1f165",
+      "source_id": "powerbi.workspace_scanner",
+      "workspace_name": "Kinfield Workspace 2",
+      "capacity_id": "6d0e541e-6b60-8ca6-2409-f11dc553b7b3"
+    },
+    {
+      "workspace_key": "4f8392fcde5741452cd004c9cc44759fee4ebb4028d3a96664e13788b23687f2",
+      "source_id": "fabric.admin_workspaces",
+      "workspace_name": "Kinfield Workspace 1",
+      "capacity_id": null
+    },
+    {
+      "workspace_key": "4f8392fcde5741452cd004c9cc44759fee4ebb4028d3a96664e13788b23687f2",
+      "source_id": "powerbi.workspace_scanner",
+      "workspace_name": "Kinfield Workspace 1",
+      "capacity_id": "6d0e541e-6b60-8ca6-2409-f11dc553b7b3"
+    },
+    {
+      "workspace_key": "4f8392fcde5741452cd004c9cc44759fee4ebb4028d3a96664e13788b23687f2",
+      "source_id": "powerbi.workspace_scanner",
+      "workspace_name": "Kinfield Workspace 1",
+      "capacity_id": "6d0e541e-6b60-8ca6-2409-f11dc553b7b3"
+    }
+  ],
+  "Example K. Evidence traceability": [
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "workspace_name": "Kinfield Workspace 1",
+      "source_observation_id": "obs-b26cd710d0f0ebd73fd138b033ede38b",
+      "payload_id": "7e5cf15585e7f9e05b5a213d82eab9e1f7d1b24a10516f03584f094c0c7648ff",
+      "source_id": "fabric.admin_workspaces",
+      "origin": "simulated_api"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "workspace_name": "Kinfield Workspace 1",
+      "source_observation_id": "obs-9d7032704f846506c8b397a752d17b24",
+      "payload_id": "7fff3b82c5a872b500542c0cd5cc448bb9db672148be17696671bf8d590e5e7d",
+      "source_id": "powerbi.workspace_scanner",
+      "origin": "simulated_api"
+    },
+    {
+      "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+      "workspace_name": "Kinfield Workspace 1",
+      "source_observation_id": "obs-b05a5594484b4f5d6950cfc985e59ba1",
+      "payload_id": "7fff3b82c5a872b500542c0cd5cc448bb9db672148be17696671bf8d590e5e7d",
+      "source_id": "powerbi.workspace_scanner",
+      "origin": "simulated_api"
+    },
+    {
+      "workspace_id": "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+      "workspace_name": "Kinfield Workspace 3",
+      "source_observation_id": "obs-a807c84bedb0f87bbb1df5d97544f224",
+      "payload_id": "af0a89981b2c02fa55902afcadeddb113408c85a26e1412410689b4fe63bc446",
+      "source_id": "fabric.admin_workspaces",
+      "origin": "simulated_api"
+    },
+    {
+      "workspace_id": "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+      "workspace_name": "Kinfield Workspace 3",
+      "source_observation_id": "obs-9d7032704f846506c8b397a752d17b24",
+      "payload_id": "7fff3b82c5a872b500542c0cd5cc448bb9db672148be17696671bf8d590e5e7d",
+      "source_id": "powerbi.workspace_scanner",
+      "origin": "simulated_api"
+    },
+    {
+      "workspace_id": "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+      "workspace_name": "Kinfield Workspace 3",
+      "source_observation_id": "obs-b05a5594484b4f5d6950cfc985e59ba1",
+      "payload_id": "7fff3b82c5a872b500542c0cd5cc448bb9db672148be17696671bf8d590e5e7d",
+      "source_id": "powerbi.workspace_scanner",
+      "origin": "simulated_api"
+    },
+    {
+      "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+      "workspace_name": "Kinfield Workspace 2",
+      "source_observation_id": "obs-b26cd710d0f0ebd73fd138b033ede38b",
+      "payload_id": "7e5cf15585e7f9e05b5a213d82eab9e1f7d1b24a10516f03584f094c0c7648ff",
+      "source_id": "fabric.admin_workspaces",
+      "origin": "simulated_api"
+    },
+    {
+      "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+      "workspace_name": "Kinfield Workspace 2",
+      "source_observation_id": "obs-9d7032704f846506c8b397a752d17b24",
+      "payload_id": "7fff3b82c5a872b500542c0cd5cc448bb9db672148be17696671bf8d590e5e7d",
+      "source_id": "powerbi.workspace_scanner",
+      "origin": "simulated_api"
+    },
+    {
+      "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+      "workspace_name": "Kinfield Workspace 2",
+      "source_observation_id": "obs-b05a5594484b4f5d6950cfc985e59ba1",
+      "payload_id": "7fff3b82c5a872b500542c0cd5cc448bb9db672148be17696671bf8d590e5e7d",
+      "source_id": "powerbi.workspace_scanner",
+      "origin": "simulated_api"
+    }
+  ],
+  "Example L": [
+    [
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "06ee99b0-fcaa-df84-eb27-daf8e33d0acf",
+        "artifact_name": "Ops Dashboard",
+        "artifact_type": "Dashboard"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "06ee99b0-fcaa-df84-eb27-daf8e33d0acf",
+        "artifact_name": "Ops Dashboard",
+        "artifact_type": "Dashboard"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "a3cda4e6-0014-36e5-fcc0-65444be0b08f",
+        "artifact_name": "Prep Flow",
+        "artifact_type": "Dataflow"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "a3cda4e6-0014-36e5-fcc0-65444be0b08f",
+        "artifact_name": "Prep Flow",
+        "artifact_type": "Dataflow"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "54cc2696-25e0-ae94-d822-bec662e5ba35",
+        "artifact_name": "Paginated Inventory",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "b0328991-9d41-ee52-a5be-65dd2e01505b",
+        "artifact_name": "Unsafe Path Report",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "bc2d6091-5813-02b5-8b3e-c6b2469b3072",
+        "artifact_name": "Restricted Report",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "b0328991-9d41-ee52-a5be-65dd2e01505b",
+        "artifact_name": "Unsafe Path Report",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "bf140288-f151-cf9f-e00b-b8a7a7f72d43",
+        "artifact_name": "Malformed Definition",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "54cc2696-25e0-ae94-d822-bec662e5ba35",
+        "artifact_name": "Paginated Inventory",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "0692b304-977c-03e5-40ba-71e6d9b1c399",
+        "artifact_name": "Report 1",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "bc2d6091-5813-02b5-8b3e-c6b2469b3072",
+        "artifact_name": "Restricted Report",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "5eb248b4-2697-7727-1ed5-6baef7451786",
+        "artifact_name": "Customer Overview",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "e18a9d52-e807-1fd9-140f-6f62047513a9",
+        "artifact_name": "Profitability Analysis",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "e18a9d52-e807-1fd9-140f-6f62047513a9",
+        "artifact_name": "Profitability Analysis",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "ec6c7718-2445-b9e6-1172-c328b7acc143",
+        "artifact_name": "Sales Performance",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "0692b304-977c-03e5-40ba-71e6d9b1c399",
+        "artifact_name": "Report 1",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "5eb248b4-2697-7727-1ed5-6baef7451786",
+        "artifact_name": "Customer Overview",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "bf140288-f151-cf9f-e00b-b8a7a7f72d43",
+        "artifact_name": "Malformed Definition",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "b0328991-9d41-ee52-a5be-65dd2e01505b",
+        "artifact_name": "Unsafe Path Report",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "ec6c7718-2445-b9e6-1172-c328b7acc143",
+        "artifact_name": "Sales Performance",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "0692b304-977c-03e5-40ba-71e6d9b1c399",
+        "artifact_name": "Report 1",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "ec6c7718-2445-b9e6-1172-c328b7acc143",
+        "artifact_name": "Sales Performance",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "e18a9d52-e807-1fd9-140f-6f62047513a9",
+        "artifact_name": "Profitability Analysis",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "5eb248b4-2697-7727-1ed5-6baef7451786",
+        "artifact_name": "Customer Overview",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "bc2d6091-5813-02b5-8b3e-c6b2469b3072",
+        "artifact_name": "Restricted Report",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "54cc2696-25e0-ae94-d822-bec662e5ba35",
+        "artifact_name": "Paginated Inventory",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "bf140288-f151-cf9f-e00b-b8a7a7f72d43",
+        "artifact_name": "Malformed Definition",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "0692b304-977c-03e5-40ba-71e6d9b1c399",
+        "artifact_name": "Report 1",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "0c3c9d75-06b5-d6d8-29a8-ff801b7f11c6",
+        "artifact_name": "Restricted Model",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "b541db2e-edf1-0f6e-f563-d207e69c2ceb",
+        "artifact_name": "Model 1",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "0c3c9d75-06b5-d6d8-29a8-ff801b7f11c6",
+        "artifact_name": "Restricted Model",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "d9ac5a1e-6b46-581a-3868-e492850b1ae6",
+        "artifact_name": "Malformed Model",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "e40f9075-db46-c6dd-fcba-8dc5736cc318",
+        "artifact_name": "Unsafe Model",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "22029be0-0c14-64a3-9fa5-aa231aa78744",
+        "artifact_name": "Unbound Model",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+        "artifact_name": "Model 1",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+        "artifact_name": "Model 1",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+        "artifact_name": "Model 1",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "0c3c9d75-06b5-d6d8-29a8-ff801b7f11c6",
+        "artifact_name": "Restricted Model",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "22029be0-0c14-64a3-9fa5-aa231aa78744",
+        "artifact_name": "Unbound Model",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+        "artifact_name": "Model 1",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "e40f9075-db46-c6dd-fcba-8dc5736cc318",
+        "artifact_name": "Unsafe Model",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "d9ac5a1e-6b46-581a-3868-e492850b1ae6",
+        "artifact_name": "Malformed Model",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "22029be0-0c14-64a3-9fa5-aa231aa78744",
+        "artifact_name": "Unbound Model",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "e40f9075-db46-c6dd-fcba-8dc5736cc318",
+        "artifact_name": "Unsafe Model",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "22029be0-0c14-64a3-9fa5-aa231aa78744",
+        "artifact_name": "Unbound Model",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "e40f9075-db46-c6dd-fcba-8dc5736cc318",
+        "artifact_name": "Unsafe Model",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "b541db2e-edf1-0f6e-f563-d207e69c2ceb",
+        "artifact_name": "Model 1",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "0c3c9d75-06b5-d6d8-29a8-ff801b7f11c6",
+        "artifact_name": "Restricted Model",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "d9ac5a1e-6b46-581a-3868-e492850b1ae6",
+        "artifact_name": "Malformed Model",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "b541db2e-edf1-0f6e-f563-d207e69c2ceb",
+        "artifact_name": "Model 1",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "d9ac5a1e-6b46-581a-3868-e492850b1ae6",
+        "artifact_name": "Malformed Model",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+        "artifact_name": "Model 1",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "artifact_id": "b541db2e-edf1-0f6e-f563-d207e69c2ceb",
+        "artifact_name": "Model 1",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+        "artifact_id": "1bca0e88-af40-b0f1-31ac-91a88deed5f0",
+        "artifact_name": "Report 3",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+        "artifact_id": "1bca0e88-af40-b0f1-31ac-91a88deed5f0",
+        "artifact_name": "Report 3",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+        "artifact_id": "1bca0e88-af40-b0f1-31ac-91a88deed5f0",
+        "artifact_name": "Report 3",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+        "artifact_id": "e4c060c4-0d70-24b4-2b1a-f979b4ad1ebd",
+        "artifact_name": "Model 3",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+        "artifact_id": "e4c060c4-0d70-24b4-2b1a-f979b4ad1ebd",
+        "artifact_name": "Model 3",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+        "artifact_id": "e4c060c4-0d70-24b4-2b1a-f979b4ad1ebd",
+        "artifact_name": "Model 3",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+        "artifact_id": "e4c060c4-0d70-24b4-2b1a-f979b4ad1ebd",
+        "artifact_name": "Model 3",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+        "artifact_id": "8c3a31a8-d63c-6c55-53f0-0cc6a5c14030",
+        "artifact_name": "Operational Performance",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+        "artifact_id": "e4e25f9b-c66e-4139-5b2f-880e560ba2bd",
+        "artifact_name": "Report 2",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+        "artifact_id": "b1c9bc25-f508-4abe-5b3e-caf893d53fcc",
+        "artifact_name": "Sales Performance",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+        "artifact_id": "8c3a31a8-d63c-6c55-53f0-0cc6a5c14030",
+        "artifact_name": "Operational Performance",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+        "artifact_id": "b1c9bc25-f508-4abe-5b3e-caf893d53fcc",
+        "artifact_name": "Sales Performance",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+        "artifact_id": "620f5a58-b77c-1805-fede-83221c3db520",
+        "artifact_name": "Report 1",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+        "artifact_id": "e4e25f9b-c66e-4139-5b2f-880e560ba2bd",
+        "artifact_name": "Report 2",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+        "artifact_id": "b1c9bc25-f508-4abe-5b3e-caf893d53fcc",
+        "artifact_name": "Sales Performance",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+        "artifact_id": "620f5a58-b77c-1805-fede-83221c3db520",
+        "artifact_name": "Report 1",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+        "artifact_id": "e4e25f9b-c66e-4139-5b2f-880e560ba2bd",
+        "artifact_name": "Report 2",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+        "artifact_id": "8c3a31a8-d63c-6c55-53f0-0cc6a5c14030",
+        "artifact_name": "Operational Performance",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+        "artifact_id": "620f5a58-b77c-1805-fede-83221c3db520",
+        "artifact_name": "Report 1",
+        "artifact_type": "Report"
+      },
+      {
+        "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+        "artifact_id": "7d80da8d-051b-e529-b637-796328910224",
+        "artifact_name": "Model 2",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+        "artifact_id": "7d80da8d-051b-e529-b637-796328910224",
+        "artifact_name": "Model 2",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+        "artifact_id": "7d80da8d-051b-e529-b637-796328910224",
+        "artifact_name": "Model 2",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+        "artifact_id": "574edcf1-7844-540b-386e-745cc0ac5c40",
+        "artifact_name": "Model 1",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+        "artifact_id": "574edcf1-7844-540b-386e-745cc0ac5c40",
+        "artifact_name": "Model 1",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+        "artifact_id": "7d80da8d-051b-e529-b637-796328910224",
+        "artifact_name": "Model 2",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+        "artifact_id": "574edcf1-7844-540b-386e-745cc0ac5c40",
+        "artifact_name": "Model 1",
+        "artifact_type": "SemanticModel"
+      },
+      {
+        "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+        "artifact_id": "574edcf1-7844-540b-386e-745cc0ac5c40",
+        "artifact_name": "Model 1",
+        "artifact_type": "SemanticModel"
+      }
+    ],
+    [
+      {
+        "principal_id": "61effb86-7cd4-e562-a50d-8d237cef3f77",
+        "principal_type": "Group",
+        "membership_kind": "direct",
+        "member_principal_id": "c60d5c4e-4ff4-09e8-0cd7-0ed86af85241"
+      },
+      {
+        "principal_id": "61effb86-7cd4-e562-a50d-8d237cef3f77",
+        "principal_type": "Group",
+        "membership_kind": "transitive_source",
+        "member_principal_id": "c60d5c4e-4ff4-09e8-0cd7-0ed86af85241"
+      },
+      {
+        "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+        "principal_type": "Group",
+        "membership_kind": "direct",
+        "member_principal_id": "61effb86-7cd4-e562-a50d-8d237cef3f77"
+      },
+      {
+        "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+        "principal_type": "Group",
+        "membership_kind": "direct",
+        "member_principal_id": "038842ac-7c48-4806-bf99-2708636921b9"
+      },
+      {
+        "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+        "principal_type": "Group",
+        "membership_kind": "direct",
+        "member_principal_id": "a90508f0-a332-b28b-71cb-f64f29905a46"
+      },
+      {
+        "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+        "principal_type": "Group",
+        "membership_kind": "transitive_source",
+        "member_principal_id": "038842ac-7c48-4806-bf99-2708636921b9"
+      },
+      {
+        "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+        "principal_type": "Group",
+        "membership_kind": "transitive_source",
+        "member_principal_id": "a90508f0-a332-b28b-71cb-f64f29905a46"
+      },
+      {
+        "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+        "principal_type": "Group",
+        "membership_kind": "transitive_source",
+        "member_principal_id": "c60d5c4e-4ff4-09e8-0cd7-0ed86af85241"
+      }
+    ],
+    [
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "workspace_role": "Admin",
+        "principal_type": "User"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "workspace_role": "Admin",
+        "principal_type": "User"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "workspace_role": "Admin",
+        "principal_type": "User"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+        "workspace_role": "Admin",
+        "principal_type": "ServicePrincipal"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+        "workspace_role": "Admin",
+        "principal_type": "ServicePrincipal"
+      },
+      {
+        "workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+        "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+        "workspace_role": "Admin",
+        "principal_type": "ServicePrincipal"
+      },
+      {
+        "workspace_id": "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "workspace_role": "Admin",
+        "principal_type": "User"
+      },
+      {
+        "workspace_id": "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "workspace_role": "Admin",
+        "principal_type": "User"
+      },
+      {
+        "workspace_id": "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "workspace_role": "Admin",
+        "principal_type": "User"
+      },
+      {
+        "workspace_id": "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+        "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+        "workspace_role": "None",
+        "principal_type": "ServicePrincipal"
+      },
+      {
+        "workspace_id": "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+        "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+        "workspace_role": "None",
+        "principal_type": "ServicePrincipal"
+      },
+      {
+        "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "workspace_role": "Admin",
+        "principal_type": "User"
+      },
+      {
+        "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "workspace_role": "Admin",
+        "principal_type": "User"
+      },
+      {
+        "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "workspace_role": "Admin",
+        "principal_type": "User"
+      },
+      {
+        "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+        "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+        "workspace_role": "None",
+        "principal_type": "ServicePrincipal"
+      },
+      {
+        "workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+        "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+        "workspace_role": "None",
+        "principal_type": "ServicePrincipal"
+      }
+    ],
+    [
+      {
+        "artifact_id": "0692b304-977c-03e5-40ba-71e6d9b1c399",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "access_right": "ReadWrite",
+        "evidence_source": "powerbi.workspace_scanner"
+      },
+      {
+        "artifact_id": "0692b304-977c-03e5-40ba-71e6d9b1c399",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "access_right": "ReadWrite",
+        "evidence_source": "powerbi.admin_reports"
+      },
+      {
+        "artifact_id": "0692b304-977c-03e5-40ba-71e6d9b1c399",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "access_right": "ReadWrite",
+        "evidence_source": "powerbi.workspace_scanner"
+      },
+      {
+        "artifact_id": "0692b304-977c-03e5-40ba-71e6d9b1c399",
+        "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+        "access_right": "Read",
+        "evidence_source": "powerbi.workspace_scanner"
+      },
+      {
+        "artifact_id": "0692b304-977c-03e5-40ba-71e6d9b1c399",
+        "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+        "access_right": "Read",
+        "evidence_source": "powerbi.admin_reports"
+      },
+      {
+        "artifact_id": "0692b304-977c-03e5-40ba-71e6d9b1c399",
+        "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+        "access_right": "Read",
+        "evidence_source": "powerbi.workspace_scanner"
+      },
+      {
+        "artifact_id": "1bca0e88-af40-b0f1-31ac-91a88deed5f0",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "access_right": "ReadWrite",
+        "evidence_source": "powerbi.admin_reports"
+      },
+      {
+        "artifact_id": "1bca0e88-af40-b0f1-31ac-91a88deed5f0",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "access_right": "ReadWrite",
+        "evidence_source": "powerbi.workspace_scanner"
+      },
+      {
+        "artifact_id": "1bca0e88-af40-b0f1-31ac-91a88deed5f0",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "access_right": "ReadWrite",
+        "evidence_source": "powerbi.workspace_scanner"
+      },
+      {
+        "artifact_id": "1bca0e88-af40-b0f1-31ac-91a88deed5f0",
+        "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+        "access_right": "Read",
+        "evidence_source": "powerbi.workspace_scanner"
+      },
+      {
+        "artifact_id": "1bca0e88-af40-b0f1-31ac-91a88deed5f0",
+        "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+        "access_right": "Read",
+        "evidence_source": "powerbi.admin_reports"
+      },
+      {
+        "artifact_id": "1bca0e88-af40-b0f1-31ac-91a88deed5f0",
+        "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+        "access_right": "Read",
+        "evidence_source": "powerbi.workspace_scanner"
+      },
+      {
+        "artifact_id": "22222222-2222-2222-2222-222222222222",
+        "principal_id": "66666666-6666-6666-6666-666666666666",
+        "access_right": "Read",
+        "evidence_source": "supplementary.item_permissions"
+      },
+      {
+        "artifact_id": "620f5a58-b77c-1805-fede-83221c3db520",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "access_right": "ReadWrite",
+        "evidence_source": "powerbi.admin_reports"
+      },
+      {
+        "artifact_id": "620f5a58-b77c-1805-fede-83221c3db520",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "access_right": "ReadWrite",
+        "evidence_source": "powerbi.workspace_scanner"
+      },
+      {
+        "artifact_id": "620f5a58-b77c-1805-fede-83221c3db520",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "access_right": "ReadWrite",
+        "evidence_source": "powerbi.workspace_scanner"
+      },
+      {
+        "artifact_id": "620f5a58-b77c-1805-fede-83221c3db520",
+        "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+        "access_right": "Read",
+        "evidence_source": "powerbi.workspace_scanner"
+      },
+      {
+        "artifact_id": "620f5a58-b77c-1805-fede-83221c3db520",
+        "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+        "access_right": "Read",
+        "evidence_source": "powerbi.workspace_scanner"
+      },
+      {
+        "artifact_id": "620f5a58-b77c-1805-fede-83221c3db520",
+        "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+        "access_right": "Read",
+        "evidence_source": "powerbi.admin_reports"
+      },
+      {
+        "artifact_id": "7d80da8d-051b-e529-b637-796328910224",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "access_right": "ReadWrite",
+        "evidence_source": "powerbi.workspace_scanner"
+      },
+      {
+        "artifact_id": "7d80da8d-051b-e529-b637-796328910224",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "access_right": "ReadWrite",
+        "evidence_source": "powerbi.admin_datasets"
+      },
+      {
+        "artifact_id": "7d80da8d-051b-e529-b637-796328910224",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "access_right": "ReadWrite",
+        "evidence_source": "powerbi.admin_datasets"
+      },
+      {
+        "artifact_id": "7d80da8d-051b-e529-b637-796328910224",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "access_right": "ReadWrite",
+        "evidence_source": "powerbi.workspace_scanner"
+      },
+      {
+        "artifact_id": "7d80da8d-051b-e529-b637-796328910224",
+        "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+        "access_right": "Read",
+        "evidence_source": "powerbi.admin_datasets"
+      },
+      {
+        "artifact_id": "7d80da8d-051b-e529-b637-796328910224",
+        "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+        "access_right": "Read",
+        "evidence_source": "powerbi.admin_datasets"
+      },
+      {
+        "artifact_id": "7d80da8d-051b-e529-b637-796328910224",
+        "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+        "access_right": "Read",
+        "evidence_source": "powerbi.workspace_scanner"
+      },
+      {
+        "artifact_id": "7d80da8d-051b-e529-b637-796328910224",
+        "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+        "access_right": "Read",
+        "evidence_source": "powerbi.workspace_scanner"
+      },
+      {
+        "artifact_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "access_right": "ReadWrite",
+        "evidence_source": "powerbi.admin_datasets"
+      },
+      {
+        "artifact_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "access_right": "ReadWrite",
+        "evidence_source": "powerbi.workspace_scanner"
+      },
+      {
+        "artifact_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "access_right": "ReadWrite",
+        "evidence_source": "powerbi.admin_datasets"
+      },
+      {
+        "artifact_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "access_right": "ReadWrite",
+        "evidence_source": "powerbi.workspace_scanner"
+      },
+      {
+        "artifact_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+        "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+        "access_right": "Read",
+        "evidence_source": "powerbi.workspace_scanner"
+      },
+      {
+        "artifact_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+        "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+        "access_right": "Read",
+        "evidence_source": "powerbi.admin_datasets"
+      },
+      {
+        "artifact_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+        "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+        "access_right": "Read",
+        "evidence_source": "powerbi.workspace_scanner"
+      },
+      {
+        "artifact_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+        "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+        "access_right": "Read",
+        "evidence_source": "powerbi.admin_datasets"
+      },
+      {
+        "artifact_id": "b541db2e-edf1-0f6e-f563-d207e69c2ceb",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "access_right": "ReadWrite",
+        "evidence_source": "powerbi.workspace_scanner"
+      },
+      {
+        "artifact_id": "b541db2e-edf1-0f6e-f563-d207e69c2ceb",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "access_right": "ReadWrite",
+        "evidence_source": "powerbi.admin_datasets"
+      },
+      {
+        "artifact_id": "b541db2e-edf1-0f6e-f563-d207e69c2ceb",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "access_right": "ReadWrite",
+        "evidence_source": "powerbi.workspace_scanner"
+      },
+      {
+        "artifact_id": "b541db2e-edf1-0f6e-f563-d207e69c2ceb",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "access_right": "ReadWrite",
+        "evidence_source": "powerbi.admin_datasets"
+      },
+      {
+        "artifact_id": "b541db2e-edf1-0f6e-f563-d207e69c2ceb",
+        "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+        "access_right": "Read",
+        "evidence_source": "powerbi.workspace_scanner"
+      },
+      {
+        "artifact_id": "b541db2e-edf1-0f6e-f563-d207e69c2ceb",
+        "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+        "access_right": "Read",
+        "evidence_source": "powerbi.admin_datasets"
+      },
+      {
+        "artifact_id": "b541db2e-edf1-0f6e-f563-d207e69c2ceb",
+        "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+        "access_right": "Read",
+        "evidence_source": "powerbi.workspace_scanner"
+      },
+      {
+        "artifact_id": "b541db2e-edf1-0f6e-f563-d207e69c2ceb",
+        "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+        "access_right": "Read",
+        "evidence_source": "powerbi.admin_datasets"
+      },
+      {
+        "artifact_id": "e4c060c4-0d70-24b4-2b1a-f979b4ad1ebd",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "access_right": "ReadWrite",
+        "evidence_source": "powerbi.workspace_scanner"
+      },
+      {
+        "artifact_id": "e4c060c4-0d70-24b4-2b1a-f979b4ad1ebd",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "access_right": "ReadWrite",
+        "evidence_source": "powerbi.workspace_scanner"
+      },
+      {
+        "artifact_id": "e4c060c4-0d70-24b4-2b1a-f979b4ad1ebd",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "access_right": "ReadWrite",
+        "evidence_source": "powerbi.admin_datasets"
+      },
+      {
+        "artifact_id": "e4c060c4-0d70-24b4-2b1a-f979b4ad1ebd",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "access_right": "ReadWrite",
+        "evidence_source": "powerbi.admin_datasets"
+      },
+      {
+        "artifact_id": "e4c060c4-0d70-24b4-2b1a-f979b4ad1ebd",
+        "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+        "access_right": "Read",
+        "evidence_source": "powerbi.workspace_scanner"
+      },
+      {
+        "artifact_id": "e4c060c4-0d70-24b4-2b1a-f979b4ad1ebd",
+        "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+        "access_right": "Read",
+        "evidence_source": "powerbi.admin_datasets"
+      },
+      {
+        "artifact_id": "e4c060c4-0d70-24b4-2b1a-f979b4ad1ebd",
+        "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+        "access_right": "Read",
+        "evidence_source": "powerbi.admin_datasets"
+      },
+      {
+        "artifact_id": "e4c060c4-0d70-24b4-2b1a-f979b4ad1ebd",
+        "principal_id": "7e199615-e60e-87a3-f439-3bf6422797e0",
+        "access_right": "Read",
+        "evidence_source": "powerbi.workspace_scanner"
+      },
+      {
+        "artifact_id": "e4e25f9b-c66e-4139-5b2f-880e560ba2bd",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "access_right": "ReadWrite",
+        "evidence_source": "powerbi.workspace_scanner"
+      },
+      {
+        "artifact_id": "e4e25f9b-c66e-4139-5b2f-880e560ba2bd",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "access_right": "ReadWrite",
+        "evidence_source": "powerbi.admin_reports"
+      },
+      {
+        "artifact_id": "e4e25f9b-c66e-4139-5b2f-880e560ba2bd",
+        "principal_id": "038842ac-7c48-4806-bf99-2708636921b9",
+        "access_right": "ReadWrite",
+        "evidence_source": "powerbi.workspace_scanner"
+      },
+      {
+        "artifact_id": "e4e25f9b-c66e-4139-5b2f-880e560ba2bd",
+        "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+        "access_right": "Read",
+        "evidence_source": "powerbi.workspace_scanner"
+      },
+      {
+        "artifact_id": "e4e25f9b-c66e-4139-5b2f-880e560ba2bd",
+        "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+        "access_right": "Read",
+        "evidence_source": "powerbi.admin_reports"
+      },
+      {
+        "artifact_id": "e4e25f9b-c66e-4139-5b2f-880e560ba2bd",
+        "principal_id": "215bdd67-de32-b3ad-1686-acd0b70fe342",
+        "access_right": "Read",
+        "evidence_source": "powerbi.workspace_scanner"
+      }
+    ]
+  ]
+}

@@ -1,6 +1,6 @@
 # Silver consumer and use-case matrix
 
-Status: proposed DE-06A design.
+Status: approved architecture. DE-06B implemented inventory, identity, access, completeness, and provenance contracts. Structural, activity, licensing, and governance contracts remain later phases.
 
 | Consumer | Required Silver contracts |
 | --- | --- |

@@ -1,6 +1,6 @@
 # Silver to Gold compatibility plan
 
-Status: proposed DE-06A design. The compatibility layer is not implemented in this phase.
+Status: approved architecture. DE-06B kept Gold on legacy Silver. Compatibility views that feed Gold remain unimplemented.
 
 ## Current Gold inputs
 

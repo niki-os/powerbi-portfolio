@@ -236,6 +236,30 @@ def main(argv: list[str] | None = None) -> int:
     restricted = sub.add_parser("inspect-bronze-payload", help="Print a restricted original payload. Requires --restricted.")
     restricted.add_argument("--observation", required=True)
     restricted.add_argument("--restricted", action="store_true")
+    sub.add_parser("validate-silver-contracts", help="Validate approved Silver machine-readable contracts.")
+    plan_silver = sub.add_parser("plan-silver-v2", help="Plan a Silver v2 transformation without writing tables.")
+    plan_silver.add_argument("--bronze", help="Bronze runtime directory. Defaults to --runtime.")
+    plan_silver.add_argument("--baseline", default="kinfield-metadata-acquisition-1")
+    plan_silver.add_argument("--cutoff")
+    plan_silver.add_argument("--output", help="Silver v2 output directory. Defaults to <runtime>/silver-v2.")
+    transform_silver = sub.add_parser("transform-silver-v2", help="Transform DE-06B Silver v2 domains from Bronze evidence.")
+    transform_silver.add_argument("--bronze", help="Bronze runtime directory. Defaults to --runtime.")
+    transform_silver.add_argument("--baseline", default="kinfield-metadata-acquisition-1")
+    transform_silver.add_argument("--cutoff")
+    transform_silver.add_argument("--mode", default="full", choices=["full", "incremental"])
+    transform_silver.add_argument("--output", help="Silver v2 output directory. Defaults to <runtime>/silver-v2.")
+    inspect_silver = sub.add_parser("inspect-silver-v2", help="Inspect Silver v2 transformation status and tables.")
+    inspect_silver.add_argument("--baseline", default="kinfield-metadata-acquisition-1")
+    inspect_silver.add_argument("--output", help="Silver v2 output directory. Defaults to <runtime>/silver-v2.")
+    inspect_silver.add_argument("--table")
+    query_silver = sub.add_parser("query-silver-v2", help="Run DuckDB SQL against Silver v2 Parquet output.")
+    query_silver.add_argument("--baseline", default="kinfield-metadata-acquisition-1")
+    query_silver.add_argument("--output", help="Silver v2 output directory. Defaults to <runtime>/silver-v2.")
+    query_silver.add_argument("--sql", required=True)
+    publish_silver = sub.add_parser("publish-silver-samples", help="Publish approved fictional Silver v2 CSV samples.")
+    publish_silver.add_argument("--baseline", default="kinfield-metadata-acquisition-1")
+    publish_silver.add_argument("--silver", help="Silver v2 output directory. Defaults to <runtime>/silver-v2.")
+    publish_silver.add_argument("--destination", default="sample-data/silver")
 
     args = parser.parse_args(_hoist_globals(list(argv) if argv is not None else sys.argv[1:]))
     if args.version:
@@ -526,6 +550,15 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{len(summary['incomplete'])} source extraction(s) incomplete.", file=sys.stderr)
             return 1
         return 0
+    if args.command in {
+        "validate-silver-contracts",
+        "plan-silver-v2",
+        "transform-silver-v2",
+        "inspect-silver-v2",
+        "query-silver-v2",
+        "publish-silver-samples",
+    }:
+        return _handle_silver_v2_command(args, root, runtime)
     try:
         window = parse_window(args.window) if args.window else default_window(config)
     except ConfigError as exc:
@@ -591,6 +624,80 @@ def _consolidated_metadata_summary(runtime: Path, summary: dict) -> dict:
             "Raw expressions and definition payloads are excluded from this summary.",
         ],
     }
+
+
+def _handle_silver_v2_command(args, root: Path, runtime: Path) -> int:
+    from platform_intelligence.silver_v2.context import TransformContext
+    from platform_intelligence.silver_v2.contracts import load_contracts
+    from platform_intelligence.silver_v2.exploration import query
+    from platform_intelligence.silver_v2.publication import PublicationError, publish_samples
+    from platform_intelligence.silver_v2.runner import plan, transform
+    from platform_intelligence.silver_v2 import SCHEMA_VERSION
+
+    if args.command == "validate-silver-contracts":
+        contracts = load_contracts(root)
+        print(f"Silver contracts {contracts['catalog'].get('schema_version')} are valid. {len(contracts['catalog']['tables'])} tables.")
+        return 0
+    output_root = Path(getattr(args, "output", None) or getattr(args, "silver", None) or (root / "runtime" / "silver-v2")).resolve()
+    bronze = Path(getattr(args, "bronze", None) or runtime).resolve()
+    baseline = getattr(args, "baseline", "kinfield-metadata-acquisition-1")
+    current = output_root / baseline / SCHEMA_VERSION / "current"
+    if args.command == "plan-silver-v2":
+        context = TransformContext(root, bronze, output_root, baseline, getattr(args, "cutoff", None))
+        print(json.dumps(plan(context), indent=2, sort_keys=True))
+        return 0
+    if args.command == "transform-silver-v2":
+        context = TransformContext(
+            root,
+            bronze,
+            output_root,
+            baseline,
+            getattr(args, "cutoff", None),
+            mode=getattr(args, "mode", "full"),
+        )
+        try:
+            manifest = transform(context)
+        except Exception as exc:
+            print(f"Silver v2 transformation failed: {exc}", file=sys.stderr)
+            return 1
+        print(json.dumps({key: manifest[key] for key in manifest if key != "tables"}, indent=2, sort_keys=True))
+        print(json.dumps({name: item["row_count"] for name, item in manifest["tables"].items()}, indent=2, sort_keys=True))
+        return 0
+    if args.command == "inspect-silver-v2":
+        manifest_path = current / "manifest.json"
+        if not manifest_path.is_file():
+            print("Silver v2 output is missing. Run transform-silver-v2 first.", file=sys.stderr)
+            return 2
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if args.table:
+            print(json.dumps(manifest["tables"].get(args.table), indent=2, sort_keys=True))
+        else:
+            print(json.dumps(manifest, indent=2, sort_keys=True))
+        return 0
+    if args.command == "query-silver-v2":
+        table_dir = current / "tables"
+        if not table_dir.is_dir():
+            print("Silver v2 tables are missing. Run transform-silver-v2 first.", file=sys.stderr)
+            return 2
+        rows = query(table_dir, args.sql)
+        print(json.dumps(rows, indent=2, default=str))
+        return 0
+    if args.command == "publish-silver-samples":
+        manifest_path = current / "manifest.json"
+        if not manifest_path.is_file():
+            print("Silver v2 output is missing. Run transform-silver-v2 first.", file=sys.stderr)
+            return 2
+        destination = Path(args.destination)
+        if not destination.is_absolute():
+            destination = root / destination
+        try:
+            published = publish_samples(root, current / "tables", destination, json.loads(manifest_path.read_text(encoding="utf-8")))
+        except PublicationError as exc:
+            print(str(exc), file=sys.stderr)
+            return 1
+        print(json.dumps({"published_tables": len(published["tables"]), "destination": str(destination)}, indent=2))
+        return 0
+    return 2
 
 
 def _handle_bronze_command(args, runtime: Path) -> int:
@@ -719,6 +826,15 @@ def _handle_ingest_command(args, root: Path, runtime: Path) -> int:
         "inspect-bronze-payload",
     }:
         return _handle_bronze_command(args, runtime)
+    if args.command in {
+        "validate-silver-contracts",
+        "plan-silver-v2",
+        "transform-silver-v2",
+        "inspect-silver-v2",
+        "query-silver-v2",
+        "publish-silver-samples",
+    }:
+        return _handle_silver_v2_command(args, root, runtime)
     if args.command == "run-de041e-scenarios":
         sys.path.insert(0, str(root))
         from validation.run_de041e_scenarios import main as scenario_main

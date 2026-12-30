@@ -1,0 +1,80 @@
+{
+  "baseline_id": "kinfield-metadata-acquisition-1",
+  "schema_version": "silver-schema-0",
+  "transform_version": "silver-v2-de06b-1",
+  "environment": "local Windows Python demonstration runtime",
+  "runs": 1,
+  "full_rebuild": {
+    "elapsed_seconds": 1.31,
+    "observations_selected": 122,
+    "payloads_read": 36,
+    "unique_payloads": 36,
+    "parsed_reuse": 0,
+    "run_id": "sv2-b2e1847db3feab7c",
+    "row_counts": {
+      "artifact": 25,
+      "artifact_observation": 81,
+      "artifact_permission_assignment": 57,
+      "capacity": 1,
+      "capacity_observation": 1,
+      "completeness_record": 148,
+      "data_quality_issue": 2,
+      "directory_principal": 7,
+      "directory_principal_observation": 7,
+      "evidence_lineage": 122,
+      "group_membership_observation": 8,
+      "report": 13,
+      "report_observation": 40,
+      "semantic_model": 9,
+      "semantic_model_observation": 37,
+      "tenant": 1,
+      "transformation_run": 1,
+      "unresolved_principal": 1,
+      "workspace": 3,
+      "workspace_observation": 9,
+      "workspace_role_assignment": 16
+    }
+  },
+  "incremental": {
+    "elapsed_seconds": 1.616,
+    "incremental_reuse": true,
+    "mode": "incremental"
+  },
+  "parquet_bytes": 131808,
+  "csv_bytes": 309929,
+  "query_timings": {
+    "workspace_inventory": {
+      "elapsed_seconds": 1.3516,
+      "row_count": 3
+    },
+    "artifact_inventory": {
+      "elapsed_seconds": 0.5494,
+      "row_count": 1
+    },
+    "capacity_placement": {
+      "elapsed_seconds": 0.4941,
+      "row_count": 3
+    },
+    "membership": {
+      "elapsed_seconds": 0.5349,
+      "row_count": 8
+    },
+    "workspace_access": {
+      "elapsed_seconds": 0.5524,
+      "row_count": 16
+    },
+    "artifact_permissions": {
+      "elapsed_seconds": 0.5618,
+      "row_count": 57
+    },
+    "completeness": {
+      "elapsed_seconds": 0.9556,
+      "row_count": 1
+    },
+    "provenance": {
+      "elapsed_seconds": 0.6466,
+      "row_count": 1
+    }
+  },
+  "limitations": "These measurements describe a small fictional tenant. They are not enterprise performance claims."
+}
