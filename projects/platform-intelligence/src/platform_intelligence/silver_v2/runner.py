@@ -42,6 +42,15 @@ def plan(context: TransformContext) -> dict:
     }
 
 
+class TransformFault(RuntimeError):
+    pass
+
+
+def _fault(context: TransformContext, point: str) -> None:
+    if context.fault == point:
+        raise TransformFault(f"Injected transformation fault at {point}")
+
+
 def transform(context: TransformContext) -> dict:
     started = time.perf_counter()
     context.validate()
@@ -82,11 +91,13 @@ def transform(context: TransformContext) -> dict:
     if failures or fatal:
         write_json(output_root / "failed-validation.json", {"failures": failures, "fatal": fatal})
         raise RuntimeError("Silver v2 validation failed; processing state was not advanced.")
+    _fault(context, "before_persist")
     if staging.exists():
         import shutil
 
         shutil.rmtree(staging)
     table_manifest = write_tables(contracts, tables, staging / "tables", tables_needed)
+    _fault(context, "during_staging")
     elapsed = time.perf_counter() - started
     manifest = {
         "baseline_id": context.baseline_id,
@@ -109,7 +120,12 @@ def transform(context: TransformContext) -> dict:
         "microsoft_endpoints_contacted": False,
     }
     write_json(staging / "manifest.json", manifest)
+    _fault(context, "before_promote")
+    if context.fault == "invalid_manifest":
+        write_json(staging / "manifest.json", {"run_status": "incomplete"})
+        raise TransformFault("Injected invalid output manifest")
     promote(staging, current)
+    _fault(context, "before_state")
     write_json(
         state_file,
         {

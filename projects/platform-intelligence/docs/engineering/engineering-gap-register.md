@@ -1031,6 +1031,14 @@ DE-06B implemented Silver v2 foundation tables for inventory, directory identity
 
 Remain open: G061, G068, G069, G070, G072 scale measurement, live tenant validation, XMLA, Get Pages, enterprise security, Gold cutover, and the intermittent `test_scanner_resume_polls_existing_job` failure.
 
+## DE-06B.1 notes
+
+DE-06B.1 independently validated the 21 implemented tables and 35 implemented metadata attributes, executed previously unexecuted rename, late-arrival, unauthorized-membership, and complete-empty scenarios, and corrected completeness-status, tag extraction, identity-order, quality-provenance, and current-view defects.
+
+Closed or locally resolved for DE-06B.1: historical fixture coverage, independent table and attribute validation, incremental versus full rebuild comparison, and interrupted transformation recovery on the local runtime.
+
+Remain open: G061, G068, G069, G070, G072 scale measurement, live tenant validation, XMLA, Get Pages, enterprise security, Gold cutover, and the intermittent `test_scanner_resume_polls_existing_job` failure.
+
 ## Defects versus preferences
 
 Actual defects: G008, G009, G043, G044.

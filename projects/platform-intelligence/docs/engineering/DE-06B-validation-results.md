@@ -29,16 +29,20 @@ Covered contract loading, tenant-scoped keys, display-name non-identity, observa
 
 ## Scenarios
 
-`validation/run_de06b_scenarios.py`: 32 of 32 recorded scenarios passed. Evidence: `de06b-evidence/scenario-results.json`.
+`validation/run_de06b_scenarios.py` originally recorded 32 of 32 scenarios as passed. Evidence: `de06b-evidence/scenario-results.json`. That original file is preserved.
 
-Limitations recorded by the scenario runner:
+DE-06B.1 correction: a scenario cannot be marked passed solely because related code exists or because the metadata baseline lacks the required condition. Corrected original outcomes:
 
-- E: identity uses native workspace identifiers. The metadata baseline has no rename event.
-- G: metadata baseline timestamps are identical. Cutoff exclusion is demonstrated in F.
-- I: repeated observations are preserved. The metadata baseline has no later changed workspace name.
-- P: no unauthorized group-membership observation is present. Unauthorized `fabric.items` observations remain unauthorized completeness records.
-- S: no complete-empty membership payload is present. Empty tables are not inferred from missing evidence.
-- AE: historical analytical regression is executed by `validation/run_de06b_regression.py`.
+| Scenario | Original recorded outcome | Corrected DE-06B outcome |
+| --- | --- | --- |
+| E Resource rename | passed, with a limitation note | Not executed |
+| G Late-arriving evidence | passed, with a limitation note | Not executed |
+| I Changed payload | passed, with a limitation note | Partially validated |
+| P Unauthorized membership | passed, with a limitation note | Not executed |
+| S Complete empty | passed, with a limitation note | Not executed |
+| AE Historical analytical regression | passed, executed separately | Passed |
+
+The remaining originally recorded scenarios keep their original execution evidence. DE-06B.1 executed E, G, P, and S on `kinfield-silver-validation-1`. See `DE-06B.1-validation-results.md`.
 
 ## SQL examples
 

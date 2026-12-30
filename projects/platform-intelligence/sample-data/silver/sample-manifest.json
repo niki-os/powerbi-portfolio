@@ -3,10 +3,10 @@
   "publication_status": "published",
   "schema_version": "silver-schema-0",
   "source_runtime_manifest": {
-    "authority_version": "silver-authority-1",
+    "authority_version": "silver-authority-2",
     "baseline_id": "kinfield-metadata-acquisition-1",
     "cutoff": null,
-    "elapsed_seconds": 0.892,
+    "elapsed_seconds": 1.608,
     "identity_version": "silver-identity-1",
     "microsoft_endpoints_contacted": false,
     "mode": "full",
@@ -18,7 +18,7 @@
     "parsed_reuse": 0,
     "payloads_read": 36,
     "publication_eligible": true,
-    "run_id": "sv2-b2e1847db3feab7c",
+    "run_id": "sv2-5166b4630a78c294",
     "run_status": "complete",
     "schema_version": "silver-schema-0",
     "tables": {
@@ -31,7 +31,7 @@
         ],
         "path": "artifact.parquet",
         "row_count": 25,
-        "sha256": "03085b3b464489e3ea55ac130b09112b341348a1773e1683f2e81c77ba780cb7"
+        "sha256": "ae7b4a8f4b205ae44a9dde0b77176ef2424e31813ebeb476623850c0121da061"
       },
       "artifact_observation": {
         "columns": [
@@ -50,7 +50,7 @@
         ],
         "path": "artifact_observation.parquet",
         "row_count": 81,
-        "sha256": "973ebd1da2d9a1f411403ad49ee03180ebd1703e3acd8bc9438f1ff8413fcafe"
+        "sha256": "b00c851880b75ab8967b37f2154b3ffe8842ab4ce23df177d056c4532c809521"
       },
       "artifact_permission_assignment": {
         "columns": [
@@ -69,7 +69,7 @@
         ],
         "path": "artifact_permission_assignment.parquet",
         "row_count": 57,
-        "sha256": "bd3251eb943cca88b66b4bf179dac24fbd514766f4707e0c4404dc6e4f955979"
+        "sha256": "1c4bf8d11d16c209bcdb41d31326031a35f1af1705c120b4464e5bbee671c3d5"
       },
       "capacity": {
         "columns": [
@@ -99,7 +99,7 @@
         ],
         "path": "capacity_observation.parquet",
         "row_count": 1,
-        "sha256": "b198ebfb1355322437a397cb0b5cc6919406d859b0529fd27b8831602768b2ff"
+        "sha256": "89b955d1ef13658b8a4ec03282f70e1e0b4847c3c7f6c209c832bc9c8ac199c3"
       },
       "completeness_record": {
         "columns": [
@@ -115,8 +115,8 @@
           "transformation_run_id"
         ],
         "path": "completeness_record.parquet",
-        "row_count": 148,
-        "sha256": "a94f4fc3299c17953571677d3d18c6cf1939f19d6ae91956833a5615d2e1edc2"
+        "row_count": 154,
+        "sha256": "f2c2f05e57b9b57cb90610ddd603acc3ef7e93361cb564633b719f08fa487d15"
       },
       "data_quality_issue": {
         "columns": [
@@ -135,7 +135,7 @@
         ],
         "path": "data_quality_issue.parquet",
         "row_count": 2,
-        "sha256": "8c279dfdea05384f3c64a280cb32d58b1710575d5c9deee37b195e68d26d4bf2"
+        "sha256": "a012edd21bb1233443dbbec43f267c9ec46278357d55957488d1b5d18e6105de"
       },
       "directory_principal": {
         "columns": [
@@ -166,7 +166,7 @@
         ],
         "path": "directory_principal_observation.parquet",
         "row_count": 7,
-        "sha256": "5b0f496fc5a3096db1d42b9b51f0f8666e6f2aed26e3e5e16226c6feb7ca8d81"
+        "sha256": "387859a7b5cb9e9adbce37dadf408d744322f2328ee0868212e6b436d540177f"
       },
       "evidence_lineage": {
         "columns": [
@@ -184,7 +184,7 @@
         ],
         "path": "evidence_lineage.parquet",
         "row_count": 122,
-        "sha256": "28ead632331e6c502dccd9b17c4a528727cdce8e13cf9fe8cb6a2ac1794039af"
+        "sha256": "eeb6b15cfa65817a8920b412f3e9be1f0558649bb409c3c7b16ade1fe1f23c25"
       },
       "group_membership_observation": {
         "columns": [
@@ -203,7 +203,7 @@
         ],
         "path": "group_membership_observation.parquet",
         "row_count": 8,
-        "sha256": "9419c780d3d74f7fac2e673b331b34ce632cc00327cff2d15cf580ce252741dd"
+        "sha256": "6b18c20b68736d80d9252d49ad7a7134f32770f643028cf47cd1977fa314a51d"
       },
       "report": {
         "columns": [
@@ -242,7 +242,7 @@
         ],
         "path": "report_observation.parquet",
         "row_count": 40,
-        "sha256": "d2457412868b68614a99ff12781315923f2bf3df294f2134fd67e0707ca3097e"
+        "sha256": "69d531f810bb610a03edfedc640190d6f5cfb137b1b5332c4662a52b900b6bd6"
       },
       "semantic_model": {
         "columns": [
@@ -277,7 +277,7 @@
         ],
         "path": "semantic_model_observation.parquet",
         "row_count": 37,
-        "sha256": "8842f8a4bf1f5f5ee3f951a40372632fd92cd65262a3736d2bdeea32428b8fa6"
+        "sha256": "8e1782d0ad6fa9b54569f9ee0fd0e03d8b894b2e19e367aba4ba08e8af4c3ca7"
       },
       "tenant": {
         "columns": [
@@ -304,7 +304,7 @@
         ],
         "path": "transformation_run.parquet",
         "row_count": 1,
-        "sha256": "7b0a2e650870de869f95171b8ca19e8ee78a9795634882ca94d0e970cb2fd08c"
+        "sha256": "534d21aa612f4781addc7d7d1768172004d3182ea3e1f4a33386149d917a3cab"
       },
       "unresolved_principal": {
         "columns": [
@@ -321,7 +321,7 @@
         ],
         "path": "unresolved_principal.parquet",
         "row_count": 1,
-        "sha256": "43a9307fce41154204b6a5e7610aa8c93de03b6a9f1bd90f647272b0741a8fee"
+        "sha256": "36569ee33e12a8467a2933724e7dcafd0ceb780abcb29919f7339e03737a3dc4"
       },
       "workspace": {
         "columns": [
@@ -356,7 +356,7 @@
         ],
         "path": "workspace_observation.parquet",
         "row_count": 9,
-        "sha256": "ff0c91ed84c3ef2ae65dd39fe9298e2ba0bf00035205a6237bdbd1ef651c1b0d"
+        "sha256": "593d4b7ad6d51e4733e46ed192dd63f562cf1e7f43a6090ad20550c84722c4e0"
       },
       "workspace_role_assignment": {
         "columns": [
@@ -376,27 +376,27 @@
         ],
         "path": "workspace_role_assignment.parquet",
         "row_count": 16,
-        "sha256": "835c74232ee2b5a33059f744a44955124134d59f58426bbdef241e7f2dc2c89d"
+        "sha256": "abf5d4e987dec36fcb5f10e03a8ed0c87f48c3955c25f1d03d10d52cdabaca75"
       }
     },
-    "transform_version": "silver-v2-de06b-1",
+    "transform_version": "silver-v2-de06b1-1",
     "unique_payloads": 36
   },
   "tables": {
     "artifact": {
       "csv": "inventory/artifact.csv",
       "rows": 25,
-      "sha256": "e708ff03fc704a7210ee632fc2d4c80d9a5226547f98e91ae821ea06d2634ff2"
+      "sha256": "28d65c69986b9f84ecfd61de70955331ac3a565ad2fc56154aaba01fdcf4dcc1"
     },
     "artifact_observation": {
       "csv": "inventory/artifact_observation.csv",
       "rows": 81,
-      "sha256": "a90f0ec6dca7f9dd67b4a1b141b30a91d29c7ffb0e03cd4d51bc340453c9a8fa"
+      "sha256": "00ec0bc641ac26ea824762dbcbceb795022cb7687513efb4b406cecb5e1aa601"
     },
     "artifact_permission_assignment": {
       "csv": "access/artifact_permission_assignment.csv",
       "rows": 57,
-      "sha256": "853af431039479d46053d759932d98cf1e70c940ef34504ec1aed7a1f1078fe6"
+      "sha256": "aaa15bd10a19e79e681bd2ec0f373b84ad29b6261bc4068674d2a1e4e5333f04"
     },
     "capacity": {
       "csv": "inventory/capacity.csv",
@@ -406,17 +406,17 @@
     "capacity_observation": {
       "csv": "inventory/capacity_observation.csv",
       "rows": 1,
-      "sha256": "e1e516814be270d56ac8fb80e485e0ba26334eb2a215d2529c31505e0daf06f9"
+      "sha256": "f5d5dd05b3fc5f3972c2cea3b59013ed846346ddfbf322c69db1f7c79d01353b"
     },
     "completeness_record": {
       "csv": "quality/completeness_record.csv",
-      "rows": 148,
-      "sha256": "e082fd6096b3a5ac74a3d1c63c62efc904bd88f83a2f24c886deaa8c4919fc80"
+      "rows": 154,
+      "sha256": "50b14375d921721b2fa4285af8cb81a345bb95f29405f9f8b4ecf156751550bf"
     },
     "data_quality_issue": {
       "csv": "quality/data_quality_issue.csv",
       "rows": 2,
-      "sha256": "bc4510814db9387d2f88c9017da90639798a13e774f96aa03f4dce85f4ccc710"
+      "sha256": "c3029b73e0533805ddd487a96952c2e3e97f4b08ef8d6cc347769ea79574d004"
     },
     "directory_principal": {
       "csv": "identity/directory_principal.csv",
@@ -426,17 +426,17 @@
     "directory_principal_observation": {
       "csv": "identity/directory_principal_observation.csv",
       "rows": 7,
-      "sha256": "3a897677cb110067895b5dc94e5cc31fd4d4e21f93e320f994788004271184ff"
+      "sha256": "97ae4fb922d214f491985afd1062d2eb3972b51a5fb7737423d29584c22dcc3c"
     },
     "evidence_lineage": {
       "csv": "quality/evidence_lineage.csv",
       "rows": 122,
-      "sha256": "c97d6495db429682fbd404bb4f13587a052f6bba3418b7fb521fc4f2e48739d3"
+      "sha256": "8c6222cb0583562a0a979657d817d436d8f30746d0d8adde7b9526e5b3847dcf"
     },
     "group_membership_observation": {
       "csv": "identity/group_membership_observation.csv",
       "rows": 8,
-      "sha256": "caded5ea1f7e74e87948bbaf1e2fa20aa1277107786c941cc7aa29f79fcd3556"
+      "sha256": "ecd400f7d5453793ba3c426d7f0c3b3a357f6603764410f5a008855e94a81f5e"
     },
     "report": {
       "csv": "report_structure/report.csv",
@@ -446,7 +446,7 @@
     "report_observation": {
       "csv": "report_structure/report_observation.csv",
       "rows": 40,
-      "sha256": "60c4332694964cb8ca0ec8e33340704429eff1a2e7b548474efc7e10581a75f8"
+      "sha256": "2d371f272846e1fb96c441f7f98eb3d675240a8ba17f36f47cf57a4053da58a2"
     },
     "semantic_model": {
       "csv": "model_structure/semantic_model.csv",
@@ -456,7 +456,7 @@
     "semantic_model_observation": {
       "csv": "model_structure/semantic_model_observation.csv",
       "rows": 37,
-      "sha256": "cf73be4dc4ad97d994732b9d8a4f1f8eb31b3c86b4f634493834740ce10d660a"
+      "sha256": "3bc40cbe85d393cef5771b04679cb0541661a1d225ff7c6737b8a751fd525980"
     },
     "tenant": {
       "csv": "inventory/tenant.csv",
@@ -466,12 +466,12 @@
     "transformation_run": {
       "csv": "quality/transformation_run.csv",
       "rows": 1,
-      "sha256": "e41b0ebc96b2436cdecb31ce7b3dbcd5c30aaf2738c3fc915332773122ba53a3"
+      "sha256": "6b89e8530fe30563a056232abcc776b8eda5bd159523570c996ddb8be3a19d92"
     },
     "unresolved_principal": {
       "csv": "identity/unresolved_principal.csv",
       "rows": 1,
-      "sha256": "44f2cd0cd5225dc638c1636999daa443ac723999ee6d796b8320ce8caaf731dd"
+      "sha256": "ac1bf7de4612cc2d8fa095bd9d9d95d41715e0c0d9d6913a386cc12de97a3a21"
     },
     "workspace": {
       "csv": "inventory/workspace.csv",
@@ -481,13 +481,13 @@
     "workspace_observation": {
       "csv": "inventory/workspace_observation.csv",
       "rows": 9,
-      "sha256": "09891589a50d1495b843c57398698b37876709384426a009cc16c0f96c3b4980"
+      "sha256": "9d03dda09d604df92a08c1647d16161eea42c60a7fb97830a103d6fa8ab7f554"
     },
     "workspace_role_assignment": {
       "csv": "access/workspace_role_assignment.csv",
       "rows": 16,
-      "sha256": "c0d75f092c02de17b8f4c64c918311ac42ee8ac0dba20ea35de303f49bcff6d3"
+      "sha256": "856ed5029638ad926c00a2df237f292948839b8e7f162333faeb1715e8e44179"
     }
   },
-  "transform_version": "silver-v2-de06b-1"
+  "transform_version": "silver-v2-de06b1-1"
 }

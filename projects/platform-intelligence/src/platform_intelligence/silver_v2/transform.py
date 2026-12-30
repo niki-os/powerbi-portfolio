@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from platform_intelligence.silver_v2.extract import artifact_type, graph_member_type, records, scanner_result, values
+from platform_intelligence.silver_v2.extract import artifact_type, graph_member_type, records, scanner_result, values, workspace_tags
 from platform_intelligence.silver_v2.history import completeness_of, envelope
 from platform_intelligence.silver_v2.identity import entity_key, lineage_key, observation_key
 from platform_intelligence.silver_v2.quality import issue
@@ -51,6 +51,8 @@ class Builder:
         self.id_index: dict[str, str] = {}
         self.lineage_by_observation: dict[str, str] = {}
         self.origins: set[str] = set()
+        self.membership_groups_observed: set[str] = set()
+        self.observation_by_id: dict[str, dict] = {}
 
     def add(self, table: str, row: dict, key: tuple) -> None:
         if key in self.seen[table]:
@@ -88,11 +90,11 @@ class Builder:
         self.add(
             "completeness_record",
             {
+                **env,
                 "completeness_id": completeness_id,
                 "scope_kind": scope_kind,
                 "scope_key": scope_key,
                 "completeness_status": status or env["completeness_status"],
-                **env,
             },
             (completeness_id,),
         )
@@ -111,6 +113,9 @@ class Builder:
         return key
 
     def ensure_artifact(self, native_id: str, kind: str) -> str:
+        typed = next((row for row in self.tables["artifact"] if row["artifact_id"] == native_id and row["artifact_type"] != "Unknown"), None)
+        if typed and kind == "Unknown":
+            return typed["artifact_key"]
         key = entity_key(self.context.tenant_id, kind, native_id)
         self.add("artifact", {"artifact_key": key, "tenant_id": self.context.tenant_id, "artifact_id": native_id, "artifact_type": kind}, (key,))
         if kind == "Report":
@@ -327,9 +332,20 @@ class Builder:
 
     def build(self) -> dict[str, list[dict]]:
         self.tenant_row()
-        directory_first = [item for item in self.selected if item["observation"].get("source_id") in {"graph.users", "graph.groups", "graph.service_principals"}]
-        remainder = [item for item in self.selected if item not in directory_first]
-        for item in directory_first + remainder:
+        directory_sources = {"graph.users", "graph.groups", "graph.service_principals"}
+        inventory_sources = {
+            "powerbi.capacities",
+            "fabric.admin_workspaces",
+            "fabric.items",
+            "fabric.admin_items",
+            "powerbi.workspace_scanner",
+            "powerbi.admin_reports",
+            "powerbi.admin_datasets",
+        }
+        directory_first = [item for item in self.selected if item["observation"].get("source_id") in directory_sources]
+        inventory_next = [item for item in self.selected if item["observation"].get("source_id") in inventory_sources]
+        remainder = [item for item in self.selected if item["observation"].get("source_id") not in directory_sources | inventory_sources]
+        for item in directory_first + inventory_next + remainder:
             self.consume(item["observation"], item["payload"])
         self.finalize_quality()
         first = self.selected[0]["observation"] if self.selected else None
@@ -359,72 +375,95 @@ class Builder:
         if dummy is None:
             return
         access_workspaces = {row["workspace_key"] for row in self.tables["workspace_role_assignment"]}
+        access_observations = [item["observation"] for item in self.selected if item["observation"].get("source_id") in {"powerbi.workspace_access", "powerbi.workspace_scanner"}]
+        access_observation = access_observations[-1] if access_observations else dummy
         for workspace in self.tables["workspace"]:
             if workspace["workspace_key"] not in access_workspaces:
-                self.completeness(dummy, "relationship", workspace["workspace_key"], "missing")
+                self.completeness(access_observation, "relationship", workspace["workspace_key"], "missing")
+        definition_observation = next((item["observation"] for item in self.selected if item["observation"].get("source_id") in {"fabric.report_definition", "fabric.semantic_model_definition"}), dummy)
         for report in self.tables["report"]:
-            self.completeness(dummy, "attribute", report["report_key"], "not_evaluated")
+            self.completeness(definition_observation, "attribute", report["report_key"], "not_evaluated")
         for model in self.tables["semantic_model"]:
-            self.completeness(dummy, "attribute", model["model_key"], "not_evaluated")
+            self.completeness(definition_observation, "attribute", model["model_key"], "not_evaluated")
         for row in self.tables["workspace_observation"]:
             if row.get("source_id") == "fabric.admin_workspaces" and not row.get("capacity_id"):
-                self.completeness(dummy, "attribute", row["workspace_key"] + ":capacity_id", "missing")
+                source_observation = self.observation_by_id.get(row["source_observation_id"], dummy)
+                self.completeness(source_observation, "attribute", row["workspace_key"] + ":capacity_id", "missing")
+        for group in self.tables["directory_principal"]:
+            if group.get("principal_type") != "Group":
+                continue
+            if group["principal_id"] not in self.membership_groups_observed:
+                group_observation = next((item["observation"] for item in self.selected if item["observation"].get("source_id") == "graph.groups"), dummy)
+                self.completeness(group_observation, "relationship", group["principal_id"], "missing")
         for unresolved in self.tables["unresolved_principal"]:
-            self.completeness(dummy, "entity", unresolved["principal_reference"], "unresolved_reference")
-            self.tables["data_quality_issue"].append(
-                issue(
-                    self.context.run_id,
-                    "unresolved_principal",
-                    "unresolved_reference",
-                    "warning",
-                    f"Principal reference {unresolved['principal_reference']} could not be resolved",
-                    self.context.tenant_id,
-                    unresolved["source_observation_id"],
-                    unresolved["evidence_availability_at"],
-                    unresolved["lineage_id"],
-                )
+            source_observation = self.observation_by_id.get(unresolved["source_observation_id"], dummy)
+            self.completeness(source_observation, "entity", unresolved["principal_reference"], "unresolved_reference")
+            quality_row = issue(
+                self.context.run_id,
+                "unresolved_principal",
+                "unresolved_reference",
+                "warning",
+                f"Principal reference {unresolved['principal_reference']} could not be resolved",
+                self.context.tenant_id,
+                unresolved["source_observation_id"],
+                unresolved["evidence_availability_at"],
+                unresolved["lineage_id"],
             )
+            self.add("data_quality_issue", quality_row, (quality_row["issue_id"],))
+        permission_observation = next((item["observation"] for item in self.selected if item["observation"].get("source_id") == "supplementary.item_permissions"), dummy)
         for artifact in self.tables["artifact"]:
             if artifact["artifact_type"] == "Unknown":
-                self.tables["data_quality_issue"].append(
-                    issue(
-                        self.context.run_id,
-                        "artifact",
-                        "unresolved_reference",
-                        "warning",
-                        f"Artifact {artifact['artifact_id']} was referenced without inventory type evidence",
-                        self.context.tenant_id,
-                        dummy["observation_id"],
-                        ((dummy.get("timing") or {}).get("evidence_availability_time") or "2026-12-15T12:00:00Z"),
-                        self.lineage_for(dummy),
-                    )
+                lineage_id = self.lineage_for(permission_observation)
+                quality_row = issue(
+                    self.context.run_id,
+                    "artifact",
+                    "unresolved_reference",
+                    "warning",
+                    f"Artifact {artifact['artifact_id']} was referenced without inventory type evidence",
+                    self.context.tenant_id,
+                    permission_observation["observation_id"],
+                    ((permission_observation.get("timing") or {}).get("evidence_availability_time") or "2026-12-15T12:00:00Z"),
+                    lineage_id,
                 )
+                self.add("data_quality_issue", quality_row, (quality_row["issue_id"],))
 
     def consume(self, observation: dict, payload: object) -> None:
         source_id = observation.get("source_id")
         status = completeness_of(observation)
+        self.observation_by_id[observation["observation_id"]] = observation
         self.lineage_for(observation)
         self.completeness(observation, "source", source_id or "unknown", status)
         if observation.get("tenant_id") and observation.get("tenant_id") != self.context.tenant_id:
-            self.tables["data_quality_issue"].append(
-                issue(
-                    self.context.run_id,
-                    "tenant",
-                    "baseline_isolation",
-                    "fatal",
-                    f"Observation tenant {observation.get('tenant_id')} does not match {self.context.tenant_id}",
-                    self.context.tenant_id,
-                    observation["observation_id"],
-                    ((observation.get("timing") or {}).get("evidence_availability_time") or "2026-12-15T12:00:00Z"),
-                    self.lineage_for(observation),
-                )
+            quality_row = issue(
+                self.context.run_id,
+                "tenant",
+                "baseline_isolation",
+                "fatal",
+                f"Observation tenant {observation.get('tenant_id')} does not match {self.context.tenant_id}",
+                self.context.tenant_id,
+                observation["observation_id"],
+                ((observation.get("timing") or {}).get("evidence_availability_time") or "2026-12-15T12:00:00Z"),
+                self.lineage_for(observation),
             )
+            self.add("data_quality_issue", quality_row, (quality_row["issue_id"],))
             return
         if status in {"unauthorized", "failed", "pending"}:
             if source_id in {"graph.group_members", "graph.group_transitive_members"}:
-                self.completeness(observation, "relationship", observation.get("resource_id") or source_id, status)
+                group_id = observation.get("resource_id") or source_id
+                self.membership_groups_observed.add(group_id)
+                self.completeness(observation, "relationship", group_id, status)
             return
-        if status != "complete" or payload is None:
+        if status == "partial":
+            if source_id in {"graph.group_members", "graph.group_transitive_members"}:
+                group_id = observation.get("resource_id") or source_id
+                self.membership_groups_observed.add(group_id)
+                self.completeness(observation, "relationship", group_id, "partial")
+                if payload is not None:
+                    self._consume_membership(observation, payload, source_id)
+                return
+            if payload is None:
+                return
+        elif status != "complete" or payload is None:
             return
         if source_id == "powerbi.workspace_scanner":
             result = scanner_result(payload)
@@ -445,7 +484,7 @@ class Builder:
                         "workspace_description": workspace.get("description"),
                         "domain_id": workspace.get("domainId"),
                         "is_on_dedicated_capacity": workspace.get("isOnDedicatedCapacity"),
-                        "workspace_tags": None,
+                        "workspace_tags": workspace_tags(workspace),
                     },
                 )
                 for report in workspace.get("reports") or []:
@@ -478,7 +517,7 @@ class Builder:
                         "workspace_description": workspace.get("description"),
                         "domain_id": workspace.get("domainId"),
                         "is_on_dedicated_capacity": workspace.get("isOnDedicatedCapacity"),
-                        "workspace_tags": None,
+                        "workspace_tags": workspace_tags(workspace),
                     },
                 )
             return
@@ -550,35 +589,7 @@ class Builder:
                 self.observe_principal(observation, item, "ServicePrincipal")
             return
         if source_id in {"graph.group_members", "graph.group_transitive_members"}:
-            group_id = observation.get("resource_id")
-            if not group_id:
-                return
-            group_key = self.ensure_principal(group_id, "Group")
-            members = values(payload)
-            kind = "direct" if source_id == "graph.group_members" else "transitive_source"
-            if not members:
-                self.completeness(observation, "relationship", group_id, "complete_empty")
-            for member in members:
-                member_id = member.get("id")
-                member_type = graph_member_type(member)
-                member_key = self.ensure_principal(member_id, member_type) if member_id else None
-                if not member_id:
-                    self.record_unresolved(observation, member.get("displayName") or "missing-member-id")
-                lineage_id = self.lineage_for(observation)
-                env = envelope(observation, self.context.run_id, lineage_id)
-                membership_id = observation_key("membership", group_key, member_key or "", kind, observation["observation_id"], member_id or "")
-                self.add(
-                    "group_membership_observation",
-                    {
-                        "membership_observation_id": membership_id,
-                        "group_principal_key": group_key,
-                        "member_principal_key": member_key,
-                        "member_principal_id": member_id,
-                        "membership_kind": kind,
-                        **env,
-                    },
-                    (membership_id,),
-                )
+            self._consume_membership(observation, payload, source_id)
             return
         if source_id == "supplementary.item_permissions":
             rows = records(payload)
@@ -594,6 +605,41 @@ class Builder:
                     kind = existing["artifact_type"]
                 self.observe_artifact_permission(observation, item_id, kind, record, source_id)
             return
+
+    def _consume_membership(self, observation: dict, payload: object, source_id: str) -> None:
+        group_id = observation.get("resource_id")
+        if not group_id:
+            return
+        self.membership_groups_observed.add(group_id)
+        group_key = self.ensure_principal(group_id, "Group")
+        members = values(payload)
+        kind = "direct" if source_id == "graph.group_members" else "transitive_source"
+        status = completeness_of(observation)
+        if not members and status == "complete":
+            self.completeness(observation, "relationship", group_id, "complete_empty")
+        elif status == "complete":
+            self.completeness(observation, "relationship", group_id, "complete")
+        for member in members:
+            member_id = member.get("id")
+            member_type = graph_member_type(member)
+            member_key = self.ensure_principal(member_id, member_type) if member_id else None
+            if not member_id:
+                self.record_unresolved(observation, member.get("displayName") or "missing-member-id")
+            lineage_id = self.lineage_for(observation)
+            env = envelope(observation, self.context.run_id, lineage_id)
+            membership_id = observation_key("membership", group_key, member_key or "", kind, observation["observation_id"], member_id or "")
+            self.add(
+                "group_membership_observation",
+                {
+                    "membership_observation_id": membership_id,
+                    "group_principal_key": group_key,
+                    "member_principal_key": member_key,
+                    "member_principal_id": member_id,
+                    "membership_kind": kind,
+                    **env,
+                },
+                (membership_id,),
+            )
 
     def observe_workspace_role(self, observation: dict, workspace_id: str, user: dict, source_id: str) -> None:
         workspace_key = self.ensure_workspace(workspace_id)

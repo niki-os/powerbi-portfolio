@@ -1,0 +1,152 @@
+{
+  "ok": true,
+  "expected_analytics_sha256": "8F5E0ABED6E04A20F319BE7F561B0E9ED5D3507983D56AFB117DE94A0A084F59",
+  "expected_scoring_sha256": "33D7B5526239ABB75F2BC3F1DA48130ABEA7A6B48D8F5A933BDEA2D3ACD4BF22",
+  "runtime": "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de06b1-baseline-runtime",
+  "analytics": "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de06b1-baseline-analytics",
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\Niki2\\OneDrive\\Documents\\powerbi-portfolio\\projects\\platform-intelligence\\.venv\\Scripts\\python.exe",
+        "-m",
+        "platform_intelligence",
+        "--project",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de04.1-continue\\projects\\platform-intelligence",
+        "generate"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 9.726,
+      "stdout": "Generated Kinfield evidence. activity=19932 refreshes=2881 snapshots=44\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Niki2\\OneDrive\\Documents\\powerbi-portfolio\\projects\\platform-intelligence\\.venv\\Scripts\\python.exe",
+        "-m",
+        "platform_intelligence",
+        "--project",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de04.1-continue\\projects\\platform-intelligence",
+        "validate-evidence"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 12.699,
+      "stdout": "Evidence checks passed (19932 activity events, 2881 refreshes, 44 snapshots).\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Niki2\\OneDrive\\Documents\\powerbi-portfolio\\projects\\platform-intelligence\\.venv\\Scripts\\python.exe",
+        "-m",
+        "platform_intelligence",
+        "--project",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de04.1-continue\\projects\\platform-intelligence",
+        "--runtime",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de06b1-baseline-runtime",
+        "replay"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 368.741,
+      "stdout": "Replay manifests=4423 incomplete=0 snapshots=44 extracted_at=2026-12-16T00:00:00+00:00\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Niki2\\OneDrive\\Documents\\powerbi-portfolio\\projects\\platform-intelligence\\.venv\\Scripts\\python.exe",
+        "-m",
+        "platform_intelligence",
+        "--project",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de04.1-continue\\projects\\platform-intelligence",
+        "--runtime",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de06b1-baseline-runtime",
+        "recover-activity"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.478,
+      "stdout": "Recovered activity day=2026-08-15 available_at=2026-09-10T00:00:00Z status=complete\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Niki2\\OneDrive\\Documents\\powerbi-portfolio\\projects\\platform-intelligence\\.venv\\Scripts\\python.exe",
+        "-m",
+        "platform_intelligence",
+        "--project",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de04.1-continue\\projects\\platform-intelligence",
+        "--runtime",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de06b1-baseline-runtime",
+        "verify-bronze-integrity"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 126.202,
+      "stdout": "{\n  \"corrupt\": [],\n  \"missing\": [],\n  \"note\": \"Unreferenced payloads are reported and are not deleted.\",\n  \"observations\": 5133,\n  \"ok\": true,\n  \"unreferenced_payloads\": [],\n  \"verified_payload_references\": 5133\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Niki2\\OneDrive\\Documents\\powerbi-portfolio\\projects\\platform-intelligence\\.venv\\Scripts\\python.exe",
+        "-m",
+        "platform_intelligence",
+        "--project",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de04.1-continue\\projects\\platform-intelligence",
+        "build-analytics",
+        "--bronze",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de06b1-baseline-runtime",
+        "--output",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de06b1-baseline-analytics"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 263.405,
+      "stdout": "Analytics tables written. silver_activity=19997 kpi_rows=176 elapsed_seconds=262.415\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Niki2\\OneDrive\\Documents\\powerbi-portfolio\\projects\\platform-intelligence\\.venv\\Scripts\\python.exe",
+        "-m",
+        "platform_intelligence",
+        "--project",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de04.1-continue\\projects\\platform-intelligence",
+        "run-assessments",
+        "--output",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de06b1-baseline-analytics"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.014,
+      "stdout": "Scoring written. kpi_scores=176 subjects=48 platforms=8 critical=32 opportunities=171 elapsed_seconds=1.179\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Niki2\\OneDrive\\Documents\\powerbi-portfolio\\projects\\platform-intelligence\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de04.1-continue\\projects\\platform-intelligence\\validation\\validate_analytics.py",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de06b1-baseline-analytics"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 38.397,
+      "stdout": "Independent checks passed for 176 KPI-assessment combinations.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Niki2\\OneDrive\\Documents\\powerbi-portfolio\\projects\\platform-intelligence\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de04.1-continue\\projects\\platform-intelligence\\validation\\validate_inventory_hygiene.py",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de06b1-baseline-analytics"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 36.616,
+      "stdout": "Independent Inventory Hygiene checks passed for 8 assessments.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Niki2\\OneDrive\\Documents\\powerbi-portfolio\\projects\\platform-intelligence\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de04.1-continue\\projects\\platform-intelligence\\validation\\validate_scoring.py",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de06b1-baseline-analytics"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.335,
+      "stdout": "Scoring validation passed. checks=484\n",
+      "stderr": ""
+    }
+  ]
+}

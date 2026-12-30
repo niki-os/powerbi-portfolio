@@ -1,0 +1,55 @@
+{
+  "execution_conditions": {
+    "python": "local venv",
+    "baselines": [
+      "kinfield-metadata-acquisition-1",
+      "kinfield-silver-validation-1"
+    ],
+    "enterprise_extrapolation": false
+  },
+  "metadata_full": {
+    "elapsed_seconds": 1.066,
+    "observations_selected": 122,
+    "payloads_read": 36,
+    "parsed_reuse": 0,
+    "incremental_reuse": false,
+    "parquet_bytes": 132137,
+    "transform_version": "silver-v2-de06b1-1",
+    "median_elapsed_seconds": 0.907,
+    "samples": [
+      0.907,
+      0.873,
+      1.066
+    ]
+  },
+  "metadata_unchanged_incremental": {
+    "elapsed_seconds": 0.69,
+    "observations_selected": 122,
+    "payloads_read": 36,
+    "parsed_reuse": 0,
+    "incremental_reuse": true,
+    "parquet_bytes": 132137,
+    "transform_version": "silver-v2-de06b1-1"
+  },
+  "validation_full": {
+    "elapsed_seconds": 0.63,
+    "observations_selected": 31,
+    "payloads_read": 26,
+    "parsed_reuse": 0,
+    "incremental_reuse": false,
+    "parquet_bytes": 104014,
+    "transform_version": "silver-v2-de06b1-1",
+    "median_elapsed_seconds": 0.712,
+    "samples": [
+      0.783,
+      0.712,
+      0.63
+    ]
+  },
+  "publication_bytes": 312542,
+  "de10_notes": [
+    "Parsed-payload reuse remains limited on these small baselines.",
+    "Incremental new-evidence processing currently rebuilds the selected observation set.",
+    "Enterprise-scale measurement remains deferred to DE-10."
+  ]
+}

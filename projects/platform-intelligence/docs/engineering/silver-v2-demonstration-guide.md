@@ -11,3 +11,5 @@ python -m platform_intelligence --project . publish-silver-samples --destination
 ```
 
 These commands do not contact Microsoft endpoints. They read persisted fictional Bronze evidence.
+
+Current-state queries should use `current_workspace_inventory` and `current_artifact_inventory`. Observation history remains in `workspace_observation` and `artifact_observation_inventory`. The metadata baseline has 25 artifact identities and 81 artifact observation rows.

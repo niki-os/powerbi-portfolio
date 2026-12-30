@@ -3,7 +3,15 @@ SELECT workspace_id, workspace_name, workspace_type, workspace_state, capacity_i
 FROM current_workspace_inventory
 ORDER BY workspace_name;
 
--- Example B. Workspace artifact inventory
+-- Example B. Current artifact inventory: one reconciled row per artifact identity with inventory observations.
+-- The metadata baseline has 25 artifact identities and 81 artifact observations.
+-- current_artifact_inventory returns identities that have inventory observations.
+-- artifact_observation_inventory returns historical observation rows.
+SELECT workspace_key, artifact_id, artifact_type, artifact_name, name_source_id, reconciliation_status
+FROM current_artifact_inventory
+ORDER BY artifact_type, artifact_name;
+
+-- Example B2. Artifact observation history
 SELECT w.workspace_id, a.artifact_id, o.artifact_name, a.artifact_type, o.source_observation_id, o.completeness_status
 FROM artifact a
 JOIN artifact_observation o ON o.artifact_key = a.artifact_key

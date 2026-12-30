@@ -1,0 +1,276 @@
+{
+  "ok": true,
+  "repeated_unchanged": {
+    "initial_capacity_observations": 2,
+    "after_repeated_capacity_observations": 4,
+    "history_preserved": true
+  },
+  "timings": {
+    "initial_full": 0.822,
+    "incremental_repeated_unchanged": 0.739,
+    "incremental_changed": 0.928,
+    "incremental_late": 0.815,
+    "incremental_unauthorized": 0.807,
+    "incremental_final": 0.633,
+    "incremental_reuse": 0.331,
+    "clean_full_rebuild": 0.796
+  },
+  "incremental_vs_full_differences": {},
+  "recovered_vs_full_differences": {},
+  "excluded_execution_fields": [
+    "transformation_run_id",
+    "lineage_id",
+    "transformation_run"
+  ],
+  "cutoff": {
+    "t2_contains_late": false,
+    "t4_contains_late": true,
+    "t2_reproducible": true,
+    "t2_observations": 22,
+    "t4_observations": 29
+  },
+  "recovery": {
+    "before_persist": {
+      "failed": true,
+      "current_manifest_present": true,
+      "previous_manifest_present": false,
+      "state_present": true,
+      "current_run_status": "complete"
+    },
+    "during_staging": {
+      "failed": true,
+      "current_manifest_present": true,
+      "previous_manifest_present": true,
+      "state_present": true,
+      "current_run_status": "complete"
+    },
+    "before_promote": {
+      "failed": true,
+      "current_manifest_present": true,
+      "previous_manifest_present": true,
+      "state_present": true,
+      "current_run_status": "complete"
+    },
+    "before_state": {
+      "failed": true,
+      "current_manifest_present": true,
+      "previous_manifest_present": true,
+      "state_present": true,
+      "current_run_status": "complete"
+    },
+    "invalid_manifest": {
+      "failed": true,
+      "current_manifest_present": true,
+      "previous_manifest_present": true,
+      "state_present": true,
+      "current_run_status": "complete"
+    },
+    "corrupted_input": {
+      "failed_closed": true
+    }
+  },
+  "manifests": {
+    "initial": {
+      "baseline_id": "kinfield-silver-validation-1",
+      "schema_version": "silver-schema-0",
+      "transform_version": "silver-v2-de06b1-1",
+      "identity_version": "silver-identity-1",
+      "authority_version": "silver-authority-2",
+      "run_id": "sv2-709d0313ee0f6ab8",
+      "cutoff": null,
+      "mode": "full",
+      "run_status": "complete",
+      "origins": [
+        "simulated_api",
+        "supplementary"
+      ],
+      "observations_selected": 16,
+      "payloads_read": 14,
+      "unique_payloads": 14,
+      "parsed_reuse": 0,
+      "elapsed_seconds": 0.794,
+      "publication_eligible": false,
+      "microsoft_endpoints_contacted": false
+    },
+    "repeated_unchanged": {
+      "baseline_id": "kinfield-silver-validation-1",
+      "schema_version": "silver-schema-0",
+      "transform_version": "silver-v2-de06b1-1",
+      "identity_version": "silver-identity-1",
+      "authority_version": "silver-authority-2",
+      "run_id": "sv2-080292435d87d8bb",
+      "cutoff": null,
+      "mode": "incremental",
+      "run_status": "complete",
+      "origins": [
+        "simulated_api",
+        "supplementary"
+      ],
+      "observations_selected": 17,
+      "payloads_read": 14,
+      "unique_payloads": 14,
+      "parsed_reuse": 0,
+      "elapsed_seconds": 0.711,
+      "publication_eligible": false,
+      "microsoft_endpoints_contacted": false
+    },
+    "changed": {
+      "baseline_id": "kinfield-silver-validation-1",
+      "schema_version": "silver-schema-0",
+      "transform_version": "silver-v2-de06b1-1",
+      "identity_version": "silver-identity-1",
+      "authority_version": "silver-authority-2",
+      "run_id": "sv2-080292435d87d8bb",
+      "cutoff": null,
+      "mode": "incremental",
+      "run_status": "complete",
+      "origins": [
+        "simulated_api",
+        "supplementary"
+      ],
+      "observations_selected": 22,
+      "payloads_read": 19,
+      "unique_payloads": 19,
+      "parsed_reuse": 0,
+      "elapsed_seconds": 0.861,
+      "publication_eligible": false,
+      "microsoft_endpoints_contacted": false
+    },
+    "late": {
+      "baseline_id": "kinfield-silver-validation-1",
+      "schema_version": "silver-schema-0",
+      "transform_version": "silver-v2-de06b1-1",
+      "identity_version": "silver-identity-1",
+      "authority_version": "silver-authority-2",
+      "run_id": "sv2-080292435d87d8bb",
+      "cutoff": null,
+      "mode": "incremental",
+      "run_status": "complete",
+      "origins": [
+        "simulated_api",
+        "supplementary"
+      ],
+      "observations_selected": 29,
+      "payloads_read": 26,
+      "unique_payloads": 26,
+      "parsed_reuse": 0,
+      "elapsed_seconds": 0.771,
+      "publication_eligible": false,
+      "microsoft_endpoints_contacted": false
+    },
+    "unauthorized": {
+      "baseline_id": "kinfield-silver-validation-1",
+      "schema_version": "silver-schema-0",
+      "transform_version": "silver-v2-de06b1-1",
+      "identity_version": "silver-identity-1",
+      "authority_version": "silver-authority-2",
+      "run_id": "sv2-080292435d87d8bb",
+      "cutoff": null,
+      "mode": "incremental",
+      "run_status": "complete",
+      "origins": [
+        "simulated_api",
+        "supplementary"
+      ],
+      "observations_selected": 30,
+      "payloads_read": 26,
+      "unique_payloads": 26,
+      "parsed_reuse": 0,
+      "elapsed_seconds": 0.744,
+      "publication_eligible": false,
+      "microsoft_endpoints_contacted": false
+    },
+    "final_incremental": {
+      "baseline_id": "kinfield-silver-validation-1",
+      "schema_version": "silver-schema-0",
+      "transform_version": "silver-v2-de06b1-1",
+      "identity_version": "silver-identity-1",
+      "authority_version": "silver-authority-2",
+      "run_id": "sv2-080292435d87d8bb",
+      "cutoff": null,
+      "mode": "incremental",
+      "run_status": "complete",
+      "origins": [
+        "simulated_api",
+        "supplementary"
+      ],
+      "observations_selected": 31,
+      "payloads_read": 26,
+      "unique_payloads": 26,
+      "parsed_reuse": 0,
+      "elapsed_seconds": 0.577,
+      "publication_eligible": false,
+      "microsoft_endpoints_contacted": false
+    },
+    "reuse": {
+      "incremental_reuse": true,
+      "elapsed_seconds": 0.577
+    },
+    "clean_full": {
+      "baseline_id": "kinfield-silver-validation-1",
+      "schema_version": "silver-schema-0",
+      "transform_version": "silver-v2-de06b1-1",
+      "identity_version": "silver-identity-1",
+      "authority_version": "silver-authority-2",
+      "run_id": "sv2-709d0313ee0f6ab8",
+      "cutoff": null,
+      "mode": "full",
+      "run_status": "complete",
+      "origins": [
+        "simulated_api",
+        "supplementary"
+      ],
+      "observations_selected": 31,
+      "payloads_read": 26,
+      "unique_payloads": 26,
+      "parsed_reuse": 0,
+      "elapsed_seconds": 0.777,
+      "publication_eligible": false,
+      "microsoft_endpoints_contacted": false
+    },
+    "recovered": {
+      "baseline_id": "kinfield-silver-validation-1",
+      "schema_version": "silver-schema-0",
+      "transform_version": "silver-v2-de06b1-1",
+      "identity_version": "silver-identity-1",
+      "authority_version": "silver-authority-2",
+      "run_id": "sv2-709d0313ee0f6ab8",
+      "cutoff": null,
+      "mode": "full",
+      "run_status": "complete",
+      "origins": [
+        "simulated_api",
+        "supplementary"
+      ],
+      "observations_selected": 31,
+      "payloads_read": 26,
+      "unique_payloads": 26,
+      "parsed_reuse": 0,
+      "elapsed_seconds": 0.435,
+      "publication_eligible": false,
+      "microsoft_endpoints_contacted": false
+    }
+  },
+  "compared_tables": [
+    "tenant",
+    "capacity",
+    "capacity_observation",
+    "workspace",
+    "workspace_observation",
+    "artifact",
+    "artifact_observation",
+    "directory_principal",
+    "directory_principal_observation",
+    "group_membership_observation",
+    "unresolved_principal",
+    "workspace_role_assignment",
+    "artifact_permission_assignment",
+    "report",
+    "report_observation",
+    "semantic_model",
+    "semantic_model_observation",
+    "evidence_lineage",
+    "completeness_record",
+    "data_quality_issue"
+  ]
+}

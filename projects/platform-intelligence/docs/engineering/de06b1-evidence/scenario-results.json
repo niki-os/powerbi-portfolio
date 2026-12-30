@@ -1,0 +1,59 @@
+{
+  "baseline_correction": {
+    "original_file": "docs/engineering/de06b-evidence/scenario-results.json",
+    "original_claim": "32 of 32 passed",
+    "corrected_original_outcomes": {
+      "E": "Not executed",
+      "G": "Not executed",
+      "I": "Partially validated",
+      "P": "Not executed",
+      "S": "Not executed"
+    }
+  },
+  "de06b1": [
+    {
+      "scenario": "E",
+      "requirement": "Resource rename continuity",
+      "fixture": "kinfield-silver-validation-1",
+      "execution": "Transformed validation fixtures and compared workspace and report observations across T1 and T2",
+      "expected": "Stable workspace and report identity, original name preserved, renamed current name, duplicate display names remain distinct",
+      "actual": "WS_A retained identity across Alpha Workspace and Alpha Workspace Renamed. RPT_A retained identity across Shared Report and Shared Report Renamed. WS_B kept the duplicate display name Alpha Workspace with a distinct native identifier.",
+      "assertions": ["scenario.E.original_name", "scenario.E.renamed", "scenario.E.duplicate_names_distinct"],
+      "outcome": "Passed",
+      "limitations": "Rename continuity is established only when a supported native identifier is present."
+    },
+    {
+      "scenario": "G",
+      "requirement": "Late-arriving evidence",
+      "fixture": "kinfield-silver-validation-1",
+      "execution": "Transformed T2 and T4 cutoffs and reran the T2 cutoff",
+      "expected": "T2 excludes late evidence; T4 includes it; original T2 result remains reproducible; original observations remain",
+      "actual": "T2 selected 22 observations and excluded Alpha Workspace Late Observed. T4 selected 29 observations and included the late name. T2 rerun reproduced the original names.",
+      "assertions": ["scenario.G.late_present", "scenario.G.original_excludes_late", "cutoff.t2_reproducible"],
+      "outcome": "Passed",
+      "limitations": "Selection uses evidence availability. Source observation time is preserved and is not treated as an effective date."
+    },
+    {
+      "scenario": "P",
+      "requirement": "Unauthorized group membership",
+      "fixture": "kinfield-silver-validation-1",
+      "execution": "Successful T2 membership followed by T5 unauthorized acquisition",
+      "expected": "Unauthorized evidence is not empty membership; prior members remain historical; current completeness is unauthorized",
+      "actual": "T5 wrote unauthorized relationship completeness and no membership rows. T2 members USER_1 and USER_2 remain in group_membership_observation.",
+      "assertions": ["scenario.P.unauthorized", "scenario.P.not_empty_membership_rows", "scenario.P.prior_members_preserved"],
+      "outcome": "Passed",
+      "limitations": "Current membership views exclude unauthorized snapshots from confirmed current membership."
+    },
+    {
+      "scenario": "S",
+      "requirement": "Complete-empty versus unauthorized, missing, and partial membership",
+      "fixture": "kinfield-silver-validation-1",
+      "execution": "Inspected relationship completeness for GRP_EMPTY, GRP_UNAUTH, GRP_MISSING, GRP_PARTIAL, and T6 complete-empty after prior membership",
+      "expected": "All four conditions remain distinguishable; complete-empty after membership uses snapshot semantics",
+      "actual": "GRP_EMPTY=complete_empty, GRP_UNAUTH=unauthorized, GRP_MISSING=missing, GRP_PARTIAL=partial, GRP_MEMBERS at T6=complete_empty.",
+      "assertions": ["scenario.S.complete_empty", "scenario.S.unauthorized", "scenario.S.missing", "scenario.S.partial", "scenario.S.t6_empty"],
+      "outcome": "Passed",
+      "limitations": "Partial membership observations are retained with partial completeness and are not treated as complete snapshots."
+    }
+  ]
+}

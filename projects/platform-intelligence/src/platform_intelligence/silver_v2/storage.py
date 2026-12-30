@@ -53,8 +53,11 @@ def write_tables(contracts: dict, tables: dict[str, list[dict]], destination: Pa
 
 
 def promote(staging: Path, current: Path) -> None:
+    previous = current.parent / "previous"
+    if previous.exists():
+        shutil.rmtree(previous)
     if current.exists():
-        shutil.rmtree(current)
+        current.replace(previous)
     staging.replace(current)
 
 

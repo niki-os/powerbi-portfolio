@@ -17,6 +17,10 @@ APPROVED_BASELINES = {
         "tenant_id": "kinfield-fictional",
         "publication_eligible": False,
     },
+    "kinfield-silver-validation-1": {
+        "tenant_id": "kinfield-fictional",
+        "publication_eligible": False,
+    },
 }
 
 
@@ -37,6 +41,7 @@ class TransformContext:
     started_at: str = ""
     publication_eligible: bool = False
     tenant_id: str = "kinfield-fictional"
+    fault: str | None = None
 
     def validate(self) -> None:
         if self.baseline_id not in APPROVED_BASELINES:

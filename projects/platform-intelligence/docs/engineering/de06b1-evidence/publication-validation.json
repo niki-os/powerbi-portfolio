@@ -1,0 +1,91 @@
+{
+  "ok": true,
+  "failures": [],
+  "compared": {
+    "tenant": {
+      "parquet": 1,
+      "csv": 1
+    },
+    "capacity": {
+      "parquet": 1,
+      "csv": 1
+    },
+    "capacity_observation": {
+      "parquet": 1,
+      "csv": 1
+    },
+    "workspace": {
+      "parquet": 3,
+      "csv": 3
+    },
+    "workspace_observation": {
+      "parquet": 9,
+      "csv": 9
+    },
+    "artifact": {
+      "parquet": 25,
+      "csv": 25
+    },
+    "artifact_observation": {
+      "parquet": 81,
+      "csv": 81
+    },
+    "directory_principal": {
+      "parquet": 7,
+      "csv": 7
+    },
+    "directory_principal_observation": {
+      "parquet": 7,
+      "csv": 7
+    },
+    "group_membership_observation": {
+      "parquet": 8,
+      "csv": 8
+    },
+    "unresolved_principal": {
+      "parquet": 1,
+      "csv": 1
+    },
+    "workspace_role_assignment": {
+      "parquet": 16,
+      "csv": 16
+    },
+    "artifact_permission_assignment": {
+      "parquet": 57,
+      "csv": 57
+    },
+    "report": {
+      "parquet": 13,
+      "csv": 13
+    },
+    "report_observation": {
+      "parquet": 40,
+      "csv": 40
+    },
+    "semantic_model": {
+      "parquet": 9,
+      "csv": 9
+    },
+    "semantic_model_observation": {
+      "parquet": 37,
+      "csv": 37
+    },
+    "evidence_lineage": {
+      "parquet": 122,
+      "csv": 122
+    },
+    "completeness_record": {
+      "parquet": 154,
+      "csv": 154
+    },
+    "transformation_run": {
+      "parquet": 1,
+      "csv": 1
+    },
+    "data_quality_issue": {
+      "parquet": 2,
+      "csv": 2
+    }
+  },
+  "published_tables": 21
+}

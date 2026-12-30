@@ -1,0 +1,122 @@
+{
+  "baseline_id": "kinfield-silver-validation-1",
+  "authored_independently": true,
+  "identity": {
+    "tenant_id": "kinfield-fictional",
+    "workspaces": {
+      "WS_A": "a1111111-1111-4111-8111-111111111111",
+      "WS_B": "a2222222-2222-4222-8222-222222222222",
+      "WS_C": "a3333333-3333-4333-8333-333333333333"
+    },
+    "reports": {
+      "RPT_A": "b1111111-1111-4111-8111-111111111111",
+      "RPT_B": "b2222222-2222-4222-8222-222222222222"
+    },
+    "models": {
+      "MDL_A": "c1111111-1111-4111-8111-111111111111",
+      "MDL_B": "c2222222-2222-4222-8222-222222222222"
+    },
+    "lakehouse": "d4444444-4444-4444-8444-444444444444",
+    "dataflow": "d5555555-5555-4555-8555-555555555555",
+    "capacities": {
+      "CAP_1": "e1111111-1111-4111-8111-111111111111",
+      "CAP_2": "e2222222-2222-4222-8222-222222222222"
+    },
+    "users": {
+      "USER_1": "f1111111-1111-4111-8111-111111111111",
+      "USER_2": "f2222222-2222-4222-8222-222222222222",
+      "USER_DUP": "f3333333-3333-4333-8333-333333333333"
+    },
+    "service_principal": "99999999-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "application_id": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+    "groups": {
+      "GRP_MEMBERS": "11111111-aaaa-4111-8111-111111111111",
+      "GRP_EMPTY": "22222222-aaaa-4222-8222-222222222222",
+      "GRP_PARTIAL": "33333333-aaaa-4333-8333-333333333333",
+      "GRP_MISSING": "44444444-aaaa-4444-8444-444444444444",
+      "GRP_UNAUTH": "55555555-aaaa-4555-8555-555555555555"
+    },
+    "placeholder_item": "22222222-2222-4222-8222-222222222222",
+    "unresolved_principal": "66666666-6666-4666-8666-666666666666"
+  },
+  "cutoffs": {
+    "T1": "2026-12-10T10:00:00Z",
+    "T2": "2026-12-12T10:00:00Z",
+    "T3": "2026-12-14T10:00:00Z",
+    "T4": "2026-12-16T10:00:00Z",
+    "T5": "2026-12-17T10:00:00Z",
+    "T6": "2026-12-18T10:00:00Z"
+  },
+  "historical": {
+    "T1": {
+      "workspace_a_name": "Alpha Workspace",
+      "workspace_a_capacity": "e1111111-1111-4111-8111-111111111111",
+      "workspace_a_tags": "finance,validation",
+      "workspace_b_name": "Alpha Workspace",
+      "workspace_c_state": "Active",
+      "report_a_name": "Shared Report",
+      "user_1_enabled": true,
+      "members_direct": ["f1111111-1111-4111-8111-111111111111"],
+      "ws_a_user_1_role": "Admin"
+    },
+    "T2": {
+      "workspace_a_name": "Alpha Workspace Renamed",
+      "workspace_a_original_name_preserved": "Alpha Workspace",
+      "report_a_name": "Shared Report Renamed",
+      "members_direct": ["f1111111-1111-4111-8111-111111111111", "f2222222-2222-4222-8222-222222222222"],
+      "ws_a_user_1_role": "Member",
+      "late_evidence_excluded": true
+    },
+    "T3": {
+      "workspace_a_capacity": "e2222222-2222-4222-8222-222222222222",
+      "workspace_c_state": "Deleted",
+      "user_1_enabled": false,
+      "workspace_b_still_present": true,
+      "partial_scanner_does_not_delete_ws_b": true
+    },
+    "T4": {
+      "late_workspace_a_name_available": "Alpha Workspace Late Observed",
+      "original_t2_name_preserved": "Alpha Workspace Renamed",
+      "capacity_1_name_restated": "Kinfield Validation F64 Restated",
+      "late_source_observation_time": "2026-12-11T10:00:00Z",
+      "late_availability_time": "2026-12-16T10:00:00Z"
+    },
+    "T5": {
+      "unauthorized_membership_not_empty": true,
+      "prior_members_preserved": ["f1111111-1111-4111-8111-111111111111", "f2222222-2222-4222-8222-222222222222"],
+      "current_membership_status": "unauthorized"
+    },
+    "T6": {
+      "complete_empty_members": [],
+      "current_membership_status": "complete_empty"
+    }
+  },
+  "membership_conditions": {
+    "GRP_EMPTY": "complete_empty",
+    "GRP_UNAUTH": "unauthorized",
+    "GRP_MISSING": "missing",
+    "GRP_PARTIAL": "partial"
+  },
+  "reconciliation": {
+    "T2_workspace_a_preferred_name": "Alpha Workspace Renamed",
+    "T2_workspace_a_scanner_name": "Alpha Workspace Scanner Name",
+    "T2_conflict": true,
+    "T1_workspace_b_capacity_fallback": "e1111111-1111-4111-8111-111111111111"
+  },
+  "identity_rules": {
+    "duplicate_workspace_names_remain_distinct": true,
+    "duplicate_report_names_remain_distinct": true,
+    "duplicate_user_display_names_remain_distinct": true,
+    "nameless_workspace_not_fabricated": true,
+    "application_id_is_not_principal_id": true,
+    "placeholder_item_unresolved_type": "Unknown"
+  },
+  "minimum_counts": {
+    "workspace": 3,
+    "capacity": 2,
+    "report": 2,
+    "semantic_model": 2,
+    "directory_principal_users": 3,
+    "groups": 5
+  }
+}

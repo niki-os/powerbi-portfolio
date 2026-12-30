@@ -50,7 +50,7 @@ def select_evidence(runtime_root: Path, cutoff: str | None) -> dict:
         payload = None
         payload_id = (observation.get("response") or {}).get("payload_id")
         completeness = (observation.get("outcome") or {}).get("completeness")
-        if payload_id and completeness == "complete":
+        if payload_id and completeness in {"complete", "partial"}:
             if payload_id not in cache:
                 body = reader.get_payload(observation["observation_id"])
                 payloads_read += 1

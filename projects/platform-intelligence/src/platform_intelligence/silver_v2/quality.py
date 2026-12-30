@@ -8,7 +8,7 @@ from platform_intelligence.silver_v2.identity import observation_key
 
 def issue(run_id: str, table_name: str, rule_name: str, severity: str, condition: str, tenant_id: str, observation_id: str, available: str, lineage_id: str) -> dict:
     return {
-        "issue_id": observation_key("issue", run_id, table_name, rule_name, condition),
+        "issue_id": observation_key("issue", table_name, rule_name, condition, observation_id),
         "table_name": table_name,
         "rule_name": rule_name,
         "severity": severity,

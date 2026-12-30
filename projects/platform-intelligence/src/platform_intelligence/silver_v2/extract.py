@@ -39,6 +39,15 @@ def artifact_type(raw: str | None) -> str:
     return ARTIFACT_TYPE_MAP.get(raw, raw)
 
 
+def workspace_tags(workspace: dict) -> str | None:
+    tags = workspace.get("tags")
+    if tags is None:
+        return None
+    if isinstance(tags, list):
+        return ",".join(str(item) for item in tags)
+    return str(tags)
+
+
 def graph_member_type(item: dict) -> str:
     odata = str(item.get("@odata.type") or "")
     if odata.endswith(".user"):

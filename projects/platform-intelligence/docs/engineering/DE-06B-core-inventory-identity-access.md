@@ -73,7 +73,7 @@ Actual CSV samples are under `sample-data/silver/`.
 
 - Report pages, visuals, model objects, and expressions are not parsed.
 - Cross-workspace binding resolution remains DE-06D.
-- The metadata baseline uses one evaluation timestamp, so rename and late-arrival cases are limited.
+- The metadata baseline uses one evaluation timestamp. DE-06B.1 added isolated `kinfield-silver-validation-1` fixtures for rename, late arrival, unauthorized membership, and complete-empty membership.
 - `supplementary.item_permissions` in this baseline references placeholder identifiers that do not match inventory artifacts.
 - Local Parquet and DuckDB are not enterprise access control.
 

@@ -4,8 +4,8 @@ Publication destination: `sample-data/silver/`
 
 Evidence baseline: `kinfield-metadata-acquisition-1`  
 Schema version: `silver-schema-0`  
-Transformation version: `silver-v2-de06b-1`  
-Run identifier: `sv2-b2e1847db3feab7c`
+Transformation version: `silver-v2-de06b1-1`  
+Run identifier: `sv2-5166b4630a78c294`
 
 The CSV files were generated from validated Parquet output. They are not manually constructed rows. Existing Bronze samples were not modified.
 
@@ -33,7 +33,7 @@ The CSV files were generated from validated Parquet output. They are not manuall
 | semantic_model | 9 | 9 | operational |
 | semantic_model_observation | 37 | 37 | operational |
 | evidence_lineage | 122 | 122 | operational |
-| completeness_record | 148 | 148 | operational |
+| completeness_record | 154 | 154 | operational |
 | transformation_run | 1 | 1 | operational |
 | data_quality_issue | 2 | 2 | operational |
 
