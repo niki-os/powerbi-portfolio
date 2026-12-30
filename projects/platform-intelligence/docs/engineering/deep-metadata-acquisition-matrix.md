@@ -6,6 +6,8 @@ This is the human-readable representation of `config/contracts/metadata-acquisit
 
 Related documents: [DE-04.1A research report](DE-04.1A-metadata-discovery.md), [interface assessment](metadata-interface-assessment.md), [authority and provenance](metadata-authority-and-provenance.md).
 
+DE-04.1B update: Scanner detail attributes that were `not_requested` are now `acquired_if_returned` when the documented flag is enabled and the property is returned. Before: 34 currently covered attributes. After: 57. `usage.field.consumed` remains excluded. The DE-04.1A research baseline is preserved in `config/contracts/metadata-acquisition-matrix-1-research-baseline.json`. Raw preservation is not Silver standardization. Simulator validation is not live tenant validation.
+
 ## Counting
 
 Each attribute is counted once. Alternative sources are listed on the attribute and are not additional attributes. Proposed sources are not executable catalog entries.
@@ -51,7 +53,7 @@ Unknown, unresolved, unsupported, and not-investigated values are explicit. Empt
 | `report.dataset_workspace_id` | report | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P1 | DE-04.1B | supported_with_tenant_settings | high |
 | `report.format` | report | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P1 | DE-04.1B | supported_with_tenant_settings | high |
 | `report.endorsement` | report | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P0 | already_implemented | supported_with_tenant_settings | high |
-| `report.user.access_right` | security | `powerbi.workspace_scanner` | direct_api_metadata | not_requested | P1 | DE-04.1B | supported_with_tenant_settings | medium |
+| `report.user.access_right` | security | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P1 | already_implemented | supported_with_tenant_settings | medium |
 | `report.web_url` | report | `powerbi.admin_reports` | direct_api_metadata | not_implemented | P1 | DE-04.1E | supported_with_tenant_settings | high |
 | `report_page.name` | report_page | `proposed.powerbi.report_pages` | direct_api_metadata | not_implemented | P1 | DE-04.1C | unresolved | medium |
 | `report_page.display_name` | report_page | `proposed.powerbi.report_pages` | direct_api_metadata | not_implemented | P1 | DE-04.1C | unresolved | medium |
@@ -71,21 +73,21 @@ Unknown, unresolved, unsupported, and not-investigated values are explicit. Empt
 | `semantic_model.name` | semantic_model | `powerbi.workspace_scanner` | direct_api_metadata | acquired | P0 | already_implemented | supported_with_tenant_settings | high |
 | `semantic_model.configured_by` | semantic_model | `powerbi.workspace_scanner` | direct_api_metadata | acquired | P0 | already_implemented | supported_with_tenant_settings | high |
 | `semantic_model.target_storage_mode` | semantic_model | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P1 | DE-04.1B | supported_with_tenant_settings | high |
-| `semantic_model.schema_retrieval_error` | semantic_model | `powerbi.workspace_scanner` | direct_api_metadata | not_requested | P0 | DE-04.1B | supported_with_tenant_settings | high |
+| `semantic_model.schema_retrieval_error` | semantic_model | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P0 | already_implemented | supported_with_tenant_settings | high |
 | `semantic_model.refresh.is_refreshable` | semantic_model | `powerbi.admin_datasets` | direct_api_metadata | not_implemented | P1 | DE-04.1E | supported_with_tenant_settings | high |
-| `table.name` | table | `powerbi.workspace_scanner` | direct_api_metadata | not_requested | P0 | DE-04.1B | supported_with_tenant_settings | high |
-| `table.is_hidden` | table | `powerbi.workspace_scanner` | direct_api_metadata | not_requested | P0 | DE-04.1B | supported_with_tenant_settings | high |
-| `table.source_expression` | power_query | `powerbi.workspace_scanner` | direct_api_metadata | not_requested | P0 | DE-04.1B | supported_with_tenant_settings | high |
-| `column.name` | column | `powerbi.workspace_scanner` | direct_api_metadata | not_requested | P0 | DE-04.1B | supported_with_tenant_settings | high |
-| `column.data_type` | column | `powerbi.workspace_scanner` | direct_api_metadata | not_requested | P0 | DE-04.1B | supported_with_tenant_settings | high |
-| `column.is_hidden` | column | `powerbi.workspace_scanner` | direct_api_metadata | not_requested | P0 | DE-04.1B | supported_with_tenant_settings | high |
+| `table.name` | table | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P0 | already_implemented | supported_with_tenant_settings | high |
+| `table.is_hidden` | table | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P0 | already_implemented | supported_with_tenant_settings | high |
+| `table.source_expression` | power_query | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P0 | already_implemented | supported_with_tenant_settings | high |
+| `column.name` | column | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P0 | already_implemented | supported_with_tenant_settings | high |
+| `column.data_type` | column | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P0 | already_implemented | supported_with_tenant_settings | high |
+| `column.is_hidden` | column | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P0 | already_implemented | supported_with_tenant_settings | high |
 | `column.expression` | column | `proposed.fabric.semantic_model_definition` | definition_metadata | not_implemented | P1 | DE-04.1D | supported_with_resource_permissions | high |
-| `measure.name` | measure | `powerbi.workspace_scanner` | direct_api_metadata | not_requested | P0 | DE-04.1B | supported_with_tenant_settings | high |
-| `measure.expression` | measure | `powerbi.workspace_scanner` | direct_api_metadata | not_requested | P0 | DE-04.1B | supported_with_tenant_settings | high |
-| `measure.description` | measure | `powerbi.workspace_scanner` | direct_api_metadata | not_requested | P0 | DE-04.1B | supported_with_tenant_settings | high |
+| `measure.name` | measure | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P0 | already_implemented | supported_with_tenant_settings | high |
+| `measure.expression` | measure | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P0 | already_implemented | supported_with_tenant_settings | high |
+| `measure.description` | measure | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P0 | already_implemented | supported_with_tenant_settings | high |
 | `measure.display_folder` | measure | `proposed.fabric.semantic_model_definition` | definition_metadata | not_implemented | P2 | DE-04.1D | supported_with_resource_permissions | high |
 | `measure.dynamic_format_string` | measure | `proposed.fabric.semantic_model_definition` | definition_metadata | not_implemented | P2 | DE-04.1D | supported_with_resource_permissions | medium |
-| `relationship.definition` | relationship | `powerbi.workspace_scanner` | direct_api_metadata | not_requested | P1 | DE-04.1B | supported_with_tenant_settings | low |
+| `relationship.definition` | relationship | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P1 | DE-04.1B | supported_with_tenant_settings | low |
 | `relationship.from_column` | relationship | `proposed.fabric.semantic_model_definition` | definition_metadata | not_implemented | P1 | DE-04.1D | supported_with_resource_permissions | high |
 | `calculation_group.name` | calculation_group | `proposed.fabric.semantic_model_definition` | definition_metadata | not_implemented | P1 | DE-04.1D | supported_with_resource_permissions | high |
 | `calculation_item.expression` | calculation_group | `proposed.fabric.semantic_model_definition` | definition_metadata | not_implemented | P1 | DE-04.1D | supported_with_resource_permissions | high |
@@ -93,11 +95,11 @@ Unknown, unresolved, unsupported, and not-investigated values are explicit. Empt
 | `perspective.name` | model_object | `proposed.fabric.semantic_model_definition` | definition_metadata | not_implemented | P2 | DE-04.1D | supported_with_resource_permissions | high |
 | `named_expression.expression` | power_query | `proposed.fabric.semantic_model_definition` | definition_metadata | not_implemented | P1 | DE-04.1D | supported_with_resource_permissions | high |
 | `role.filter_expression` | security | `proposed.fabric.semantic_model_definition` | definition_metadata | not_implemented | P1 | DE-04.1D | supported_with_resource_permissions | high |
-| `semantic_model.shared_expression` | power_query | `powerbi.workspace_scanner` | direct_api_metadata | not_requested | P0 | DE-04.1B | supported_with_tenant_settings | high |
-| `semantic_model.role.name` | security | `powerbi.workspace_scanner` | direct_api_metadata | not_requested | P0 | DE-04.1B | supported_with_tenant_settings | high |
-| `data_source.connection_details` | data_source | `powerbi.workspace_scanner` | direct_api_metadata | not_requested | P0 | DE-04.1B | supported_with_tenant_settings | medium |
-| `dependency.upstream_dataflow` | dependency | `powerbi.workspace_scanner` | direct_api_metadata | not_requested | P0 | DE-04.1B | supported_with_tenant_settings | medium |
-| `dependency.upstream_dataset` | dependency | `powerbi.workspace_scanner` | direct_api_metadata | not_requested | P1 | DE-04.1B | supported_with_tenant_settings | high |
+| `semantic_model.shared_expression` | power_query | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P0 | already_implemented | supported_with_tenant_settings | high |
+| `semantic_model.role.name` | security | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P0 | already_implemented | supported_with_tenant_settings | high |
+| `data_source.connection_details` | data_source | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P0 | already_implemented | supported_with_tenant_settings | medium |
+| `dependency.upstream_dataflow` | dependency | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P0 | already_implemented | supported_with_tenant_settings | medium |
+| `dependency.upstream_dataset` | dependency | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P1 | already_implemented | supported_with_tenant_settings | high |
 | `fabric_artifact.item.id` | fabric_artifact | `fabric.items` | direct_api_metadata | acquired | P0 | already_implemented | supported_with_resource_permissions | high |
 | `fabric_artifact.notebook.definition` | fabric_artifact | `proposed.fabric.item_definition` | definition_metadata | not_implemented | P3 | deferred | supported_with_resource_permissions | high |
 | `usage.activity.operation` | usage_operational | `powerbi.activity_events` | direct_api_metadata | acquired | P0 | already_implemented | supported_with_tenant_settings | high |
@@ -113,16 +115,16 @@ Unknown, unresolved, unsupported, and not-investigated values are explicit. Empt
 | `report.definition.parts` | report | `proposed.fabric.report_definition` | definition_metadata | not_implemented | P1 | DE-04.1C | supported_with_resource_permissions | high |
 | `report.bookmark.definition` | report | `proposed.fabric.report_definition` | definition_metadata | not_implemented | P2 | DE-04.1C | supported_with_resource_permissions | high |
 | `semantic_model.description` | semantic_model | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P1 | DE-04.1B | supported_with_tenant_settings | high |
-| `semantic_model.schema_may_not_be_up_to_date` | semantic_model | `powerbi.workspace_scanner` | direct_api_metadata | not_requested | P0 | DE-04.1B | supported_with_tenant_settings | high |
+| `semantic_model.schema_may_not_be_up_to_date` | semantic_model | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P0 | already_implemented | supported_with_tenant_settings | high |
 | `semantic_model.definition.parts` | semantic_model | `proposed.fabric.semantic_model_definition` | definition_metadata | not_implemented | P1 | DE-04.1D | supported_with_resource_permissions | high |
-| `table.description` | table | `powerbi.workspace_scanner` | direct_api_metadata | not_requested | P0 | DE-04.1B | supported_with_tenant_settings | high |
+| `table.description` | table | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P0 | already_implemented | supported_with_tenant_settings | high |
 | `table.partition.mode` | table | `proposed.fabric.semantic_model_definition` | definition_metadata | not_implemented | P1 | DE-04.1D | supported_with_resource_permissions | high |
-| `column.format_string` | column | `powerbi.workspace_scanner` | direct_api_metadata | not_requested | P0 | DE-04.1B | supported_with_tenant_settings | high |
+| `column.format_string` | column | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P0 | already_implemented | supported_with_tenant_settings | high |
 | `column.source_column` | column | `proposed.fabric.semantic_model_definition` | definition_metadata | not_implemented | P2 | DE-04.1D | supported_with_resource_permissions | high |
-| `measure.format_string` | measure | `powerbi.workspace_scanner` | direct_api_metadata | not_requested | P0 | DE-04.1B | supported_with_tenant_settings | high |
-| `measure.is_hidden` | measure | `powerbi.workspace_scanner` | direct_api_metadata | not_requested | P0 | DE-04.1B | supported_with_tenant_settings | high |
+| `measure.format_string` | measure | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P0 | already_implemented | supported_with_tenant_settings | high |
+| `measure.is_hidden` | measure | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P0 | already_implemented | supported_with_tenant_settings | high |
 | `relationship.cardinality` | relationship | `proposed.fabric.semantic_model_definition` | definition_metadata | not_implemented | P1 | DE-04.1D | supported_with_resource_permissions | high |
-| `data_source.gateway_id` | data_source | `powerbi.workspace_scanner` | direct_api_metadata | not_requested | P1 | DE-04.1B | supported_with_tenant_settings | high |
+| `data_source.gateway_id` | data_source | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P1 | already_implemented | supported_with_tenant_settings | high |
 | `dataflow.id` | fabric_artifact | `powerbi.workspace_scanner` | direct_api_metadata | acquired_if_returned | P1 | DE-04.1B | supported_with_tenant_settings | high |
 | `fabric_artifact.lakehouse.inventory` | fabric_artifact | `fabric.items` | direct_api_metadata | acquired | P1 | already_implemented | supported_with_resource_permissions | high |
 | `workspace.git.connection` | workspace | `unresolved` | direct_api_metadata | not_implemented | P3 | deferred | unresolved | unresolved |

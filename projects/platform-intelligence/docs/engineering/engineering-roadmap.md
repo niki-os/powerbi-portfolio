@@ -148,13 +148,15 @@ After DE-02:
 
 **Validation.** Matrix validation and existing catalog and ingestion regression tests.
 
-**Approvals.** D-04.1A-01 through D-04.1A-11 remain awaiting approval.
+**Approvals.** D-04.1A-01 through D-04.1A-11 are approved with the refinements recorded in the decision register.
 
 ## DE-04.1B — Scanner API enhancement
 
-**Status.** Not started. Awaiting decision approval.
+**Status.** Implemented for fictional Scanner acquisition. Live tenant validation remains outstanding.
 
 **Objective.** Acquire and preserve detailed scanner metadata.
+
+**Deliverables.** See [DE-04.1B-scanner-metadata-acquisition.md](DE-04.1B-scanner-metadata-acquisition.md).
 
 ## DE-04.1C — Report metadata acquisition
 

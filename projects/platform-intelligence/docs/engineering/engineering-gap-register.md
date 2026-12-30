@@ -21,13 +21,13 @@ Related documents: [DE-01 architecture audit](DE-01-architecture-audit.md), [roa
 
 DE-01 counts are preserved below. DE-02 does not close transport, simulator, extraction, or deployment gaps merely because the intended design is documented.
 
-| Priority | DE-01 | DE-02 | DE-03 remaining | DE-04 remaining | DE-04.1A remaining |
-| --- | --- | --- | --- | --- | --- |
-| P0 | 8 | 8 | 5 | 4 | 6 |
-| P1 | 17 | 21 | 20 | 16 | 23 |
-| P2 | 13 | 16 | 18 | 16 | 19 |
-| P3 | 6 | 6 | 6 | 6 | 8 |
-| Total remaining | 44 | 51 | 49 | 42 | 56 |
+| Priority | DE-01 | DE-02 | DE-03 remaining | DE-04 remaining | DE-04.1A remaining | DE-04.1B remaining |
+| --- | --- | --- | --- | --- | --- | --- |
+| P0 | 8 | 8 | 5 | 4 | 6 | 4 |
+| P1 | 17 | 21 | 20 | 16 | 23 | 23 |
+| P2 | 13 | 16 | 18 | 16 | 19 | 19 |
+| P3 | 6 | 6 | 6 | 6 | 8 | 8 |
+| Total remaining | 44 | 51 | 49 | 42 | 56 | 54 |
 
 DE-03 remaining counts keep a gap remaining unless implementation and validation closed the original defect. Live Microsoft validation is still outstanding and is not treated as closed by mocks. New DE-03 identifiers: G052 and G053.
 
@@ -799,7 +799,7 @@ Existing unresolved gaps are retained. These identifiers record research finding
 | Impact | Tables, columns, measures, expressions, lineage, datasources, and artifact users are not reliably acquired by catalog-driven ingestion |
 | Remediation | DE-04.1B after D-04.1A-01 approval |
 | Priority | P0 |
-| Status | Open |
+| Status | Closed. Catalog-driven scans send the five documented flags, and scenario validation confirmed the request parameters |
 
 ### DE-04.1A-G055 — Scanner simulator lacks nested metadata and flag fidelity
 
@@ -813,7 +813,7 @@ Existing unresolved gaps are retained. These identifiers record research finding
 | Impact | Demonstration cannot validate detailed metadata acquisition |
 | Remediation | DE-04.1B simulator work |
 | Priority | P0 |
-| Status | Open |
+| Status | Closed. The simulator reads scan query flags and returns nested fictional metadata, including incompleteness cases |
 
 ### DE-04.1A-G056 — Report pages, visuals, and definitions are not acquired
 

@@ -65,7 +65,7 @@ def generate_tenant_state(
     seed: int = 20261229,
     size: str = "small",
     simulation_time: str = "2026-12-15T12:00:00Z",
-    version: str = "kinfield-tenant-state-1",
+    version: str = "kinfield-tenant-state-2",
 ) -> TenantState:
     workspace_count = 3 if size == "small" else 6
     user_count = 4 if size == "small" else 8
@@ -196,6 +196,7 @@ def generate_tenant_state(
                 "groupUserAccessRight": "Admin" if index == 0 else "None",
             }
         )
+    _attach_scanner_metadata(seed, workspaces, reports, datasets, users, groups, service_principals)
     activity = []
     for day_offset in range(3):
         day = (now - timedelta(days=day_offset)).date().isoformat()
@@ -259,6 +260,8 @@ def generate_tenant_state(
         settings={
             "Service principals can access read-only admin APIs": True,
             "Service principals can use Fabric APIs": True,
+            "Enhance admin APIs responses with detailed metadata": True,
+            "Enhance admin APIs responses with DAX and mashup expressions": True,
             "preview_admin_items": False,
             "preview_unused_artifacts": False,
         },
@@ -296,7 +299,152 @@ def generate_tenant_state(
                 "visibleTo": [service_principals[0]["id"]],
             }
         ],
-        datasources=[{"datasourceId": _id(seed, "datasource", 1), "datasourceType": "Sql", "gatewayId": _id(seed, "gateway", 1)}],
+        datasources=_scanner_datasources(seed),
         unused_artifacts=[{"artifactId": reports[-1]["id"], "artifactType": "Report", "workspaceId": workspaces[-1]["id"]}],
         page_size=2,
     )
+
+
+def _scanner_datasources(seed: int) -> list[dict]:
+    return [
+        {
+            "datasourceId": _id(seed, "datasource", 1),
+            "datasourceType": "Sql",
+            "gatewayId": _id(seed, "gateway", 1),
+            "connectionDetails": {"server": "sentinel-sql.kinfield.example", "database": "KinfieldSales"},
+        },
+        {
+            "datasourceId": _id(seed, "datasource", 2),
+            "datasourceType": "Sql",
+            "gatewayId": _id(seed, "gateway", 1),
+            "connectionDetails": {"server": "sentinel-sql.kinfield.example", "database": "KinfieldFinance"},
+        },
+    ]
+
+
+def _attach_scanner_metadata(seed, workspaces, reports, datasets, users, groups, service_principals) -> None:
+    dataflow_id = _id(seed, "dataflow", 1)
+    shared_model = datasets[0]
+    if len(reports) > 1 and len(workspaces) > 1:
+        reports.append(
+            {
+                "id": _id(seed, "report-shared", 1),
+                "name": "Report 1",
+                "workspaceId": workspaces[1]["id"],
+                "datasetId": shared_model["id"],
+                "datasetWorkspaceId": workspaces[0]["id"],
+                "createdDateTime": workspaces[1]["createdDateTime"],
+                "reportType": "PowerBIReport",
+                "format": "PBIR",
+            }
+        )
+    orphan_id = _id(seed, "dataset-orphan", 1)
+    datasets.append(
+        {
+            "id": orphan_id,
+            "name": "Model 1",
+            "workspaceId": workspaces[0]["id"],
+            "configuredBy": users[0]["userPrincipalName"],
+            "createdDate": workspaces[0]["createdDateTime"],
+        }
+    )
+    for index, dataset in enumerate(datasets):
+        dataset.setdefault("description", f"Fictional semantic model {dataset['name']}")
+        dataset.setdefault("targetStorageMode", "Abf")
+        dataset["tables"] = _model_tables(index)
+        dataset["expressions"] = [
+            {
+                "name": "SalesSource",
+                "description": "Fictional shared sales query",
+                "expression": 'let Source = Sql.Database("sentinel-sql.kinfield.example", "KinfieldSales") in Source',
+            }
+        ]
+        dataset["roles"] = [
+            {
+                "name": "RegionReaders",
+                "modelPermission": "Read",
+                "members": [{"memberName": users[1]["userPrincipalName"], "memberId": users[1]["id"], "memberType": "User", "identityProvider": "AzureAD"}],
+                "tablePermissions": [{"name": "Sales", "filterExpression": '[Region] = "North"'}],
+            }
+        ]
+        dataset["upstreamDataflows"] = [{"targetDataflowId": dataflow_id, "groupId": dataset["workspaceId"]}]
+        dataset["datasourceUsages"] = [{"datasourceInstanceId": _id(seed, "datasource", 1 if index % 2 == 0 else 2)}]
+        dataset["users"] = [
+            {
+                "displayName": users[0]["displayName"],
+                "emailAddress": users[0]["mail"],
+                "datasetUserAccessRight": "ReadWrite",
+                "identifier": users[0]["userPrincipalName"],
+                "graphId": users[0]["id"],
+                "principalType": "User",
+            },
+            {
+                "displayName": groups[0]["displayName"],
+                "datasetUserAccessRight": "Read",
+                "identifier": groups[0]["id"],
+                "graphId": groups[0]["id"],
+                "principalType": "Group",
+            },
+        ]
+        dataset["relationships"] = []
+        if index == len(datasets) - 1:
+            dataset["schemaRetrievalError"] = "Unsupported request. RealTime dataset are not supported."
+            dataset.pop("tables", None)
+            dataset.pop("expressions", None)
+        elif index == 1:
+            dataset["schemaMayNotBeUpToDate"] = True
+    for report in reports:
+        report.setdefault("reportType", "PowerBIReport")
+        report.setdefault("format", "PBIR")
+        report.setdefault("modifiedDateTime", report.get("createdDateTime"))
+        report["users"] = [
+            {
+                "displayName": users[0]["displayName"],
+                "emailAddress": users[0]["mail"],
+                "reportUserAccessRight": "ReadWrite",
+                "identifier": users[0]["userPrincipalName"],
+                "graphId": users[0]["id"],
+                "principalType": "User",
+            },
+            {
+                "displayName": service_principals[0]["displayName"],
+                "reportUserAccessRight": "Read",
+                "identifier": service_principals[0]["id"],
+                "graphId": service_principals[0]["id"],
+                "principalType": "App",
+            },
+        ]
+
+
+def _model_tables(index: int) -> list[dict]:
+    return [
+        {
+            "name": "Sales",
+            "description": "Fictional sales facts",
+            "isHidden": False,
+            "source": [{"expression": 'let Source = SalesSource, Filtered = Table.SelectRows(Source, each [Amount] <> null) in Filtered'}],
+            "columns": [
+                {"name": "OrderId", "dataType": "Int64", "isHidden": True, "formatString": "0", "summarizeBy": "none"},
+                {"name": "Amount", "dataType": "Double", "isHidden": False, "formatString": "$#,##0.00", "dataCategory": None, "summarizeBy": "sum"},
+                {"name": "Region", "dataType": "String", "isHidden": False, "summarizeBy": "none"},
+                {"name": "OrderDate", "dataType": "DateTime", "isHidden": False, "formatString": "yyyy-mm-dd", "summarizeBy": "none"},
+            ],
+            "measures": [
+                {"name": "Revenue", "expression": "SUM(Sales[Amount])", "description": "Fictional revenue", "formatString": "$#,##0.00", "isHidden": False},
+                {"name": "Cost", "expression": "SUM(Sales[Amount]) * 0.6", "description": "Fictional cost", "formatString": "$#,##0.00", "isHidden": False},
+                {"name": "Gross Profit", "expression": "[Revenue] - [Cost]", "description": "Revenue less cost", "formatString": "$#,##0.00", "isHidden": False},
+                {"name": "Gross Margin", "expression": "DIVIDE([Gross Profit], [Revenue])", "description": "Gross profit divided by revenue", "formatString": "0.00%", "isHidden": False},
+                {"name": "Order Count", "expression": "DISTINCTCOUNT(Sales[OrderId])", "description": "Distinct fictional orders", "formatString": "#,##0", "isHidden": False},
+                {"name": "Prior Period Revenue", "expression": "CALCULATE([Revenue], DATEADD(Sales[OrderDate], -1, MONTH))", "description": "Prior month revenue", "formatString": "$#,##0.00", "isHidden": False},
+            ],
+        },
+        {
+            "name": "Calendar",
+            "description": "Fictional calendar",
+            "isHidden": True,
+            "columns": [
+                {"name": "Date", "dataType": "DateTime", "isHidden": False, "formatString": "yyyy-mm-dd", "summarizeBy": "none"},
+            ],
+            "measures": [],
+        },
+    ]

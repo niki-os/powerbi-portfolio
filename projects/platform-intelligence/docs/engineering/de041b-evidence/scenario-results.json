@@ -1,0 +1,591 @@
+{
+  "generated_at": "2026-12-15T12:00:00+00:00",
+  "microsoft_endpoints_contacted": false,
+  "passed": true,
+  "scenarios": [
+    {
+      "actual": {
+        "has_datasources": true,
+        "has_expression": true,
+        "has_source": true,
+        "has_users": true,
+        "query": [
+          [
+            "lineage",
+            "True"
+          ],
+          [
+            "datasourceDetails",
+            "True"
+          ],
+          [
+            "datasetSchema",
+            "True"
+          ],
+          [
+            "datasetExpressions",
+            "True"
+          ],
+          [
+            "getArtifactUsers",
+            "True"
+          ]
+        ],
+        "status": "complete"
+      },
+      "expected": {
+        "datasource_instances": true,
+        "flags": {
+          "artifact_users": true,
+          "dataset_expressions": true,
+          "dataset_schema": true,
+          "datasource_details": true,
+          "lineage": true
+        },
+        "measure_expression": true,
+        "table_source": true
+      },
+      "id": "A",
+      "limitations": [
+        "Fictional tenant state. Not live Microsoft validation."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Complete detailed scan"
+    },
+    {
+      "actual": {
+        "schema": "intentionally_disabled",
+        "status": "complete",
+        "tables_present": false
+      },
+      "expected": {
+        "schema": "intentionally_disabled",
+        "tables": "absent"
+      },
+      "id": "B",
+      "limitations": [
+        "Disabled metadata is not classified as missing."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Inventory-only scan"
+    },
+    {
+      "actual": {
+        "expression_status": "intentionally_disabled",
+        "has_tables": true,
+        "measure_has_expression": false
+      },
+      "expected": {
+        "expressions": "intentionally_disabled",
+        "measure_expression": false,
+        "tables": true
+      },
+      "id": "C",
+      "limitations": [
+        "Expression absence is intentional because datasetExpressions was false."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Schema without expressions"
+    },
+    {
+      "actual": {
+        "reports": 1,
+        "schema": "requested_but_missing_unknown",
+        "status": "complete",
+        "tables_present": false
+      },
+      "expected": {
+        "inventory": true,
+        "schema": "requested_but_missing_unknown",
+        "tables": "absent"
+      },
+      "id": "D",
+      "limitations": [
+        "Simulator omits schema when the fictional detailed-metadata setting is disabled. Microsoft omission behavior for a disabled setting is not fully specified."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Detailed metadata prerequisite unavailable"
+    },
+    {
+      "actual": {
+        "expressions_present": false,
+        "has_tables": true,
+        "measure_expression": false,
+        "status": "requested_but_missing_unknown"
+      },
+      "expected": {
+        "expressions_property": "absent",
+        "not_blank": true,
+        "tables": true
+      },
+      "id": "E",
+      "limitations": [
+        "Unavailable expressions are not classified as empty expressions."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Expression prerequisite unavailable"
+    },
+    {
+      "actual": {
+        "detailed_complete": false,
+        "returned": 6,
+        "unsupported": 1
+      },
+      "expected": {
+        "detailed_complete": false,
+        "some_schema": true,
+        "some_unsupported": true
+      },
+      "id": "F",
+      "limitations": [
+        "The fictional realtime-style model uses the documented schemaRetrievalError example text."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Partial semantic model schema"
+    },
+    {
+      "actual": {
+        "cross_reports": 1,
+        "dataset_count": 7,
+        "models_observed": 7
+      },
+      "expected": {
+        "datasetWorkspaceId": true,
+        "unique_models": 7
+      },
+      "id": "G",
+      "limitations": [
+        "Coverage counts unique semantic model identifiers."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Cross-workspace model binding"
+    },
+    {
+      "actual": {
+        "disabled_report_users": false,
+        "disabled_status": "intentionally_disabled",
+        "report_users": true,
+        "workspace_users": true
+      },
+      "expected": {
+        "artifact_users": true,
+        "disabled_not_unshared": true,
+        "workspace_users": true
+      },
+      "id": "H",
+      "limitations": [
+        "Missing artifact access is not interpreted as no sharing."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Artifact access distinctions"
+    },
+    {
+      "actual": {
+        "observed": {
+          "artifact_users": [
+            [
+              "lineage",
+              "False"
+            ],
+            [
+              "datasourceDetails",
+              "False"
+            ],
+            [
+              "datasetSchema",
+              "False"
+            ],
+            [
+              "datasetExpressions",
+              "False"
+            ],
+            [
+              "getArtifactUsers",
+              "True"
+            ]
+          ],
+          "dataset_expressions": [
+            [
+              "lineage",
+              "False"
+            ],
+            [
+              "datasourceDetails",
+              "False"
+            ],
+            [
+              "datasetSchema",
+              "True"
+            ],
+            [
+              "datasetExpressions",
+              "True"
+            ],
+            [
+              "getArtifactUsers",
+              "False"
+            ]
+          ],
+          "dataset_schema": [
+            [
+              "lineage",
+              "False"
+            ],
+            [
+              "datasourceDetails",
+              "False"
+            ],
+            [
+              "datasetSchema",
+              "True"
+            ],
+            [
+              "datasetExpressions",
+              "False"
+            ],
+            [
+              "getArtifactUsers",
+              "False"
+            ]
+          ],
+          "datasource_details": [
+            [
+              "lineage",
+              "False"
+            ],
+            [
+              "datasourceDetails",
+              "True"
+            ],
+            [
+              "datasetSchema",
+              "False"
+            ],
+            [
+              "datasetExpressions",
+              "False"
+            ],
+            [
+              "getArtifactUsers",
+              "False"
+            ]
+          ],
+          "lineage": [
+            [
+              "lineage",
+              "True"
+            ],
+            [
+              "datasourceDetails",
+              "False"
+            ],
+            [
+              "datasetSchema",
+              "False"
+            ],
+            [
+              "datasetExpressions",
+              "False"
+            ],
+            [
+              "getArtifactUsers",
+              "False"
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "query_names": [
+          "datasetExpressions",
+          "datasetSchema",
+          "datasourceDetails",
+          "getArtifactUsers",
+          "lineage"
+        ]
+      },
+      "id": "I",
+      "limitations": [
+        "Expression-only request also enables schema because the documented expression prerequisite requires detailed metadata."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Independent flag behavior"
+    },
+    {
+      "actual": {
+        "changed": true,
+        "later_payloads": 1,
+        "prior_payloads": 3
+      },
+      "expected": {
+        "changed_table": "SalesFacts",
+        "prior_observation_preserved": true
+      },
+      "id": "J",
+      "limitations": [
+        "The modified-workspace signal is a controlled simulation scenario."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Incremental metadata change"
+    },
+    {
+      "actual": {
+        "rescanned": 6,
+        "status": "complete"
+      },
+      "expected": {
+        "rescanned_workspaces": "all discovered"
+      },
+      "id": "K",
+      "limitations": [
+        "A previous scan without expressions does not satisfy a later expressions-enabled run."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Capability expansion"
+    },
+    {
+      "actual": {
+        "interrupted": "partial_success",
+        "repeated_submits": 1,
+        "resume_status": "complete"
+      },
+      "expected": {
+        "duplicate_submit": 1
+      },
+      "id": "L",
+      "limitations": [
+        "Resume uses the original scan identifier and stored flags."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Interrupted detailed scan"
+    },
+    {
+      "actual": {
+        "results": 3,
+        "status": "complete"
+      },
+      "expected": {
+        "status": "complete"
+      },
+      "id": "M",
+      "limitations": [
+        "One injected scanResult HTTP 500 is retried. Scan submission is not retried."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Failed scan result retrieval"
+    },
+    {
+      "actual": {
+        "checkpoint": null,
+        "detail": "missing=['362455c4-bf06-f27c-9d3f-8c192604ab4e']",
+        "status": "partial"
+      },
+      "expected": {
+        "checkpoint": null,
+        "status": "partial"
+      },
+      "id": "N",
+      "limitations": [
+        "Missing workspaces are not treated as successful evidence."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Incomplete workspace result"
+    },
+    {
+      "actual": {
+        "bronze": true,
+        "logs": false,
+        "summary": false
+      },
+      "expected": {
+        "bronze_has_sentinel": true,
+        "logs_have_sentinel": false,
+        "summary_has_sentinel": false
+      },
+      "id": "O",
+      "limitations": [
+        "Sentinel values are fictional. Original evidence remains in the Git-ignored runtime."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Sensitive metadata protection"
+    },
+    {
+      "actual": {
+        "preserved": true
+      },
+      "expected": {
+        "documented_microsoft_property": false,
+        "preserved": true
+      },
+      "id": "P",
+      "limitations": [
+        "simulatorUnknownProperty is a simulator test extension, not a documented Microsoft Scanner property."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Unknown nested properties"
+    },
+    {
+      "actual": {
+        "readme_exists": true
+      },
+      "expected": {
+        "evidence_version": "kinfield-evidence-4",
+        "score": "71.64272297979521"
+      },
+      "id": "Q",
+      "limitations": [
+        "Full isolated evidence-4 reproduction is executed separately and recorded in DE-04.1B validation results."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Historical replay compatibility"
+    },
+    {
+      "actual": {
+        "core": {
+          "artifact_users": true,
+          "dataset_expressions": true,
+          "dataset_schema": true,
+          "datasource_details": true,
+          "lineage": true
+        },
+        "extended": {
+          "artifact_users": true,
+          "dataset_expressions": true,
+          "dataset_schema": true,
+          "datasource_details": true,
+          "lineage": true
+        },
+        "override": {
+          "artifact_users": false,
+          "dataset_expressions": false,
+          "dataset_schema": false,
+          "datasource_details": false,
+          "lineage": false
+        },
+        "preview": [
+          "fabric.admin_items",
+          "powerbi.admin_unused_artifacts"
+        ]
+      },
+      "expected": {
+        "core_flags": {
+          "artifact_users": true,
+          "dataset_expressions": true,
+          "dataset_schema": true,
+          "datasource_details": true,
+          "lineage": true
+        },
+        "extended_preview": true,
+        "scanner_override_independent": true
+      },
+      "id": "R",
+      "limitations": [
+        "Core and Extended Preview behavior is unchanged. Scanner flags are independent of Preview sources."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Profile independence"
+    },
+    {
+      "actual": {
+        "expressions_without_schema_rejected": true,
+        "invalid_boolean_rejected": true
+      },
+      "expected": {
+        "expressions_without_schema_rejected": true,
+        "invalid_boolean_rejected": true
+      },
+      "id": "S",
+      "limitations": [
+        "Invalid configuration is rejected. It is not silently corrected."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Configuration validation"
+    },
+    {
+      "actual": {
+        "batch": 2,
+        "body_keys": [
+          "workspaces"
+        ],
+        "method": "POST",
+        "path": "/v1.0/myorg/admin/workspaces/getInfo",
+        "query": [
+          [
+            "lineage",
+            "True"
+          ],
+          [
+            "datasourceDetails",
+            "True"
+          ],
+          [
+            "datasetSchema",
+            "True"
+          ],
+          [
+            "datasetExpressions",
+            "True"
+          ],
+          [
+            "getArtifactUsers",
+            "True"
+          ]
+        ]
+      },
+      "expected": {
+        "body_keys": [
+          "workspaces"
+        ],
+        "method": "POST",
+        "path": "/v1.0/myorg/admin/workspaces/getInfo",
+        "query": [
+          [
+            "lineage",
+            "True"
+          ],
+          [
+            "datasourceDetails",
+            "True"
+          ],
+          [
+            "datasetSchema",
+            "True"
+          ],
+          [
+            "datasetExpressions",
+            "True"
+          ],
+          [
+            "getArtifactUsers",
+            "True"
+          ]
+        ]
+      },
+      "id": "T",
+      "limitations": [
+        "Request construction used the shared client and simulated transport. No Microsoft endpoint was contacted."
+      ],
+      "microsoft_endpoints_contacted": false,
+      "passed": true,
+      "purpose": "Enterprise request construction"
+    }
+  ]
+}

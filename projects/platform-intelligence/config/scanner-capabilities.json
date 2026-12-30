@@ -1,0 +1,18 @@
+{
+  "config_version": "scanner-capabilities-1",
+  "notes": "Independent Scanner metadata capabilities. Defaults enable all five documented getInfo flags. Profiles do not change these defaults. An optional profile overlay may set scanner_capabilities, but Core and Extended currently inherit this file.",
+  "capabilities": {
+    "lineage": true,
+    "datasource_details": true,
+    "dataset_schema": true,
+    "dataset_expressions": true,
+    "artifact_users": true
+  },
+  "query_parameters": {
+    "lineage": "lineage",
+    "datasource_details": "datasourceDetails",
+    "dataset_schema": "datasetSchema",
+    "dataset_expressions": "datasetExpressions",
+    "artifact_users": "getArtifactUsers"
+  }
+}

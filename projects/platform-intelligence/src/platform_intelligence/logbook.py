@@ -9,7 +9,18 @@ from platform_intelligence.bronze import atomic_write_text
 from platform_intelligence.clock import Clock
 
 
-SENSITIVE = ("authorization", "access_token", "client_secret", "token")
+SENSITIVE = (
+    "authorization",
+    "access_token",
+    "client_secret",
+    "token",
+    "expression",
+    "connectiondetails",
+    "connectionstring",
+    "filterexpression",
+    "body",
+    "payload",
+)
 
 
 def _sanitize(value):

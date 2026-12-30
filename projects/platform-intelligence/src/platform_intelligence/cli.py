@@ -187,6 +187,9 @@ def main(argv: list[str] | None = None) -> int:
     inspect_task.add_argument("--logical-id", required=True)
     sub.add_parser("inspect-checkpoints", help="Print catalog-driven checkpoints.")
     sub.add_parser("inspect-completeness", help="Print acquisition completeness for the latest run.")
+    sub.add_parser("inspect-scanner-coverage", help="Print Scanner metadata coverage for the latest run.")
+    de041b = sub.add_parser("run-de041b-scenarios", help="Execute DE-04.1B Scanner metadata scenarios A-T.")
+    de041b.add_argument("--output", help="Directory for sanitized scenario evidence.")
     demo_ingest = sub.add_parser("demo-ingest", help="Generate fictional tenant state and run Core discovery and acquisition.")
     demo_ingest.add_argument("--profile", default="core", choices=["core", "extended"])
     demo_ingest.add_argument("--size", default="small", choices=["small", "demo"])
@@ -288,6 +291,8 @@ def main(argv: list[str] | None = None) -> int:
         "inspect-task",
         "inspect-checkpoints",
         "inspect-completeness",
+        "inspect-scanner-coverage",
+        "run-de041b-scenarios",
         "demo-ingest",
         "run-de04-scenarios",
     }:
@@ -523,13 +528,19 @@ def _handle_ingest_command(args, root: Path, runtime: Path) -> int:
             parents = ",".join((source.get("dependencies") or {}).get("depends_on") or []) or "-"
             print(f"{source['id']}\t{parents}\t{source['execution'].get('fanout')}")
         return 0
+    if args.command == "run-de041b-scenarios":
+        sys.path.insert(0, str(root))
+        from validation.run_de041b_scenarios import main as scenario_main
+
+        output = Path(args.output).resolve() if args.output else root / "runtime" / "de041b-scenarios"
+        return scenario_main([str(root), str(output)])
     if args.command == "run-de04-scenarios":
         sys.path.insert(0, str(root))
         from validation.run_de04_scenarios import main as scenario_main
 
         output = Path(args.output).resolve() if args.output else root / "runtime" / "de04-scenarios"
         return scenario_main([str(root), str(output)])
-    if args.command in {"inspect-run", "inspect-completeness"}:
+    if args.command in {"inspect-run", "inspect-completeness", "inspect-scanner-coverage"}:
         path = runtime / "execution-state.json"
         if not path.is_file():
             print("No ingestion run state is available.", file=sys.stderr)
@@ -538,6 +549,13 @@ def _handle_ingest_command(args, root: Path, runtime: Path) -> int:
         payload = state.get("summary") or state
         if args.command == "inspect-completeness":
             payload = {"status": payload.get("status"), "status_counts": payload.get("status_counts"), "tasks": payload.get("tasks")}
+        if args.command == "inspect-scanner-coverage":
+            coverage_files = sorted((runtime / "bronze" / "manifests").glob("*-scanner-coverage.json"))
+            payload = {
+                "scanner_capabilities": payload.get("scanner_capabilities"),
+                "scanner_capability_fingerprint": payload.get("scanner_capability_fingerprint"),
+                "coverage": [json.loads(path.read_text(encoding="utf-8")) for path in coverage_files],
+            }
         print(json.dumps(payload, indent=2, sort_keys=True))
         return 0
     if args.command == "inspect-task":

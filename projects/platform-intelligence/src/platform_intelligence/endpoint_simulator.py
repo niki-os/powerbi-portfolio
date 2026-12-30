@@ -37,6 +37,21 @@ def _error(status: int, code: str, message: str, request: ApiRequest) -> ApiResp
     return _json(status, {"error": {"code": code, "message": message}}, request=request)
 
 
+def _scan_flags(query: dict[str, str]) -> dict[str, bool]:
+    """Simulator convention: an omitted flag is treated as disabled. Microsoft omitted-flag defaults are undocumented."""
+    flags = {}
+    for name, parameter in (
+        ("lineage", "lineage"),
+        ("datasource_details", "datasourceDetails"),
+        ("dataset_schema", "datasetSchema"),
+        ("dataset_expressions", "datasetExpressions"),
+        ("artifact_users", "getArtifactUsers"),
+    ):
+        value = str(query.get(parameter, "false")).strip().lower()
+        flags[name] = value in {"true", "1"}
+    return flags
+
+
 def _query(request: ApiRequest) -> dict[str, str]:
     values = {key: value for key, value in request.query}
     parsed = parse_qs(urlparse(request.url).query)
@@ -225,7 +240,15 @@ class StatefulSimulator:
             return _error(400, "InvalidRequest", "One or more workspace identifiers are unknown.", request)
         self._scan_seq += 1
         scan_id = f"scan-{self.state.seed}-{self._scan_seq}"
-        self.scan_jobs[scan_id] = {"id": scan_id, "workspaces": list(workspaces), "status": "NotStarted", "polls": 0, "failed": False}
+        query = _query(request)
+        self.scan_jobs[scan_id] = {
+            "id": scan_id,
+            "workspaces": list(workspaces),
+            "status": "NotStarted",
+            "polls": 0,
+            "failed": False,
+            "query": query,
+        }
         headers = {"Content-Type": "application/json", "Location": f"/v1.0/myorg/admin/workspaces/scanStatus/{scan_id}"}
         return _json(202, {"id": scan_id}, headers, request)
 
@@ -251,21 +274,82 @@ class StatefulSimulator:
         if job["status"] != "Succeeded":
             return _error(400, "ScanNotReady", "Scan results are available only after the scan succeeds.", request)
         selected = [item for item in self.state.workspaces if item["id"] in job["workspaces"]]
+        flags = _scan_flags(job.get("query") or {})
+        detailed = bool(self.state.settings.get("Enhance admin APIs responses with detailed metadata"))
+        expressions_allowed = detailed and bool(self.state.settings.get("Enhance admin APIs responses with DAX and mashup expressions"))
         workspaces = []
+        used_datasources = set()
         for workspace in selected:
-            workspaces.append(
-                {
-                    "id": workspace["id"],
-                    "name": workspace["name"],
-                    "type": workspace["type"],
-                    "state": workspace["state"],
-                    "reports": [item for item in self.state.reports if item["workspaceId"] == workspace["id"]],
-                    "datasets": [item for item in self.state.datasets if item["workspaceId"] == workspace["id"]],
-                    "dashboards": [item for item in self.state.dashboards if item["workspaceId"] == workspace["id"]],
-                    "dataflows": [item for item in self.state.dataflows if item["workspaceId"] == workspace["id"]],
-                }
-            )
-        return _json(200, {"workspaces": workspaces}, request=request)
+            reports = []
+            for item in self.state.reports:
+                if item["workspaceId"] != workspace["id"]:
+                    continue
+                report = {key: value for key, value in item.items() if key != "workspaceId"}
+                if not flags["artifact_users"]:
+                    report.pop("users", None)
+                reports.append(report)
+            datasets = []
+            for item in self.state.datasets:
+                if item["workspaceId"] != workspace["id"]:
+                    continue
+                dataset = {key: value for key, value in item.items() if key != "workspaceId"}
+                if not flags["dataset_schema"] or not detailed:
+                    for key in ("tables", "expressions", "roles", "schemaRetrievalError", "schemaMayNotBeUpToDate", "relationships"):
+                        dataset.pop(key, None)
+                elif not flags["dataset_expressions"] or not expressions_allowed:
+                    dataset.pop("expressions", None)
+                    tables = []
+                    for table in dataset.get("tables") or []:
+                        copied = dict(table)
+                        copied.pop("source", None)
+                        if not flags["dataset_expressions"] or not expressions_allowed:
+                            measures = []
+                            for measure in copied.get("measures") or []:
+                                measure_copy = dict(measure)
+                                measure_copy.pop("expression", None)
+                                measures.append(measure_copy)
+                            copied["measures"] = measures
+                        tables.append(copied)
+                    if "tables" in dataset:
+                        dataset["tables"] = tables
+                if not flags["lineage"]:
+                    for key in ("upstreamDataflows", "upstreamDatasets", "upstreamDatamarts", "datasourceUsages"):
+                        dataset.pop(key, None)
+                elif flags["datasource_details"]:
+                    for usage in dataset.get("datasourceUsages") or []:
+                        if usage.get("datasourceInstanceId"):
+                            used_datasources.add(usage["datasourceInstanceId"])
+                if not flags["artifact_users"]:
+                    dataset.pop("users", None)
+                datasets.append(dataset)
+            payload = {
+                "id": workspace["id"],
+                "name": workspace["name"],
+                "type": workspace["type"],
+                "state": workspace["state"],
+                "isOnDedicatedCapacity": workspace.get("isOnDedicatedCapacity"),
+                "capacityId": workspace.get("capacityId"),
+                "reports": reports,
+                "datasets": datasets,
+                "dashboards": [item for item in self.state.dashboards if item["workspaceId"] == workspace["id"]],
+                "dataflows": [item for item in self.state.dataflows if item["workspaceId"] == workspace["id"]],
+            }
+            if flags["artifact_users"]:
+                payload["users"] = [
+                    {
+                        "displayName": item.get("identifier"),
+                        "identifier": item.get("identifier"),
+                        "principalType": item.get("principalType"),
+                        "groupUserAccessRight": item.get("groupUserAccessRight"),
+                    }
+                    for item in self.state.workspace_access
+                    if item["workspaceId"] == workspace["id"]
+                ]
+            workspaces.append(payload)
+        result = {"workspaces": workspaces}
+        if flags["datasource_details"]:
+            result["datasourceInstances"] = list(self.state.datasources)
+        return _json(200, result, request=request)
 
     def _activity(self, request: ApiRequest, _match) -> ApiResponse:
         query = _query(request)

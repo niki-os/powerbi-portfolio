@@ -46,7 +46,7 @@ Body: `{ "workspaces": [uuid, ...] }` with 1 to 100 ids. Query flags: `lineage`,
 
 Disposition: corrected. Simulator must bind submit, status, and result to the submitted workspace subset.
 
-DE-04.1A finding: catalog-driven `IngestionEngine` currently submits `getInfo` without these query flags. Legacy `sources.json` still sends `lineage=false`, `datasourceDetails=true`, `datasetSchema=false`, `datasetExpressions=false`, and `getArtifactUsers=true`. Omitted-flag defaults are undocumented and require live validation. This research does not change executable scanner behavior.
+DE-04.1B: catalog-driven `IngestionEngine` submits the five documented query flags from `config/scanner-capabilities.json`. Defaults are all enabled and each flag is independently configurable. Legacy `sources.json` remains a frozen historical replay artifact and still sends its earlier partial `scan_query`. Omitted-flag Microsoft defaults remain undocumented. Live tenant validation has not been performed.
 
 ### `powerbi.activity_events`
 

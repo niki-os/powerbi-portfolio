@@ -144,6 +144,13 @@
         "path": "/v1.0/myorg/admin/workspaces/getInfo",
         "body": {
           "workspaces": "1 to 100 uuid"
+        },
+        "query": {
+          "lineage": "boolean",
+          "datasourceDetails": "boolean",
+          "datasetSchema": "boolean",
+          "datasetExpressions": "boolean",
+          "getArtifactUsers": "boolean"
         }
       },
       "extraction": {
@@ -202,7 +209,8 @@
         "optional": false,
         "completeness": true,
         "batch_size": 100,
-        "documented_batch_limit": 100
+        "documented_batch_limit": 100,
+        "scanner_capabilities": "config/scanner-capabilities.json"
       }
     },
     {

@@ -21,6 +21,8 @@ from platform_intelligence.logbook import ExecutionLog
 from platform_intelligence.models import ApiRequest
 from platform_intelligence.rate_limit import RateLimiter
 from platform_intelligence.retry import RetryPolicy, TransportError
+from platform_intelligence.scanner_capabilities import load_scanner_capabilities
+from platform_intelligence.scanner_completeness import assess_scan_payload, merge_assessments
 from platform_intelligence.source_contracts import ContractError
 
 FANOUT_PARENT = {
@@ -128,12 +130,26 @@ class IngestionEngine:
         batch_size: int | None = None,
         evaluation_time: datetime | None = None,
         run_id: str | None = None,
+        scanner_capabilities: dict | None = None,
     ):
         self.project_root = project_root
         self.runtime_root = runtime_root
         self.client = client
         self.profile_id = profile
         self.profile = load_profile(project_root, profile)
+        self.scanner_capabilities = load_scanner_capabilities(project_root, self.profile)
+        if scanner_capabilities is not None:
+            from platform_intelligence.scanner_capabilities import capability_fingerprint, query_pairs, validate_capability_combination, _require_bool_map
+
+            resolved = _require_bool_map(scanner_capabilities, "scanner_capabilities")
+            validate_capability_combination(resolved)
+            self.scanner_capabilities = {
+                **self.scanner_capabilities,
+                "source": "runtime_override",
+                "capabilities": resolved,
+                "fingerprint": capability_fingerprint(resolved),
+                "query": query_pairs(resolved),
+            }
         self.catalog = load_executable_catalog(project_root)
         preview = set(self.profile.get("preview_sources_enabled") or [])
         self.runtime = CatalogRuntime(self.catalog, preview_enabled=preview)
@@ -215,6 +231,7 @@ class IngestionEngine:
         plan = self.plan(mode=mode, source_ids=source_ids, window=window)
         if dry_run:
             return RunResult(self.run_id, "planned", [], plan)
+        self.scan_jobs = {}
         self._persist_state({"status": "running", "run_id": self.run_id, "plan": plan, "tasks": [], "scan_jobs": {}})
         selected = self._selected(source_ids)
         roots = [item for item in selected if item["execution"]["discovery_role"] != "dependent"]
@@ -248,7 +265,14 @@ class IngestionEngine:
             for job in self.scan_jobs.values():
                 transport.scan_jobs.setdefault(
                     job["id"],
-                    {"id": job["id"], "workspaces": list(job.get("workspaces") or []), "status": "NotStarted", "polls": 0, "failed": False},
+                    {
+                        "id": job["id"],
+                        "workspaces": list(job.get("workspaces") or []),
+                        "status": "NotStarted",
+                        "polls": 0,
+                        "failed": False,
+                        "query": dict(job.get("query") or {}),
+                    },
                 )
         pending_checkpoint = state.get("pending_checkpoint")
         tasks: list[Task] = []
@@ -570,6 +594,8 @@ class IngestionEngine:
         query: tuple[tuple[str, str], ...] = ()
         checkpoint = self._checkpoint(source["id"], "")
         watermark = None
+        if self._scanner_capability_changed():
+            mode = "full"
         if mode in {"incremental", "reconciliation"}:
             watermark = checkpoint.committed_watermark
             if mode == "reconciliation" or not watermark:
@@ -589,7 +615,15 @@ class IngestionEngine:
         return result
 
     def _execute_scanner(self, source: dict, workspace_ids: list[str], mode: str) -> Task:
-        logical = logical_task_id(source["id"], ",".join(sorted(workspace_ids)), mode, mode, self.catalog["catalog_version"], self.profile_id, self.observation)
+        logical = logical_task_id(
+            source["id"],
+            ",".join(sorted(workspace_ids)),
+            mode,
+            mode,
+            self.catalog["catalog_version"],
+            self.profile_id,
+            f"{self.observation}:{self.scanner_capabilities['fingerprint']}",
+        )
         existing = self._load_commit(logical)
         task = Task(logical, source["id"], "", mode, mode, limitations=self._limitations(source["id"]))
         if existing and existing.get("status") in COMPLETE_STATUSES:
@@ -613,16 +647,20 @@ class IngestionEngine:
             pending = next((job for job in self.scan_jobs.values() if job.get("workspaces") == batch and job.get("status") != "Failed"), None)
             if pending:
                 scan_id = pending["id"]
+                if pending.get("capability_fingerprint") and pending.get("capability_fingerprint") != self.scanner_capabilities["fingerprint"]:
+                    task.limitations.append(
+                        "Existing scan was submitted under a different Scanner capability configuration. Resume retrieves the original scan and does not apply the new flags."
+                    )
             else:
                 try:
-                    submitted, _, _ = self._send(source, {}, (), {"workspaces": batch})
+                    submitted, _, _ = self._send(source, {}, self.scanner_capabilities["query"], {"workspaces": batch})
                 except TransportError as exc:
                     task.status = "failed"
-                    task.detail = f"Ambiguous scanner submission outcome: {exc}"
+                    task.detail = "Ambiguous scanner submission outcome. The scan was not resubmitted."
                     task.artifacts = artifacts
                     return task
                 requests += 1
-                artifacts.append(self._persist(source, submitted, requests))
+                artifacts.append(self._persist(source, submitted, requests, query=self.scanner_capabilities["query"]))
                 if submitted.status_code != 202:
                     task.status = classify_http(submitted.status_code, False, False)
                     task.detail = f"Scanner submission returned HTTP {submitted.status_code}."
@@ -630,7 +668,14 @@ class IngestionEngine:
                     task.requests = requests
                     return task
                 scan_id = submitted.json_body()["id"]
-                pending = {"id": scan_id, "workspaces": batch, "status": "Submitted"}
+                pending = {
+                    "id": scan_id,
+                    "workspaces": batch,
+                    "status": "Submitted",
+                    "query": {key: value for key, value in self.scanner_capabilities["query"]},
+                    "capability_fingerprint": self.scanner_capabilities["fingerprint"],
+                    "capabilities": dict(self.scanner_capabilities["capabilities"]),
+                }
                 self.scan_jobs[scan_id] = pending
                 self._persist_state({"status": "running", "run_id": self.run_id, "scan_jobs": self.scan_jobs, "tasks": [], "discovered": self.discovered})
             if self.interrupt_after_scanner_submit:
@@ -665,10 +710,46 @@ class IngestionEngine:
         task.requests = requests
         task.status = "partial" if missing else "complete"
         task.detail = f"missing={missing}" if missing else ""
+        coverage = self._scanner_coverage(artifacts, requested)
+        task.limitations.append("Scanner acquisition success is distinct from detailed metadata completeness.")
         if task.status == "complete":
             self._commit(source["id"], "", logical, task, self.evaluation_time.strftime("%Y-%m-%dT%H:%M:%SZ"))
+            checkpoint = self._checkpoint(source["id"], "")
+            if checkpoint.commits:
+                checkpoint.commits[-1]["capability_fingerprint"] = self.scanner_capabilities["fingerprint"]
+                checkpoint.commits[-1]["scanner_capabilities"] = dict(self.scanner_capabilities["capabilities"])
+                self.checkpoints.save(checkpoint)
         self._write_manifest(task)
+        self.store.write_bytes(
+            ("manifests", f"{task.logical_id}-scanner-coverage.json"),
+            json.dumps(coverage, indent=2, sort_keys=True).encode("utf-8"),
+        )
         return task
+
+    def _scanner_capability_changed(self) -> bool:
+        checkpoint = self._checkpoint("powerbi.workspace_scanner", "")
+        fingerprints = [item.get("capability_fingerprint") for item in checkpoint.commits if item.get("capability_fingerprint")]
+        if not fingerprints:
+            return False
+        return fingerprints[-1] != self.scanner_capabilities["fingerprint"]
+
+    def _scanner_coverage(self, artifacts: list[dict], requested: list[str]) -> dict:
+        assessments = []
+        for artifact in artifacts:
+            if artifact.get("kind") != "result":
+                continue
+            path = self.runtime_root / artifact["path"]
+            if not path.is_file():
+                continue
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            assessments.append(assess_scan_payload(payload, self.scanner_capabilities["capabilities"], artifact.get("workspace_ids")))
+        coverage = merge_assessments(assessments, self.scanner_capabilities["capabilities"])
+        coverage["effective_flags"] = dict(self.scanner_capabilities["capabilities"])
+        coverage["capability_fingerprint"] = self.scanner_capabilities["fingerprint"]
+        coverage["config_version"] = self.scanner_capabilities["config_version"]
+        coverage["query"] = [{"name": key, "value": value} for key, value in self.scanner_capabilities["query"]]
+        coverage["workspaces_requested_ids"] = list(requested)
+        return coverage
 
     def _resume_scan(self, job: dict) -> Task:
         source = self.sources["powerbi.workspace_scanner"]
@@ -694,8 +775,14 @@ class IngestionEngine:
             task.status = "partial"
             task.detail = "Scanner polling did not reach a terminal state."
             return task
-        result, _, _ = self._send_request(source, ApiRequest("GET", f"https://api.powerbi.com/v1.0/myorg/admin/workspaces/scanResult/{scan_id}", (), None, source["id"], family="powerbi"))
-        task.requests += 1
+        result_request = ApiRequest("GET", f"https://api.powerbi.com/v1.0/myorg/admin/workspaces/scanResult/{scan_id}", (), None, source["id"], family="powerbi")
+        result, _, _ = self._send_request(source, result_request)
+        attempts = 1
+        while result.status_code in {500, 502, 503, 504} and attempts < self.policy.max_attempts:
+            self.sleeper.sleep(0)
+            result, _, _ = self._send_request(source, result_request)
+            attempts += 1
+        task.requests += attempts
         artifact = self._persist(source, result, task.requests)
         workspaces = _workspace_ids(result.json_body()) if result.status_code < 400 else []
         artifact["kind"] = "result"
@@ -819,7 +906,7 @@ class IngestionEngine:
                 params[name] = resource_id
         return params
 
-    def _persist(self, source: dict, response, sequence: int) -> dict:
+    def _persist(self, source: dict, response, sequence: int, query: tuple[tuple[str, str], ...] | None = None) -> dict:
         period = self.evaluation_time.date().isoformat()
         metadata = {
             "source_id": source["id"],
@@ -830,6 +917,12 @@ class IngestionEngine:
             "evidence_origin": getattr(response, "origin", "simulated_api"),
             "simulated": bool(getattr(response, "simulated", True)),
         }
+        if source["id"] == "powerbi.workspace_scanner":
+            metadata["scanner_capabilities"] = dict(self.scanner_capabilities["capabilities"])
+            metadata["capability_fingerprint"] = self.scanner_capabilities["fingerprint"]
+            metadata["config_version"] = self.scanner_capabilities["config_version"]
+            if query is not None:
+                metadata["query"] = [{"name": key, "value": value} for key, value in query]
         folder = f"{self.run_id}-{source['id']}-{sequence}-{hashlib.sha256(response.body).hexdigest()[:8]}"
         artifact = self.store.write_payload(source["id"], period, folder, sequence, response.body, metadata, None, response.status_code)
         return {"path": artifact.relative_path, "sha256": artifact.sha256, "status_code": response.status_code}
@@ -949,6 +1042,9 @@ class IngestionEngine:
             "catalog_version": self.catalog["catalog_version"],
             "evaluation_time": self.observation,
             "uses_legacy_registry": False,
+            "scanner_capabilities": dict(self.scanner_capabilities["capabilities"]),
+            "scanner_capability_fingerprint": self.scanner_capabilities["fingerprint"],
+            "scanner_capability_config_version": self.scanner_capabilities["config_version"],
             "requests": sum(task.requests for task in tasks),
             "artifacts": sum(len(task.artifacts) for task in tasks),
             "discovered": {key: len(value) for key, value in self.discovered.items()},
