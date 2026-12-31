@@ -2,6 +2,8 @@
 
 This assessment is independent of Gold implementation status. KPI values were not recalculated. Gold remains on legacy Silver.
 
+DE-07A update: identity reconciliation is not sufficient. Actual Silver v2 tables currently omit several Gold-critical supplementary attributes that remain in Bronze. The DE-06F classifications below are retained as historical DE-06F findings. Current KPI readiness is in `DE-07A-feasibility-validation-results.md`.
+
 Readiness dimensions are reported separately from the overall classification.
 
 | KPI | Classification | Schema | Transform | Independent validation | Historical evidence | Acquisition / semantic notes |

@@ -1,0 +1,326 @@
+{
+  "contract_status": "proposed_de07a",
+  "kpi_count": 22,
+  "metrics": [
+    {
+      "kpi_id": "unused_content_rate",
+      "contract_status": "proposed_de07a",
+      "subject": "inventory_content_hygiene",
+      "unit": "ratio",
+      "definition_preserved": true,
+      "numerator": "Unused eligible items aged at least 90 days",
+      "denominator": "Eligible items aged at least 90 days",
+      "required_gold_tables": [
+        "fact_content_lifecycle",
+        "fact_content_inactivity",
+        "fact_activity_attribution"
+      ],
+      "implementation_phase": "DE-07E",
+      "notes": "Reusable inactivity is broader than the 90-day KPI."
+    },
+    {
+      "kpi_id": "stale_content_rate",
+      "contract_status": "proposed_de07a",
+      "subject": "inventory_content_hygiene",
+      "unit": "ratio",
+      "definition_preserved": true,
+      "numerator": "Refresh-dependent models older than freshness allowance",
+      "denominator": "Refresh-dependent models with complete refresh history",
+      "required_gold_tables": [
+        "fact_freshness_requirement",
+        "fact_model_refresh_state"
+      ],
+      "implementation_phase": "DE-07E",
+      "notes": "Requires restored refresh_dependent."
+    },
+    {
+      "kpi_id": "orphaned_content_rate",
+      "contract_status": "proposed_de07a",
+      "subject": "inventory_content_hygiene",
+      "unit": "ratio",
+      "definition_preserved": true,
+      "numerator": "Items with departed, disabled, or absent owners",
+      "denominator": "Items with resolved ownership",
+      "required_gold_tables": [
+        "fact_ownership_state"
+      ],
+      "implementation_phase": "DE-07E",
+      "notes": "Requires restored owner_status. Do not use account_enabled."
+    },
+    {
+      "kpi_id": "individual_access_policy_violation_rate",
+      "contract_status": "proposed_de07a",
+      "subject": "governance_security",
+      "unit": "ratio",
+      "definition_preserved": true,
+      "numerator": "Shared workspaces over max_direct_users",
+      "denominator": "Eligible shared workspaces",
+      "required_gold_tables": [
+        "fact_workspace_access_state",
+        "fact_governance_exception"
+      ],
+      "implementation_phase": "DE-07E",
+      "notes": "Requires restored typed exceptions."
+    },
+    {
+      "kpi_id": "personal_workspace_sharing_rate",
+      "contract_status": "proposed_de07a",
+      "subject": "governance_security",
+      "unit": "ratio",
+      "definition_preserved": true,
+      "numerator": "Personal workspaces with non-owner sharing",
+      "denominator": "Personal workspaces",
+      "required_gold_tables": [
+        "fact_workspace_access_state",
+        "fact_item_permission_state"
+      ],
+      "implementation_phase": "DE-07E",
+      "notes": ""
+    },
+    {
+      "kpi_id": "non_compliant_workspace_rate",
+      "contract_status": "proposed_de07a",
+      "subject": "governance_security",
+      "unit": "ratio",
+      "definition_preserved": true,
+      "numerator": "Shared workspaces missing enabled admin or required tag",
+      "denominator": "Eligible shared workspaces",
+      "required_gold_tables": [
+        "fact_workspace_governance_classification"
+      ],
+      "implementation_phase": "DE-07E",
+      "notes": ""
+    },
+    {
+      "kpi_id": "elevated_access_sprawl",
+      "contract_status": "proposed_de07a",
+      "subject": "governance_security",
+      "unit": "ratio",
+      "definition_preserved": true,
+      "numerator": "Shared workspaces with unapproved guest admin or excess member admins",
+      "denominator": "Eligible shared workspaces",
+      "required_gold_tables": [
+        "fact_workspace_access_state",
+        "fact_approved_external_admin"
+      ],
+      "implementation_phase": "DE-07E",
+      "notes": "Requires restored workspace_id on approved admins."
+    },
+    {
+      "kpi_id": "refresh_failure_rate",
+      "contract_status": "proposed_de07a",
+      "subject": "semantic_model_data_health",
+      "unit": "ratio",
+      "definition_preserved": true,
+      "numerator": "Failed terminal refreshes",
+      "denominator": "Completed and failed refreshes",
+      "required_gold_tables": [
+        "fact_refresh_event"
+      ],
+      "implementation_phase": "DE-07E",
+      "notes": ""
+    },
+    {
+      "kpi_id": "long_running_refresh_rate",
+      "contract_status": "proposed_de07a",
+      "subject": "semantic_model_data_health",
+      "unit": "ratio",
+      "definition_preserved": true,
+      "numerator": "Completed refreshes over duration threshold",
+      "denominator": "Completed refreshes with timestamps",
+      "required_gold_tables": [
+        "fact_refresh_event",
+        "fact_freshness_requirement"
+      ],
+      "implementation_phase": "DE-07E",
+      "notes": "Requires restored duration_threshold_minutes."
+    },
+    {
+      "kpi_id": "model_reuse_rate",
+      "contract_status": "proposed_de07a",
+      "subject": "semantic_model_data_health",
+      "unit": "ratio",
+      "definition_preserved": true,
+      "numerator": "Models bound to at least two reports",
+      "denominator": "Models with at least one binding",
+      "required_gold_tables": [
+        "fact_report_model_binding",
+        "fact_model_reuse_state"
+      ],
+      "implementation_phase": "DE-07E",
+      "notes": ""
+    },
+    {
+      "kpi_id": "gateway_dependency_rate",
+      "contract_status": "proposed_de07a",
+      "subject": "semantic_model_data_health",
+      "unit": "ratio",
+      "definition_preserved": true,
+      "numerator": "Cloud-preferred models with a gateway id",
+      "denominator": "Cloud-preferred models",
+      "required_gold_tables": [
+        "fact_gateway_architecture"
+      ],
+      "implementation_phase": "DE-07E",
+      "notes": ""
+    },
+    {
+      "kpi_id": "incident_frequency",
+      "contract_status": "proposed_de07a",
+      "subject": "reliability_operations",
+      "unit": "count",
+      "definition_preserved": true,
+      "numerator": "Non-duplicate severity 1 or 2 incidents in configured categories",
+      "denominator": null,
+      "required_gold_tables": [
+        "fact_incident"
+      ],
+      "implementation_phase": "DE-07E",
+      "notes": "December uses the raw count."
+    },
+    {
+      "kpi_id": "gateway_availability",
+      "contract_status": "proposed_de07a",
+      "subject": "reliability_operations",
+      "unit": "ratio",
+      "definition_preserved": true,
+      "numerator": "Available minutes",
+      "denominator": "Observed minutes after maintenance",
+      "required_gold_tables": [
+        "fact_gateway_availability_interval"
+      ],
+      "implementation_phase": "DE-07E",
+      "notes": ""
+    },
+    {
+      "kpi_id": "capacity_throttling_rate",
+      "contract_status": "proposed_de07a",
+      "subject": "reliability_operations",
+      "unit": "ratio",
+      "definition_preserved": true,
+      "numerator": "Delayed plus rejected operations",
+      "denominator": "Eligible operations",
+      "required_gold_tables": [
+        "fact_capacity_utilization_hour"
+      ],
+      "implementation_phase": "DE-07E",
+      "notes": "Percentage and operation counts. CU-seconds not required."
+    },
+    {
+      "kpi_id": "active_monthly_users",
+      "contract_status": "proposed_de07a",
+      "subject": "usage_adoption",
+      "unit": "users",
+      "definition_preserved": true,
+      "numerator": "Distinct users with a report view in the month",
+      "denominator": null,
+      "required_gold_tables": [
+        "fact_adoption_period"
+      ],
+      "implementation_phase": "DE-07E",
+      "notes": ""
+    },
+    {
+      "kpi_id": "endorsed_content_consumption",
+      "contract_status": "proposed_de07a",
+      "subject": "usage_adoption",
+      "unit": "ratio",
+      "definition_preserved": true,
+      "numerator": "Views of Certified or Promoted reports",
+      "denominator": "Report views",
+      "required_gold_tables": [
+        "fact_endorsed_consumption"
+      ],
+      "implementation_phase": "DE-07E",
+      "notes": ""
+    },
+    {
+      "kpi_id": "consumption_to_creation_ratio",
+      "contract_status": "proposed_de07a",
+      "subject": "usage_adoption",
+      "unit": "views_per_create",
+      "definition_preserved": true,
+      "numerator": "Views",
+      "denominator": "Creates",
+      "required_gold_tables": [
+        "fact_adoption_period"
+      ],
+      "implementation_phase": "DE-07E",
+      "notes": "Zero creates with positive views is undefined."
+    },
+    {
+      "kpi_id": "concentration_of_attention",
+      "contract_status": "proposed_de07a",
+      "subject": "usage_adoption",
+      "unit": "ratio",
+      "definition_preserved": true,
+      "numerator": "Views in the top workspace set including cutoff ties",
+      "denominator": "Eligible workspace views",
+      "required_gold_tables": [
+        "fact_workspace_attention"
+      ],
+      "implementation_phase": "DE-07E",
+      "notes": ""
+    },
+    {
+      "kpi_id": "cost_per_active_user",
+      "contract_status": "proposed_de07a",
+      "subject": "finops_capacity",
+      "unit": "demonstration_dollars_per_user",
+      "definition_preserved": true,
+      "numerator": "Demonstration expenditure",
+      "denominator": "Active monthly users",
+      "required_gold_tables": [
+        "fact_expenditure",
+        "fact_adoption_period"
+      ],
+      "implementation_phase": "DE-07E",
+      "notes": "Requires restored period_end."
+    },
+    {
+      "kpi_id": "unused_capacity_cost",
+      "contract_status": "proposed_de07a",
+      "subject": "finops_capacity",
+      "unit": "ratio",
+      "definition_preserved": true,
+      "numerator": "Estimated unused cost after 30 percent headroom",
+      "denominator": "Capacity expenditure",
+      "required_gold_tables": [
+        "fact_capacity_efficiency",
+        "fact_expenditure"
+      ],
+      "implementation_phase": "DE-07E",
+      "notes": "Estimate is not recoverable savings."
+    },
+    {
+      "kpi_id": "capacity_utilization_efficiency",
+      "contract_status": "proposed_de07a",
+      "subject": "finops_capacity",
+      "unit": "ratio",
+      "definition_preserved": true,
+      "numerator": "Healthy provisioned minutes",
+      "denominator": "Observed provisioned minutes",
+      "required_gold_tables": [
+        "fact_capacity_efficiency"
+      ],
+      "implementation_phase": "DE-07E",
+      "notes": "Healthy is 40 through 80 inclusive."
+    },
+    {
+      "kpi_id": "workload_to_license_alignment",
+      "contract_status": "proposed_de07a",
+      "subject": "finops_capacity",
+      "unit": "ratio",
+      "definition_preserved": true,
+      "numerator": "Workspaces meeting license and placement requirements",
+      "denominator": "Eligible classified workspaces",
+      "required_gold_tables": [
+        "fact_user_entitlement",
+        "fact_workspace_placement",
+        "fact_workspace_workload_requirement"
+      ],
+      "implementation_phase": "DE-07E",
+      "notes": "Official definition unchanged pending D-07-LIC-01."
+    }
+  ]
+}

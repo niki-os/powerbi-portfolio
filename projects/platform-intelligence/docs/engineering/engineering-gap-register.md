@@ -1075,6 +1075,35 @@ Closed or locally resolved for DE-06F: relational temporal evidence, incident ob
 
 Remain open: DE-07 Gold cutover, D-07-LIC-01, G058, G072 scale measurement, live tenant validation, XMLA, Get Pages, field consumption, comprehensive DAX and M parsing, enterprise security, and the intermittent `test_scanner_resume_polls_existing_job` failure.
 
+## DE-07A notes
+
+DE-07A designed the proposed Gold architecture and audited actual Silver v2 attributes. Architecture documentation does not close engineering gaps.
+
+New material defects:
+
+- DE-07A-G073: Silver v2 dropped Gold-critical supplementary attributes that remain in Bronze, including ownership status, lifecycle timestamps, freshness flags, typed exceptions, approved-admin workspace scope, workload capacity placement, and expenditure period end. Assigned to targeted Silver correction before the affected DE-07B through DE-07D work.
+
+Carry-forward gaps remain open and are assigned as follows:
+
+| Gap | Assignment |
+| --- | --- |
+| Changed schema-version validation | DE-09 |
+| Changed parser-version validation | DE-09 |
+| Changed taxonomy-version validation | DE-09 |
+| Changed temporal-contract-version validation | DE-09 |
+| Invalid manifest recovery | DE-09 |
+| Corrupt Bronze payload handling | DE-09 |
+| Intermittent Scanner resume failure | DE-09 |
+| DuckDB initialization and query performance | DE-10 |
+| Historical observation enumeration performance | DE-10 |
+| Enterprise-scale transformation performance | DE-10 |
+| Legacy dual-write retirement | DE-11 |
+| Unsupported acquisition interfaces | DE-11 |
+| Restricted metadata controls | DE-11 |
+| Incomplete structural parser coverage | DE-11 |
+
+Remain open: DE-07B through DE-07F, DE-07A-G073, D-07-LIC-01, G058, G072, live tenant validation, XMLA, Get Pages, field consumption, comprehensive DAX and M parsing, enterprise security, and the intermittent Scanner resume failure.
+
 ## Defects versus preferences
 
 Actual defects: G008, G009, G043, G044.

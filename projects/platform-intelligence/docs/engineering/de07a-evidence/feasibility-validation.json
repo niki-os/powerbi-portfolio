@@ -1,0 +1,1580 @@
+{
+  "phase": "DE-07A",
+  "production_gold_implemented": false,
+  "official_kpis_recalculated": false,
+  "hashes": {
+    "expected_analytics_sha256": "8F5E0ABED6E04A20F319BE7F561B0E9ED5D3507983D56AFB117DE94A0A084F59",
+    "expected_scoring_sha256": "33D7B5526239ABB75F2BC3F1DA48130ABEA7A6B48D8F5A933BDEA2D3ACD4BF22",
+    "analytics_hash_preserved": true,
+    "scoring_hash_preserved": true
+  },
+  "bronze_field_inspection": {
+    "supplementary.ownership_registry": {
+      "observations": 1,
+      "records": 78,
+      "fields_present": {
+        "item_id": 78,
+        "owner_principal_id": 78,
+        "owner_kind": 78,
+        "owner_status": 78,
+        "effective_from": 78,
+        "effective_to": 2,
+        "item_type": 78
+      },
+      "sample": {
+        "effective_from": "2026-03-31",
+        "item_id": "f1454cb6-6394-5eaa-b639-e71df2ebfbdf",
+        "item_type": "report",
+        "owner_kind": "none",
+        "owner_principal_id": "e9d40a27-d0e8-5b0b-a92a-ae6b4c178b51",
+        "owner_status": "absent"
+      }
+    },
+    "supplementary.content_lifecycle": {
+      "observations": 1,
+      "records": 76,
+      "fields_present": {
+        "content_id": 76,
+        "created_at": 76,
+        "deleted_at": 3,
+        "effective_from": 76,
+        "lifecycle_status": 76,
+        "content_type": 76,
+        "workspace_id": 76
+      },
+      "sample": {
+        "content_id": "f1454cb6-6394-5eaa-b639-e71df2ebfbdf",
+        "content_type": "report",
+        "created_at": "2026-03-31T00:00:00Z",
+        "effective_from": "2026-03-31",
+        "lifecycle_status": "active",
+        "observed_at": "2026-12-15T23:59:59Z",
+        "source_classification": "original_demonstration",
+        "workspace_id": "106ff32d-b2a9-54a9-aee3-aa86da05d57a"
+      }
+    },
+    "supplementary.freshness_requirements": {
+      "observations": 1,
+      "records": 28,
+      "fields_present": {
+        "model_id": 28,
+        "max_age_hours": 28,
+        "refresh_dependent": 28,
+        "duration_threshold_minutes": 28,
+        "freshness_class": 28
+      },
+      "sample": {
+        "duration_threshold_minutes": 30,
+        "freshness_class": "daily",
+        "max_age_hours": 24,
+        "model_id": "6f520326-39be-5bac-ba27-d2bd84dc276f",
+        "refresh_dependent": true
+      }
+    },
+    "supplementary.governance_exceptions": {
+      "observations": 1,
+      "records": 9,
+      "fields_present": {
+        "exception_id": 9,
+        "workspace_id": 9,
+        "exception_type": 9,
+        "approval_status": 9,
+        "effective_from": 9,
+        "effective_to": 3,
+        "reason": 9
+      },
+      "sample": {
+        "approval_reference": "EX-001",
+        "approval_status": "approved",
+        "effective_from": "2026-04-01",
+        "exception_id": "EX-001",
+        "exception_type": "direct_user_limit",
+        "observed_at": "2026-04-01T00:00:00Z",
+        "policy_id": "kinfield-policy-1",
+        "reason": "Standing access exception",
+        "workspace_id": "ddc69fa9-69f5-5208-9c79-912ac6e5a3f6"
+      }
+    },
+    "supplementary.workload_requirements": {
+      "observations": 1,
+      "records": 23,
+      "fields_present": {
+        "workspace_id": 23,
+        "license_requirement": 23,
+        "capacity_placement": 23
+      },
+      "sample": {
+        "capacity_placement": "dedicated",
+        "license_requirement": "named_user_power_bi",
+        "workspace_id": "106ff32d-b2a9-54a9-aee3-aa86da05d57a"
+      }
+    },
+    "supplementary.approved_external_admins": {
+      "observations": 1,
+      "records": 1,
+      "fields_present": {
+        "principal_id": 1,
+        "workspace_id": 1,
+        "effective_from": 1
+      },
+      "sample": {
+        "effective_from": "2026-04-01",
+        "principal_id": "5c54d759-add0-584f-9294-a99ec064505d",
+        "workspace_id": "bfa6e158-2f7f-52fa-b4c7-fdd8c4e458ee"
+      }
+    },
+    "supplementary.capacity_expenditure": {
+      "observations": 1,
+      "records": 35,
+      "fields_present": {
+        "capacity_id": 35,
+        "period_start": 35,
+        "period_end": 35,
+        "amount_demonstration_dollars": 35
+      },
+      "sample": {
+        "amount_demonstration_dollars": 800,
+        "capacity_id": "93f2989b-b47d-5068-9a5f-9f41e35826be",
+        "period_end": "2026-04-30",
+        "period_start": "2026-04-01"
+      }
+    },
+    "supplementary.license_expenditure": {
+      "observations": 1,
+      "records": 9,
+      "fields_present": {
+        "period_start": 9,
+        "period_end": 9,
+        "amount_demonstration_dollars": 9
+      },
+      "sample": {
+        "amount_demonstration_dollars": 2400,
+        "period_end": "2026-04-30",
+        "period_start": "2026-04-01"
+      }
+    },
+    "supplementary.employment_status": {
+      "observations": 0,
+      "records": 0,
+      "fields_present": {
+        "principal_id": 0,
+        "employment_status": 0
+      },
+      "sample": null
+    }
+  },
+  "attribution": {
+    "activity_events": 19997,
+    "consumption_events": 19953,
+    "view_report_events": 19947,
+    "attribution_rows": 39949,
+    "attribution_kinds": {
+      "conflicting_historical_binding": 336,
+      "direct_model": 5,
+      "direct_report": 19992,
+      "indirect_model": 19196,
+      "missing_historical_binding": 420
+    },
+    "missing_historical_binding": 420,
+    "conflicting_historical_binding": 336,
+    "direct_report": 19992,
+    "indirect_model": 19196,
+    "direct_model": 5,
+    "missing_reports": 25,
+    "conflict_reports": 1,
+    "missing_workspaces": 5,
+    "conflict_workspaces": 1,
+    "missing_events_without_event_model_id": 0,
+    "missing_events_with_event_model_id": 420,
+    "unresolved_or_null_model_bindings": 1370,
+    "resolved_bindings": 1370,
+    "reports_without_resolved_binding": 0,
+    "reports_with_multiple_model_ids": 1,
+    "multi_model_binding_examples": [
+      {
+        "report_id": "9fcc9674-2d7d-524e-b94c-0b14cfdf858e",
+        "distinct_models": 2,
+        "observations": 18
+      }
+    ],
+    "missing_by_month": {
+      "2026-04": 360,
+      "2026-06": 8,
+      "2026-07": 4,
+      "2026-08": 9,
+      "2026-09": 13,
+      "2026-11": 20,
+      "2026-12": 6
+    },
+    "conflict_by_month": {
+      "2026-10": 112,
+      "2026-11": 152,
+      "2026-12": 72
+    },
+    "consumption_missing_historical_binding": 420,
+    "consumption_conflicting_historical_binding": 336,
+    "models_with_indirect_consumption": 18,
+    "representative_missing": [
+      {
+        "source_event_id": "evt-20261130-00080",
+        "report_id": "6d69e0cc-fcf9-57a1-8c2c-5f985b91f0fc",
+        "event_model_id": "b373e518-3eaa-574a-a14d-07f14cf38546",
+        "workspace_id": "f35854a5-84c9-5152-9365-75b293b5d9ce",
+        "event_at": "2026-11-30 04:20:00-05",
+        "operation_name": "ViewReport"
+      },
+      {
+        "source_event_id": "evt-20260404-00000",
+        "report_id": "2130b57d-70d4-5c4f-b1f3-1fc5b79a8fb9",
+        "event_model_id": "05c8c788-7299-5429-a051-255ccfc0fdda",
+        "workspace_id": "106ff32d-b2a9-54a9-aee3-aa86da05d57a",
+        "event_at": "2026-04-04 04:00:00-04",
+        "operation_name": "ViewReport"
+      },
+      {
+        "source_event_id": "evt-20260404-00001",
+        "report_id": "075a6404-e6d9-559f-97bf-18eee5aba81d",
+        "event_model_id": "ac1cfb6e-8acd-529a-bbdf-edc10f1b1811",
+        "workspace_id": "bfa6e158-2f7f-52fa-b4c7-fdd8c4e458ee",
+        "event_at": "2026-04-04 04:01:00-04",
+        "operation_name": "ViewReport"
+      }
+    ],
+    "representative_conflict": [
+      {
+        "source_event_id": "evt-20261030-00005",
+        "report_id": "9fcc9674-2d7d-524e-b94c-0b14cfdf858e",
+        "event_model_id": "05c8c788-7299-5429-a051-255ccfc0fdda",
+        "workspace_id": "e269a061-9662-5bca-b7ed-0b0b31ce7aa2",
+        "event_at": "2026-10-30 04:05:00-04",
+        "operation_name": "ViewReport"
+      },
+      {
+        "source_event_id": "evt-20261030-00008",
+        "report_id": "9fcc9674-2d7d-524e-b94c-0b14cfdf858e",
+        "event_model_id": "05c8c788-7299-5429-a051-255ccfc0fdda",
+        "workspace_id": "e269a061-9662-5bca-b7ed-0b0b31ce7aa2",
+        "event_at": "2026-10-30 04:08:00-04",
+        "operation_name": "ViewReport"
+      },
+      {
+        "source_event_id": "evt-20261120-00001",
+        "report_id": "9fcc9674-2d7d-524e-b94c-0b14cfdf858e",
+        "event_model_id": "05c8c788-7299-5429-a051-255ccfc0fdda",
+        "workspace_id": "e269a061-9662-5bca-b7ed-0b0b31ce7aa2",
+        "event_at": "2026-11-20 03:01:00-05",
+        "operation_name": "ViewReport"
+      }
+    ],
+    "representative_conflict_bindings": [
+      {
+        "model_id": "05c8c788-7299-5429-a051-255ccfc0fdda",
+        "resolution_status": "resolved",
+        "source_observation_id": "obs-01cac13dc1df5ea317d6245af52848ec",
+        "effective_start_at": null
+      },
+      {
+        "model_id": "920ad749-9415-5ea4-be6b-74a3a1a76634",
+        "resolution_status": "resolved",
+        "source_observation_id": "obs-0d97e8787ae3891fa4ded65ee4cf3110",
+        "effective_start_at": null
+      },
+      {
+        "model_id": null,
+        "resolution_status": "unresolved",
+        "source_observation_id": "obs-0e3e362b492d5027661f3b1b1cd1b12b",
+        "effective_start_at": null
+      },
+      {
+        "model_id": null,
+        "resolution_status": "unresolved",
+        "source_observation_id": "obs-2215bdfdd1e60025e4c4381aa806bf20",
+        "effective_start_at": null
+      },
+      {
+        "model_id": "05c8c788-7299-5429-a051-255ccfc0fdda",
+        "resolution_status": "resolved",
+        "source_observation_id": "obs-26eef63c6b35224ebc42e2d334b06e67",
+        "effective_start_at": null
+      },
+      {
+        "model_id": null,
+        "resolution_status": "unresolved",
+        "source_observation_id": "obs-38a8bab2e4beff6ce73d9cbb716751c6",
+        "effective_start_at": null
+      },
+      {
+        "model_id": "920ad749-9415-5ea4-be6b-74a3a1a76634",
+        "resolution_status": "resolved",
+        "source_observation_id": "obs-3a69eff760dfbf69639cf3e759cf9524",
+        "effective_start_at": null
+      },
+      {
+        "model_id": null,
+        "resolution_status": "unresolved",
+        "source_observation_id": "obs-43f53699549faacd235e5f7290904a06",
+        "effective_start_at": null
+      },
+      {
+        "model_id": "05c8c788-7299-5429-a051-255ccfc0fdda",
+        "resolution_status": "resolved",
+        "source_observation_id": "obs-519223cbead1baf626d892d21e715bd9",
+        "effective_start_at": null
+      },
+      {
+        "model_id": "05c8c788-7299-5429-a051-255ccfc0fdda",
+        "resolution_status": "resolved",
+        "source_observation_id": "obs-58c4d6f5017df5a7b6c7c3277157a2a9",
+        "effective_start_at": null
+      },
+      {
+        "model_id": null,
+        "resolution_status": "unresolved",
+        "source_observation_id": "obs-65a1bfacdeb8c38a794f6f327b7c6287",
+        "effective_start_at": null
+      },
+      {
+        "model_id": "05c8c788-7299-5429-a051-255ccfc0fdda",
+        "resolution_status": "resolved",
+        "source_observation_id": "obs-68b1efe28a72b109e68745c65baf089f",
+        "effective_start_at": null
+      },
+      {
+        "model_id": null,
+        "resolution_status": "unresolved",
+        "source_observation_id": "obs-6a5efdc0242afeca38ba513f7dd1e019",
+        "effective_start_at": null
+      },
+      {
+        "model_id": "05c8c788-7299-5429-a051-255ccfc0fdda",
+        "resolution_status": "resolved",
+        "source_observation_id": "obs-6d468b46e1619c9805bc5f7080bc35af",
+        "effective_start_at": null
+      },
+      {
+        "model_id": "05c8c788-7299-5429-a051-255ccfc0fdda",
+        "resolution_status": "resolved",
+        "source_observation_id": "obs-82fb302ddeddae4c6c4d4d6ce270c3ec",
+        "effective_start_at": null
+      },
+      {
+        "model_id": null,
+        "resolution_status": "unresolved",
+        "source_observation_id": "obs-8717dbeb957b8cab32cfd1af0974b134",
+        "effective_start_at": null
+      },
+      {
+        "model_id": null,
+        "resolution_status": "unresolved",
+        "source_observation_id": "obs-89794e5245247894bad5723ec88aa8ae",
+        "effective_start_at": null
+      },
+      {
+        "model_id": null,
+        "resolution_status": "unresolved",
+        "source_observation_id": "obs-9814a45fb106f3d9cf6675dc20949302",
+        "effective_start_at": null
+      },
+      {
+        "model_id": null,
+        "resolution_status": "unresolved",
+        "source_observation_id": "obs-a84d219a8e8a9141fbd92982d6959904",
+        "effective_start_at": null
+      },
+      {
+        "model_id": null,
+        "resolution_status": "unresolved",
+        "source_observation_id": "obs-b06bfab62a5bb359f0284b8de7733f0a",
+        "effective_start_at": null
+      },
+      {
+        "model_id": "05c8c788-7299-5429-a051-255ccfc0fdda",
+        "resolution_status": "resolved",
+        "source_observation_id": "obs-bb86d4c66d8f5bb03ed4bc46c087cebf",
+        "effective_start_at": null
+      },
+      {
+        "model_id": "05c8c788-7299-5429-a051-255ccfc0fdda",
+        "resolution_status": "resolved",
+        "source_observation_id": "obs-bf47440f6473ef349872c6418520ce8f",
+        "effective_start_at": null
+      },
+      {
+        "model_id": null,
+        "resolution_status": "unresolved",
+        "source_observation_id": "obs-c39beba5cbc769091e276eb1996f592a",
+        "effective_start_at": null
+      },
+      {
+        "model_id": null,
+        "resolution_status": "unresolved",
+        "source_observation_id": "obs-c501879eb780ce68832004f5f860cd0b",
+        "effective_start_at": null
+      },
+      {
+        "model_id": "05c8c788-7299-5429-a051-255ccfc0fdda",
+        "resolution_status": "resolved",
+        "source_observation_id": "obs-c94e85a25c583c1b9ff225f48cbd66c6",
+        "effective_start_at": null
+      },
+      {
+        "model_id": null,
+        "resolution_status": "unresolved",
+        "source_observation_id": "obs-d1af23f2c7213712938dc22c0501ee1d",
+        "effective_start_at": null
+      },
+      {
+        "model_id": "920ad749-9415-5ea4-be6b-74a3a1a76634",
+        "resolution_status": "resolved",
+        "source_observation_id": "obs-d1b533c00dd241831e7b5ff3f6f4d386",
+        "effective_start_at": null
+      },
+      {
+        "model_id": "05c8c788-7299-5429-a051-255ccfc0fdda",
+        "resolution_status": "resolved",
+        "source_observation_id": "obs-d7bd387a8b92b592ee8fe52e30c7e494",
+        "effective_start_at": null
+      },
+      {
+        "model_id": null,
+        "resolution_status": "unresolved",
+        "source_observation_id": "obs-e17023b2aacf4677a5514befd86ae01e",
+        "effective_start_at": null
+      },
+      {
+        "model_id": "05c8c788-7299-5429-a051-255ccfc0fdda",
+        "resolution_status": "resolved",
+        "source_observation_id": "obs-e359550ddaeef5667123955c411288b9",
+        "effective_start_at": null
+      },
+      {
+        "model_id": "05c8c788-7299-5429-a051-255ccfc0fdda",
+        "resolution_status": "resolved",
+        "source_observation_id": "obs-e57c9730f7b9e238f6de72ed0eb93e80",
+        "effective_start_at": null
+      },
+      {
+        "model_id": "05c8c788-7299-5429-a051-255ccfc0fdda",
+        "resolution_status": "resolved",
+        "source_observation_id": "obs-e654e51915c68188c177be19bb9349c7",
+        "effective_start_at": null
+      },
+      {
+        "model_id": null,
+        "resolution_status": "unresolved",
+        "source_observation_id": "obs-e80cb5750e4a4e3520503ff96ce87f89",
+        "effective_start_at": null
+      },
+      {
+        "model_id": null,
+        "resolution_status": "unresolved",
+        "source_observation_id": "obs-f821fb0f6986f34c717400c904feba00",
+        "effective_start_at": null
+      },
+      {
+        "model_id": null,
+        "resolution_status": "unresolved",
+        "source_observation_id": "obs-faa71faf4cbac0d9ba79f4e54719e330",
+        "effective_start_at": null
+      },
+      {
+        "model_id": "05c8c788-7299-5429-a051-255ccfc0fdda",
+        "resolution_status": "resolved",
+        "source_observation_id": "obs-ff11e8dfb16c81424195d558e6882822",
+        "effective_start_at": null
+      }
+    ],
+    "unused_content_implication": "Unresolved or conflicting model attribution is not proof of non-consumption. Report-level unused status can still be evaluated from direct report views. Model-level unused status is incomplete where historical binding is missing or conflicting."
+  },
+  "ownership_employment": {
+    "bronze_ownership": {
+      "observations": 1,
+      "records": 78,
+      "fields_present": {
+        "item_id": 78,
+        "owner_principal_id": 78,
+        "owner_kind": 78,
+        "owner_status": 78,
+        "effective_from": 78,
+        "effective_to": 2,
+        "item_type": 78
+      },
+      "sample": {
+        "effective_from": "2026-03-31",
+        "item_id": "f1454cb6-6394-5eaa-b639-e71df2ebfbdf",
+        "item_type": "report",
+        "owner_kind": "none",
+        "owner_principal_id": "e9d40a27-d0e8-5b0b-a92a-ae6b4c178b51",
+        "owner_status": "absent"
+      },
+      "completeness": {
+        "complete": 1
+      }
+    },
+    "bronze_employment": {
+      "observations": 0,
+      "records": 0,
+      "fields_present": {
+        "principal_id": 0,
+        "employment_status": 0
+      },
+      "sample": null,
+      "completeness": {}
+    },
+    "legacy_ownership_rows": 78,
+    "legacy_owner_kind_status": {
+      "group|active": 2,
+      "none|absent": 1,
+      "service|active": 3,
+      "user|active": 67,
+      "user|departed": 3,
+      "user|disabled": 2
+    },
+    "legacy_effective_from_values": 53,
+    "legacy_effective_to_populated": 2,
+    "silver_v2_ownership_rows": 78,
+    "silver_v2_columns": [
+      "ownership_assignment_id",
+      "artifact_id",
+      "owner_principal_id",
+      "ownership_role",
+      "tenant_id",
+      "source_observation_id",
+      "evidence_availability_at",
+      "acquired_at",
+      "completeness_status",
+      "lineage_id",
+      "transformation_run_id"
+    ],
+    "silver_v2_ownership_role_counts": {
+      "user": 72,
+      "group": 2,
+      "service": 3,
+      "none": 1
+    },
+    "silver_v2_has_owner_status": false,
+    "silver_v2_has_effective_from": false,
+    "employment_status_observation_rows": 0,
+    "directory_account_enabled_counts": {
+      "true": 718,
+      "false": 74
+    },
+    "departed_owner_principals": [
+      "097c0861-482d-599a-9b03-0bc2955059c3"
+    ],
+    "disabled_owner_principals": [
+      "042de3cf-c556-5f59-ba13-47c50786ca93"
+    ],
+    "departed_owners_with_disabled_directory_account": [
+      "097c0861-482d-599a-9b03-0bc2955059c3"
+    ],
+    "disabled_owners_with_disabled_directory_account": [
+      "042de3cf-c556-5f59-ba13-47c50786ca93"
+    ],
+    "owner_principals": 9,
+    "recommendation": "Targeted Silver correction is required. Preserve owner_kind, owner_status, item_type, effective_from, and effective_to from supplementary.ownership_registry. Do not infer employment from directory account enablement. Employment observations remain unavailable until supplementary.employment_status is acquired."
+  },
+  "capacity": {
+    "hours": 24480,
+    "observed_hours": 24479,
+    "missing_telemetry_hours": 1,
+    "zero_utilization_hours": 0,
+    "zero_throttle_hours": 24358,
+    "cu_seconds_present": 0,
+    "provisioned_minutes_present": 24480,
+    "duration_present": 24480,
+    "zero_utilization_observed": 0,
+    "missing_example": {
+      "capacity_id": "ab394946-6710-5e44-bbec-2624233598c2",
+      "interval_start_at": "2026-06-01 20:00:00-04",
+      "telemetry_observed": false,
+      "utilization_pct": null,
+      "delayed_operations": null,
+      "completeness_status": "missing"
+    },
+    "capacity_expenditure_columns": [
+      "capacity_expenditure_id",
+      "period_start",
+      "capacity_id",
+      "amount",
+      "currency_code",
+      "tenant_id",
+      "source_observation_id",
+      "evidence_availability_at",
+      "acquired_at",
+      "completeness_status",
+      "lineage_id",
+      "transformation_run_id"
+    ],
+    "capacity_expenditure_has_period_end": false,
+    "workspace_capacity_assignments": 2112,
+    "percentage_measurements_sufficient_for_existing_kpis": true,
+    "cu_seconds_required_for_existing_kpis": false,
+    "note": "Existing throttling, unused-cost, and efficiency KPIs are percentage, operation-count, and expenditure based. CU-seconds are a future intelligence capability, not a current KPI requirement."
+  },
+  "licensing": {
+    "historical_assignment_rows": 528,
+    "historical_distinct_principals": 12,
+    "assignment_sources": {
+      "legacy_license_details": 528
+    },
+    "sku_part_numbers": {
+      "POWER_BI_PRO": 528
+    },
+    "license_sku_observations": {
+      "POWER_BI_PRO": 44
+    },
+    "complete_empty_license_details": 0,
+    "historical_license_service_plan_rows": 0,
+    "historical_principal_service_plan_rows": 528,
+    "workload_requirement_columns": [
+      "workload_requirement_id",
+      "workload_id",
+      "required_sku"
+    ],
+    "workload_has_capacity_placement": false,
+    "bronze_workload": {
+      "observations": 1,
+      "records": 23,
+      "fields_present": {
+        "workspace_id": 23,
+        "license_requirement": 23,
+        "capacity_placement": 23
+      },
+      "sample": {
+        "capacity_placement": "dedicated",
+        "license_requirement": "named_user_power_bi",
+        "workspace_id": "106ff32d-b2a9-54a9-aee3-aa86da05d57a"
+      },
+      "completeness": {
+        "complete": 1
+      }
+    },
+    "integration_assignment_example": {
+      "rows": 4,
+      "origins": {
+        "direct": 3,
+        "group": 1
+      },
+      "states": {
+        "Active": 3,
+        "error:MutuallyExclusiveViolation": 1
+      }
+    },
+    "legacy_license_detail_rows": 792,
+    "legacy_pro_users_last_snapshot": null
+  },
+  "remaining_kpi_evidence": {
+    "lifecycle_columns": [
+      "lifecycle_observation_id",
+      "artifact_id",
+      "lifecycle_state",
+      "tenant_id",
+      "source_observation_id",
+      "evidence_availability_at",
+      "acquired_at",
+      "completeness_status",
+      "lineage_id",
+      "transformation_run_id"
+    ],
+    "freshness_columns": [
+      "freshness_requirement_id",
+      "model_id",
+      "required_freshness_hours"
+    ],
+    "exception_columns": [
+      "exception_id",
+      "exception_scope",
+      "exception_reason"
+    ],
+    "admin_columns": [
+      "approved_admin_id",
+      "principal_id"
+    ],
+    "license_expenditure_columns": [
+      "license_expenditure_id",
+      "period_start",
+      "sku_part_number",
+      "amount",
+      "currency_code",
+      "tenant_id",
+      "source_observation_id",
+      "evidence_availability_at",
+      "acquired_at",
+      "completeness_status",
+      "lineage_id",
+      "transformation_run_id"
+    ],
+    "report_observation_endorsement_counts": {
+      "null": 2648,
+      "Certified": 62,
+      "Promoted": 30
+    },
+    "refresh_status_counts": {
+      "Failed": 6,
+      "Completed": 2868,
+      "Unknown": 7
+    },
+    "truncated_completeness_records": 0,
+    "incomplete_activity_coverage_days": 0,
+    "bronze_fields": {
+      "supplementary.ownership_registry": {
+        "item_id": 78,
+        "owner_principal_id": 78,
+        "owner_kind": 78,
+        "owner_status": 78,
+        "effective_from": 78,
+        "effective_to": 2,
+        "item_type": 78
+      },
+      "supplementary.content_lifecycle": {
+        "content_id": 76,
+        "created_at": 76,
+        "deleted_at": 3,
+        "effective_from": 76,
+        "lifecycle_status": 76,
+        "content_type": 76,
+        "workspace_id": 76
+      },
+      "supplementary.freshness_requirements": {
+        "model_id": 28,
+        "max_age_hours": 28,
+        "refresh_dependent": 28,
+        "duration_threshold_minutes": 28,
+        "freshness_class": 28
+      },
+      "supplementary.governance_exceptions": {
+        "exception_id": 9,
+        "workspace_id": 9,
+        "exception_type": 9,
+        "approval_status": 9,
+        "effective_from": 9,
+        "effective_to": 3,
+        "reason": 9
+      },
+      "supplementary.workload_requirements": {
+        "workspace_id": 23,
+        "license_requirement": 23,
+        "capacity_placement": 23
+      },
+      "supplementary.approved_external_admins": {
+        "principal_id": 1,
+        "workspace_id": 1,
+        "effective_from": 1
+      },
+      "supplementary.capacity_expenditure": {
+        "capacity_id": 35,
+        "period_start": 35,
+        "period_end": 35,
+        "amount_demonstration_dollars": 35
+      },
+      "supplementary.license_expenditure": {
+        "period_start": 9,
+        "period_end": 9,
+        "amount_demonstration_dollars": 9
+      },
+      "supplementary.employment_status": {
+        "principal_id": 0,
+        "employment_status": 0
+      }
+    },
+    "material_silver_defects": [
+      {
+        "attribute": "ownership_assignment.owner_status",
+        "reason": "Orphaned content requires owner_status from the ownership registry.",
+        "bronze_source_still_has_field": true
+      },
+      {
+        "attribute": "ownership_assignment.effective_from",
+        "reason": "Orphaned content is effective-dated.",
+        "bronze_source_still_has_field": true
+      },
+      {
+        "attribute": "content_lifecycle_observation.created_at",
+        "reason": "Unused content age comes from the lifecycle contract.",
+        "bronze_source_still_has_field": true
+      },
+      {
+        "attribute": "content_lifecycle_observation.deleted_at",
+        "reason": "Deleted items are excluded from unused content.",
+        "bronze_source_still_has_field": true
+      },
+      {
+        "attribute": "freshness_requirement.refresh_dependent",
+        "reason": "Stale content excludes non-refresh-dependent models.",
+        "bronze_source_still_has_field": true
+      },
+      {
+        "attribute": "freshness_requirement.duration_threshold_minutes",
+        "reason": "Long-running refresh uses the model duration threshold.",
+        "bronze_source_still_has_field": true
+      },
+      {
+        "attribute": "governance_exception.exception_type",
+        "reason": "Governance KPIs apply typed approved exceptions.",
+        "bronze_source_still_has_field": true
+      },
+      {
+        "attribute": "governance_exception.approval_status",
+        "reason": "Only approved exceptions are applied.",
+        "bronze_source_still_has_field": true
+      },
+      {
+        "attribute": "governance_exception.effective_from",
+        "reason": "Exceptions are effective-dated.",
+        "bronze_source_still_has_field": true
+      },
+      {
+        "attribute": "approved_external_admin.workspace_id",
+        "reason": "Elevated access sprawl is workspace-scoped.",
+        "bronze_source_still_has_field": true
+      },
+      {
+        "attribute": "workload_requirement.capacity_placement",
+        "reason": "Workload alignment requires capacity placement.",
+        "bronze_source_still_has_field": true
+      },
+      {
+        "attribute": "capacity_expenditure.period_end",
+        "reason": "Cost KPIs match expenditure periods by start and end.",
+        "bronze_source_still_has_field": true
+      },
+      {
+        "attribute": "license_expenditure.period_end",
+        "reason": "Cost per active user matches license expenditure periods.",
+        "bronze_source_still_has_field": true
+      }
+    ],
+    "legacy_gold_december_actuals": {
+      "unused_content_rate": {
+        "actual_value": 0.2708333333333333,
+        "numerator": 13.0,
+        "denominator": 48.0,
+        "evidence_status": "available"
+      },
+      "stale_content_rate": {
+        "actual_value": 0.18518518518518517,
+        "numerator": 5.0,
+        "denominator": 27.0,
+        "evidence_status": "available"
+      },
+      "orphaned_content_rate": {
+        "actual_value": 0.07462686567164178,
+        "numerator": 5.0,
+        "denominator": 67.0,
+        "evidence_status": "available"
+      },
+      "individual_access_policy_violation_rate": {
+        "actual_value": 0.0,
+        "numerator": 0.0,
+        "denominator": 15.0,
+        "evidence_status": "available"
+      },
+      "personal_workspace_sharing_rate": {
+        "actual_value": 0.0,
+        "numerator": 0.0,
+        "denominator": 5.0,
+        "evidence_status": "available"
+      },
+      "non_compliant_workspace_rate": {
+        "actual_value": 0.1875,
+        "numerator": 3.0,
+        "denominator": 16.0,
+        "evidence_status": "available"
+      },
+      "elevated_access_sprawl": {
+        "actual_value": 0.0,
+        "numerator": 0.0,
+        "denominator": 17.0,
+        "evidence_status": "available"
+      },
+      "refresh_failure_rate": {
+        "actual_value": 0.0,
+        "numerator": 0.0,
+        "denominator": 174.0,
+        "evidence_status": "available"
+      },
+      "long_running_refresh_rate": {
+        "actual_value": 0.08620689655172414,
+        "numerator": 15.0,
+        "denominator": 174.0,
+        "evidence_status": "available"
+      },
+      "model_reuse_rate": {
+        "actual_value": 0.631578947368421,
+        "numerator": 12.0,
+        "denominator": 19.0,
+        "evidence_status": "available"
+      },
+      "gateway_dependency_rate": {
+        "actual_value": 0.09090909090909091,
+        "numerator": 1.0,
+        "denominator": 11.0,
+        "evidence_status": "available"
+      },
+      "incident_frequency": {
+        "actual_value": 1.0,
+        "numerator": 1.0,
+        "denominator": null,
+        "evidence_status": "available"
+      },
+      "gateway_availability": {
+        "actual_value": 1.0,
+        "numerator": 43198.0,
+        "denominator": 43198.0,
+        "evidence_status": "available"
+      },
+      "capacity_throttling_rate": {
+        "actual_value": 0.0,
+        "numerator": 0.0,
+        "denominator": 21600.0,
+        "evidence_status": "available"
+      },
+      "active_monthly_users": {
+        "actual_value": 15.0,
+        "numerator": 15.0,
+        "denominator": null,
+        "evidence_status": "available"
+      },
+      "endorsed_content_consumption": {
+        "actual_value": 0.1414141414141414,
+        "numerator": 238.0,
+        "denominator": 1683.0,
+        "evidence_status": "available"
+      },
+      "consumption_to_creation_ratio": {
+        "actual_value": 841.5,
+        "numerator": 1683.0,
+        "denominator": 2.0,
+        "evidence_status": "available"
+      },
+      "concentration_of_attention": {
+        "actual_value": 0.45513963161021986,
+        "numerator": 766.0,
+        "denominator": 1683.0,
+        "evidence_status": "available"
+      },
+      "cost_per_active_user": {
+        "actual_value": 133.73333333333332,
+        "numerator": 2006.0,
+        "denominator": 15.0,
+        "evidence_status": "available"
+      },
+      "unused_capacity_cost": {
+        "actual_value": 0.19964497041420118,
+        "numerator": 168.7,
+        "denominator": 845.0,
+        "evidence_status": "available"
+      },
+      "capacity_utilization_efficiency": {
+        "actual_value": 0.6666666666666666,
+        "numerator": 43200.0,
+        "denominator": 64800.0,
+        "evidence_status": "available"
+      },
+      "workload_to_license_alignment": {
+        "actual_value": 0.4,
+        "numerator": 6.0,
+        "denominator": 15.0,
+        "evidence_status": "available"
+      }
+    }
+  },
+  "feasibility_queries": {
+    "queries": {
+      "content_inactivity_distribution": {
+        "sql": "SELECT activity_category, COUNT(*) AS events FROM activity_classification GROUP BY 1 ORDER BY 1",
+        "row_count": 5,
+        "rows": [
+          {
+            "activity_category": "administration_and_governance",
+            "events": 3
+          },
+          {
+            "activity_category": "consumption",
+            "events": 19953
+          },
+          {
+            "activity_category": "creation_and_authoring",
+            "events": 36
+          },
+          {
+            "activity_category": "maintenance_and_upkeep",
+            "events": 4
+          },
+          {
+            "activity_category": "unclassified",
+            "events": 1
+          }
+        ],
+        "elapsed_ms": 0,
+        "status": "Passed"
+      },
+      "unused_content_investigation": {
+        "sql": "SELECT attribution_kind, COUNT(*) AS rows FROM activity_attribution GROUP BY 1 ORDER BY 1",
+        "row_count": 5,
+        "rows": [
+          {
+            "attribution_kind": "conflicting_historical_binding",
+            "rows": 336
+          },
+          {
+            "attribution_kind": "direct_model",
+            "rows": 5
+          },
+          {
+            "attribution_kind": "direct_report",
+            "rows": 19992
+          },
+          {
+            "attribution_kind": "indirect_model",
+            "rows": 19196
+          },
+          {
+            "attribution_kind": "missing_historical_binding",
+            "rows": 420
+          }
+        ],
+        "elapsed_ms": 16,
+        "status": "Passed"
+      },
+      "stale_models": {
+        "sql": "SELECT refresh_status, COUNT(*) AS refreshes FROM refresh_event GROUP BY 1 ORDER BY 1",
+        "row_count": 3,
+        "rows": [
+          {
+            "refresh_status": "Completed",
+            "refreshes": 2868
+          },
+          {
+            "refresh_status": "Failed",
+            "refreshes": 6
+          },
+          {
+            "refresh_status": "Unknown",
+            "refreshes": 7
+          }
+        ],
+        "elapsed_ms": 0,
+        "status": "Passed"
+      },
+      "orphaned_content_investigation": {
+        "sql": "SELECT ownership_role, COUNT(*) AS assignments FROM ownership_assignment GROUP BY 1 ORDER BY 1",
+        "row_count": 4,
+        "rows": [
+          {
+            "ownership_role": "group",
+            "assignments": 2
+          },
+          {
+            "ownership_role": "none",
+            "assignments": 1
+          },
+          {
+            "ownership_role": "service",
+            "assignments": 3
+          },
+          {
+            "ownership_role": "user",
+            "assignments": 72
+          }
+        ],
+        "elapsed_ms": 0,
+        "status": "Passed"
+      },
+      "workspace_access_analysis": {
+        "sql": "SELECT workspace_role, COUNT(*) AS assignments FROM workspace_role_assignment GROUP BY 1 ORDER BY 1",
+        "row_count": 3,
+        "rows": [
+          {
+            "workspace_role": "Admin",
+            "assignments": 1020
+          },
+          {
+            "workspace_role": "Member",
+            "assignments": 132
+          },
+          {
+            "workspace_role": "Viewer",
+            "assignments": 1037
+          }
+        ],
+        "elapsed_ms": 15,
+        "status": "Passed"
+      },
+      "historical_governance_exceptions": {
+        "sql": "SELECT exception_reason, COUNT(*) AS exceptions FROM governance_exception GROUP BY 1 ORDER BY 1",
+        "row_count": 9,
+        "rows": [
+          {
+            "exception_reason": "Approval after the July violation",
+            "exceptions": 1
+          },
+          {
+            "exception_reason": "Approved personal share",
+            "exceptions": 1
+          },
+          {
+            "exception_reason": "Either placement allowed",
+            "exceptions": 1
+          },
+          {
+            "exception_reason": "Expired finance exception",
+            "exceptions": 1
+          },
+          {
+            "exception_reason": "Future approval after remediation",
+            "exceptions": 1
+          },
+          {
+            "exception_reason": "Revoked tag exception",
+            "exceptions": 1
+          },
+          {
+            "exception_reason": "Single-report exception",
+            "exceptions": 1
+          },
+          {
+            "exception_reason": "Standing access exception",
+            "exceptions": 1
+          },
+          {
+            "exception_reason": "Standing structure exception",
+            "exceptions": 1
+          }
+        ],
+        "elapsed_ms": 3,
+        "status": "Passed"
+      },
+      "semantic_model_reuse": {
+        "sql": "SELECT resolution_status, COUNT(*) AS bindings FROM report_model_binding GROUP BY 1 ORDER BY 1",
+        "row_count": 2,
+        "rows": [
+          {
+            "resolution_status": "resolved",
+            "bindings": 1370
+          },
+          {
+            "resolution_status": "unresolved",
+            "bindings": 1370
+          }
+        ],
+        "elapsed_ms": 4,
+        "status": "Passed"
+      },
+      "refresh_duration_failure_trends": {
+        "sql": "SELECT refresh_status, COUNT(*) AS refreshes FROM refresh_event GROUP BY 1 ORDER BY 1",
+        "row_count": 3,
+        "rows": [
+          {
+            "refresh_status": "Completed",
+            "refreshes": 2868
+          },
+          {
+            "refresh_status": "Failed",
+            "refreshes": 6
+          },
+          {
+            "refresh_status": "Unknown",
+            "refreshes": 7
+          }
+        ],
+        "elapsed_ms": 8,
+        "status": "Passed"
+      },
+      "gateway_availability": {
+        "sql": "SELECT availability_state, COUNT(*) AS intervals FROM gateway_availability_interval GROUP BY 1 ORDER BY 1",
+        "row_count": 4,
+        "rows": [
+          {
+            "availability_state": "available",
+            "intervals": 12401
+          },
+          {
+            "availability_state": "planned_maintenance",
+            "intervals": 4
+          },
+          {
+            "availability_state": "unavailable",
+            "intervals": 22
+          },
+          {
+            "availability_state": "unknown",
+            "intervals": 5
+          }
+        ],
+        "elapsed_ms": 0,
+        "status": "Passed"
+      },
+      "incident_history": {
+        "sql": "SELECT normalized_status, normalized_severity, COUNT(*) AS observations FROM incident_observation GROUP BY 1, 2 ORDER BY 1, 2",
+        "row_count": 5,
+        "rows": [
+          {
+            "normalized_status": "open",
+            "normalized_severity": "medium",
+            "observations": 1
+          },
+          {
+            "normalized_status": "resolved",
+            "normalized_severity": "critical",
+            "observations": 1
+          },
+          {
+            "normalized_status": "resolved",
+            "normalized_severity": "high",
+            "observations": 11
+          },
+          {
+            "normalized_status": "resolved",
+            "normalized_severity": "low",
+            "observations": 2
+          },
+          {
+            "normalized_status": "resolved",
+            "normalized_severity": "medium",
+            "observations": 5
+          }
+        ],
+        "elapsed_ms": 0,
+        "status": "Passed"
+      },
+      "capacity_utilization_throttling": {
+        "sql": "SELECT throttling_classification, telemetry_observed, COUNT(*) AS hours FROM capacity_utilization_observation GROUP BY 1, 2 ORDER BY 1, 2",
+        "row_count": 3,
+        "rows": [
+          {
+            "throttling_classification": "missing_telemetry",
+            "telemetry_observed": false,
+            "hours": 1
+          },
+          {
+            "throttling_classification": "none_observed",
+            "telemetry_observed": true,
+            "hours": 24358
+          },
+          {
+            "throttling_classification": "throttled",
+            "telemetry_observed": true,
+            "hours": 121
+          }
+        ],
+        "elapsed_ms": 15,
+        "status": "Passed"
+      },
+      "adoption_trends": {
+        "sql": "SELECT substr(CAST(event_at AS VARCHAR), 1, 7) AS month, COUNT(*) AS view_reports FROM activity_event WHERE operation_name = 'ViewReport' GROUP BY 1 ORDER BY 1",
+        "row_count": 9,
+        "rows": [
+          {
+            "month": "2026-04",
+            "view_reports": 1800
+          },
+          {
+            "month": "2026-05",
+            "view_reports": 2000
+          },
+          {
+            "month": "2026-06",
+            "view_reports": 2295
+          },
+          {
+            "month": "2026-07",
+            "view_reports": 2375
+          },
+          {
+            "month": "2026-08",
+            "view_reports": 2100
+          },
+          {
+            "month": "2026-09",
+            "view_reports": 2300
+          },
+          {
+            "month": "2026-10",
+            "view_reports": 2597
+          },
+          {
+            "month": "2026-11",
+            "view_reports": 2797
+          },
+          {
+            "month": "2026-12",
+            "view_reports": 1683
+          }
+        ],
+        "elapsed_ms": 31,
+        "status": "Passed"
+      },
+      "licensing_and_placement": {
+        "sql": "SELECT assignment_source, sku_part_number, COUNT(*) AS assignments FROM user_license_assignment GROUP BY 1, 2 ORDER BY 1, 2",
+        "row_count": 1,
+        "rows": [
+          {
+            "assignment_source": "legacy_license_details",
+            "sku_part_number": "POWER_BI_PRO",
+            "assignments": 528
+          }
+        ],
+        "elapsed_ms": 0,
+        "status": "Passed"
+      },
+      "commercial_efficiency": {
+        "sql": "SELECT CAST(period_start AS VARCHAR) AS period_start, COUNT(*) AS capacity_rows, SUM(amount) AS capacity_amount FROM capacity_expenditure GROUP BY 1 ORDER BY 1",
+        "row_count": 9,
+        "rows": [
+          {
+            "period_start": "2026-04-01",
+            "capacity_rows": 4,
+            "capacity_amount": "2050.00"
+          },
+          {
+            "period_start": "2026-05-01",
+            "capacity_rows": 4,
+            "capacity_amount": "2050.00"
+          },
+          {
+            "period_start": "2026-06-01",
+            "capacity_rows": 4,
+            "capacity_amount": "2050.00"
+          },
+          {
+            "period_start": "2026-07-01",
+            "capacity_rows": 4,
+            "capacity_amount": "2050.00"
+          },
+          {
+            "period_start": "2026-08-01",
+            "capacity_rows": 4,
+            "capacity_amount": "2050.00"
+          },
+          {
+            "period_start": "2026-09-01",
+            "capacity_rows": 4,
+            "capacity_amount": "2050.00"
+          },
+          {
+            "period_start": "2026-10-01",
+            "capacity_rows": 4,
+            "capacity_amount": "2050.00"
+          },
+          {
+            "period_start": "2026-11-01",
+            "capacity_rows": 4,
+            "capacity_amount": "2050.00"
+          },
+          {
+            "period_start": "2026-12-01",
+            "capacity_rows": 3,
+            "capacity_amount": "845.00"
+          }
+        ],
+        "elapsed_ms": 15,
+        "status": "Passed"
+      },
+      "historical_evidence_completeness": {
+        "sql": "SELECT completeness_status, COUNT(*) AS records FROM completeness_record GROUP BY 1 ORDER BY 1",
+        "row_count": 12,
+        "rows": [
+          {
+            "completeness_status": "complete",
+            "records": 18754
+          },
+          {
+            "completeness_status": "complete_empty",
+            "records": 498
+          },
+          {
+            "completeness_status": "duplicate_extraction",
+            "records": 22617
+          },
+          {
+            "completeness_status": "missing",
+            "records": 3
+          },
+          {
+            "completeness_status": "not_evaluated",
+            "records": 76
+          },
+          {
+            "completeness_status": "partial",
+            "records": 129
+          },
+          {
+            "completeness_status": "pending",
+            "records": 44
+          },
+          {
+            "completeness_status": "resolved",
+            "records": 215
+          },
+          {
+            "completeness_status": "unavailable",
+            "records": 1
+          },
+          {
+            "completeness_status": "unknown",
+            "records": 44
+          },
+          {
+            "completeness_status": "unresolved_reference",
+            "records": 44
+          },
+          {
+            "completeness_status": "unsupported",
+            "records": 792
+          }
+        ],
+        "elapsed_ms": 0,
+        "status": "Passed"
+      }
+    },
+    "unsupported_questions": {
+      "field_level_consumption": "Unsupported. Activity evidence is report or model scoped.",
+      "measure_level_consumption": "Unsupported.",
+      "visual_level_consumption": "Unsupported.",
+      "page_level_consumption": "Unsupported.",
+      "cu_seconds_efficiency": "Unsupported by current source evidence.",
+      "employment_based_orphan_refinement": "Employment observations are absent. Ownership registry status remains the approved source."
+    }
+  },
+  "assertions": [
+    {
+      "name": "attribution.direct_report",
+      "ok": true,
+      "detail": 19992
+    },
+    {
+      "name": "attribution.indirect_model",
+      "ok": true,
+      "detail": 19196
+    },
+    {
+      "name": "attribution.missing",
+      "ok": true,
+      "detail": 420
+    },
+    {
+      "name": "attribution.conflict",
+      "ok": true,
+      "detail": 336
+    },
+    {
+      "name": "attribution.direct_model",
+      "ok": true,
+      "detail": 5
+    },
+    {
+      "name": "ownership.silver_missing_status",
+      "ok": true,
+      "detail": [
+        "ownership_assignment_id",
+        "artifact_id",
+        "owner_principal_id",
+        "ownership_role",
+        "tenant_id",
+        "source_observation_id",
+        "evidence_availability_at",
+        "acquired_at",
+        "completeness_status",
+        "lineage_id",
+        "transformation_run_id"
+      ]
+    },
+    {
+      "name": "ownership.bronze_has_status",
+      "ok": true,
+      "detail": {
+        "item_id": 78,
+        "owner_principal_id": 78,
+        "owner_kind": 78,
+        "owner_status": 78,
+        "effective_from": 78,
+        "effective_to": 2,
+        "item_type": 78
+      }
+    },
+    {
+      "name": "lifecycle.bronze_has_created_at",
+      "ok": true,
+      "detail": {
+        "content_id": 76,
+        "created_at": 76,
+        "deleted_at": 3,
+        "effective_from": 76,
+        "lifecycle_status": 76,
+        "content_type": 76,
+        "workspace_id": 76
+      }
+    },
+    {
+      "name": "capacity.missing_distinct_from_zero",
+      "ok": true,
+      "detail": {
+        "hours": 24480,
+        "observed_hours": 24479,
+        "missing_telemetry_hours": 1,
+        "zero_utilization_hours": 0,
+        "zero_throttle_hours": 24358,
+        "cu_seconds_present": 0,
+        "provisioned_minutes_present": 24480,
+        "duration_present": 24480,
+        "zero_utilization_observed": 0,
+        "missing_example": {
+          "capacity_id": "ab394946-6710-5e44-bbec-2624233598c2",
+          "interval_start_at": "2026-06-01 20:00:00-04",
+          "telemetry_observed": false,
+          "utilization_pct": null,
+          "delayed_operations": null,
+          "completeness_status": "missing"
+        },
+        "capacity_expenditure_columns": [
+          "capacity_expenditure_id",
+          "period_start",
+          "capacity_id",
+          "amount",
+          "currency_code",
+          "tenant_id",
+          "source_observation_id",
+          "evidence_availability_at",
+          "acquired_at",
+          "completeness_status",
+          "lineage_id",
+          "transformation_run_id"
+        ],
+        "capacity_expenditure_has_period_end": false,
+        "workspace_capacity_assignments": 2112,
+        "percentage_measurements_sufficient_for_existing_kpis": true,
+        "cu_seconds_required_for_existing_kpis": false,
+        "note": "Existing throttling, unused-cost, and efficiency KPIs are percentage, operation-count, and expenditure based. CU-seconds are a future intelligence capability, not a current KPI requirement."
+      }
+    },
+    {
+      "name": "capacity.cu_seconds_absent",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "hashes.preserved",
+      "ok": true,
+      "detail": {
+        "expected_analytics_sha256": "8F5E0ABED6E04A20F319BE7F561B0E9ED5D3507983D56AFB117DE94A0A084F59",
+        "expected_scoring_sha256": "33D7B5526239ABB75F2BC3F1DA48130ABEA7A6B48D8F5A933BDEA2D3ACD4BF22",
+        "analytics_hash_preserved": true,
+        "scoring_hash_preserved": true
+      }
+    },
+    {
+      "name": "feasibility.queries_executed",
+      "ok": true,
+      "detail": 15
+    }
+  ],
+  "failed_assertions": [],
+  "unexecuted": [
+    "Production Gold transformations",
+    "Replacement official KPI assessments",
+    "Scoring redesign",
+    "Power BI model modification"
+  ]
+}

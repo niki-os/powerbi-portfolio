@@ -1,0 +1,3876 @@
+{
+  "contract_status": "proposed_de07a",
+  "tables": {
+    "gold_assessment_context": [
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "observation_start",
+        "logical_type": "date",
+        "meaning": "Measurement period start.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "observation_end",
+        "logical_type": "date",
+        "meaning": "Measurement period end.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "is_restated",
+        "logical_type": "boolean",
+        "meaning": "Whether this identity is a restatement.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "supersedes",
+        "logical_type": "string",
+        "meaning": "Prior assessment version superseded by a restatement.",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "null_with_evidence_status"
+      },
+      {
+        "name": "is_partial_month",
+        "logical_type": "boolean",
+        "meaning": "Partial-month assessment flag.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "gold_date": [
+      {
+        "name": "date_key",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "gold_transformation_run": [
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "gold_business_rule_version": [
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "dim_workspace_as_of": [
+      {
+        "name": "workspace_as_of_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "dim_content_as_of": [
+      {
+        "name": "content_as_of_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "dim_semantic_model_as_of": [
+      {
+        "name": "model_as_of_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "dim_principal_as_of": [
+      {
+        "name": "principal_as_of_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "dim_capacity_as_of": [
+      {
+        "name": "capacity_as_of_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "dim_gateway_as_of": [
+      {
+        "name": "gateway_as_of_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "fact_content_lifecycle": [
+      {
+        "name": "lifecycle_fact_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "fact_content_inactivity": [
+      {
+        "name": "inactivity_fact_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "artifact_id",
+        "logical_type": "string",
+        "meaning": "Report or model identifier.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "item_type",
+        "logical_type": "string",
+        "meaning": "report or semantic_model.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "created_at",
+        "logical_type": "timestamp",
+        "meaning": "Lifecycle creation timestamp.",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "null_with_evidence_status"
+      },
+      {
+        "name": "age_days",
+        "logical_type": "int",
+        "meaning": "Age in days at assessment date.",
+        "nullable": true,
+        "key_participation": false,
+        "unit": "days",
+        "missing_value_behavior": "null_with_evidence_status"
+      },
+      {
+        "name": "last_qualifying_consumption_at",
+        "logical_type": "timestamp",
+        "meaning": "Last qualifying consumption on or before assessment.",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "null_with_evidence_status"
+      },
+      {
+        "name": "inactivity_days",
+        "logical_type": "int",
+        "meaning": "Days since last qualifying consumption.",
+        "nullable": true,
+        "key_participation": false,
+        "unit": "days",
+        "missing_value_behavior": "null_with_evidence_status"
+      },
+      {
+        "name": "unused_90d_flag",
+        "logical_type": "boolean",
+        "meaning": "Approved 90-day unused classification. Distinct from reusable inactivity.",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "null_with_evidence_status"
+      },
+      {
+        "name": "attribution_completeness",
+        "logical_type": "string",
+        "meaning": "Whether model attribution is complete for this item.",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "null_with_evidence_status"
+      }
+    ],
+    "fact_activity_attribution": [
+      {
+        "name": "attribution_fact_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "fact_ownership_state": [
+      {
+        "name": "ownership_fact_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "artifact_id",
+        "logical_type": "string",
+        "meaning": "Owned artifact.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "owner_principal_id",
+        "logical_type": "string",
+        "meaning": "Owner principal.",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "null_with_evidence_status"
+      },
+      {
+        "name": "owner_kind",
+        "logical_type": "string",
+        "meaning": "user, service, group, or none.",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "null_with_evidence_status"
+      },
+      {
+        "name": "owner_status",
+        "logical_type": "string",
+        "meaning": "active, departed, disabled, or absent.",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "null_with_evidence_status"
+      },
+      {
+        "name": "effective_from",
+        "logical_type": "date",
+        "meaning": "Ownership effective start.",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "null_with_evidence_status"
+      },
+      {
+        "name": "effective_to",
+        "logical_type": "date",
+        "meaning": "Ownership effective end.",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "null_with_evidence_status"
+      }
+    ],
+    "fact_workspace_access_state": [
+      {
+        "name": "access_fact_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "fact_item_permission_state": [
+      {
+        "name": "permission_fact_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "fact_governance_exception": [
+      {
+        "name": "exception_fact_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "fact_approved_external_admin": [
+      {
+        "name": "admin_fact_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "fact_workspace_governance_classification": [
+      {
+        "name": "governance_class_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "fact_freshness_requirement": [
+      {
+        "name": "freshness_req_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "fact_model_refresh_state": [
+      {
+        "name": "refresh_state_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "fact_refresh_event": [
+      {
+        "name": "refresh_fact_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "fact_report_model_binding": [
+      {
+        "name": "binding_fact_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "fact_model_reuse_state": [
+      {
+        "name": "reuse_fact_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "fact_gateway_architecture": [
+      {
+        "name": "architecture_fact_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "fact_gateway_availability_interval": [
+      {
+        "name": "gateway_interval_fact_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "fact_incident": [
+      {
+        "name": "incident_fact_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "fact_capacity_utilization_hour": [
+      {
+        "name": "capacity_hour_fact_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "capacity_id",
+        "logical_type": "string",
+        "meaning": "Capacity identifier.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "interval_start_at",
+        "logical_type": "timestamp",
+        "meaning": "Hour start.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "telemetry_observed",
+        "logical_type": "boolean",
+        "meaning": "Whether telemetry was observed.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "utilization_pct",
+        "logical_type": "decimal",
+        "meaning": "Observed utilization percentage.",
+        "nullable": true,
+        "key_participation": false,
+        "unit": "percent",
+        "missing_value_behavior": "null_with_evidence_status"
+      },
+      {
+        "name": "delayed_operations",
+        "logical_type": "int",
+        "meaning": "Delayed operations.",
+        "nullable": true,
+        "key_participation": false,
+        "unit": "operations",
+        "missing_value_behavior": "null_with_evidence_status"
+      },
+      {
+        "name": "rejected_operations",
+        "logical_type": "int",
+        "meaning": "Rejected operations.",
+        "nullable": true,
+        "key_participation": false,
+        "unit": "operations",
+        "missing_value_behavior": "null_with_evidence_status"
+      },
+      {
+        "name": "consumed_capacity_unit_seconds",
+        "logical_type": "decimal",
+        "meaning": "CU-seconds when supplied by source.",
+        "nullable": true,
+        "key_participation": false,
+        "unit": "cu_seconds",
+        "missing_value_behavior": "null_with_evidence_status"
+      }
+    ],
+    "fact_adoption_period": [
+      {
+        "name": "adoption_fact_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "fact_endorsed_consumption": [
+      {
+        "name": "endorsed_fact_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "fact_workspace_attention": [
+      {
+        "name": "attention_fact_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "fact_license_assignment": [
+      {
+        "name": "license_fact_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "fact_user_entitlement": [
+      {
+        "name": "entitlement_fact_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "principal_id",
+        "logical_type": "string",
+        "meaning": "User principal.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "sku_part_number",
+        "logical_type": "string",
+        "meaning": "Assigned SKU part number.",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "null_with_evidence_status"
+      },
+      {
+        "name": "entitlement_class",
+        "logical_type": "string",
+        "meaning": "entitled, not_entitled, unknown, or not_applicable.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assignment_origin_count",
+        "logical_type": "int",
+        "meaning": "Distinct assignment origins. Does not inflate licensed-user counts.",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "null_with_evidence_status"
+      }
+    ],
+    "fact_workspace_workload_requirement": [
+      {
+        "name": "workload_fact_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "fact_workspace_placement": [
+      {
+        "name": "placement_fact_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "workspace_id",
+        "logical_type": "string",
+        "meaning": "Workspace identifier.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "capacity_id",
+        "logical_type": "string",
+        "meaning": "Historical capacity assignment.",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "null_with_evidence_status"
+      },
+      {
+        "name": "placement_class",
+        "logical_type": "string",
+        "meaning": "shared, dedicated_active, dedicated_inactive, or unknown.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "fact_expenditure": [
+      {
+        "name": "expenditure_fact_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "fact_capacity_efficiency": [
+      {
+        "name": "efficiency_fact_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "fact_evidence_sufficiency": [
+      {
+        "name": "sufficiency_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "fact_assessment_kpi": [
+      {
+        "name": "assessment_kpi_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "kpi_id",
+        "logical_type": "string",
+        "meaning": "Approved KPI identifier.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "actual_value",
+        "logical_type": "decimal",
+        "meaning": "KPI actual. Null when undefined or insufficient.",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "null_with_evidence_status"
+      },
+      {
+        "name": "numerator",
+        "logical_type": "decimal",
+        "meaning": "Independent numerator evidence.",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "null_with_evidence_status"
+      },
+      {
+        "name": "denominator",
+        "logical_type": "decimal",
+        "meaning": "Independent denominator evidence.",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "null_with_evidence_status"
+      },
+      {
+        "name": "unit",
+        "logical_type": "string",
+        "meaning": "KPI unit.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "fact_kpi_contribution": [
+      {
+        "name": "contribution_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ],
+    "fact_assessment_evidence_coverage": [
+      {
+        "name": "coverage_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      }
+    ]
+  }
+}

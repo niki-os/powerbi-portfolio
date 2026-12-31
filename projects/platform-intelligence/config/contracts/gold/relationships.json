@@ -1,0 +1,65 @@
+{
+  "contract_status": "proposed_de07a",
+  "relationships": [
+    {
+      "from_table": "dim_workspace_as_of",
+      "from_column": "assessment_key",
+      "to_table": "gold_assessment_context",
+      "to_column": "assessment_key"
+    },
+    {
+      "from_table": "fact_content_inactivity",
+      "from_column": "assessment_key",
+      "to_table": "gold_assessment_context",
+      "to_column": "assessment_key"
+    },
+    {
+      "from_table": "fact_ownership_state",
+      "from_column": "assessment_key",
+      "to_table": "gold_assessment_context",
+      "to_column": "assessment_key"
+    },
+    {
+      "from_table": "fact_assessment_kpi",
+      "from_column": "assessment_key",
+      "to_table": "gold_assessment_context",
+      "to_column": "assessment_key"
+    },
+    {
+      "from_table": "fact_kpi_contribution",
+      "from_column": "assessment_key",
+      "to_table": "gold_assessment_context",
+      "to_column": "assessment_key"
+    },
+    {
+      "from_table": "fact_evidence_sufficiency",
+      "from_column": "assessment_key",
+      "to_table": "gold_assessment_context",
+      "to_column": "assessment_key"
+    },
+    {
+      "from_table": "fact_content_inactivity",
+      "from_column": "artifact_id",
+      "to_table": "dim_content_as_of",
+      "to_column": "artifact_id"
+    },
+    {
+      "from_table": "fact_model_refresh_state",
+      "from_column": "model_id",
+      "to_table": "dim_semantic_model_as_of",
+      "to_column": "model_id"
+    },
+    {
+      "from_table": "fact_workspace_placement",
+      "from_column": "workspace_id",
+      "to_table": "dim_workspace_as_of",
+      "to_column": "workspace_id"
+    },
+    {
+      "from_table": "fact_user_entitlement",
+      "from_column": "principal_id",
+      "to_table": "dim_principal_as_of",
+      "to_column": "principal_id"
+    }
+  ]
+}

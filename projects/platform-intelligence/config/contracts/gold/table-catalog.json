@@ -1,0 +1,468 @@
+{
+  "contract_status": "proposed_de07a",
+  "physical_table_count": 41,
+  "consumption_view_count": 15,
+  "tables": [
+    {
+      "name": "gold_assessment_context",
+      "domain": "shared",
+      "grain": "One assessment identity",
+      "primary_key": "assessment_key",
+      "implementation_phase": "DE-07B",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "gold_date",
+      "domain": "shared",
+      "grain": "One calendar date",
+      "primary_key": "date_key",
+      "implementation_phase": "DE-07B",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "gold_transformation_run",
+      "domain": "shared",
+      "grain": "One Gold execution",
+      "primary_key": "gold_run_id",
+      "implementation_phase": "DE-07B",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "gold_business_rule_version",
+      "domain": "shared",
+      "grain": "One versioned business-rule set",
+      "primary_key": "rule_version_id",
+      "implementation_phase": "DE-07B",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "dim_workspace_as_of",
+      "domain": "shared",
+      "grain": "Workspace identity as of an assessment",
+      "primary_key": "workspace_as_of_id",
+      "implementation_phase": "DE-07B",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "dim_content_as_of",
+      "domain": "shared",
+      "grain": "Report identity as of an assessment",
+      "primary_key": "content_as_of_id",
+      "implementation_phase": "DE-07B",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "dim_semantic_model_as_of",
+      "domain": "shared",
+      "grain": "Model identity as of an assessment",
+      "primary_key": "model_as_of_id",
+      "implementation_phase": "DE-07B",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "dim_principal_as_of",
+      "domain": "shared",
+      "grain": "Principal identity as of an assessment",
+      "primary_key": "principal_as_of_id",
+      "implementation_phase": "DE-07B",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "dim_capacity_as_of",
+      "domain": "shared",
+      "grain": "Capacity identity as of an assessment",
+      "primary_key": "capacity_as_of_id",
+      "implementation_phase": "DE-07B",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "dim_gateway_as_of",
+      "domain": "shared",
+      "grain": "Gateway identity as of an assessment",
+      "primary_key": "gateway_as_of_id",
+      "implementation_phase": "DE-07B",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "fact_content_lifecycle",
+      "domain": "inventory",
+      "grain": "Content lifecycle as of an assessment",
+      "primary_key": "lifecycle_fact_id",
+      "implementation_phase": "DE-07B",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "fact_content_inactivity",
+      "domain": "inventory",
+      "grain": "Content inactivity intelligence as of an assessment",
+      "primary_key": "inactivity_fact_id",
+      "implementation_phase": "DE-07B",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "fact_activity_attribution",
+      "domain": "inventory",
+      "grain": "Assessment-eligible activity attribution",
+      "primary_key": "attribution_fact_id",
+      "implementation_phase": "DE-07B",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "fact_ownership_state",
+      "domain": "inventory",
+      "grain": "Ownership state as of an assessment",
+      "primary_key": "ownership_fact_id",
+      "implementation_phase": "DE-07B",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "fact_workspace_access_state",
+      "domain": "governance",
+      "grain": "Workspace access as of an assessment",
+      "primary_key": "access_fact_id",
+      "implementation_phase": "DE-07B",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "fact_item_permission_state",
+      "domain": "governance",
+      "grain": "Item permission as of an assessment",
+      "primary_key": "permission_fact_id",
+      "implementation_phase": "DE-07B",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "fact_governance_exception",
+      "domain": "governance",
+      "grain": "Effective-dated governance exception",
+      "primary_key": "exception_fact_id",
+      "implementation_phase": "DE-07B",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "fact_approved_external_admin",
+      "domain": "governance",
+      "grain": "Workspace-scoped approved external admin",
+      "primary_key": "admin_fact_id",
+      "implementation_phase": "DE-07B",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "fact_workspace_governance_classification",
+      "domain": "governance",
+      "grain": "Versioned workspace governance classification",
+      "primary_key": "governance_class_id",
+      "implementation_phase": "DE-07B",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "fact_freshness_requirement",
+      "domain": "model_health",
+      "grain": "Model freshness requirement",
+      "primary_key": "freshness_req_id",
+      "implementation_phase": "DE-07C",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "fact_model_refresh_state",
+      "domain": "model_health",
+      "grain": "Model refresh state as of an assessment",
+      "primary_key": "refresh_state_id",
+      "implementation_phase": "DE-07C",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "fact_refresh_event",
+      "domain": "model_health",
+      "grain": "Refresh event eligible for an assessment",
+      "primary_key": "refresh_fact_id",
+      "implementation_phase": "DE-07C",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "fact_report_model_binding",
+      "domain": "model_health",
+      "grain": "Historical report-model binding as of an assessment",
+      "primary_key": "binding_fact_id",
+      "implementation_phase": "DE-07C",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "fact_model_reuse_state",
+      "domain": "model_health",
+      "grain": "Model reuse state as of an assessment",
+      "primary_key": "reuse_fact_id",
+      "implementation_phase": "DE-07C",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "fact_gateway_architecture",
+      "domain": "model_health",
+      "grain": "Gateway architecture assignment",
+      "primary_key": "architecture_fact_id",
+      "implementation_phase": "DE-07C",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "fact_gateway_availability_interval",
+      "domain": "reliability",
+      "grain": "Gateway availability interval",
+      "primary_key": "gateway_interval_fact_id",
+      "implementation_phase": "DE-07C",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "fact_incident",
+      "domain": "reliability",
+      "grain": "Incident eligible for an assessment",
+      "primary_key": "incident_fact_id",
+      "implementation_phase": "DE-07C",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "fact_capacity_utilization_hour",
+      "domain": "reliability",
+      "grain": "Capacity hour measurement",
+      "primary_key": "capacity_hour_fact_id",
+      "implementation_phase": "DE-07C",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "fact_adoption_period",
+      "domain": "adoption",
+      "grain": "Adoption measurement for an assessment period",
+      "primary_key": "adoption_fact_id",
+      "implementation_phase": "DE-07D",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "fact_endorsed_consumption",
+      "domain": "adoption",
+      "grain": "Endorsed report consumption event",
+      "primary_key": "endorsed_fact_id",
+      "implementation_phase": "DE-07D",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "fact_workspace_attention",
+      "domain": "adoption",
+      "grain": "Workspace view concentration inputs",
+      "primary_key": "attention_fact_id",
+      "implementation_phase": "DE-07D",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "fact_license_assignment",
+      "domain": "licensing",
+      "grain": "Distinct principal-SKU assignment as of an assessment",
+      "primary_key": "license_fact_id",
+      "implementation_phase": "DE-07D",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "fact_user_entitlement",
+      "domain": "licensing",
+      "grain": "Versioned user entitlement classification",
+      "primary_key": "entitlement_fact_id",
+      "implementation_phase": "DE-07D",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "fact_workspace_workload_requirement",
+      "domain": "licensing",
+      "grain": "Workspace workload requirement",
+      "primary_key": "workload_fact_id",
+      "implementation_phase": "DE-07D",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "fact_workspace_placement",
+      "domain": "licensing",
+      "grain": "Workspace capacity placement as of an assessment",
+      "primary_key": "placement_fact_id",
+      "implementation_phase": "DE-07D",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "fact_expenditure",
+      "domain": "finops",
+      "grain": "Expenditure period allocation",
+      "primary_key": "expenditure_fact_id",
+      "implementation_phase": "DE-07D",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "fact_capacity_efficiency",
+      "domain": "finops",
+      "grain": "Capacity efficiency inputs for an assessment period",
+      "primary_key": "efficiency_fact_id",
+      "implementation_phase": "DE-07D",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "fact_evidence_sufficiency",
+      "domain": "evidence",
+      "grain": "Evidence sufficiency for an analytical result",
+      "primary_key": "sufficiency_id",
+      "implementation_phase": "DE-07E",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "fact_assessment_kpi",
+      "domain": "assessment",
+      "grain": "KPI actual for an assessment identity",
+      "primary_key": "assessment_kpi_id",
+      "implementation_phase": "DE-07E",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "fact_kpi_contribution",
+      "domain": "assessment",
+      "grain": "KPI contributing entity",
+      "primary_key": "contribution_id",
+      "implementation_phase": "DE-07E",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "fact_assessment_evidence_coverage",
+      "domain": "assessment",
+      "grain": "KPI evidence coverage for an assessment",
+      "primary_key": "coverage_id",
+      "implementation_phase": "DE-07E",
+      "publication_eligibility": "published",
+      "contract_status": "proposed_de07a"
+    }
+  ],
+  "views": [
+    {
+      "name": "vw_content_inactivity_distribution",
+      "domain": "inventory",
+      "implementation_phase": "DE-07B",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "vw_unused_content_investigation",
+      "domain": "inventory",
+      "implementation_phase": "DE-07B",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "vw_stale_models_and_reports",
+      "domain": "model_health",
+      "implementation_phase": "DE-07C",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "vw_orphaned_content",
+      "domain": "inventory",
+      "implementation_phase": "DE-07B",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "vw_workspace_access",
+      "domain": "governance",
+      "implementation_phase": "DE-07B",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "vw_governance_exceptions",
+      "domain": "governance",
+      "implementation_phase": "DE-07B",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "vw_model_reuse",
+      "domain": "model_health",
+      "implementation_phase": "DE-07C",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "vw_refresh_trends",
+      "domain": "model_health",
+      "implementation_phase": "DE-07C",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "vw_gateway_availability",
+      "domain": "reliability",
+      "implementation_phase": "DE-07C",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "vw_incident_history",
+      "domain": "reliability",
+      "implementation_phase": "DE-07C",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "vw_capacity_utilization",
+      "domain": "reliability",
+      "implementation_phase": "DE-07C",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "vw_adoption_trends",
+      "domain": "adoption",
+      "implementation_phase": "DE-07D",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "vw_licensing_placement",
+      "domain": "licensing",
+      "implementation_phase": "DE-07D",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "vw_commercial_efficiency",
+      "domain": "finops",
+      "implementation_phase": "DE-07D",
+      "contract_status": "proposed_de07a"
+    },
+    {
+      "name": "vw_evidence_completeness",
+      "domain": "evidence",
+      "implementation_phase": "DE-07E",
+      "contract_status": "proposed_de07a"
+    }
+  ]
+}

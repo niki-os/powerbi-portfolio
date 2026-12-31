@@ -408,9 +408,24 @@ These decisions were approved by the project owner for DE-06. They do not implem
 | D-06F-05 | Validate effective time independently from observation time and evidence availability time | Approved. Implemented |
 | D-06F-06 | The original 85-table catalog is a design baseline. Justified schema extensions and table additions for the approved directions are authorized | Approved. Catalog is now 89 tables |
 
+## DE-07A recorded decisions
+
+| Identifier | Decision | Status |
+| --- | --- | --- |
+| D-07A-00 | DE-06F is accepted because the owner issued DE-07A. Silver development is closed except for targeted corrections of material defects | Recorded |
+| D-07A-01 | DE-07 is subdivided into DE-07A through DE-07F and DE-07P. Physical Gold does not have to mirror the six scoring subjects | Approved by owner issuance of DE-07A |
+| D-07A-02 | Proposed Gold architecture, contracts, and investigations are submitted for owner approval. Production Gold is not implemented in DE-07A | Proposed |
+| D-07A-03 | Targeted Silver correction is required for dropped supplementary attributes before affected Gold implementation | Proposed. Awaiting owner approval |
+| D-07A-ATTR-01 | Unresolved or conflicting model attribution is not proof of non-consumption. Event model identifiers are not fabricated historical bindings | Proposed. Awaiting owner approval |
+| D-07-LIC-01 | Recommend Option C for Gold licensing and placement intelligence, and Option A for the official KPI until a definition change is approved | Proposed. Awaiting owner approval |
+
 ## Remaining decisions requiring later approval
 
-1. Whether `assignedLicenses` is sufficient for the approved workload-to-license KPI, or whether the KPI evidence wording must change. ADR-26 defers that analytical decision to DE-07.
+1. Whether `assignedLicenses` is sufficient for the approved workload-to-license KPI, or whether the KPI evidence wording must change. DE-07A recommends preserving the official combined KPI and separating reusable entitlement and placement intelligence.
 2. Whether tenant-state ingestion evidence may become a later official analytical baseline after DE-05 through DE-07 validation.
+3. Whether the proposed DE-07A Gold architecture and targeted Silver corrections are approved.
+4. Whether unused-content model attribution may use event model identifiers when the historical binding is unknown.
+
+The six DE-01 unresolved decisions are closed by ADR-15 through ADR-20. Decisions 7 through 10 are closed by ADR-21 through ADR-24. Decisions 11 through 13 are closed by ADR-26 through ADR-28.
 
 The six DE-01 unresolved decisions are closed by ADR-15 through ADR-20. Decisions 7 through 10 are closed by ADR-21 through ADR-24. Decisions 11 through 13 are closed by ADR-26 through ADR-28.
