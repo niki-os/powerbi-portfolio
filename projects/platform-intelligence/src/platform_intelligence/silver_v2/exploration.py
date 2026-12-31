@@ -124,95 +124,154 @@ VIEWS = {
         FROM artifact a
         JOIN artifact_observation obs ON obs.artifact_key = a.artifact_key
     """,
+    "selected_report_definition": """
+        SELECT * EXCLUDE (rn) FROM (
+            SELECT d.*, t.source_observation_time,
+                ROW_NUMBER() OVER (
+                    PARTITION BY d.report_key, d.definition_format
+                    ORDER BY COALESCE(t.source_observation_time, d.evidence_availability_at) DESC,
+                             d.evidence_availability_at DESC,
+                             d.source_observation_id DESC
+                ) AS rn
+            FROM report_definition_observation d
+            LEFT JOIN observation_timing t ON t.source_observation_id = d.source_observation_id
+            WHERE d.parser_status IN ('parsed', 'partial')
+        ) ranked WHERE rn = 1
+    """,
+    "selected_model_definition": """
+        SELECT * EXCLUDE (rn) FROM (
+            SELECT d.*, t.source_observation_time,
+                ROW_NUMBER() OVER (
+                    PARTITION BY d.model_key, d.definition_format
+                    ORDER BY COALESCE(t.source_observation_time, d.evidence_availability_at) DESC,
+                             d.evidence_availability_at DESC,
+                             d.source_observation_id DESC
+                ) AS rn
+            FROM semantic_model_definition_observation d
+            LEFT JOIN observation_timing t ON t.source_observation_id = d.source_observation_id
+            WHERE d.parser_status IN ('parsed', 'partial')
+        ) ranked WHERE rn = 1
+    """,
     "current_report_pages": """
         SELECT r.report_id, p.page_name, o.page_display_name, o.page_order, o.visibility_state, o.page_width, o.page_height, o.source_observation_id, o.evidence_availability_at
         FROM report r
         JOIN report_page p ON p.report_key = r.report_key
-        JOIN (
-            SELECT * EXCLUDE (rn) FROM (
-                SELECT *, ROW_NUMBER() OVER (PARTITION BY page_key ORDER BY CASE WHEN completeness_status IN ('complete', 'partial') THEN 0 ELSE 1 END, evidence_availability_at DESC, source_observation_id DESC) AS rn
-                FROM report_page_observation
-            ) ranked WHERE rn = 1
-        ) o ON o.page_key = p.page_key
+        JOIN report_page_observation o ON o.page_key = p.page_key
+        JOIN selected_report_definition d ON d.report_key = p.report_key AND d.source_observation_id = o.source_observation_id
     """,
     "current_report_visuals": """
         SELECT r.report_id, p.page_name, v.visual_name, o.visual_type, o.position_x, o.position_y, o.visual_width, o.visual_height, o.source_observation_id
         FROM report_visual v
         JOIN report_page p ON p.page_key = v.page_key
         JOIN report r ON r.report_key = p.report_key
-        JOIN (
-            SELECT * EXCLUDE (rn) FROM (
-                SELECT *, ROW_NUMBER() OVER (PARTITION BY visual_key ORDER BY evidence_availability_at DESC, source_observation_id DESC) AS rn
-                FROM report_visual_observation
-            ) ranked WHERE rn = 1
-        ) o ON o.visual_key = v.visual_key
+        JOIN report_visual_observation o ON o.visual_key = v.visual_key
+        JOIN selected_report_definition d ON d.report_key = p.report_key AND d.source_observation_id = o.source_observation_id
     """,
     "visual_inventory_by_report_page": """
-        SELECT r.report_id, p.page_name, COUNT(*) AS visual_count
-        FROM report_visual v
-        JOIN report_page p ON p.page_key = v.page_key
-        JOIN report r ON r.report_key = p.report_key
-        GROUP BY r.report_id, p.page_name
+        SELECT report_id, page_name, COUNT(*) AS visual_count
+        FROM current_report_visuals
+        GROUP BY report_id, page_name
     """,
-    "report_filter_inventory": "SELECT filter_scope, filter_name, owner_object_key, source_observation_id, completeness_status FROM report_filter",
+    "report_filter_inventory": """
+        SELECT f.filter_scope, f.filter_name, f.owner_object_key, f.source_observation_id, f.completeness_status
+        FROM report_filter f
+        JOIN selected_report_definition d ON d.source_observation_id = f.source_observation_id
+    """,
     "direct_visual_field_references": """
         SELECT v.visual_name, f.query_ref, f.referenced_entity_name, f.referenced_property_name, f.reference_kind, f.resolution_status, f.source_observation_id
         FROM report_visual_field_reference f
         JOIN report_visual v ON v.visual_key = f.visual_key
+        JOIN report_page p ON p.page_key = v.page_key
+        JOIN selected_report_definition d ON d.report_key = p.report_key AND d.source_observation_id = f.source_observation_id
     """,
     "current_semantic_model_tables": """
-        SELECT m.model_id, t.table_name, o.table_description, o.is_hidden, o.source_id, o.source_observation_id
+        SELECT m.model_id, t.table_name, o.table_description, o.is_hidden, o.source_id, o.source_observation_id, d.definition_format
+        FROM model_table t
+        JOIN semantic_model m ON m.model_key = t.model_key
+        JOIN model_table_observation o ON o.table_key = t.table_key
+        JOIN selected_model_definition d ON d.model_key = t.model_key AND d.source_observation_id = o.source_observation_id
+        UNION ALL
+        SELECT m.model_id, t.table_name, o.table_description, o.is_hidden, o.source_id, o.source_observation_id, NULL AS definition_format
         FROM model_table t
         JOIN semantic_model m ON m.model_key = t.model_key
         JOIN (
             SELECT * EXCLUDE (rn) FROM (
-                SELECT *, ROW_NUMBER() OVER (
-                    PARTITION BY table_key
-                    ORDER BY CASE WHEN source_id = 'fabric.semantic_model_definition' THEN 0 ELSE 1 END, evidence_availability_at DESC, source_observation_id DESC
-                ) AS rn
-                FROM model_table_observation
+                SELECT o.*, ROW_NUMBER() OVER (PARTITION BY o.table_key ORDER BY o.evidence_availability_at DESC, o.source_observation_id DESC) AS rn
+                FROM model_table_observation o
+                WHERE o.source_id = 'powerbi.workspace_scanner'
             ) ranked WHERE rn = 1
         ) o ON o.table_key = t.table_key
+        WHERE t.model_key NOT IN (SELECT model_key FROM selected_model_definition)
     """,
     "current_semantic_model_columns": """
-        SELECT t.table_name, c.column_name, o.data_type, o.is_hidden, o.is_calculated, o.source_column, o.source_observation_id
+        SELECT t.table_name, c.column_name, o.data_type, o.is_hidden, o.is_calculated, o.source_column, o.source_observation_id, d.definition_format
+        FROM model_column c
+        JOIN model_table t ON t.table_key = c.table_key
+        JOIN model_column_observation o ON o.column_key = c.column_key
+        JOIN selected_model_definition d ON d.model_key = t.model_key AND d.source_observation_id = o.source_observation_id
+        UNION ALL
+        SELECT t.table_name, c.column_name, o.data_type, o.is_hidden, o.is_calculated, o.source_column, o.source_observation_id, NULL AS definition_format
         FROM model_column c
         JOIN model_table t ON t.table_key = c.table_key
         JOIN (
             SELECT * EXCLUDE (rn) FROM (
-                SELECT *, ROW_NUMBER() OVER (PARTITION BY column_key ORDER BY evidence_availability_at DESC, source_observation_id DESC) AS rn
-                FROM model_column_observation
+                SELECT o.*, ROW_NUMBER() OVER (PARTITION BY o.column_key ORDER BY o.evidence_availability_at DESC, o.source_observation_id DESC) AS rn
+                FROM model_column_observation o
+                JOIN model_column c2 ON c2.column_key = o.column_key
+                JOIN model_table t2 ON t2.table_key = c2.table_key
+                WHERE t2.model_key NOT IN (SELECT model_key FROM selected_model_definition)
             ) ranked WHERE rn = 1
         ) o ON o.column_key = c.column_key
+        WHERE t.model_key NOT IN (SELECT model_key FROM selected_model_definition)
     """,
     "current_semantic_model_measures": """
-        SELECT t.table_name, m.measure_name, o.display_folder, o.format_string, o.is_hidden, o.has_expression, o.source_observation_id
+        SELECT t.table_name, m.measure_name, o.display_folder, o.format_string, o.is_hidden, o.has_expression, o.source_observation_id, d.definition_format
+        FROM model_measure m
+        JOIN model_table t ON t.table_key = m.table_key
+        JOIN model_measure_observation o ON o.measure_key = m.measure_key
+        JOIN selected_model_definition d ON d.model_key = t.model_key AND d.source_observation_id = o.source_observation_id
+        UNION ALL
+        SELECT t.table_name, m.measure_name, o.display_folder, o.format_string, o.is_hidden, o.has_expression, o.source_observation_id, NULL AS definition_format
         FROM model_measure m
         JOIN model_table t ON t.table_key = m.table_key
         JOIN (
             SELECT * EXCLUDE (rn) FROM (
-                SELECT *, ROW_NUMBER() OVER (PARTITION BY measure_key ORDER BY evidence_availability_at DESC, source_observation_id DESC) AS rn
-                FROM model_measure_observation
+                SELECT o.*, ROW_NUMBER() OVER (PARTITION BY o.measure_key ORDER BY o.evidence_availability_at DESC, o.source_observation_id DESC) AS rn
+                FROM model_measure_observation o
+                JOIN model_measure m2 ON m2.measure_key = o.measure_key
+                JOIN model_table t2 ON t2.table_key = m2.table_key
+                WHERE t2.model_key NOT IN (SELECT model_key FROM selected_model_definition)
             ) ranked WHERE rn = 1
         ) o ON o.measure_key = m.measure_key
+        WHERE t.model_key NOT IN (SELECT model_key FROM selected_model_definition)
     """,
     "model_relationship_inventory": """
-        SELECT r.relationship_name, o.from_column_key, o.to_column_key, o.from_cardinality, o.to_cardinality, o.cross_filter_behavior, o.is_active, o.source_observation_id
+        SELECT r.relationship_name, o.from_column_key, o.to_column_key, o.from_cardinality, o.to_cardinality, o.cross_filter_behavior, o.is_active, o.source_observation_id, d.definition_format
         FROM model_relationship r
         JOIN model_relationship_observation o ON o.model_relationship_key = r.model_relationship_key
+        JOIN selected_model_definition d ON d.model_key = r.model_key AND d.source_observation_id = o.source_observation_id
     """,
     "partition_inventory": """
-        SELECT t.table_name, p.partition_name, o.partition_mode, o.has_expression, o.source_observation_id
+        SELECT t.table_name, p.partition_name, o.partition_mode, o.has_expression, o.source_observation_id, d.definition_format
         FROM model_partition p
         JOIN model_table t ON t.table_key = p.table_key
         JOIN model_partition_observation o ON o.partition_key = p.partition_key
+        JOIN selected_model_definition d ON d.model_key = t.model_key AND d.source_observation_id = o.source_observation_id
     """,
     "calculation_group_inventory": """
-        SELECT g.calculation_group_name, i.calculation_item_name, i.precedence, i.has_expression, i.source_observation_id
+        SELECT g.calculation_group_name, i.calculation_item_name, i.precedence, i.has_expression, i.source_observation_id, d.definition_format
         FROM model_calculation_group g
-        LEFT JOIN model_calculation_item i ON i.calculation_group_key = g.calculation_group_key
+        JOIN selected_model_definition d ON d.model_key = g.model_key
+        LEFT JOIN model_calculation_item i ON i.calculation_group_key = g.calculation_group_key AND i.source_observation_id = d.source_observation_id
+        WHERE i.calculation_item_id IS NOT NULL OR NOT EXISTS (
+            SELECT 1 FROM model_calculation_item i2 WHERE i2.calculation_group_key = g.calculation_group_key
+        )
     """,
-    "role_inventory": "SELECT model_key, role_name, model_permission, source_observation_id FROM model_role",
+    "role_inventory": """
+        SELECT r.model_key, r.role_name, r.model_permission, r.source_observation_id, d.definition_format
+        FROM model_role r
+        JOIN selected_model_definition d ON d.model_key = r.model_key AND d.source_observation_id = r.source_observation_id
+    """,
     "structural_completeness": """
         SELECT scope_kind, scope_key, completeness_status, source_observation_id
         FROM completeness_record
@@ -278,6 +337,19 @@ def connect(table_dir: Path, cutoff: str | None = None):
     restricted_dir = table_dir.parent / "restricted"
     if restricted_dir.is_dir():
         parquet_paths.extend(sorted(restricted_dir.glob("*.parquet")))
+    timing_path = table_dir.parent / "timing" / "observation_timing.parquet"
+    if timing_path.is_file():
+        connection.execute(f"CREATE VIEW observation_timing_all AS SELECT * FROM read_parquet('{timing_path.as_posix()}')")
+        if cutoff:
+            connection.execute(
+                f"CREATE VIEW observation_timing AS SELECT * FROM observation_timing_all WHERE evidence_availability_at IS NULL OR evidence_availability_at <= TIMESTAMPTZ '{cutoff}'"
+            )
+        else:
+            connection.execute("CREATE VIEW observation_timing AS SELECT * FROM observation_timing_all")
+    else:
+        connection.execute(
+            "CREATE VIEW observation_timing AS SELECT NULL::VARCHAR AS source_observation_id, NULL::TIMESTAMPTZ AS source_observation_time, NULL::TIMESTAMPTZ AS evidence_availability_at, NULL::TIMESTAMPTZ AS acquired_at WHERE 1=0"
+        )
     for path in parquet_paths:
         connection.execute(f"CREATE VIEW {path.stem}_all AS SELECT * FROM read_parquet('{path.as_posix()}')")
         columns = [row[0] for row in connection.sql(f"DESCRIBE {path.stem}_all").fetchall()]

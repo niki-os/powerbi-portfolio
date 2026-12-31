@@ -111,4 +111,4 @@ Proposed table count: 85.
 
 ## Publication
 
-Every approved table has a publication disposition of related-key CSV after the implementing phase produces actual transformed rows. DE-06B published the implemented tables under `sample-data/silver/`. Later-phase tables remain unpublished.
+Every approved table has a publication disposition of related-key CSV after the implementing phase produces actual transformed rows. DE-06B and DE-06C published eligible implemented tables under `sample-data/silver/`. Restricted DE-06C tables remain unpublished. DE-06D and later tables remain unpublished.

@@ -15,7 +15,7 @@
         "generate"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 7.685,
+      "elapsed_seconds": 48.516,
       "stdout": "Generated Kinfield evidence. activity=19932 refreshes=2881 snapshots=44\n",
       "stderr": ""
     },
@@ -29,7 +29,7 @@
         "validate-evidence"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 9.677,
+      "elapsed_seconds": 68.47,
       "stdout": "Evidence checks passed (19932 activity events, 2881 refreshes, 44 snapshots).\n",
       "stderr": ""
     },
@@ -45,7 +45,7 @@
         "replay"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 426.21,
+      "elapsed_seconds": 1234.088,
       "stdout": "Replay manifests=4423 incomplete=0 snapshots=44 extracted_at=2026-12-16T00:00:00+00:00\n",
       "stderr": ""
     },
@@ -61,7 +61,7 @@
         "recover-activity"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.983,
+      "elapsed_seconds": 0.691,
       "stdout": "Recovered activity day=2026-08-15 available_at=2026-09-10T00:00:00Z status=complete\n",
       "stderr": ""
     },
@@ -77,8 +77,8 @@
         "verify-bronze-integrity"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 78.959,
-      "stdout": "{\n  \"corrupt\": [],\n  \"missing\": [],\n  \"note\": \"Unreferenced payloads are reported and are not deleted.\",\n  \"observations\": 5133,\n  \"ok\": true,\n  \"unreferenced_payloads\": [],\n  \"verified_payload_references\": 5133\n}\n",
+      "elapsed_seconds": 110.774,
+      "stdout": "{\n  \"corrupt\": [],\n  \"missing\": [],\n  \"note\": \"Unreferenced payloads are reported and are not deleted.\",\n  \"observations\": 10266,\n  \"ok\": true,\n  \"unreferenced_payloads\": [],\n  \"verified_payload_references\": 10266\n}\n",
       "stderr": ""
     },
     {
@@ -95,8 +95,8 @@
         "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de06c-baseline-analytics"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 178.797,
-      "stdout": "Analytics tables written. silver_activity=19997 kpi_rows=176 elapsed_seconds=178.297\n",
+      "elapsed_seconds": 235.174,
+      "stdout": "Analytics tables written. silver_activity=19997 kpi_rows=176 elapsed_seconds=234.635\n",
       "stderr": ""
     },
     {
@@ -111,8 +111,8 @@
         "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de06c-baseline-analytics"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 1.225,
-      "stdout": "Scoring written. kpi_scores=176 subjects=48 platforms=8 critical=32 opportunities=171 elapsed_seconds=0.702\n",
+      "elapsed_seconds": 1.756,
+      "stdout": "Scoring written. kpi_scores=176 subjects=48 platforms=8 critical=32 opportunities=171 elapsed_seconds=1.148\n",
       "stderr": ""
     },
     {
@@ -122,7 +122,7 @@
         "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de06c-baseline-analytics"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 23.18,
+      "elapsed_seconds": 25.866,
       "stdout": "Independent checks passed for 176 KPI-assessment combinations.\n",
       "stderr": ""
     },
@@ -133,7 +133,7 @@
         "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de06c-baseline-analytics"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 23.074,
+      "elapsed_seconds": 20.808,
       "stdout": "Independent Inventory Hygiene checks passed for 8 assessments.\n",
       "stderr": ""
     },
@@ -144,7 +144,7 @@
         "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de06c-baseline-analytics"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 1.484,
+      "elapsed_seconds": 1.657,
       "stdout": "Scoring validation passed. checks=484\n",
       "stderr": ""
     }

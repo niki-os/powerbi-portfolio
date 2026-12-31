@@ -1,10 +1,10 @@
 {
   "baseline": "kinfield-metadata-acquisition-1",
-  "transform_version": "silver-v2-de06c-1",
+  "transform_version": "silver-v2-de06c-2",
   "parser_version": "silver-parser-de06c-1",
   "observations_selected": 122,
   "payloads_read": 59,
-  "full_transformation_seconds": 0.977,
+  "full_transformation_seconds": 12.866,
   "tables": {
     "artifact": 25,
     "artifact_observation": 81,
@@ -57,10 +57,10 @@
     "workspace_observation": 9,
     "workspace_role_assignment": 16
   },
-  "ordinary_parquet_bytes": 333498,
-  "restricted_parquet_bytes": 39136,
-  "publication_bytes": 884507,
-  "duckdb_query_seconds": 6.074,
+  "ordinary_parquet_bytes": 333554,
+  "restricted_parquet_bytes": 39137,
+  "publication_bytes": 885725,
+  "duckdb_query_seconds": 7.0,
   "duckdb_counts": {
     "pages": [
       {
@@ -74,7 +74,7 @@
     ],
     "tables": [
       {
-        "n": 42
+        "n": 52
       }
     ]
   },

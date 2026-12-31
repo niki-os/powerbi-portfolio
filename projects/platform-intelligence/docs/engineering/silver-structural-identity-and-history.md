@@ -26,6 +26,8 @@ Each definition observation produces independent structural observations. Repeat
 
 Late-arriving evidence is stored with its evidence availability time. Cutoff reconstruction uses availability, not arrival order alone.
 
+Current-state structural views select child objects from the latest complete parent definition of each native format. Selection uses Bronze `source_observation_time` when the reader provides it, then evidence availability. Approved observation schemas do not add a `source_observation_time` column; the transformation writes a local timing sidecar for exploration. Incomplete, unauthorized, failed, and unsupported definitions do not become current structure. A later-available older source observation does not supersede a newer source observation. When TMDL and TMSL both exist for one model, both format-specific current structures remain visible.
+
 ## Source authority
 
 Report page structure prefers native report definitions. Model schema objects prefer native model definitions and fall back to Scanner. Competing observations remain stored.

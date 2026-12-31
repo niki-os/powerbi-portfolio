@@ -54,7 +54,7 @@ Verified against `kinfield-metadata-acquisition-1` manifests:
 
 ## Implementation
 
-Silver v2 now consumes `fabric.report_definition` and `fabric.semantic_model_definition` through `BronzeEvidenceReader`. Native format adapters produce a common intermediate representation. Structural tables use approved parent-scoped identity. Restricted expressions and data-source references are written to `current/restricted/`.
+Silver v2 now consumes `fabric.report_definition` and `fabric.semantic_model_definition` through `BronzeEvidenceReader`. Native format adapters produce a common intermediate representation. Structural tables use approved parent-scoped identity. Restricted expressions and data-source references are written to `current/restricted/`. Current-state views select complete parent definitions by source observation chronology and native format.
 
 ## Related documents
 
@@ -69,4 +69,4 @@ Silver v2 now consumes `fabric.report_definition` and `fabric.semantic_model_def
 
 ## Readiness for DE-06D
 
-DE-06D can begin after owner review. Remaining limitations include compact approved schemas, name-based fallback identity, unbound field references, TMDL subset coverage, and unpublished restricted tables.
+DE-06D can begin after owner review. Remaining limitations include compact approved schemas, name-based fallback identity, unbound field references, TMDL subset coverage, unpublished restricted tables, and missing source observation time on the canonical metadata baseline.

@@ -1,6 +1,6 @@
 # Silver exploration query catalog
 
-Status: proposed DE-06A design. The complete exploration suite is not implemented in this phase.
+Status: DE-06B and DE-06C exploration views are implemented. DE-06D and later examples remain unimplemented.
 
 | Example | Required tables | Enabling phase | Limitation |
 | --- | --- | --- | --- |
@@ -20,4 +20,4 @@ Status: proposed DE-06A design. The complete exploration suite is not implemente
 | N. Evidence traceability | `evidence_lineage` and Bronze reader | DE-06B | Requires Bronze payload access |
 | O. Incomplete evidence | `completeness_record`, parser outcomes | DE-06B / DE-06C | Completeness is multi-level |
 
-These queries demonstrate why standardized Silver is reusable. They are design examples, not executed production queries.
+DE-06B and DE-06C examples are executable against Silver v2 DuckDB views. DE-06D and later examples remain design examples. Current structural views select complete parent definitions by source observation chronology and native format.

@@ -2,11 +2,11 @@
   "ok": true,
   "mismatches": [],
   "timings": {
-    "initial_full": 1.138,
-    "incremental_repeated": 1.675,
-    "incremental_changed": 1.33,
-    "incremental_final": 2.345,
-    "clean_full": 1.466
+    "initial_full": 6.329,
+    "incremental_repeated": 5.979,
+    "incremental_changed": 5.782,
+    "incremental_final": 7.778,
+    "clean_full": 4.284
   },
   "page_observations_initial": 6,
   "page_observations_repeated": 11,

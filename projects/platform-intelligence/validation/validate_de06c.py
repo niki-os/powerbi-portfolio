@@ -416,6 +416,54 @@ def validate_structural_history(tables: dict, checker: Checker) -> None:
     checker.check("history.unauthorized", len(unauthorized) >= 1, str(unauthorized))
     late = [row for row in tables["semantic_model_definition_observation"] if row["evidence_availability_at"] and str(row["evidence_availability_at"]).startswith("2026-12-16")]
     checker.check("history.late_arrival_recorded", len(late) >= 1, str(len(late)))
+    current_dir = Path(__file__).resolve().parents[1] / "runtime" / "de06c-structural-silver" / "kinfield-silver-structural-validation-1" / "silver-schema-0" / "current" / "tables"
+    current_visuals = query(current_dir, "SELECT visual_name FROM current_report_visuals")
+    current_names = {row["visual_name"] for row in current_visuals}
+    checker.check("history.current_visual_removal", "slicerregion0000006" not in current_names and "cardcost00000000007" in current_names, str(sorted(current_names)))
+    current_pages = query(current_dir, "SELECT page_display_name FROM current_report_pages")
+    page_names = {row["page_display_name"] for row in current_pages}
+    checker.check("history.current_pages_survive_incomplete", "Sales Overview" in page_names and "Detail Renamed" in page_names, str(sorted(page_names)))
+    current_measures = query(
+        current_dir,
+        """
+        SELECT m.measure_name
+        FROM model_measure m
+        JOIN model_table t ON t.table_key = m.table_key
+        JOIN semantic_model sm ON sm.model_key = t.model_key
+        JOIN model_measure_observation o ON o.measure_key = m.measure_key
+        JOIN selected_model_definition d ON d.model_key = t.model_key AND d.source_observation_id = o.source_observation_id
+        WHERE sm.model_id = 'c1111111-1111-4111-8111-111111111111'
+        """,
+    )
+    measure_names = {row["measure_name"] for row in current_measures}
+    checker.check("history.late_original_does_not_supersede", "Net Revenue" in measure_names and "Revenue" not in measure_names, str(sorted(measure_names)))
+    current_relationships = query(
+        current_dir,
+        """
+        SELECT r.relationship_name, o.is_active
+        FROM model_relationship r
+        JOIN semantic_model sm ON sm.model_key = r.model_key
+        JOIN model_relationship_observation o ON o.model_relationship_key = r.model_relationship_key
+        JOIN selected_model_definition d ON d.model_key = r.model_key AND d.source_observation_id = o.source_observation_id
+        WHERE sm.model_id = 'c1111111-1111-4111-8111-111111111111'
+        """,
+    )
+    sales_date = [row for row in current_relationships if row["relationship_name"] == "sales-date"]
+    checker.check("history.current_relationship_inactive", sales_date and all(row["is_active"] is False for row in sales_date), str(sales_date))
+    current_partitions = query(
+        current_dir,
+        """
+        SELECT p.partition_name, o.partition_mode
+        FROM model_partition p
+        JOIN model_table t ON t.table_key = p.table_key
+        JOIN semantic_model sm ON sm.model_key = t.model_key
+        JOIN model_partition_observation o ON o.partition_key = p.partition_key
+        JOIN selected_model_definition d ON d.model_key = t.model_key AND d.source_observation_id = o.source_observation_id
+        WHERE sm.model_id = 'c1111111-1111-4111-8111-111111111111'
+        """,
+    )
+    sales_import = [row for row in current_partitions if row["partition_name"] == "Sales-Import"]
+    checker.check("history.current_partition_directquery", sales_import and all(row["partition_mode"] == "directQuery" for row in sales_import), str(sales_import))
     checker.check("history.unsupported_format", any(row["parser_status"] == "unsupported" for row in tables["parser_outcome"]), "unsupported")
     checker.check("history.malformed", any(row["parser_status"] in {"failed", "partial"} for row in tables["parser_outcome"]), "malformed")
     sales_amount = [row for row in tables["model_column"] if row["column_name"] == "Amount"]
@@ -432,14 +480,36 @@ def main() -> int:
     checker = Checker()
     metadata_bronze = project / "runtime" / "de05-samples"
     metadata_out = project / "runtime" / "silver-v2"
-    if not (metadata_out / "kinfield-metadata-acquisition-1" / "silver-schema-0" / "current" / "tables" / "report_page.parquet").is_file():
-        transform_baseline(project, metadata_bronze, metadata_out, "kinfield-metadata-acquisition-1")
+    transform_baseline(project, metadata_bronze, metadata_out, "kinfield-metadata-acquisition-1")
     metadata_tables = load_runtime(metadata_out, "kinfield-metadata-acquisition-1")
     validate_table_contracts(contracts, metadata_tables, checker)
     matrix = validate_metadata(BronzeEvidenceReader(metadata_bronze), metadata_tables, checker)
     current = metadata_out / "kinfield-metadata-acquisition-1" / "silver-schema-0" / "current"
     pages = query(current / "tables", "SELECT * FROM current_report_pages")
     checker.check("duckdb.current_report_pages", len(pages) >= 5, str(len(pages)))
+    model1_tmdl_tables = query(
+        current / "tables",
+        """
+        SELECT table_name
+        FROM current_semantic_model_tables
+        WHERE model_id = 'a16f2a97-234f-0c76-a330-baca31659b4d' AND definition_format = 'TMDL'
+        """,
+    )
+    model1_names = {row["table_name"] for row in model1_tmdl_tables}
+    checker.check(
+        "duckdb.model1_tmdl_tables_preserved",
+        {"Sales", "Calendar", "Product", "Customer", "Time Intelligence"} <= model1_names,
+        str(sorted(model1_names)),
+    )
+    model1_tmsl_tables = query(
+        current / "tables",
+        """
+        SELECT table_name
+        FROM current_semantic_model_tables
+        WHERE model_id = 'a16f2a97-234f-0c76-a330-baca31659b4d' AND definition_format = 'TMSL'
+        """,
+    )
+    checker.check("duckdb.model1_tmsl_format_preserved", len(model1_tmsl_tables) >= 1, str(model1_tmsl_tables))
     measures = query(current / "tables", "SELECT * FROM ordinary_measure_inventory")
     checker.check("duckdb.ordinary_measures", len(measures) >= 1 and all("expression_text" not in row for row in measures), str(len(measures)))
     restricted_index = query(current / "tables", "SELECT * FROM ordinary_restricted_expression_index")

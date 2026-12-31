@@ -61,6 +61,34 @@ def promote(staging: Path, current: Path) -> None:
     staging.replace(current)
 
 
+def write_observation_timing(path: Path, observations: list[dict]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for item in observations:
+        observation = item.get("observation") or item
+        timing = observation.get("timing") or {}
+        rows.append(
+            {
+                "source_observation_id": observation.get("observation_id"),
+                "source_observation_time": parse_timestamp(timing.get("source_observation_time")),
+                "evidence_availability_at": parse_timestamp(timing.get("evidence_availability_time")),
+                "acquired_at": parse_timestamp(timing.get("acquisition_completion_time") or timing.get("acquired_at")),
+            }
+        )
+    table = pa.Table.from_pylist(
+        rows,
+        schema=pa.schema(
+            [
+                ("source_observation_id", pa.string()),
+                ("source_observation_time", pa.timestamp("us", tz="UTC")),
+                ("evidence_availability_at", pa.timestamp("us", tz="UTC")),
+                ("acquired_at", pa.timestamp("us", tz="UTC")),
+            ]
+        ),
+    )
+    pq.write_table(table, path, compression="zstd")
+
+
 def write_json(path: Path, payload: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, indent=2, sort_keys=True, default=str) + "\n", encoding="utf-8")

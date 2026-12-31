@@ -4,7 +4,7 @@ These CSV files are actual DE-06B and DE-06C Silver v2 transformation output fro
 
 - Evidence baseline: `kinfield-metadata-acquisition-1`
 - Schema version: `silver-schema-0`
-- Transformation version: `silver-v2-de06c-1`
+- Transformation version: `silver-v2-de06c-2`
 - Tenant: `kinfield-fictional`
 
 Start with [table-index.csv](table-index.csv) and [sample-manifest.json](sample-manifest.json).

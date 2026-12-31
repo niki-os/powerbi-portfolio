@@ -14,7 +14,7 @@ from platform_intelligence.silver_v2.structural import RESTRICTED_TABLES
 from platform_intelligence.silver_v2.identity import observation_key
 from platform_intelligence.silver_v2.quality import validate_tables
 from platform_intelligence.silver_v2.state import compatible, load_state, state_path
-from platform_intelligence.silver_v2.storage import promote, write_json, write_tables
+from platform_intelligence.silver_v2.storage import promote, write_json, write_observation_timing, write_tables
 from platform_intelligence.silver_v2.transform import Builder
 
 
@@ -107,6 +107,7 @@ def transform(context: TransformContext) -> dict:
     table_manifest = write_tables(contracts, tables, staging / "tables", ordinary)
     restricted_manifest = write_tables(contracts, tables, staging / "restricted", restricted)
     table_manifest.update({name: {**item, "restricted": True, "path": f"restricted/{item['path']}"} for name, item in restricted_manifest.items()})
+    write_observation_timing(staging / "timing" / "observation_timing.parquet", selected["observations"])
     _fault(context, "during_staging")
     elapsed = time.perf_counter() - started
     manifest = {

@@ -6,8 +6,9 @@ Baselines:
 
 - `kinfield-metadata-acquisition-1`
 - `kinfield-silver-validation-1`
+- `kinfield-silver-structural-validation-1`
 
-Machine-readable results: `de06b1-evidence/independent-validation.json`.
+Machine-readable results: `de06b1-evidence/independent-validation.json` and `de06c-evidence/independent-validation.json`.
 
 | Table | Grain | Identity | Metadata rows | Validation rows | Independent checks | Outcome |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -36,3 +37,39 @@ Machine-readable results: `de06b1-evidence/independent-validation.json`.
 Metadata `completeness_record` increased from 148 to 154 because relationship completeness now retains scoped statuses and missing membership is recorded.
 
 Placeholder artifact `22222222-2222-2222-2222-222222222222` is legitimate fictional supplementary evidence. It remains type `Unknown` because inventory sources did not return that identifier. It is not an internally generated native identifier.
+
+## DE-06C structural tables
+
+Independent DE-06C validation decoded native definition parts without production parsers and compared Silver output. All 29 assigned tables passed. Metadata-baseline row counts:
+
+| Table | Metadata rows | Publication |
+| --- | --- | --- |
+| model_calculation_group | 7 | published |
+| model_calculation_item | 35 | published |
+| model_column | 112 | published |
+| model_column_observation | 193 | published |
+| model_column_permission | 16 | published |
+| model_data_source | 74 | restricted_not_published |
+| model_expression | 248 | restricted_not_published |
+| model_hierarchy | 7 | published |
+| model_measure | 42 | published |
+| model_measure_observation | 87 | published |
+| model_partition | 43 | published |
+| model_partition_observation | 59 | published |
+| model_relationship | 21 | published |
+| model_relationship_observation | 39 | published |
+| model_role | 24 | published |
+| model_table | 42 | published |
+| model_table_observation | 72 | published |
+| model_table_permission | 40 | published |
+| parser_outcome | 44 | published |
+| report_bookmark | 0 | schema_only |
+| report_definition_observation | 15 | published |
+| report_filter | 96 | published |
+| report_page | 41 | published |
+| report_page_observation | 41 | published |
+| report_sort | 48 | published |
+| report_visual | 49 | published |
+| report_visual_field_reference | 80 | published |
+| report_visual_observation | 49 | published |
+| semantic_model_definition_observation | 29 | restricted_not_published |

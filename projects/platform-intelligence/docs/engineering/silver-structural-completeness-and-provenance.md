@@ -12,7 +12,7 @@ Parser failures, unsupported constructs, and unresolved relationship endpoints p
 
 ## Provenance
 
-Every structural observation carries `source_observation_id`, `lineage_id`, and evidence availability. Original definition fingerprints are stored on definition observation rows. Parser-derived fingerprints do not replace original evidence fingerprints.
+Every structural observation carries `source_observation_id`, `lineage_id`, and evidence availability. Original definition fingerprints are stored on definition observation rows. Parser-derived fingerprints do not replace original evidence fingerprints. Bronze `source_observation_time` is retained in a local timing sidecar used by current-state exploration. Approved observation schemas were not changed.
 
 ## Restricted metadata
 
