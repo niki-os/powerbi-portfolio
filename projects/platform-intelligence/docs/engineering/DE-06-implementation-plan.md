@@ -44,6 +44,8 @@ Dependencies: DE-06B. Historical bindings from DE-06D for indirect attribution.
 
 Validation: taxonomy compatibility with `kinfield-activity-ops-1`, missing-evidence semantics.
 
+Status: implemented for owner review. 28 assigned tables implemented. `legacy_silver_compat_map` remains DE-06F.
+
 ## DE-06F — Integration, validation, and publication
 
 Objectives: integrated processing, historical reconciliation, independent validation, complete CSV samples, closeout.

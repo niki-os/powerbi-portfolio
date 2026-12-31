@@ -1,0 +1,146 @@
+{
+  "ok": true,
+  "failures": [],
+  "tables": {
+    "activity_attribution": {
+      "runtime": 9,
+      "published": 9,
+      "csv": "activity/activity_attribution.csv"
+    },
+    "activity_classification": {
+      "runtime": 6,
+      "published": 6,
+      "csv": "activity/activity_classification.csv"
+    },
+    "activity_coverage_period": {
+      "runtime": 1,
+      "published": 1,
+      "csv": "activity/activity_coverage_period.csv"
+    },
+    "activity_event": {
+      "runtime": 6,
+      "published": 6,
+      "csv": "activity/activity_event.csv"
+    },
+    "activity_taxonomy": {
+      "runtime": 31,
+      "published": 31,
+      "csv": "activity/activity_taxonomy.csv"
+    },
+    "adoption_target": {
+      "runtime": 1,
+      "published": 1,
+      "csv": "governance/adoption_target.csv"
+    },
+    "approved_external_admin": {
+      "runtime": 1,
+      "published": 1,
+      "csv": "access/approved_external_admin.csv"
+    },
+    "capacity_expenditure": {
+      "runtime": 1,
+      "published": 1,
+      "csv": "capacity/capacity_expenditure.csv"
+    },
+    "capacity_utilization_observation": {
+      "runtime": 1,
+      "published": 1,
+      "csv": "capacity/capacity_utilization_observation.csv"
+    },
+    "content_lifecycle_observation": {
+      "runtime": 1,
+      "published": 1,
+      "csv": "governance/content_lifecycle_observation.csv"
+    },
+    "employment_status_observation": {
+      "runtime": 0,
+      "published": 0,
+      "csv": "identity/employment_status_observation.csv"
+    },
+    "freshness_requirement": {
+      "runtime": 1,
+      "published": 1,
+      "csv": "governance/freshness_requirement.csv"
+    },
+    "gateway": {
+      "runtime": 1,
+      "published": 1,
+      "csv": "operations/gateway.csv"
+    },
+    "gateway_architecture_assignment": {
+      "runtime": 1,
+      "published": 1,
+      "csv": "operations/gateway_architecture_assignment.csv"
+    },
+    "gateway_availability_interval": {
+      "runtime": 1,
+      "published": 1,
+      "csv": "operations/gateway_availability_interval.csv"
+    },
+    "gateway_observation": {
+      "runtime": 0,
+      "published": 0,
+      "csv": "operations/gateway_observation.csv"
+    },
+    "governance_exception": {
+      "runtime": 1,
+      "published": 1,
+      "csv": "governance/governance_exception.csv"
+    },
+    "governance_policy": {
+      "runtime": 1,
+      "published": 1,
+      "csv": "governance/governance_policy.csv"
+    },
+    "incident": {
+      "runtime": 1,
+      "published": 1,
+      "csv": "governance/incident.csv"
+    },
+    "license_expenditure": {
+      "runtime": 1,
+      "published": 1,
+      "csv": "licensing/license_expenditure.csv"
+    },
+    "license_sku": {
+      "runtime": 1,
+      "published": 1,
+      "csv": "licensing/license_sku.csv"
+    },
+    "ownership_assignment": {
+      "runtime": 1,
+      "published": 1,
+      "csv": "access/ownership_assignment.csv"
+    },
+    "quarantine_record": {
+      "runtime": 0,
+      "published": 0,
+      "csv": "quality/quarantine_record.csv"
+    },
+    "refresh_event": {
+      "runtime": 6,
+      "published": 6,
+      "csv": "operations/refresh_event.csv"
+    },
+    "refreshable_observation": {
+      "runtime": 9,
+      "published": 9,
+      "csv": "operations/refreshable_observation.csv"
+    },
+    "tenant_setting_observation": {
+      "runtime": 6,
+      "published": 6,
+      "csv": "inventory/tenant_setting_observation.csv"
+    },
+    "user_license_assignment": {
+      "runtime": 3,
+      "published": 3,
+      "csv": "licensing/user_license_assignment.csv"
+    },
+    "workload_requirement": {
+      "runtime": 1,
+      "published": 1,
+      "csv": "licensing/workload_requirement.csv"
+    }
+  }
+}

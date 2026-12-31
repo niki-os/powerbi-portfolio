@@ -32,7 +32,7 @@ def publish_samples(project_root: Path, parquet_dir: Path, destination: Path, ma
     if not origins or not origins.issubset(APPROVED_ORIGINS):
         raise PublicationError("Publication rejected enterprise or unknown-origin evidence.")
     contracts = load_contracts(project_root)
-    tables = implemented_tables(contracts, ("DE-06B", "DE-06C", "DE-06D"))
+    tables = implemented_tables(contracts, ("DE-06B", "DE-06C", "DE-06D", "DE-06E"))
     if "data_quality_issue" not in tables:
         tables.append("data_quality_issue")
     destination.mkdir(parents=True, exist_ok=True)

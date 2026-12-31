@@ -242,7 +242,7 @@ def main(argv: list[str] | None = None) -> int:
     plan_silver.add_argument("--baseline", default="kinfield-metadata-acquisition-1")
     plan_silver.add_argument("--cutoff")
     plan_silver.add_argument("--output", help="Silver v2 output directory. Defaults to <runtime>/silver-v2.")
-    transform_silver = sub.add_parser("transform-silver-v2", help="Transform DE-06B, DE-06C, and DE-06D Silver v2 domains from Bronze evidence.")
+    transform_silver = sub.add_parser("transform-silver-v2", help="Transform DE-06B through DE-06E Silver v2 domains from Bronze evidence.")
     transform_silver.add_argument("--bronze", help="Bronze runtime directory. Defaults to --runtime.")
     transform_silver.add_argument("--baseline", default="kinfield-metadata-acquisition-1")
     transform_silver.add_argument("--cutoff")

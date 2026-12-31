@@ -7,8 +7,10 @@ Baselines:
 - `kinfield-metadata-acquisition-1`
 - `kinfield-silver-validation-1`
 - `kinfield-silver-structural-validation-1`
+- `kinfield-silver-lineage-validation-1`
+- `kinfield-silver-operational-validation-1`
 
-Machine-readable results: `de06b1-evidence/independent-validation.json`, `de06c-evidence/independent-validation.json`, and `de06d-evidence/independent-validation.json`.
+Machine-readable results: `de06b1-evidence/independent-validation.json`, `de06c-evidence/independent-validation.json`, `de06d-evidence/independent-validation.json`, and `de06e-evidence/independent-validation.json`.
 
 | Table | Grain | Identity | Metadata rows | Validation rows | Independent checks | Outcome |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -86,3 +88,38 @@ Independent DE-06D validation derived expected bindings, field resolutions, and 
 | unresolved_reference | 8 | published |
 | source_conflict | 2 | published |
 | workspace_capacity_assignment | 9 | published |
+
+## DE-06E operational tables
+
+Independent checks: `validation/validate_de06e.py` (254 passed). Scenario outcomes: `de06e-evidence/scenario-results.json`.
+
+| Table | Metadata rows | Operational validation rows | Publication |
+| --- | --- | --- | --- |
+| activity_event | 6 | 12 | published |
+| activity_classification | 6 | 12 | published |
+| activity_attribution | 9 | 20 | published |
+| activity_coverage_period | 1 | 4 | published |
+| activity_taxonomy | 31 | 31 | published |
+| refresh_event | 6 | 6 | published |
+| refreshable_observation | 9 | 1 | published |
+| gateway | 1 | 2 | published |
+| gateway_observation | 0 | 2 | schema only on metadata baseline |
+| gateway_availability_interval | 1 | 4 | published |
+| gateway_architecture_assignment | 1 | 1 | published |
+| capacity_utilization_observation | 1 | 3 | published |
+| capacity_expenditure | 1 | 1 | published |
+| license_sku | 1 | 2 | published |
+| user_license_assignment | 3 | 5 | published |
+| license_expenditure | 1 | 1 | published |
+| workload_requirement | 1 | 1 | published |
+| ownership_assignment | 1 | 3 | published |
+| approved_external_admin | 1 | 1 | published |
+| employment_status_observation | 0 | 2 | schema only on metadata baseline |
+| governance_policy | 1 | 1 | published |
+| governance_exception | 1 | 2 | published |
+| content_lifecycle_observation | 1 | 3 | published |
+| freshness_requirement | 1 | 1 | published |
+| incident | 1 | 1 | published |
+| adoption_target | 1 | 1 | published |
+| tenant_setting_observation | 6 | 1 | published |
+| quarantine_record | 0 | 1 | schema only on metadata baseline |

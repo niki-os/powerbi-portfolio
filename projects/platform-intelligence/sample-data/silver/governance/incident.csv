@@ -1,0 +1,2 @@
+incident_id,severity,category,opened_at,tenant_id,source_observation_id,evidence_availability_at,acquired_at,completeness_status,lineage_id,transformation_run_id
+INC-SMOKE-1,3,refresh,2026-04-02 12:00:00.000000Z,kinfield-fictional,obs-b133c5dfe3d4aa0e3eeb41c4718c5e45,2026-12-15 12:00:00.000000Z,2026-12-15 12:00:00.000000Z,complete,a590a8a861568d19333cb42d016d4d59f7c3a0996d6575860b5f75f836acce94,sv2-6616577c216ef2d1

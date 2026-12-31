@@ -1,6 +1,6 @@
 # Silver operational evidence contracts
 
-Status: proposed DE-06A design.
+Status: implemented in DE-06E against the approved catalog schemas.
 
 KPI thresholds are not embedded in these contracts.
 

@@ -22,7 +22,7 @@ IMPLEMENTED = None
 
 
 def implemented_silver_tables(contracts: dict) -> list[str]:
-    tables = implemented_tables(contracts, ("DE-06B", "DE-06C", "DE-06D"))
+    tables = implemented_tables(contracts, ("DE-06B", "DE-06C", "DE-06D", "DE-06E"))
     if "data_quality_issue" not in tables:
         tables.append("data_quality_issue")
     return tables

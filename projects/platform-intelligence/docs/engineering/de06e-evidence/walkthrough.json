@@ -1,0 +1,357 @@
+{
+  "A_activity_to_consumption": [
+    {
+      "source_event_id": "evt-view-a",
+      "operation_name": "ViewReport",
+      "report_id": "b1111111-1111-4111-8111-111111111111",
+      "model_id": "c1111111-1111-4111-8111-111111111111",
+      "activity_category": "consumption",
+      "taxonomy_version": "kinfield-activity-ops-1",
+      "attribution_kind": "direct_report",
+      "target_artifact_id": "b1111111-1111-4111-8111-111111111111",
+      "binding_observation_id": null,
+      "completeness_status": "complete",
+      "lineage_id": "164d21c81a8c08110c20f4ed5cf39767d89dc85c786a007068bee125df912f4a"
+    },
+    {
+      "source_event_id": "evt-view-a",
+      "operation_name": "ViewReport",
+      "report_id": "b1111111-1111-4111-8111-111111111111",
+      "model_id": "c1111111-1111-4111-8111-111111111111",
+      "activity_category": "consumption",
+      "taxonomy_version": "kinfield-activity-ops-1",
+      "attribution_kind": "indirect_model",
+      "target_artifact_id": "c1111111-1111-4111-8111-111111111111",
+      "binding_observation_id": "obs-31cb325f42510a5b921c8ac76001fa99",
+      "completeness_status": "complete",
+      "lineage_id": "164d21c81a8c08110c20f4ed5cf39767d89dc85c786a007068bee125df912f4a"
+    }
+  ],
+  "B_non_consumption": [
+    {
+      "source_event_id": "evt-create-a",
+      "operation_name": "CreateReport",
+      "activity_category": "creation_and_authoring",
+      "attribution_kind": "direct_report"
+    },
+    {
+      "source_event_id": "evt-refresh-a",
+      "operation_name": "RefreshDataset",
+      "activity_category": "maintenance_and_upkeep",
+      "attribution_kind": "direct_model"
+    },
+    {
+      "source_event_id": "evt-share-a",
+      "operation_name": "ShareReport",
+      "activity_category": "administration_and_governance",
+      "attribution_kind": "direct_report"
+    }
+  ],
+  "C_august_recovery": {
+    "coverage": [
+      {
+        "activity_date": "2026-08-15",
+        "coverage_status": "recovered",
+        "available_at": "2026-12-18 10:00:00.000000Z"
+      }
+    ],
+    "cutoff_before_recovery": [],
+    "cutoff_after_recovery": [
+      {
+        "source_event_id": "evt-aug15",
+        "event_at": "2026-08-15 12:00:00.000000Z",
+        "evidence_availability_at": "2026-12-18 10:00:00.000000Z"
+      }
+    ]
+  },
+  "D_refresh": [
+    {
+      "request_id": "ref-complete",
+      "model_id": "c1111111-1111-4111-8111-111111111111",
+      "refresh_status": "Completed",
+      "started_at": "2026-12-11 01:00:00.000000Z",
+      "ended_at": "2026-12-11 01:04:00.000000Z",
+      "duration_seconds": 240,
+      "normalized_status": "completed"
+    }
+  ],
+  "E_incomplete_refresh": [
+    {
+      "scope_key": "c4444444-4444-4444-8444-444444444444",
+      "completeness_status": "complete_empty"
+    },
+    {
+      "scope_key": "c6666666-6666-4666-8666-666666666666",
+      "completeness_status": "truncated"
+    },
+    {
+      "scope_key": "c5555555-5555-4555-8555-555555555555",
+      "completeness_status": "unauthorized"
+    }
+  ],
+  "F_gateway": {
+    "inventory": [
+      {
+        "gateway_id": "d1111111-1111-4111-8111-111111111111",
+        "gateway_name": "Operational Gateway",
+        "gateway_status": "Live"
+      },
+      {
+        "gateway_id": "d2222222-2222-4222-8222-222222222222",
+        "gateway_name": "Unknown State Gateway",
+        "gateway_status": "Unknown"
+      }
+    ],
+    "dependency": [
+      {
+        "scope_key": "c1111111-1111-4111-8111-111111111111|d1111111-1111-4111-8111-111111111111",
+        "completeness_status": "resolved",
+        "source_observation_id": "obs-31cb325f42510a5b921c8ac76001fa99"
+      },
+      {
+        "scope_key": "c1111111-1111-4111-8111-111111111111|d1111111-1111-4111-8111-111111111111",
+        "completeness_status": "resolved",
+        "source_observation_id": "obs-6e420ddd8ab34f6dc65a352693b29393"
+      }
+    ],
+    "intervals": [
+      {
+        "gateway_id": "d1111111-1111-4111-8111-111111111111",
+        "interval_start_at": "2026-12-10 00:00:00.000000Z",
+        "availability_state": "available"
+      },
+      {
+        "gateway_id": "d2222222-2222-4222-8222-222222222222",
+        "interval_start_at": "2026-12-10 00:00:00.000000Z",
+        "availability_state": "unknown"
+      },
+      {
+        "gateway_id": "d1111111-1111-4111-8111-111111111111",
+        "interval_start_at": "2026-12-10 01:00:00.000000Z",
+        "availability_state": "unavailable"
+      },
+      {
+        "gateway_id": "d1111111-1111-4111-8111-111111111111",
+        "interval_start_at": "2026-12-10 02:00:00.000000Z",
+        "availability_state": "planned_maintenance"
+      }
+    ]
+  },
+  "G_capacity": [
+    {
+      "capacity_id": "e1111111-1111-4111-8111-111111111111",
+      "interval_start_at": "2026-12-10 00:00:00.000000Z",
+      "eligible_operations": 10,
+      "delayed_operations": 0,
+      "rejected_operations": 0,
+      "completeness_status": "complete"
+    },
+    {
+      "capacity_id": "e1111111-1111-4111-8111-111111111111",
+      "interval_start_at": "2026-12-10 01:00:00.000000Z",
+      "eligible_operations": 12,
+      "delayed_operations": 2,
+      "rejected_operations": 1,
+      "completeness_status": "complete"
+    },
+    {
+      "capacity_id": "e1111111-1111-4111-8111-111111111111",
+      "interval_start_at": "2026-12-10 02:00:00.000000Z",
+      "eligible_operations": null,
+      "delayed_operations": null,
+      "rejected_operations": null,
+      "completeness_status": "missing"
+    }
+  ],
+  "H_licenses": [
+    {
+      "principal_id": "f1111111-1111-4111-8111-111111111111",
+      "sku_part_number": "POWER_BI_PREMIUM_PER_USER",
+      "assignment_source": "direct",
+      "assignment_state": "Active"
+    },
+    {
+      "principal_id": "f1111111-1111-4111-8111-111111111111",
+      "sku_part_number": "POWER_BI_PRO",
+      "assignment_source": "direct",
+      "assignment_state": "Active"
+    },
+    {
+      "principal_id": "f1111111-1111-4111-8111-111111111111",
+      "sku_part_number": "POWER_BI_PRO",
+      "assignment_source": "group",
+      "assignment_state": "Active"
+    },
+    {
+      "principal_id": "f2222222-2222-4222-8222-222222222222",
+      "sku_part_number": "POWER_BI_PRO",
+      "assignment_source": "group",
+      "assignment_state": "Active"
+    },
+    {
+      "principal_id": "f3333333-3333-4333-8333-333333333333",
+      "sku_part_number": "POWER_BI_PRO",
+      "assignment_source": "direct",
+      "assignment_state": "error:MutuallyExclusiveViolation"
+    }
+  ],
+  "I_commercial": [
+    {
+      "expenditure_kind": "license",
+      "expenditure_id": "710ddfec237fa39b33e8af0c2075fe1dad3462bcf75c8a673955b269c39bfee4",
+      "period_start": "2026-12-01",
+      "allocation_key": "POWER_BI_PRO",
+      "amount": "20.00",
+      "currency_code": "USD",
+      "source_observation_id": "obs-1ee6f1a177b57ac1bb1d5eec858a314c"
+    },
+    {
+      "expenditure_kind": "capacity",
+      "expenditure_id": "6b02db0900cdfc08b36b763d6fa2b39f81f6d01c277d751ab04403f2eb44074c",
+      "period_start": "2026-12-01",
+      "allocation_key": "e1111111-1111-4111-8111-111111111111",
+      "amount": "250.00",
+      "currency_code": "USD",
+      "source_observation_id": "obs-e17fbeea317ce9bb6c00a6e30f0011e6"
+    }
+  ],
+  "J_incident": {
+    "canonical": [
+      {
+        "incident_id": "INC-OPS-1",
+        "severity": 2,
+        "category": "gateway",
+        "opened_at": "2026-12-10 12:00:00.000000Z"
+      }
+    ],
+    "observations": [
+      {
+        "scope_key": "INC-OPS-1|open",
+        "completeness_status": "complete",
+        "evidence_availability_at": "2026-12-10 10:00:00.000000Z"
+      },
+      {
+        "scope_key": "INC-OPS-1|closed",
+        "completeness_status": "complete",
+        "evidence_availability_at": "2026-12-14 10:00:00.000000Z"
+      }
+    ]
+  },
+  "K_ownership_governance": {
+    "ownership": [
+      {
+        "artifact_id": "b1111111-1111-4111-8111-111111111111",
+        "owner_principal_id": "f1111111-1111-4111-8111-111111111111",
+        "ownership_role": "user"
+      },
+      {
+        "artifact_id": "b1111111-1111-4111-8111-111111111111",
+        "owner_principal_id": "11111111-aaaa-4111-8111-111111111111",
+        "ownership_role": "group"
+      },
+      {
+        "artifact_id": "c1111111-1111-4111-8111-111111111111",
+        "owner_principal_id": "f1111111-1111-4111-8111-111111111111",
+        "ownership_role": "user"
+      }
+    ],
+    "exceptions": [
+      {
+        "exception_id": "EX-EFFECTIVE",
+        "exception_scope": "a1111111-1111-4111-8111-111111111111",
+        "exception_reason": "Approved temporary sharing"
+      },
+      {
+        "exception_id": "EX-EXPIRED",
+        "exception_scope": "a2222222-2222-4222-8222-222222222222",
+        "exception_reason": "Expired exception"
+      }
+    ]
+  },
+  "L_completeness": {
+    "metadata_missing_historical_binding": [
+      {
+        "attribution_kind": "missing_historical_binding",
+        "n": 3
+      },
+      {
+        "attribution_kind": "direct_report",
+        "n": 6
+      }
+    ],
+    "unauthorized_refresh": [
+      {
+        "scope_key": "fabric.items",
+        "completeness_status": "unauthorized"
+      },
+      {
+        "scope_key": "fabric.items",
+        "completeness_status": "unauthorized"
+      },
+      {
+        "scope_key": "powerbi.refresh_history",
+        "completeness_status": "unauthorized"
+      },
+      {
+        "scope_key": "fabric.semantic_model_definition",
+        "completeness_status": "unauthorized"
+      },
+      {
+        "scope_key": "0c3c9d75-06b5-d6d8-29a8-ff801b7f11c6",
+        "completeness_status": "unauthorized"
+      },
+      {
+        "scope_key": "fabric.semantic_model_definition",
+        "completeness_status": "unauthorized"
+      },
+      {
+        "scope_key": "0c3c9d75-06b5-d6d8-29a8-ff801b7f11c6",
+        "completeness_status": "unauthorized"
+      },
+      {
+        "scope_key": "powerbi.refresh_history",
+        "completeness_status": "unauthorized"
+      },
+      {
+        "scope_key": "fabric.report_definition",
+        "completeness_status": "unauthorized"
+      },
+      {
+        "scope_key": "bc2d6091-5813-02b5-8b3e-c6b2469b3072",
+        "completeness_status": "unauthorized"
+      },
+      {
+        "scope_key": "powerbi.refresh_history",
+        "completeness_status": "unauthorized"
+      },
+      {
+        "scope_key": "fabric.semantic_model_definition",
+        "completeness_status": "unauthorized"
+      },
+      {
+        "scope_key": "0c3c9d75-06b5-d6d8-29a8-ff801b7f11c6",
+        "completeness_status": "unauthorized"
+      },
+      {
+        "scope_key": "e4c060c4-0d70-24b4-2b1a-f979b4ad1ebd",
+        "completeness_status": "unauthorized"
+      },
+      {
+        "scope_key": "7d80da8d-051b-e529-b637-796328910224",
+        "completeness_status": "unauthorized"
+      },
+      {
+        "scope_key": "574edcf1-7844-540b-386e-745cc0ac5c40",
+        "completeness_status": "unauthorized"
+      },
+      {
+        "scope_key": "bc6ec384315cfb2729bc2f152b728706ff30d23ed3165a112109672bff6e07f2",
+        "completeness_status": "unauthorized"
+      },
+      {
+        "scope_key": "fbbd535d5e36e54007bc40c429db6708a73c7d41d88f01e54265418782328c8f",
+        "completeness_status": "unauthorized"
+      }
+    ]
+  }
+}

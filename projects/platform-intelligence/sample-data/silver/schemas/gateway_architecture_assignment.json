@@ -1,0 +1,35 @@
+[
+  {
+    "arrow_type": "utf8",
+    "key_participation": true,
+    "logical_type": "string",
+    "meaning": "Assignment key.",
+    "missing_value_behavior": "required",
+    "name": "architecture_assignment_id",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Model identifier.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "model_id",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Architecture class.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "architecture_class",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  }
+]

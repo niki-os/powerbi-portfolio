@@ -5,7 +5,8 @@ from __future__ import annotations
 import hashlib
 import json
 import shutil
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
+from decimal import Decimal
 from pathlib import Path
 
 import pyarrow as pa
@@ -35,6 +36,10 @@ def rows_to_table(contracts: dict, table_name: str, rows: list[dict]) -> pa.Tabl
             value = row.get(field.name)
             if pa.types.is_timestamp(field.type):
                 value = parse_timestamp(value)
+            elif pa.types.is_date32(field.type) and value not in {None, ""}:
+                value = value if isinstance(value, date) and not isinstance(value, datetime) else date.fromisoformat(str(value)[:10])
+            elif pa.types.is_decimal(field.type) and value not in {None, ""}:
+                value = value if isinstance(value, Decimal) else Decimal(str(value))
             values.append(value)
         columns.append(pa.array(values, type=field.type))
     return pa.Table.from_arrays(columns, schema=schema)

@@ -1,6 +1,6 @@
 # Silver temporal evidence design
 
-Status: DE-06D review complete. Non-breaking formalization implemented. Catalog inclusion of a first-class temporal table remains an optional owner decision.
+Status: DE-06D review complete. Non-breaking formalization implemented. The formalized `silver-timing-1` sidecar remains in use through DE-06E. Catalog inclusion of a first-class temporal table remains a DE-06F owner decision.
 
 ## Previous sidecar
 

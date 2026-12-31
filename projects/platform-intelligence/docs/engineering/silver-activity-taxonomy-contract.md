@@ -1,6 +1,6 @@
 # Silver activity taxonomy contract
 
-Status: proposed DE-06A design. Classification is not migrated in this phase.
+Status: implemented in DE-06E. Silver consumes `config/activity-operations.json` version `kinfield-activity-ops-1`. Gold continues to read the same file until DE-07 cutover.
 
 ## Approved decision
 

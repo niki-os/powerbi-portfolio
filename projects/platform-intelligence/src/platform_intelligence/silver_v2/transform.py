@@ -8,6 +8,7 @@ from platform_intelligence.silver_v2.identity import entity_key, lineage_key, ob
 from platform_intelligence.silver_v2.quality import issue
 from platform_intelligence.silver_v2.identity_resolution import reconcile_structural_identity
 from platform_intelligence.silver_v2.lineage import DE06D_TABLES, apply_lineage
+from platform_intelligence.silver_v2.operational import DE06E_TABLES, apply_operational
 from platform_intelligence.silver_v2.structural import DE06C_TABLES, consume_definition, consume_scanner_structure
 
 
@@ -49,6 +50,7 @@ class Builder:
                 "data_quality_issue",
                 *DE06C_TABLES,
                 *DE06D_TABLES,
+                *DE06E_TABLES,
             ]
         }
         self.seen = {name: set() for name in self.tables}
@@ -357,6 +359,7 @@ class Builder:
             self.consume(item["observation"], item["payload"])
         reconcile_structural_identity(self)
         apply_lineage(self)
+        apply_operational(self)
         self.finalize_quality()
         first = self.selected[0]["observation"] if self.selected else None
         available = ((first or {}).get("timing") or {}).get("evidence_availability_time") or self.context.cutoff or "2026-12-15T12:00:00Z"

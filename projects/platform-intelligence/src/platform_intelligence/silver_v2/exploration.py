@@ -369,6 +369,94 @@ VIEWS = {
         FROM relationship_edge e
         LEFT JOIN evidence_lineage l ON l.lineage_id = e.lineage_id
     """,
+    "canonical_activity_events": "SELECT * FROM activity_event",
+    "activity_classification_view": """
+        SELECT e.activity_event_id, e.source_event_id, e.operation_name, e.event_at, c.taxonomy_version, c.activity_category, c.classification_status
+        FROM activity_event e
+        JOIN activity_classification c ON c.activity_event_id = e.activity_event_id
+    """,
+    "consumption_events": """
+        SELECT e.*, c.activity_category, c.taxonomy_version
+        FROM activity_event e
+        JOIN activity_classification c ON c.activity_event_id = e.activity_event_id
+        WHERE c.activity_category = 'consumption'
+    """,
+    "historical_activity_attribution": "SELECT * FROM activity_attribution",
+    "activity_coverage": "SELECT * FROM activity_coverage_period",
+    "refresh_operations": """
+        SELECT *,
+               CASE
+                 WHEN refresh_status = 'Completed' THEN 'completed'
+                 WHEN refresh_status = 'Failed' THEN 'failed'
+                 WHEN refresh_status IN ('Cancelled', 'Disabled') THEN 'cancelled'
+                 WHEN refresh_status IN ('Unknown', 'InProgress') THEN lower(refresh_status)
+                 ELSE 'other'
+               END AS normalized_status,
+               CASE
+                 WHEN started_at IS NOT NULL AND ended_at IS NOT NULL AND ended_at >= started_at
+                   THEN date_diff('second', started_at, ended_at)
+                 ELSE NULL
+               END AS duration_seconds
+        FROM refresh_event
+    """,
+    "refresh_history_completeness": """
+        SELECT scope_kind, scope_key, completeness_status, source_observation_id
+        FROM completeness_record
+        WHERE scope_kind = 'resource'
+    """,
+    "refreshables_summaries": "SELECT * FROM refreshable_observation",
+    "refresh_configuration": "SELECT * FROM freshness_requirement",
+    "gateway_dependencies": """
+        SELECT scope_key, completeness_status, source_observation_id
+        FROM completeness_record
+        WHERE scope_kind = 'gateway_dependency'
+    """,
+    "gateway_availability": "SELECT * FROM gateway_availability_interval",
+    "capacity_utilization": "SELECT * FROM capacity_utilization_observation",
+    "capacity_throttling": """
+        SELECT capacity_id, interval_start_at, delayed_operations, rejected_operations, eligible_operations, completeness_status
+        FROM capacity_utilization_observation
+    """,
+    "historical_capacity_placement": "SELECT * FROM workspace_capacity_assignment",
+    "license_assignments": "SELECT * FROM user_license_assignment",
+    "license_assignment_origins": """
+        SELECT principal_id, sku_id, assignment_source, assignment_state, COUNT(*) AS origin_records
+        FROM user_license_assignment
+        GROUP BY principal_id, sku_id, assignment_source, assignment_state
+    """,
+    "canonical_principal_sku_assignments": """
+        SELECT principal_id, sku_id, COUNT(DISTINCT assignment_source) AS origin_count
+        FROM user_license_assignment
+        WHERE assignment_state IS NULL OR assignment_state NOT LIKE 'error:%'
+        GROUP BY principal_id, sku_id
+    """,
+    "subscribed_skus": "SELECT * FROM license_sku",
+    "commercial_evidence": """
+        SELECT 'license' AS expenditure_kind, license_expenditure_id AS expenditure_id, period_start, sku_part_number AS allocation_key, amount, currency_code, source_observation_id
+        FROM license_expenditure
+        UNION ALL
+        SELECT 'capacity', capacity_expenditure_id, period_start, capacity_id, amount, currency_code, source_observation_id
+        FROM capacity_expenditure
+    """,
+    "incident_state": "SELECT * FROM incident",
+    "ownership_evidence": "SELECT * FROM ownership_assignment",
+    "employment_evidence": "SELECT * FROM employment_status_observation",
+    "policy_exception_evidence": """
+        SELECT 'policy' AS evidence_kind, policy_id AS record_id, policy_version AS version_or_scope, policy_document AS detail
+        FROM governance_policy
+        UNION ALL
+        SELECT 'exception', exception_id, exception_scope, exception_reason
+        FROM governance_exception
+    """,
+    "historical_endorsement": """
+        SELECT artifact_id, lifecycle_state, evidence_availability_at, source_observation_id
+        FROM content_lifecycle_observation
+    """,
+    "operational_quality": "SELECT * FROM data_quality_issue",
+    "operational_provenance": """
+        SELECT l.source_id, l.origin, l.source_observation_id, l.payload_id, l.evidence_availability_at
+        FROM evidence_lineage l
+    """,
 }
 
 

@@ -378,7 +378,7 @@ These decisions were approved by the project owner for DE-06. They do not implem
 
 | Identifier | Approved decision | Status |
 | --- | --- | --- |
-| D-06A-01 | Move reusable activity classification and taxonomy into Silver. Gold determines KPI eligibility, windows, aggregations, and business calculations. Do not maintain competing classifiers | Approved. Implementation remains DE-06E |
+| D-06A-01 | Move reusable activity classification and taxonomy into Silver. Gold determines KPI eligibility, windows, aggregations, and business calculations. Do not maintain competing classifiers | Approved. Implemented in DE-06E using shared `kinfield-activity-ops-1`. Gold remains on the same file until DE-07 |
 | D-06A-02 | Bronze v2 `BronzeEvidenceReader` is the authoritative evidence input for new Silver processing. Silver must not depend on physical Bronze paths, content-addressed payload paths, legacy file names, reconstructed request URLs, mutable acquisition checkpoints, or simulator internals. Retain legacy compatibility until regression validation | Approved. Implemented for Silver v2 in DE-06B. Legacy Silver retained |
 | D-06A-03 | `kinfield-evidence-4` remains the authoritative historical analytical baseline. The integrated metadata acquisition baseline remains separate. Do not promote newer tenant-state acquisition evidence without DE-07 validation and separate owner approval | Approved. No baseline promotion in DE-06B |
 | D-06A-04 | Use Parquet for full runtime Silver datasets, DuckDB for local SQL exploration and independent validation, and CSV for repository-browsable samples. Design logical contracts independently of these physical implementations. Do not claim that local Python and Parquet are automatically deployable as enterprise Spark or Delta | Approved. Implemented for DE-06B tables |
@@ -388,6 +388,13 @@ These decisions were approved by the project owner for DE-06. They do not implem
 | D-06A-08 | Implement Silver v2 in parallel with legacy Silver. Use compatibility views or adapters where appropriate. Do not redirect the existing authoritative Gold pipeline during DE-06B | Approved. Gold remains on legacy Silver |
 | D-06A-09 | Use typed relational bridges and generic relationship edges. Typed relationships are authoritative. Full generic lineage construction remains DE-06D | Approved. DE-06B preserves typed inventory and access observations |
 | D-06A-10 | Prefer reliable native identifiers and lineage tags. Use documented parent-scoped identity as a fallback. Record identity limitations. Full subartifact identity remains DE-06C | Approved. DE-06C implements parent-scoped subartifact identity. Acquired TMDL fixtures have no lineage tags, so name-based fallback does not claim rename continuity |
+
+## DE-06E recorded decisions
+
+| Identifier | Decision | Status |
+| --- | --- | --- |
+| D-06E-01 | DE-06D is accepted because the owner issued DE-06E | Recorded |
+| D-06E-02 | Retain the formalized `silver-timing-1` sidecar through DE-06E. Catalog inclusion remains DE-06F | Recorded |
 
 ## Remaining decisions requiring later approval
 

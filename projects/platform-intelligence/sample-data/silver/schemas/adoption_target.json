@@ -1,0 +1,35 @@
+[
+  {
+    "arrow_type": "utf8",
+    "key_participation": true,
+    "logical_type": "string",
+    "meaning": "Target key.",
+    "missing_value_behavior": "required",
+    "name": "adoption_target_id",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Target scope.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "target_scope",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "float64",
+    "key_participation": false,
+    "logical_type": "float",
+    "meaning": "Target value.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "target_value",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  }
+]

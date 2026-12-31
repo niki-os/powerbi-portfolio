@@ -1,6 +1,6 @@
 # Silver to Gold compatibility plan
 
-Status: approved architecture. DE-06B, DE-06C, and DE-06D kept Gold on legacy Silver. Compatibility views that feed Gold remain unimplemented.
+Status: approved architecture. DE-06B through DE-06E kept Gold on legacy Silver. Compatibility views that feed Gold remain unimplemented until DE-06F and DE-07.
 
 ## Current Gold inputs
 

@@ -1,0 +1,2491 @@
+{
+  "operational": {
+    "01_activity_by_operation": {
+      "row_count": 6,
+      "elapsed_seconds": 2.5693,
+      "rows": [
+        {
+          "operation_name": "CreateReport",
+          "event_count": 1
+        },
+        {
+          "operation_name": "DownloadReport",
+          "event_count": 1
+        },
+        {
+          "operation_name": "KinfieldUnknownOperation",
+          "event_count": 1
+        },
+        {
+          "operation_name": "RefreshDataset",
+          "event_count": 1
+        },
+        {
+          "operation_name": "ShareReport",
+          "event_count": 1
+        },
+        {
+          "operation_name": "ViewReport",
+          "event_count": 7
+        }
+      ]
+    },
+    "02_activity_by_taxonomy": {
+      "row_count": 5,
+      "elapsed_seconds": 2.0286,
+      "rows": [
+        {
+          "activity_category": "administration_and_governance",
+          "event_count": 1
+        },
+        {
+          "activity_category": "consumption",
+          "event_count": 8
+        },
+        {
+          "activity_category": "creation_and_authoring",
+          "event_count": 1
+        },
+        {
+          "activity_category": "maintenance_and_upkeep",
+          "event_count": 1
+        },
+        {
+          "activity_category": "unclassified",
+          "event_count": 1
+        }
+      ]
+    },
+    "03_consumption_for_report": {
+      "row_count": 6,
+      "elapsed_seconds": 2.0742,
+      "rows": [
+        {
+          "source_event_id": "evt-aug15",
+          "operation_name": "ViewReport",
+          "event_at": "2026-08-15 12:00:00.000000Z"
+        },
+        {
+          "source_event_id": "evt-view-a",
+          "operation_name": "ViewReport",
+          "event_at": "2026-12-11 02:15:00.000000Z"
+        },
+        {
+          "source_event_id": "evt-same-attrs-1",
+          "operation_name": "ViewReport",
+          "event_at": "2026-12-11 09:00:00.000000Z"
+        },
+        {
+          "source_event_id": "evt-same-attrs-2",
+          "operation_name": "ViewReport",
+          "event_at": "2026-12-11 09:00:00.000000Z"
+        },
+        {
+          "source_event_id": "evt-download-a",
+          "operation_name": "DownloadReport",
+          "event_at": "2026-12-11 10:00:00.000000Z"
+        },
+        {
+          "source_event_id": "evt-late",
+          "operation_name": "ViewReport",
+          "event_at": "2026-12-11 11:00:00.000000Z"
+        }
+      ]
+    },
+    "04_consumption_for_model": {
+      "row_count": 6,
+      "elapsed_seconds": 2.5171,
+      "rows": [
+        {
+          "source_event_id": "evt-cross",
+          "attribution_kind": "indirect_model",
+          "target_artifact_id": "c1111111-1111-4111-8111-111111111111"
+        },
+        {
+          "source_event_id": "evt-download-a",
+          "attribution_kind": "indirect_model",
+          "target_artifact_id": "c1111111-1111-4111-8111-111111111111"
+        },
+        {
+          "source_event_id": "evt-late",
+          "attribution_kind": "indirect_model",
+          "target_artifact_id": "c1111111-1111-4111-8111-111111111111"
+        },
+        {
+          "source_event_id": "evt-same-attrs-1",
+          "attribution_kind": "indirect_model",
+          "target_artifact_id": "c1111111-1111-4111-8111-111111111111"
+        },
+        {
+          "source_event_id": "evt-same-attrs-2",
+          "attribution_kind": "indirect_model",
+          "target_artifact_id": "c1111111-1111-4111-8111-111111111111"
+        },
+        {
+          "source_event_id": "evt-view-a",
+          "attribution_kind": "indirect_model",
+          "target_artifact_id": "c1111111-1111-4111-8111-111111111111"
+        }
+      ]
+    },
+    "05_direct_vs_indirect": {
+      "row_count": 5,
+      "elapsed_seconds": 2.8662,
+      "rows": [
+        {
+          "attribution_kind": "direct_model",
+          "attribution_count": 1
+        },
+        {
+          "attribution_kind": "direct_report",
+          "attribution_count": 10
+        },
+        {
+          "attribution_kind": "indirect_model",
+          "attribution_count": 6
+        },
+        {
+          "attribution_kind": "missing_historical_binding",
+          "attribution_count": 2
+        },
+        {
+          "attribution_kind": "unresolved_report",
+          "attribution_count": 1
+        }
+      ]
+    },
+    "06_cross_workspace": {
+      "row_count": 2,
+      "elapsed_seconds": 2.5471,
+      "rows": [
+        {
+          "source_event_id": "evt-cross",
+          "workspace_id": "a2222222-2222-4222-8222-222222222222",
+          "target_artifact_id": "b2222222-2222-4222-8222-222222222222"
+        },
+        {
+          "source_event_id": "evt-cross",
+          "workspace_id": "a2222222-2222-4222-8222-222222222222",
+          "target_artifact_id": "c1111111-1111-4111-8111-111111111111"
+        }
+      ]
+    },
+    "07_unclassified": {
+      "row_count": 1,
+      "elapsed_seconds": 2.6275,
+      "rows": [
+        {
+          "source_event_id": "evt-unknown-a",
+          "operation_name": "KinfieldUnknownOperation"
+        }
+      ]
+    },
+    "08_coverage_by_day": {
+      "row_count": 4,
+      "elapsed_seconds": 2.5011,
+      "rows": [
+        {
+          "activity_date": "2026-08-15",
+          "coverage_status": "recovered"
+        },
+        {
+          "activity_date": "2026-12-11",
+          "coverage_status": "complete"
+        },
+        {
+          "activity_date": "2026-12-12",
+          "coverage_status": "complete_empty"
+        },
+        {
+          "activity_date": "2026-12-13",
+          "coverage_status": "unauthorized"
+        }
+      ]
+    },
+    "09_recovered_activity": {
+      "row_count": 1,
+      "elapsed_seconds": 2.6907,
+      "rows": [
+        {
+          "activity_date": "2026-08-15",
+          "coverage_status": "recovered",
+          "available_at": "2026-12-18 10:00:00.000000Z"
+        }
+      ]
+    },
+    "10_refresh_for_model": {
+      "row_count": 4,
+      "elapsed_seconds": 2.939,
+      "rows": [
+        {
+          "request_id": "ref-complete",
+          "refresh_status": "Completed",
+          "started_at": "2026-12-11 01:00:00.000000Z",
+          "ended_at": "2026-12-11 01:04:00.000000Z"
+        },
+        {
+          "request_id": "ref-progress",
+          "refresh_status": "Completed",
+          "started_at": "2026-12-11 03:00:00.000000Z",
+          "ended_at": "2026-12-11 03:20:00.000000Z"
+        },
+        {
+          "request_id": "ref-cancel",
+          "refresh_status": "Cancelled",
+          "started_at": "2026-12-11 03:30:00.000000Z",
+          "ended_at": "2026-12-11 03:31:00.000000Z"
+        },
+        {
+          "request_id": "ref-bad-time",
+          "refresh_status": "Completed",
+          "started_at": "2026-12-11 05:00:00.000000Z",
+          "ended_at": "2026-12-11 04:00:00.000000Z"
+        }
+      ]
+    },
+    "11_completed_failed_refresh": {
+      "row_count": 3,
+      "elapsed_seconds": 3.4545,
+      "rows": [
+        {
+          "refresh_status": "Cancelled",
+          "refresh_count": 1
+        },
+        {
+          "refresh_status": "Completed",
+          "refresh_count": 4
+        },
+        {
+          "refresh_status": "Failed",
+          "refresh_count": 1
+        }
+      ]
+    },
+    "12_refresh_durations": {
+      "row_count": 6,
+      "elapsed_seconds": 3.2543,
+      "rows": [
+        {
+          "request_id": "ref-bad-time",
+          "duration_seconds": null,
+          "normalized_status": "completed"
+        },
+        {
+          "request_id": "ref-cancel",
+          "duration_seconds": 60,
+          "normalized_status": "cancelled"
+        },
+        {
+          "request_id": "ref-complete",
+          "duration_seconds": 240,
+          "normalized_status": "completed"
+        },
+        {
+          "request_id": "ref-failed",
+          "duration_seconds": 600,
+          "normalized_status": "failed"
+        },
+        {
+          "request_id": "ref-progress",
+          "duration_seconds": 1200,
+          "normalized_status": "completed"
+        },
+        {
+          "request_id": "ref-trunc",
+          "duration_seconds": 240,
+          "normalized_status": "completed"
+        }
+      ]
+    },
+    "13_incomplete_refresh_history": {
+      "row_count": 3,
+      "elapsed_seconds": 2.9965,
+      "rows": [
+        {
+          "scope_key": "c4444444-4444-4444-8444-444444444444",
+          "completeness_status": "complete_empty"
+        },
+        {
+          "scope_key": "c5555555-5555-4555-8555-555555555555",
+          "completeness_status": "unauthorized"
+        },
+        {
+          "scope_key": "c6666666-6666-4666-8666-666666666666",
+          "completeness_status": "truncated"
+        }
+      ]
+    },
+    "14_refreshables_vs_history": {
+      "row_count": 1,
+      "elapsed_seconds": 3.1138,
+      "rows": [
+        {
+          "model_id": "c1111111-1111-4111-8111-111111111111",
+          "refresh_kind": "Dataset",
+          "detailed_refresh_count": 4
+        }
+      ]
+    },
+    "15_models_for_gateway": {
+      "row_count": 2,
+      "elapsed_seconds": 3.9489,
+      "rows": [
+        {
+          "scope_key": "c1111111-1111-4111-8111-111111111111|d1111111-1111-4111-8111-111111111111",
+          "completeness_status": "resolved"
+        },
+        {
+          "scope_key": "c1111111-1111-4111-8111-111111111111|d1111111-1111-4111-8111-111111111111",
+          "completeness_status": "resolved"
+        }
+      ]
+    },
+    "16_gateway_intervals": {
+      "row_count": 4,
+      "elapsed_seconds": 3.4518,
+      "rows": [
+        {
+          "gateway_id": "d1111111-1111-4111-8111-111111111111",
+          "interval_start_at": "2026-12-10 00:00:00.000000Z",
+          "availability_state": "available"
+        },
+        {
+          "gateway_id": "d1111111-1111-4111-8111-111111111111",
+          "interval_start_at": "2026-12-10 01:00:00.000000Z",
+          "availability_state": "unavailable"
+        },
+        {
+          "gateway_id": "d1111111-1111-4111-8111-111111111111",
+          "interval_start_at": "2026-12-10 02:00:00.000000Z",
+          "availability_state": "planned_maintenance"
+        },
+        {
+          "gateway_id": "d2222222-2222-4222-8222-222222222222",
+          "interval_start_at": "2026-12-10 00:00:00.000000Z",
+          "availability_state": "unknown"
+        }
+      ]
+    },
+    "17_capacity_utilization": {
+      "row_count": 3,
+      "elapsed_seconds": 4.4116,
+      "rows": [
+        {
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "interval_start_at": "2026-12-10 00:00:00.000000Z",
+          "eligible_operations": 10,
+          "completeness_status": "complete"
+        },
+        {
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "interval_start_at": "2026-12-10 01:00:00.000000Z",
+          "eligible_operations": 12,
+          "completeness_status": "complete"
+        },
+        {
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "interval_start_at": "2026-12-10 02:00:00.000000Z",
+          "eligible_operations": null,
+          "completeness_status": "missing"
+        }
+      ]
+    },
+    "18_capacity_throttling": {
+      "row_count": 3,
+      "elapsed_seconds": 4.1501,
+      "rows": [
+        {
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "interval_start_at": "2026-12-10 00:00:00.000000Z",
+          "delayed_operations": 0,
+          "rejected_operations": 0
+        },
+        {
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "interval_start_at": "2026-12-10 01:00:00.000000Z",
+          "delayed_operations": 2,
+          "rejected_operations": 1
+        },
+        {
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "interval_start_at": "2026-12-10 02:00:00.000000Z",
+          "delayed_operations": null,
+          "rejected_operations": null
+        }
+      ]
+    },
+    "19_missing_capacity_telemetry": {
+      "row_count": 1,
+      "elapsed_seconds": 3.9444,
+      "rows": [
+        {
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "interval_start_at": "2026-12-10 02:00:00.000000Z",
+          "completeness_status": "missing"
+        }
+      ]
+    },
+    "20_historical_placement": {
+      "row_count": 8,
+      "elapsed_seconds": 4.4762,
+      "rows": [
+        {
+          "assignment_id": "d221d08109d0a184fa0d5cd0b86b5ef0118559c2e30a85bffb5242960ccaf53d",
+          "workspace_key": "c8a2875a832d2410d7f3b0ce028a3407eed29666b689a9b8cfdd4b411057abe9",
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "resolution_status": "resolved",
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-07d1d03e7f2b568517719e0a7aed2baa",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z",
+          "acquired_at": "2026-12-10 10:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "afe3bbd4367664db56a62705daa238f71f22d247e61aa0010fac1d58c69e003c",
+          "transformation_run_id": "sv2-8c28919d9f06da77"
+        },
+        {
+          "assignment_id": "d579e3c569edbe447cb22aa13d880c4c46ba8a0fa3a22f37135586fe7770fd44",
+          "workspace_key": "e9e8f7d9017298e1b6543182e4fa632c1061a57f0fa4392100b11baa91c01e54",
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "resolution_status": "resolved",
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-07d1d03e7f2b568517719e0a7aed2baa",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z",
+          "acquired_at": "2026-12-10 10:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "afe3bbd4367664db56a62705daa238f71f22d247e61aa0010fac1d58c69e003c",
+          "transformation_run_id": "sv2-8c28919d9f06da77"
+        },
+        {
+          "assignment_id": "ecd3522afab32c8eae343592c95d7bb0e537e4810a0a7cdd856dd18c5f813856",
+          "workspace_key": "c8a2875a832d2410d7f3b0ce028a3407eed29666b689a9b8cfdd4b411057abe9",
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "resolution_status": "resolved",
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-31cb325f42510a5b921c8ac76001fa99",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z",
+          "acquired_at": "2026-12-10 10:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "0436eb45dfa0a60be41be62c89f5c9d47262b6259bb1e51514feb7aa0b093133",
+          "transformation_run_id": "sv2-8c28919d9f06da77"
+        },
+        {
+          "assignment_id": "ada0b4b26e13932b29f324a0fa03e0a0defc771a792ed78e3f11d9c797f20bb7",
+          "workspace_key": "e9e8f7d9017298e1b6543182e4fa632c1061a57f0fa4392100b11baa91c01e54",
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "resolution_status": "resolved",
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-31cb325f42510a5b921c8ac76001fa99",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z",
+          "acquired_at": "2026-12-10 10:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "0436eb45dfa0a60be41be62c89f5c9d47262b6259bb1e51514feb7aa0b093133",
+          "transformation_run_id": "sv2-8c28919d9f06da77"
+        },
+        {
+          "assignment_id": "b928bc5bb5d25de3097cf03b3f2ad5dc7f30443796d9c36e8dc36a426671c5e4",
+          "workspace_key": "c8a2875a832d2410d7f3b0ce028a3407eed29666b689a9b8cfdd4b411057abe9",
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "resolution_status": "resolved",
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-63f9c3453f600c9e83515d18657f44e0",
+          "evidence_availability_at": "2026-12-14 10:00:00.000000Z",
+          "acquired_at": "2026-12-14 10:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "c10ec5bc2f716a8be8750efcc8bfe4ffc8f2628b1636c29f00cef231542b98cf",
+          "transformation_run_id": "sv2-8c28919d9f06da77"
+        },
+        {
+          "assignment_id": "930d5433496e4acb9fa405679a1b7595b03330ef8a84a9e2b32a57e5c21d3d40",
+          "workspace_key": "e9e8f7d9017298e1b6543182e4fa632c1061a57f0fa4392100b11baa91c01e54",
+          "capacity_id": null,
+          "resolution_status": "unresolved",
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-63f9c3453f600c9e83515d18657f44e0",
+          "evidence_availability_at": "2026-12-14 10:00:00.000000Z",
+          "acquired_at": "2026-12-14 10:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "c10ec5bc2f716a8be8750efcc8bfe4ffc8f2628b1636c29f00cef231542b98cf",
+          "transformation_run_id": "sv2-8c28919d9f06da77"
+        },
+        {
+          "assignment_id": "0a91693168816c05367792b6eb839ad96a9c98167b3cf882977cb4124135a752",
+          "workspace_key": "c8a2875a832d2410d7f3b0ce028a3407eed29666b689a9b8cfdd4b411057abe9",
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "resolution_status": "resolved",
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-6e420ddd8ab34f6dc65a352693b29393",
+          "evidence_availability_at": "2026-12-14 10:00:00.000000Z",
+          "acquired_at": "2026-12-14 10:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "2db70fc529c4071bc49684d5f484f1095ac557da2ffc092e3267877ed2f1fd21",
+          "transformation_run_id": "sv2-8c28919d9f06da77"
+        },
+        {
+          "assignment_id": "21201d048f49796e06125314f7e9d934e279b77fc1bd13e349ae26dccb318812",
+          "workspace_key": "e9e8f7d9017298e1b6543182e4fa632c1061a57f0fa4392100b11baa91c01e54",
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "resolution_status": "resolved",
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-6e420ddd8ab34f6dc65a352693b29393",
+          "evidence_availability_at": "2026-12-14 10:00:00.000000Z",
+          "acquired_at": "2026-12-14 10:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "2db70fc529c4071bc49684d5f484f1095ac557da2ffc092e3267877ed2f1fd21",
+          "transformation_run_id": "sv2-8c28919d9f06da77"
+        }
+      ]
+    },
+    "21_licenses_by_sku": {
+      "row_count": 2,
+      "elapsed_seconds": 3.9191,
+      "rows": [
+        {
+          "sku_part_number": "POWER_BI_PREMIUM_PER_USER",
+          "assignment_origin_records": 1
+        },
+        {
+          "sku_part_number": "POWER_BI_PRO",
+          "assignment_origin_records": 4
+        }
+      ]
+    },
+    "22_direct_vs_group": {
+      "row_count": 2,
+      "elapsed_seconds": 3.1783,
+      "rows": [
+        {
+          "assignment_source": "group",
+          "origin_records": 2
+        },
+        {
+          "assignment_source": "direct",
+          "origin_records": 3
+        }
+      ]
+    },
+    "23_unique_principals_vs_origins": {
+      "row_count": 1,
+      "elapsed_seconds": 3.287,
+      "rows": [
+        {
+          "canonical_assignments": 3,
+          "origin_records": 5
+        }
+      ]
+    },
+    "24_sku_inventory": {
+      "row_count": 2,
+      "elapsed_seconds": 2.9057,
+      "rows": [
+        {
+          "sku_id": "f8a1db68-be16-40ed-86d5-cb42ce701560",
+          "sku_part_number": "POWER_BI_PREMIUM_PER_USER"
+        },
+        {
+          "sku_id": "6cd5ca0b-6712-9451-4bec-b7f20a95c08c",
+          "sku_part_number": "POWER_BI_PRO"
+        }
+      ]
+    },
+    "25_commercial_by_period": {
+      "row_count": 2,
+      "elapsed_seconds": 2.5447,
+      "rows": [
+        {
+          "expenditure_kind": "capacity",
+          "period_start": "2026-12-01",
+          "amount": "250.00",
+          "currency_code": "USD"
+        },
+        {
+          "expenditure_kind": "license",
+          "period_start": "2026-12-01",
+          "amount": "20.00",
+          "currency_code": "USD"
+        }
+      ]
+    },
+    "26_incidents": {
+      "row_count": 1,
+      "elapsed_seconds": 2.6603,
+      "rows": [
+        {
+          "incident_id": "INC-OPS-1",
+          "severity": 2,
+          "category": "gateway",
+          "opened_at": "2026-12-10 12:00:00.000000Z"
+        }
+      ]
+    },
+    "27_ownership": {
+      "row_count": 3,
+      "elapsed_seconds": 2.9367,
+      "rows": [
+        {
+          "artifact_id": "b1111111-1111-4111-8111-111111111111",
+          "owner_principal_id": "11111111-aaaa-4111-8111-111111111111",
+          "ownership_role": "group",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z"
+        },
+        {
+          "artifact_id": "b1111111-1111-4111-8111-111111111111",
+          "owner_principal_id": "f1111111-1111-4111-8111-111111111111",
+          "ownership_role": "user",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z"
+        },
+        {
+          "artifact_id": "c1111111-1111-4111-8111-111111111111",
+          "owner_principal_id": "f1111111-1111-4111-8111-111111111111",
+          "ownership_role": "user",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z"
+        }
+      ]
+    },
+    "28_exceptions": {
+      "row_count": 2,
+      "elapsed_seconds": 3.2126,
+      "rows": [
+        {
+          "exception_id": "EX-EFFECTIVE",
+          "exception_scope": "a1111111-1111-4111-8111-111111111111",
+          "exception_reason": "Approved temporary sharing"
+        },
+        {
+          "exception_id": "EX-EXPIRED",
+          "exception_scope": "a2222222-2222-4222-8222-222222222222",
+          "exception_reason": "Expired exception"
+        }
+      ]
+    },
+    "29_lifecycle": {
+      "row_count": 3,
+      "elapsed_seconds": 3.2076,
+      "rows": [
+        {
+          "artifact_id": "b1111111-1111-4111-8111-111111111111",
+          "lifecycle_state": "active",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z"
+        },
+        {
+          "artifact_id": "b2222222-2222-4222-8222-222222222222",
+          "lifecycle_state": "active",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z"
+        },
+        {
+          "artifact_id": "b1111111-1111-4111-8111-111111111111",
+          "lifecycle_state": "active",
+          "evidence_availability_at": "2026-12-14 10:00:00.000000Z"
+        }
+      ]
+    },
+    "30_provenance": {
+      "row_count": 28,
+      "elapsed_seconds": 3.053,
+      "rows": [
+        {
+          "source_id": "fabric.admin_workspaces",
+          "origin": "simulated_api",
+          "observation_count": 2
+        },
+        {
+          "source_id": "fabric.tenant_settings",
+          "origin": "simulated_api",
+          "observation_count": 1
+        },
+        {
+          "source_id": "graph.groups",
+          "origin": "simulated_api",
+          "observation_count": 1
+        },
+        {
+          "source_id": "graph.license_details",
+          "origin": "simulated_api",
+          "observation_count": 1
+        },
+        {
+          "source_id": "graph.subscribed_skus",
+          "origin": "simulated_api",
+          "observation_count": 1
+        },
+        {
+          "source_id": "graph.user_license_assignments",
+          "origin": "simulated_api",
+          "observation_count": 2
+        },
+        {
+          "source_id": "graph.users",
+          "origin": "simulated_api",
+          "observation_count": 1
+        },
+        {
+          "source_id": "powerbi.activity_events",
+          "origin": "simulated_api",
+          "observation_count": 7
+        },
+        {
+          "source_id": "powerbi.capacities",
+          "origin": "simulated_api",
+          "observation_count": 1
+        },
+        {
+          "source_id": "powerbi.refresh_history",
+          "origin": "simulated_api",
+          "observation_count": 9
+        },
+        {
+          "source_id": "powerbi.refreshables",
+          "origin": "simulated_api",
+          "observation_count": 1
+        },
+        {
+          "source_id": "powerbi.workspace_scanner",
+          "origin": "simulated_api",
+          "observation_count": 2
+        },
+        {
+          "source_id": "supplementary.adoption_targets",
+          "origin": "supplementary",
+          "observation_count": 1
+        },
+        {
+          "source_id": "supplementary.approved_external_admins",
+          "origin": "supplementary",
+          "observation_count": 1
+        },
+        {
+          "source_id": "supplementary.capacity_expenditure",
+          "origin": "supplementary",
+          "observation_count": 1
+        },
+        {
+          "source_id": "supplementary.capacity_performance",
+          "origin": "supplementary",
+          "observation_count": 1
+        },
+        {
+          "source_id": "supplementary.content_lifecycle",
+          "origin": "supplementary",
+          "observation_count": 2
+        },
+        {
+          "source_id": "supplementary.employment_status",
+          "origin": "supplementary",
+          "observation_count": 1
+        },
+        {
+          "source_id": "supplementary.freshness_requirements",
+          "origin": "supplementary",
+          "observation_count": 1
+        },
+        {
+          "source_id": "supplementary.gateway_architecture",
+          "origin": "supplementary",
+          "observation_count": 1
+        }
+      ]
+    },
+    "31_completeness": {
+      "row_count": 25,
+      "elapsed_seconds": 2.8711,
+      "rows": [
+        {
+          "scope_kind": "attribute",
+          "completeness_status": "missing",
+          "record_count": 1
+        },
+        {
+          "scope_kind": "attribute",
+          "completeness_status": "not_evaluated",
+          "record_count": 9
+        },
+        {
+          "scope_kind": "event",
+          "completeness_status": "duplicate_extraction",
+          "record_count": 1
+        },
+        {
+          "scope_kind": "extraction_window",
+          "completeness_status": "complete",
+          "record_count": 4
+        },
+        {
+          "scope_kind": "extraction_window",
+          "completeness_status": "complete_empty",
+          "record_count": 1
+        },
+        {
+          "scope_kind": "extraction_window",
+          "completeness_status": "failed",
+          "record_count": 1
+        },
+        {
+          "scope_kind": "extraction_window",
+          "completeness_status": "unauthorized",
+          "record_count": 1
+        },
+        {
+          "scope_kind": "gateway_dependency",
+          "completeness_status": "resolved",
+          "record_count": 2
+        },
+        {
+          "scope_kind": "incident",
+          "completeness_status": "complete",
+          "record_count": 2
+        },
+        {
+          "scope_kind": "interval",
+          "completeness_status": "complete",
+          "record_count": 4
+        },
+        {
+          "scope_kind": "interval",
+          "completeness_status": "missing",
+          "record_count": 1
+        },
+        {
+          "scope_kind": "principal",
+          "completeness_status": "complete_empty",
+          "record_count": 1
+        },
+        {
+          "scope_kind": "relationship",
+          "completeness_status": "complete",
+          "record_count": 1
+        },
+        {
+          "scope_kind": "relationship",
+          "completeness_status": "missing",
+          "record_count": 3
+        },
+        {
+          "scope_kind": "relationship",
+          "completeness_status": "partial",
+          "record_count": 3
+        },
+        {
+          "scope_kind": "resource",
+          "completeness_status": "complete",
+          "record_count": 6
+        },
+        {
+          "scope_kind": "resource",
+          "completeness_status": "complete_empty",
+          "record_count": 1
+        },
+        {
+          "scope_kind": "resource",
+          "completeness_status": "truncated",
+          "record_count": 1
+        },
+        {
+          "scope_kind": "resource",
+          "completeness_status": "unauthorized",
+          "record_count": 1
+        },
+        {
+          "scope_kind": "source",
+          "completeness_status": "complete",
+          "record_count": 42
+        }
+      ]
+    },
+    "32_cutoff_comparison": {
+      "row_count": 12,
+      "elapsed_seconds": 2.819,
+      "rows": [
+        {
+          "source_event_id": "evt-create-a",
+          "evidence_availability_at": "2026-12-12 10:00:00.000000Z"
+        },
+        {
+          "source_event_id": "evt-cross",
+          "evidence_availability_at": "2026-12-12 10:00:00.000000Z"
+        },
+        {
+          "source_event_id": "evt-download-a",
+          "evidence_availability_at": "2026-12-12 10:00:00.000000Z"
+        },
+        {
+          "source_event_id": "evt-refresh-a",
+          "evidence_availability_at": "2026-12-12 10:00:00.000000Z"
+        },
+        {
+          "source_event_id": "evt-same-attrs-1",
+          "evidence_availability_at": "2026-12-12 10:00:00.000000Z"
+        },
+        {
+          "source_event_id": "evt-same-attrs-2",
+          "evidence_availability_at": "2026-12-12 10:00:00.000000Z"
+        },
+        {
+          "source_event_id": "evt-share-a",
+          "evidence_availability_at": "2026-12-12 10:00:00.000000Z"
+        },
+        {
+          "source_event_id": "evt-unknown-a",
+          "evidence_availability_at": "2026-12-12 10:00:00.000000Z"
+        },
+        {
+          "source_event_id": "evt-unresolved",
+          "evidence_availability_at": "2026-12-12 10:00:00.000000Z"
+        },
+        {
+          "source_event_id": "evt-view-a",
+          "evidence_availability_at": "2026-12-12 10:00:00.000000Z"
+        },
+        {
+          "source_event_id": "evt-late",
+          "evidence_availability_at": "2026-12-16 10:00:00.000000Z"
+        },
+        {
+          "source_event_id": "evt-aug15",
+          "evidence_availability_at": "2026-12-18 10:00:00.000000Z"
+        }
+      ]
+    }
+  },
+  "operational_cutoff_2026_12_12": {
+    "01_activity_by_operation": {
+      "row_count": 6,
+      "elapsed_seconds": 3.207,
+      "rows": [
+        {
+          "operation_name": "CreateReport",
+          "event_count": 1
+        },
+        {
+          "operation_name": "DownloadReport",
+          "event_count": 1
+        },
+        {
+          "operation_name": "KinfieldUnknownOperation",
+          "event_count": 1
+        },
+        {
+          "operation_name": "RefreshDataset",
+          "event_count": 1
+        },
+        {
+          "operation_name": "ShareReport",
+          "event_count": 1
+        },
+        {
+          "operation_name": "ViewReport",
+          "event_count": 5
+        }
+      ]
+    },
+    "02_activity_by_taxonomy": {
+      "row_count": 5,
+      "elapsed_seconds": 3.6407,
+      "rows": [
+        {
+          "activity_category": "administration_and_governance",
+          "event_count": 1
+        },
+        {
+          "activity_category": "consumption",
+          "event_count": 6
+        },
+        {
+          "activity_category": "creation_and_authoring",
+          "event_count": 1
+        },
+        {
+          "activity_category": "maintenance_and_upkeep",
+          "event_count": 1
+        },
+        {
+          "activity_category": "unclassified",
+          "event_count": 1
+        }
+      ]
+    },
+    "03_consumption_for_report": {
+      "row_count": 4,
+      "elapsed_seconds": 3.2183,
+      "rows": [
+        {
+          "source_event_id": "evt-view-a",
+          "operation_name": "ViewReport",
+          "event_at": "2026-12-11 02:15:00.000000Z"
+        },
+        {
+          "source_event_id": "evt-same-attrs-1",
+          "operation_name": "ViewReport",
+          "event_at": "2026-12-11 09:00:00.000000Z"
+        },
+        {
+          "source_event_id": "evt-same-attrs-2",
+          "operation_name": "ViewReport",
+          "event_at": "2026-12-11 09:00:00.000000Z"
+        },
+        {
+          "source_event_id": "evt-download-a",
+          "operation_name": "DownloadReport",
+          "event_at": "2026-12-11 10:00:00.000000Z"
+        }
+      ]
+    },
+    "04_consumption_for_model": {
+      "row_count": 5,
+      "elapsed_seconds": 3.4336,
+      "rows": [
+        {
+          "source_event_id": "evt-cross",
+          "attribution_kind": "indirect_model",
+          "target_artifact_id": "c1111111-1111-4111-8111-111111111111"
+        },
+        {
+          "source_event_id": "evt-download-a",
+          "attribution_kind": "indirect_model",
+          "target_artifact_id": "c1111111-1111-4111-8111-111111111111"
+        },
+        {
+          "source_event_id": "evt-same-attrs-1",
+          "attribution_kind": "indirect_model",
+          "target_artifact_id": "c1111111-1111-4111-8111-111111111111"
+        },
+        {
+          "source_event_id": "evt-same-attrs-2",
+          "attribution_kind": "indirect_model",
+          "target_artifact_id": "c1111111-1111-4111-8111-111111111111"
+        },
+        {
+          "source_event_id": "evt-view-a",
+          "attribution_kind": "indirect_model",
+          "target_artifact_id": "c1111111-1111-4111-8111-111111111111"
+        }
+      ]
+    },
+    "05_direct_vs_indirect": {
+      "row_count": 5,
+      "elapsed_seconds": 3.7923,
+      "rows": [
+        {
+          "attribution_kind": "direct_model",
+          "attribution_count": 1
+        },
+        {
+          "attribution_kind": "direct_report",
+          "attribution_count": 8
+        },
+        {
+          "attribution_kind": "indirect_model",
+          "attribution_count": 5
+        },
+        {
+          "attribution_kind": "missing_historical_binding",
+          "attribution_count": 1
+        },
+        {
+          "attribution_kind": "unresolved_report",
+          "attribution_count": 1
+        }
+      ]
+    },
+    "06_cross_workspace": {
+      "row_count": 2,
+      "elapsed_seconds": 4.002,
+      "rows": [
+        {
+          "source_event_id": "evt-cross",
+          "workspace_id": "a2222222-2222-4222-8222-222222222222",
+          "target_artifact_id": "b2222222-2222-4222-8222-222222222222"
+        },
+        {
+          "source_event_id": "evt-cross",
+          "workspace_id": "a2222222-2222-4222-8222-222222222222",
+          "target_artifact_id": "c1111111-1111-4111-8111-111111111111"
+        }
+      ]
+    },
+    "07_unclassified": {
+      "row_count": 1,
+      "elapsed_seconds": 3.9086,
+      "rows": [
+        {
+          "source_event_id": "evt-unknown-a",
+          "operation_name": "KinfieldUnknownOperation"
+        }
+      ]
+    },
+    "08_coverage_by_day": {
+      "row_count": 2,
+      "elapsed_seconds": 3.4714,
+      "rows": [
+        {
+          "activity_date": "2026-12-12",
+          "coverage_status": "complete_empty"
+        },
+        {
+          "activity_date": "2026-12-13",
+          "coverage_status": "unauthorized"
+        }
+      ]
+    },
+    "09_recovered_activity": {
+      "row_count": 0,
+      "elapsed_seconds": 3.3673,
+      "rows": []
+    },
+    "10_refresh_for_model": {
+      "row_count": 3,
+      "elapsed_seconds": 3.2945,
+      "rows": [
+        {
+          "request_id": "ref-complete",
+          "refresh_status": "Completed",
+          "started_at": "2026-12-11 01:00:00.000000Z",
+          "ended_at": "2026-12-11 01:04:00.000000Z"
+        },
+        {
+          "request_id": "ref-cancel",
+          "refresh_status": "Cancelled",
+          "started_at": "2026-12-11 03:30:00.000000Z",
+          "ended_at": "2026-12-11 03:31:00.000000Z"
+        },
+        {
+          "request_id": "ref-bad-time",
+          "refresh_status": "Completed",
+          "started_at": "2026-12-11 05:00:00.000000Z",
+          "ended_at": "2026-12-11 04:00:00.000000Z"
+        }
+      ]
+    },
+    "11_completed_failed_refresh": {
+      "row_count": 3,
+      "elapsed_seconds": 2.9358,
+      "rows": [
+        {
+          "refresh_status": "Cancelled",
+          "refresh_count": 1
+        },
+        {
+          "refresh_status": "Completed",
+          "refresh_count": 3
+        },
+        {
+          "refresh_status": "Failed",
+          "refresh_count": 1
+        }
+      ]
+    },
+    "12_refresh_durations": {
+      "row_count": 5,
+      "elapsed_seconds": 2.933,
+      "rows": [
+        {
+          "request_id": "ref-bad-time",
+          "duration_seconds": null,
+          "normalized_status": "completed"
+        },
+        {
+          "request_id": "ref-cancel",
+          "duration_seconds": 60,
+          "normalized_status": "cancelled"
+        },
+        {
+          "request_id": "ref-complete",
+          "duration_seconds": 240,
+          "normalized_status": "completed"
+        },
+        {
+          "request_id": "ref-failed",
+          "duration_seconds": 600,
+          "normalized_status": "failed"
+        },
+        {
+          "request_id": "ref-trunc",
+          "duration_seconds": 240,
+          "normalized_status": "completed"
+        }
+      ]
+    },
+    "13_incomplete_refresh_history": {
+      "row_count": 3,
+      "elapsed_seconds": 3.0113,
+      "rows": [
+        {
+          "scope_key": "c4444444-4444-4444-8444-444444444444",
+          "completeness_status": "complete_empty"
+        },
+        {
+          "scope_key": "c5555555-5555-4555-8555-555555555555",
+          "completeness_status": "unauthorized"
+        },
+        {
+          "scope_key": "c6666666-6666-4666-8666-666666666666",
+          "completeness_status": "truncated"
+        }
+      ]
+    },
+    "14_refreshables_vs_history": {
+      "row_count": 1,
+      "elapsed_seconds": 3.3636,
+      "rows": [
+        {
+          "model_id": "c1111111-1111-4111-8111-111111111111",
+          "refresh_kind": "Dataset",
+          "detailed_refresh_count": 3
+        }
+      ]
+    },
+    "15_models_for_gateway": {
+      "row_count": 1,
+      "elapsed_seconds": 3.4769,
+      "rows": [
+        {
+          "scope_key": "c1111111-1111-4111-8111-111111111111|d1111111-1111-4111-8111-111111111111",
+          "completeness_status": "resolved"
+        }
+      ]
+    },
+    "16_gateway_intervals": {
+      "row_count": 4,
+      "elapsed_seconds": 3.4679,
+      "rows": [
+        {
+          "gateway_id": "d1111111-1111-4111-8111-111111111111",
+          "interval_start_at": "2026-12-10 00:00:00.000000Z",
+          "availability_state": "available"
+        },
+        {
+          "gateway_id": "d1111111-1111-4111-8111-111111111111",
+          "interval_start_at": "2026-12-10 01:00:00.000000Z",
+          "availability_state": "unavailable"
+        },
+        {
+          "gateway_id": "d1111111-1111-4111-8111-111111111111",
+          "interval_start_at": "2026-12-10 02:00:00.000000Z",
+          "availability_state": "planned_maintenance"
+        },
+        {
+          "gateway_id": "d2222222-2222-4222-8222-222222222222",
+          "interval_start_at": "2026-12-10 00:00:00.000000Z",
+          "availability_state": "unknown"
+        }
+      ]
+    },
+    "17_capacity_utilization": {
+      "row_count": 3,
+      "elapsed_seconds": 6.247,
+      "rows": [
+        {
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "interval_start_at": "2026-12-10 00:00:00.000000Z",
+          "eligible_operations": 10,
+          "completeness_status": "complete"
+        },
+        {
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "interval_start_at": "2026-12-10 01:00:00.000000Z",
+          "eligible_operations": 12,
+          "completeness_status": "complete"
+        },
+        {
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "interval_start_at": "2026-12-10 02:00:00.000000Z",
+          "eligible_operations": null,
+          "completeness_status": "missing"
+        }
+      ]
+    },
+    "18_capacity_throttling": {
+      "row_count": 3,
+      "elapsed_seconds": 4.6309,
+      "rows": [
+        {
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "interval_start_at": "2026-12-10 00:00:00.000000Z",
+          "delayed_operations": 0,
+          "rejected_operations": 0
+        },
+        {
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "interval_start_at": "2026-12-10 01:00:00.000000Z",
+          "delayed_operations": 2,
+          "rejected_operations": 1
+        },
+        {
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "interval_start_at": "2026-12-10 02:00:00.000000Z",
+          "delayed_operations": null,
+          "rejected_operations": null
+        }
+      ]
+    },
+    "19_missing_capacity_telemetry": {
+      "row_count": 1,
+      "elapsed_seconds": 4.2129,
+      "rows": [
+        {
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "interval_start_at": "2026-12-10 02:00:00.000000Z",
+          "completeness_status": "missing"
+        }
+      ]
+    },
+    "20_historical_placement": {
+      "row_count": 4,
+      "elapsed_seconds": 3.795,
+      "rows": [
+        {
+          "assignment_id": "d221d08109d0a184fa0d5cd0b86b5ef0118559c2e30a85bffb5242960ccaf53d",
+          "workspace_key": "c8a2875a832d2410d7f3b0ce028a3407eed29666b689a9b8cfdd4b411057abe9",
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "resolution_status": "resolved",
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-07d1d03e7f2b568517719e0a7aed2baa",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z",
+          "acquired_at": "2026-12-10 10:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "afe3bbd4367664db56a62705daa238f71f22d247e61aa0010fac1d58c69e003c",
+          "transformation_run_id": "sv2-8c28919d9f06da77"
+        },
+        {
+          "assignment_id": "d579e3c569edbe447cb22aa13d880c4c46ba8a0fa3a22f37135586fe7770fd44",
+          "workspace_key": "e9e8f7d9017298e1b6543182e4fa632c1061a57f0fa4392100b11baa91c01e54",
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "resolution_status": "resolved",
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-07d1d03e7f2b568517719e0a7aed2baa",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z",
+          "acquired_at": "2026-12-10 10:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "afe3bbd4367664db56a62705daa238f71f22d247e61aa0010fac1d58c69e003c",
+          "transformation_run_id": "sv2-8c28919d9f06da77"
+        },
+        {
+          "assignment_id": "ecd3522afab32c8eae343592c95d7bb0e537e4810a0a7cdd856dd18c5f813856",
+          "workspace_key": "c8a2875a832d2410d7f3b0ce028a3407eed29666b689a9b8cfdd4b411057abe9",
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "resolution_status": "resolved",
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-31cb325f42510a5b921c8ac76001fa99",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z",
+          "acquired_at": "2026-12-10 10:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "0436eb45dfa0a60be41be62c89f5c9d47262b6259bb1e51514feb7aa0b093133",
+          "transformation_run_id": "sv2-8c28919d9f06da77"
+        },
+        {
+          "assignment_id": "ada0b4b26e13932b29f324a0fa03e0a0defc771a792ed78e3f11d9c797f20bb7",
+          "workspace_key": "e9e8f7d9017298e1b6543182e4fa632c1061a57f0fa4392100b11baa91c01e54",
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "resolution_status": "resolved",
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-31cb325f42510a5b921c8ac76001fa99",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z",
+          "acquired_at": "2026-12-10 10:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "0436eb45dfa0a60be41be62c89f5c9d47262b6259bb1e51514feb7aa0b093133",
+          "transformation_run_id": "sv2-8c28919d9f06da77"
+        }
+      ]
+    },
+    "21_licenses_by_sku": {
+      "row_count": 2,
+      "elapsed_seconds": 3.5895,
+      "rows": [
+        {
+          "sku_part_number": "POWER_BI_PREMIUM_PER_USER",
+          "assignment_origin_records": 1
+        },
+        {
+          "sku_part_number": "POWER_BI_PRO",
+          "assignment_origin_records": 4
+        }
+      ]
+    },
+    "22_direct_vs_group": {
+      "row_count": 2,
+      "elapsed_seconds": 4.821,
+      "rows": [
+        {
+          "assignment_source": "group",
+          "origin_records": 2
+        },
+        {
+          "assignment_source": "direct",
+          "origin_records": 3
+        }
+      ]
+    },
+    "23_unique_principals_vs_origins": {
+      "row_count": 1,
+      "elapsed_seconds": 4.3495,
+      "rows": [
+        {
+          "canonical_assignments": 3,
+          "origin_records": 5
+        }
+      ]
+    },
+    "24_sku_inventory": {
+      "row_count": 2,
+      "elapsed_seconds": 3.3422,
+      "rows": [
+        {
+          "sku_id": "f8a1db68-be16-40ed-86d5-cb42ce701560",
+          "sku_part_number": "POWER_BI_PREMIUM_PER_USER"
+        },
+        {
+          "sku_id": "6cd5ca0b-6712-9451-4bec-b7f20a95c08c",
+          "sku_part_number": "POWER_BI_PRO"
+        }
+      ]
+    },
+    "25_commercial_by_period": {
+      "row_count": 2,
+      "elapsed_seconds": 3.358,
+      "rows": [
+        {
+          "expenditure_kind": "capacity",
+          "period_start": "2026-12-01",
+          "amount": "250.00",
+          "currency_code": "USD"
+        },
+        {
+          "expenditure_kind": "license",
+          "period_start": "2026-12-01",
+          "amount": "20.00",
+          "currency_code": "USD"
+        }
+      ]
+    },
+    "26_incidents": {
+      "row_count": 0,
+      "elapsed_seconds": 3.2964,
+      "rows": []
+    },
+    "27_ownership": {
+      "row_count": 3,
+      "elapsed_seconds": 3.2676,
+      "rows": [
+        {
+          "artifact_id": "b1111111-1111-4111-8111-111111111111",
+          "owner_principal_id": "11111111-aaaa-4111-8111-111111111111",
+          "ownership_role": "group",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z"
+        },
+        {
+          "artifact_id": "b1111111-1111-4111-8111-111111111111",
+          "owner_principal_id": "f1111111-1111-4111-8111-111111111111",
+          "ownership_role": "user",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z"
+        },
+        {
+          "artifact_id": "c1111111-1111-4111-8111-111111111111",
+          "owner_principal_id": "f1111111-1111-4111-8111-111111111111",
+          "ownership_role": "user",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z"
+        }
+      ]
+    },
+    "28_exceptions": {
+      "row_count": 2,
+      "elapsed_seconds": 5.3642,
+      "rows": [
+        {
+          "exception_id": "EX-EFFECTIVE",
+          "exception_scope": "a1111111-1111-4111-8111-111111111111",
+          "exception_reason": "Approved temporary sharing"
+        },
+        {
+          "exception_id": "EX-EXPIRED",
+          "exception_scope": "a2222222-2222-4222-8222-222222222222",
+          "exception_reason": "Expired exception"
+        }
+      ]
+    },
+    "29_lifecycle": {
+      "row_count": 2,
+      "elapsed_seconds": 3.345,
+      "rows": [
+        {
+          "artifact_id": "b1111111-1111-4111-8111-111111111111",
+          "lifecycle_state": "active",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z"
+        },
+        {
+          "artifact_id": "b2222222-2222-4222-8222-222222222222",
+          "lifecycle_state": "active",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z"
+        }
+      ]
+    },
+    "30_provenance": {
+      "row_count": 28,
+      "elapsed_seconds": 3.2466,
+      "rows": [
+        {
+          "source_id": "fabric.admin_workspaces",
+          "origin": "simulated_api",
+          "observation_count": 1
+        },
+        {
+          "source_id": "fabric.tenant_settings",
+          "origin": "simulated_api",
+          "observation_count": 1
+        },
+        {
+          "source_id": "graph.groups",
+          "origin": "simulated_api",
+          "observation_count": 1
+        },
+        {
+          "source_id": "graph.license_details",
+          "origin": "simulated_api",
+          "observation_count": 1
+        },
+        {
+          "source_id": "graph.subscribed_skus",
+          "origin": "simulated_api",
+          "observation_count": 1
+        },
+        {
+          "source_id": "graph.user_license_assignments",
+          "origin": "simulated_api",
+          "observation_count": 1
+        },
+        {
+          "source_id": "graph.users",
+          "origin": "simulated_api",
+          "observation_count": 1
+        },
+        {
+          "source_id": "powerbi.activity_events",
+          "origin": "simulated_api",
+          "observation_count": 5
+        },
+        {
+          "source_id": "powerbi.capacities",
+          "origin": "simulated_api",
+          "observation_count": 1
+        },
+        {
+          "source_id": "powerbi.refresh_history",
+          "origin": "simulated_api",
+          "observation_count": 8
+        },
+        {
+          "source_id": "powerbi.refreshables",
+          "origin": "simulated_api",
+          "observation_count": 1
+        },
+        {
+          "source_id": "powerbi.workspace_scanner",
+          "origin": "simulated_api",
+          "observation_count": 1
+        },
+        {
+          "source_id": "supplementary.adoption_targets",
+          "origin": "supplementary",
+          "observation_count": 1
+        },
+        {
+          "source_id": "supplementary.approved_external_admins",
+          "origin": "supplementary",
+          "observation_count": 1
+        },
+        {
+          "source_id": "supplementary.capacity_expenditure",
+          "origin": "supplementary",
+          "observation_count": 1
+        },
+        {
+          "source_id": "supplementary.capacity_performance",
+          "origin": "supplementary",
+          "observation_count": 1
+        },
+        {
+          "source_id": "supplementary.content_lifecycle",
+          "origin": "supplementary",
+          "observation_count": 1
+        },
+        {
+          "source_id": "supplementary.employment_status",
+          "origin": "supplementary",
+          "observation_count": 1
+        },
+        {
+          "source_id": "supplementary.freshness_requirements",
+          "origin": "supplementary",
+          "observation_count": 1
+        },
+        {
+          "source_id": "supplementary.gateway_architecture",
+          "origin": "supplementary",
+          "observation_count": 1
+        }
+      ]
+    },
+    "31_completeness": {
+      "row_count": 23,
+      "elapsed_seconds": 3.3987,
+      "rows": [
+        {
+          "scope_kind": "attribute",
+          "completeness_status": "not_evaluated",
+          "record_count": 9
+        },
+        {
+          "scope_kind": "event",
+          "completeness_status": "duplicate_extraction",
+          "record_count": 1
+        },
+        {
+          "scope_kind": "extraction_window",
+          "completeness_status": "complete",
+          "record_count": 2
+        },
+        {
+          "scope_kind": "extraction_window",
+          "completeness_status": "complete_empty",
+          "record_count": 1
+        },
+        {
+          "scope_kind": "extraction_window",
+          "completeness_status": "failed",
+          "record_count": 1
+        },
+        {
+          "scope_kind": "extraction_window",
+          "completeness_status": "unauthorized",
+          "record_count": 1
+        },
+        {
+          "scope_kind": "gateway_dependency",
+          "completeness_status": "resolved",
+          "record_count": 1
+        },
+        {
+          "scope_kind": "incident",
+          "completeness_status": "complete",
+          "record_count": 1
+        },
+        {
+          "scope_kind": "interval",
+          "completeness_status": "complete",
+          "record_count": 4
+        },
+        {
+          "scope_kind": "interval",
+          "completeness_status": "missing",
+          "record_count": 1
+        },
+        {
+          "scope_kind": "relationship",
+          "completeness_status": "complete",
+          "record_count": 1
+        },
+        {
+          "scope_kind": "relationship",
+          "completeness_status": "missing",
+          "record_count": 1
+        },
+        {
+          "scope_kind": "relationship",
+          "completeness_status": "partial",
+          "record_count": 3
+        },
+        {
+          "scope_kind": "resource",
+          "completeness_status": "complete",
+          "record_count": 5
+        },
+        {
+          "scope_kind": "resource",
+          "completeness_status": "complete_empty",
+          "record_count": 1
+        },
+        {
+          "scope_kind": "resource",
+          "completeness_status": "truncated",
+          "record_count": 1
+        },
+        {
+          "scope_kind": "resource",
+          "completeness_status": "unauthorized",
+          "record_count": 1
+        },
+        {
+          "scope_kind": "source",
+          "completeness_status": "complete",
+          "record_count": 34
+        },
+        {
+          "scope_kind": "source",
+          "completeness_status": "failed",
+          "record_count": 1
+        },
+        {
+          "scope_kind": "source",
+          "completeness_status": "partial",
+          "record_count": 1
+        }
+      ]
+    },
+    "32_cutoff_comparison": {
+      "row_count": 10,
+      "elapsed_seconds": 3.0695,
+      "rows": [
+        {
+          "source_event_id": "evt-create-a",
+          "evidence_availability_at": "2026-12-12 10:00:00.000000Z"
+        },
+        {
+          "source_event_id": "evt-cross",
+          "evidence_availability_at": "2026-12-12 10:00:00.000000Z"
+        },
+        {
+          "source_event_id": "evt-download-a",
+          "evidence_availability_at": "2026-12-12 10:00:00.000000Z"
+        },
+        {
+          "source_event_id": "evt-refresh-a",
+          "evidence_availability_at": "2026-12-12 10:00:00.000000Z"
+        },
+        {
+          "source_event_id": "evt-same-attrs-1",
+          "evidence_availability_at": "2026-12-12 10:00:00.000000Z"
+        },
+        {
+          "source_event_id": "evt-same-attrs-2",
+          "evidence_availability_at": "2026-12-12 10:00:00.000000Z"
+        },
+        {
+          "source_event_id": "evt-share-a",
+          "evidence_availability_at": "2026-12-12 10:00:00.000000Z"
+        },
+        {
+          "source_event_id": "evt-unknown-a",
+          "evidence_availability_at": "2026-12-12 10:00:00.000000Z"
+        },
+        {
+          "source_event_id": "evt-unresolved",
+          "evidence_availability_at": "2026-12-12 10:00:00.000000Z"
+        },
+        {
+          "source_event_id": "evt-view-a",
+          "evidence_availability_at": "2026-12-12 10:00:00.000000Z"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "01_activity_by_operation": {
+      "row_count": 2,
+      "elapsed_seconds": 4.4774,
+      "rows": [
+        {
+          "operation_name": "CreateReport",
+          "event_count": 3
+        },
+        {
+          "operation_name": "ViewReport",
+          "event_count": 3
+        }
+      ]
+    },
+    "02_activity_by_taxonomy": {
+      "row_count": 2,
+      "elapsed_seconds": 3.2477,
+      "rows": [
+        {
+          "activity_category": "consumption",
+          "event_count": 3
+        },
+        {
+          "activity_category": "creation_and_authoring",
+          "event_count": 3
+        }
+      ]
+    },
+    "03_consumption_for_report": {
+      "row_count": 0,
+      "elapsed_seconds": 3.2159,
+      "rows": []
+    },
+    "04_consumption_for_model": {
+      "row_count": 0,
+      "elapsed_seconds": 3.3512,
+      "rows": []
+    },
+    "05_direct_vs_indirect": {
+      "row_count": 2,
+      "elapsed_seconds": 3.6851,
+      "rows": [
+        {
+          "attribution_kind": "direct_report",
+          "attribution_count": 6
+        },
+        {
+          "attribution_kind": "missing_historical_binding",
+          "attribution_count": 3
+        }
+      ]
+    },
+    "06_cross_workspace": {
+      "row_count": 0,
+      "elapsed_seconds": 2.8345,
+      "rows": []
+    },
+    "07_unclassified": {
+      "row_count": 0,
+      "elapsed_seconds": 2.5958,
+      "rows": []
+    },
+    "08_coverage_by_day": {
+      "row_count": 1,
+      "elapsed_seconds": 2.957,
+      "rows": [
+        {
+          "activity_date": "2026-12-15",
+          "coverage_status": "complete"
+        }
+      ]
+    },
+    "09_recovered_activity": {
+      "row_count": 0,
+      "elapsed_seconds": 2.651,
+      "rows": []
+    },
+    "10_refresh_for_model": {
+      "row_count": 0,
+      "elapsed_seconds": 2.7176,
+      "rows": []
+    },
+    "11_completed_failed_refresh": {
+      "row_count": 1,
+      "elapsed_seconds": 2.7817,
+      "rows": [
+        {
+          "refresh_status": "Completed",
+          "refresh_count": 6
+        }
+      ]
+    },
+    "12_refresh_durations": {
+      "row_count": 6,
+      "elapsed_seconds": 2.6405,
+      "rows": [
+        {
+          "request_id": "00414d62-8909-537e-3f1a-ac5b2b5d0cf7",
+          "duration_seconds": 240,
+          "normalized_status": "completed"
+        },
+        {
+          "request_id": "3fb0c37c-72b4-5cf4-ca56-7af01ccd66d3",
+          "duration_seconds": 240,
+          "normalized_status": "completed"
+        },
+        {
+          "request_id": "6fcdc4ef-3b4f-1e2c-7320-56b6e704fd92",
+          "duration_seconds": 240,
+          "normalized_status": "completed"
+        },
+        {
+          "request_id": "768305fe-49ff-17c0-a02b-b4c24b41bab5",
+          "duration_seconds": 240,
+          "normalized_status": "completed"
+        },
+        {
+          "request_id": "f1c9198d-d6a3-120c-de31-81442b1f4363",
+          "duration_seconds": 240,
+          "normalized_status": "completed"
+        },
+        {
+          "request_id": "fd095395-3543-412f-f790-432dd31bab6c",
+          "duration_seconds": 240,
+          "normalized_status": "completed"
+        }
+      ]
+    },
+    "13_incomplete_refresh_history": {
+      "row_count": 3,
+      "elapsed_seconds": 2.6122,
+      "rows": [
+        {
+          "scope_key": "574edcf1-7844-540b-386e-745cc0ac5c40",
+          "completeness_status": "unauthorized"
+        },
+        {
+          "scope_key": "7d80da8d-051b-e529-b637-796328910224",
+          "completeness_status": "unauthorized"
+        },
+        {
+          "scope_key": "e4c060c4-0d70-24b4-2b1a-f979b4ad1ebd",
+          "completeness_status": "unauthorized"
+        }
+      ]
+    },
+    "14_refreshables_vs_history": {
+      "row_count": 9,
+      "elapsed_seconds": 2.4396,
+      "rows": [
+        {
+          "model_id": "0c3c9d75-06b5-d6d8-29a8-ff801b7f11c6",
+          "refresh_kind": "Dataset",
+          "detailed_refresh_count": 1
+        },
+        {
+          "model_id": "b541db2e-edf1-0f6e-f563-d207e69c2ceb",
+          "refresh_kind": "Dataset",
+          "detailed_refresh_count": 1
+        },
+        {
+          "model_id": "e40f9075-db46-c6dd-fcba-8dc5736cc318",
+          "refresh_kind": "Dataset",
+          "detailed_refresh_count": 1
+        },
+        {
+          "model_id": "7d80da8d-051b-e529-b637-796328910224",
+          "refresh_kind": "Dataset",
+          "detailed_refresh_count": 0
+        },
+        {
+          "model_id": "d9ac5a1e-6b46-581a-3868-e492850b1ae6",
+          "refresh_kind": "Dataset",
+          "detailed_refresh_count": 1
+        },
+        {
+          "model_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+          "refresh_kind": "Dataset",
+          "detailed_refresh_count": 1
+        },
+        {
+          "model_id": "e4c060c4-0d70-24b4-2b1a-f979b4ad1ebd",
+          "refresh_kind": "Dataset",
+          "detailed_refresh_count": 0
+        },
+        {
+          "model_id": "22029be0-0c14-64a3-9fa5-aa231aa78744",
+          "refresh_kind": "Dataset",
+          "detailed_refresh_count": 1
+        },
+        {
+          "model_id": "574edcf1-7844-540b-386e-745cc0ac5c40",
+          "refresh_kind": "Dataset",
+          "detailed_refresh_count": 0
+        }
+      ]
+    },
+    "15_models_for_gateway": {
+      "row_count": 0,
+      "elapsed_seconds": 2.3722,
+      "rows": []
+    },
+    "16_gateway_intervals": {
+      "row_count": 1,
+      "elapsed_seconds": 2.7456,
+      "rows": [
+        {
+          "gateway_id": "dddddddd-dddd-dddd-dddd-dddddddddddd",
+          "interval_start_at": "2026-04-02 00:00:00.000000Z",
+          "availability_state": "available"
+        }
+      ]
+    },
+    "17_capacity_utilization": {
+      "row_count": 1,
+      "elapsed_seconds": 2.7719,
+      "rows": [
+        {
+          "capacity_id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+          "interval_start_at": "2026-04-02 00:00:00.000000Z",
+          "eligible_operations": 11,
+          "completeness_status": "complete"
+        }
+      ]
+    },
+    "18_capacity_throttling": {
+      "row_count": 1,
+      "elapsed_seconds": 2.6591,
+      "rows": [
+        {
+          "capacity_id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+          "interval_start_at": "2026-04-02 00:00:00.000000Z",
+          "delayed_operations": 1,
+          "rejected_operations": 0
+        }
+      ]
+    },
+    "19_missing_capacity_telemetry": {
+      "row_count": 0,
+      "elapsed_seconds": 2.7455,
+      "rows": []
+    },
+    "20_historical_placement": {
+      "row_count": 9,
+      "elapsed_seconds": 2.7159,
+      "rows": [
+        {
+          "assignment_id": "141301e18e6b5a885761ec1dbda071bdd4ad5880642dabc9f0e2903883368ae2",
+          "workspace_key": "4f8392fcde5741452cd004c9cc44759fee4ebb4028d3a96664e13788b23687f2",
+          "capacity_id": "6d0e541e-6b60-8ca6-2409-f11dc553b7b3",
+          "resolution_status": "resolved",
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-9d7032704f846506c8b397a752d17b24",
+          "evidence_availability_at": "2026-12-15 12:00:00.000000Z",
+          "acquired_at": "2026-12-15 12:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "ebed805692d290e59e7c5b6eacbbe3fb3bc4728b69f4150e834c628dfdfbf4c5",
+          "transformation_run_id": "sv2-6616577c216ef2d1"
+        },
+        {
+          "assignment_id": "306a0ec0e8bfa264c9b5232d809151664f923705e8eaa07f066e31a69e7a361b",
+          "workspace_key": "144a5214aaff8b705bf8b14b0b4229e6388598444812a0ba232a1e2919c1f165",
+          "capacity_id": "6d0e541e-6b60-8ca6-2409-f11dc553b7b3",
+          "resolution_status": "resolved",
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-9d7032704f846506c8b397a752d17b24",
+          "evidence_availability_at": "2026-12-15 12:00:00.000000Z",
+          "acquired_at": "2026-12-15 12:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "ebed805692d290e59e7c5b6eacbbe3fb3bc4728b69f4150e834c628dfdfbf4c5",
+          "transformation_run_id": "sv2-6616577c216ef2d1"
+        },
+        {
+          "assignment_id": "c0df956fbc48ad79b8f8b05116b2c6e5c4e3caea347f781328bab6aad06cc548",
+          "workspace_key": "0de64a64b3cf730f5275f029d5dd704ec5da3f7c6386b10dd88ae3d90f8298bc",
+          "capacity_id": "6d0e541e-6b60-8ca6-2409-f11dc553b7b3",
+          "resolution_status": "resolved",
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-9d7032704f846506c8b397a752d17b24",
+          "evidence_availability_at": "2026-12-15 12:00:00.000000Z",
+          "acquired_at": "2026-12-15 12:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "ebed805692d290e59e7c5b6eacbbe3fb3bc4728b69f4150e834c628dfdfbf4c5",
+          "transformation_run_id": "sv2-6616577c216ef2d1"
+        },
+        {
+          "assignment_id": "b036b9edb9b92b4bdf599a6d02e1817e0ef9eaa81944bd8f6c37316f2e7fafaf",
+          "workspace_key": "0de64a64b3cf730f5275f029d5dd704ec5da3f7c6386b10dd88ae3d90f8298bc",
+          "capacity_id": null,
+          "resolution_status": "unresolved",
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-a807c84bedb0f87bbb1df5d97544f224",
+          "evidence_availability_at": "2026-12-15 12:00:00.000000Z",
+          "acquired_at": "2026-12-15 12:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "f18bc1078f78b96b6d208e732fa2d8c02f37462aae3c3d5a1234371d67c773f1",
+          "transformation_run_id": "sv2-6616577c216ef2d1"
+        },
+        {
+          "assignment_id": "d4ca4ed843e7c7566c58da282998fc027be707eb658d798b7caf5f784c6307a1",
+          "workspace_key": "4f8392fcde5741452cd004c9cc44759fee4ebb4028d3a96664e13788b23687f2",
+          "capacity_id": "6d0e541e-6b60-8ca6-2409-f11dc553b7b3",
+          "resolution_status": "resolved",
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-b05a5594484b4f5d6950cfc985e59ba1",
+          "evidence_availability_at": "2026-12-15 12:00:00.000000Z",
+          "acquired_at": "2026-12-15 12:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "028e1844cfcfc8158a552b2162b069c6c9c89b5413d8ad5238f1dd3cfde1242f",
+          "transformation_run_id": "sv2-6616577c216ef2d1"
+        },
+        {
+          "assignment_id": "d436c420af578721172be4932666aca863be7ea869c29c1e78e0f157ba91d81c",
+          "workspace_key": "144a5214aaff8b705bf8b14b0b4229e6388598444812a0ba232a1e2919c1f165",
+          "capacity_id": "6d0e541e-6b60-8ca6-2409-f11dc553b7b3",
+          "resolution_status": "resolved",
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-b05a5594484b4f5d6950cfc985e59ba1",
+          "evidence_availability_at": "2026-12-15 12:00:00.000000Z",
+          "acquired_at": "2026-12-15 12:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "028e1844cfcfc8158a552b2162b069c6c9c89b5413d8ad5238f1dd3cfde1242f",
+          "transformation_run_id": "sv2-6616577c216ef2d1"
+        },
+        {
+          "assignment_id": "9430d635e156a8d274cb8ed61c410183edd5e50156b9f494c4617b52abecc68d",
+          "workspace_key": "0de64a64b3cf730f5275f029d5dd704ec5da3f7c6386b10dd88ae3d90f8298bc",
+          "capacity_id": "6d0e541e-6b60-8ca6-2409-f11dc553b7b3",
+          "resolution_status": "resolved",
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-b05a5594484b4f5d6950cfc985e59ba1",
+          "evidence_availability_at": "2026-12-15 12:00:00.000000Z",
+          "acquired_at": "2026-12-15 12:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "028e1844cfcfc8158a552b2162b069c6c9c89b5413d8ad5238f1dd3cfde1242f",
+          "transformation_run_id": "sv2-6616577c216ef2d1"
+        },
+        {
+          "assignment_id": "be6d9e4bc693b4c880937d2426feb8ff9660e4683a35527970369ed13c18496d",
+          "workspace_key": "4f8392fcde5741452cd004c9cc44759fee4ebb4028d3a96664e13788b23687f2",
+          "capacity_id": null,
+          "resolution_status": "unresolved",
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-b26cd710d0f0ebd73fd138b033ede38b",
+          "evidence_availability_at": "2026-12-15 12:00:00.000000Z",
+          "acquired_at": "2026-12-15 12:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "cddea4477febd0a21e7cb949952ca1c6bbb8482a80f391354c6a716e49affd20",
+          "transformation_run_id": "sv2-6616577c216ef2d1"
+        },
+        {
+          "assignment_id": "fc45d1a87938ec8cf77d71d19db023d88fec11d2c1fd467b9702768b0f35e284",
+          "workspace_key": "144a5214aaff8b705bf8b14b0b4229e6388598444812a0ba232a1e2919c1f165",
+          "capacity_id": null,
+          "resolution_status": "unresolved",
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-b26cd710d0f0ebd73fd138b033ede38b",
+          "evidence_availability_at": "2026-12-15 12:00:00.000000Z",
+          "acquired_at": "2026-12-15 12:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "cddea4477febd0a21e7cb949952ca1c6bbb8482a80f391354c6a716e49affd20",
+          "transformation_run_id": "sv2-6616577c216ef2d1"
+        }
+      ]
+    },
+    "21_licenses_by_sku": {
+      "row_count": 1,
+      "elapsed_seconds": 2.4343,
+      "rows": [
+        {
+          "sku_part_number": "POWER_BI_PRO",
+          "assignment_origin_records": 3
+        }
+      ]
+    },
+    "22_direct_vs_group": {
+      "row_count": 1,
+      "elapsed_seconds": 2.5631,
+      "rows": [
+        {
+          "assignment_source": "direct",
+          "origin_records": 3
+        }
+      ]
+    },
+    "23_unique_principals_vs_origins": {
+      "row_count": 1,
+      "elapsed_seconds": 2.5996,
+      "rows": [
+        {
+          "canonical_assignments": 3,
+          "origin_records": 3
+        }
+      ]
+    },
+    "24_sku_inventory": {
+      "row_count": 1,
+      "elapsed_seconds": 2.3591,
+      "rows": [
+        {
+          "sku_id": "6cd5ca0b-6712-9451-4bec-b7f20a95c08c",
+          "sku_part_number": "POWER_BI_PRO"
+        }
+      ]
+    },
+    "25_commercial_by_period": {
+      "row_count": 2,
+      "elapsed_seconds": 2.759,
+      "rows": [
+        {
+          "expenditure_kind": "capacity",
+          "period_start": "2026-04-01",
+          "amount": "250.00",
+          "currency_code": "USD"
+        },
+        {
+          "expenditure_kind": "license",
+          "period_start": "2026-04-01",
+          "amount": "100.00",
+          "currency_code": "USD"
+        }
+      ]
+    },
+    "26_incidents": {
+      "row_count": 1,
+      "elapsed_seconds": 3.3519,
+      "rows": [
+        {
+          "incident_id": "INC-SMOKE-1",
+          "severity": 3,
+          "category": "refresh",
+          "opened_at": "2026-04-02 12:00:00.000000Z"
+        }
+      ]
+    },
+    "27_ownership": {
+      "row_count": 1,
+      "elapsed_seconds": 3.0729,
+      "rows": [
+        {
+          "artifact_id": "22222222-2222-2222-2222-222222222222",
+          "owner_principal_id": "55555555-5555-5555-5555-555555555555",
+          "ownership_role": "user",
+          "evidence_availability_at": "2026-12-15 12:00:00.000000Z"
+        }
+      ]
+    },
+    "28_exceptions": {
+      "row_count": 1,
+      "elapsed_seconds": 3.5561,
+      "rows": [
+        {
+          "exception_id": "SMOKE-EX-001",
+          "exception_scope": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+          "exception_reason": "Smoke exception"
+        }
+      ]
+    },
+    "29_lifecycle": {
+      "row_count": 1,
+      "elapsed_seconds": 3.4388,
+      "rows": [
+        {
+          "artifact_id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+          "lifecycle_state": "active",
+          "evidence_availability_at": "2026-12-15 12:00:00.000000Z"
+        }
+      ]
+    },
+    "30_provenance": {
+      "row_count": 36,
+      "elapsed_seconds": 2.4825,
+      "rows": [
+        {
+          "source_id": "fabric.admin_workspaces",
+          "origin": "simulated_api",
+          "observation_count": 2
+        },
+        {
+          "source_id": "fabric.items",
+          "origin": "simulated_api",
+          "observation_count": 3
+        },
+        {
+          "source_id": "fabric.report_definition",
+          "origin": "simulated_api",
+          "observation_count": 15
+        },
+        {
+          "source_id": "fabric.semantic_model_definition",
+          "origin": "simulated_api",
+          "observation_count": 29
+        },
+        {
+          "source_id": "fabric.tenant_settings",
+          "origin": "simulated_api",
+          "observation_count": 1
+        },
+        {
+          "source_id": "graph.group_members",
+          "origin": "simulated_api",
+          "observation_count": 3
+        },
+        {
+          "source_id": "graph.group_transitive_members",
+          "origin": "simulated_api",
+          "observation_count": 3
+        },
+        {
+          "source_id": "graph.groups",
+          "origin": "simulated_api",
+          "observation_count": 1
+        },
+        {
+          "source_id": "graph.service_principals",
+          "origin": "simulated_api",
+          "observation_count": 1
+        },
+        {
+          "source_id": "graph.subscribed_skus",
+          "origin": "simulated_api",
+          "observation_count": 1
+        },
+        {
+          "source_id": "graph.user_license_assignments",
+          "origin": "simulated_api",
+          "observation_count": 2
+        },
+        {
+          "source_id": "graph.users",
+          "origin": "simulated_api",
+          "observation_count": 2
+        },
+        {
+          "source_id": "powerbi.activity_events",
+          "origin": "simulated_api",
+          "observation_count": 3
+        },
+        {
+          "source_id": "powerbi.admin_datasets",
+          "origin": "simulated_api",
+          "observation_count": 10
+        },
+        {
+          "source_id": "powerbi.admin_reports",
+          "origin": "simulated_api",
+          "observation_count": 7
+        },
+        {
+          "source_id": "powerbi.capacities",
+          "origin": "simulated_api",
+          "observation_count": 1
+        },
+        {
+          "source_id": "powerbi.modified_workspaces",
+          "origin": "simulated_api",
+          "observation_count": 2
+        },
+        {
+          "source_id": "powerbi.refresh_history",
+          "origin": "simulated_api",
+          "observation_count": 9
+        },
+        {
+          "source_id": "powerbi.refreshables",
+          "origin": "simulated_api",
+          "observation_count": 1
+        },
+        {
+          "source_id": "powerbi.workspace_access",
+          "origin": "simulated_api",
+          "observation_count": 3
+        }
+      ]
+    },
+    "31_completeness": {
+      "row_count": 32,
+      "elapsed_seconds": 2.6219,
+      "rows": [
+        {
+          "scope_kind": "attribute",
+          "completeness_status": "complete",
+          "record_count": 3
+        },
+        {
+          "scope_kind": "attribute",
+          "completeness_status": "incomplete",
+          "record_count": 1
+        },
+        {
+          "scope_kind": "attribute",
+          "completeness_status": "missing",
+          "record_count": 3
+        },
+        {
+          "scope_kind": "attribute",
+          "completeness_status": "not_evaluated",
+          "record_count": 2
+        },
+        {
+          "scope_kind": "attribute",
+          "completeness_status": "parse_failure",
+          "record_count": 2
+        },
+        {
+          "scope_kind": "attribute",
+          "completeness_status": "partial",
+          "record_count": 11
+        },
+        {
+          "scope_kind": "attribute",
+          "completeness_status": "pending",
+          "record_count": 1
+        },
+        {
+          "scope_kind": "attribute",
+          "completeness_status": "unauthorized",
+          "record_count": 2
+        },
+        {
+          "scope_kind": "definition",
+          "completeness_status": "complete",
+          "record_count": 9
+        },
+        {
+          "scope_kind": "definition",
+          "completeness_status": "missing",
+          "record_count": 6
+        },
+        {
+          "scope_kind": "definition",
+          "completeness_status": "parse_failure",
+          "record_count": 4
+        },
+        {
+          "scope_kind": "definition",
+          "completeness_status": "partial",
+          "record_count": 18
+        },
+        {
+          "scope_kind": "definition",
+          "completeness_status": "pending",
+          "record_count": 3
+        },
+        {
+          "scope_kind": "definition",
+          "completeness_status": "unauthorized",
+          "record_count": 4
+        },
+        {
+          "scope_kind": "entity",
+          "completeness_status": "unresolved_reference",
+          "record_count": 1
+        },
+        {
+          "scope_kind": "extraction_window",
+          "completeness_status": "complete",
+          "record_count": 1
+        },
+        {
+          "scope_kind": "extraction_window",
+          "completeness_status": "partial",
+          "record_count": 2
+        },
+        {
+          "scope_kind": "incident",
+          "completeness_status": "complete",
+          "record_count": 1
+        },
+        {
+          "scope_kind": "interval",
+          "completeness_status": "complete",
+          "record_count": 1
+        },
+        {
+          "scope_kind": "page",
+          "completeness_status": "complete",
+          "record_count": 41
+        }
+      ]
+    },
+    "32_cutoff_comparison": {
+      "row_count": 6,
+      "elapsed_seconds": 2.7384,
+      "rows": [
+        {
+          "source_event_id": "1842327a-6713-6e4d-e397-b03423bb1fcd",
+          "evidence_availability_at": "2026-12-15 12:00:00.000000Z"
+        },
+        {
+          "source_event_id": "30890d35-1a3e-544a-1800-d2c2ee91fce8",
+          "evidence_availability_at": "2026-12-15 12:00:00.000000Z"
+        },
+        {
+          "source_event_id": "347f205d-a476-7b68-6ac0-55827499e9fa",
+          "evidence_availability_at": "2026-12-15 12:00:00.000000Z"
+        },
+        {
+          "source_event_id": "381788db-1c65-4659-1d2f-27ffc7362a62",
+          "evidence_availability_at": "2026-12-15 12:00:00.000000Z"
+        },
+        {
+          "source_event_id": "f5a82349-c9dc-c25e-9f7e-cae3f4a8eb55",
+          "evidence_availability_at": "2026-12-15 12:00:00.000000Z"
+        },
+        {
+          "source_event_id": "f91dd3fd-6d00-60d9-4ad5-b255784bbe51",
+          "evidence_availability_at": "2026-12-15 12:00:00.000000Z"
+        }
+      ]
+    }
+  }
+}

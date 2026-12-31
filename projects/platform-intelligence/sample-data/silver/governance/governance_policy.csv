@@ -1,0 +1,2 @@
+policy_id,policy_version,policy_document
+kinfield-policy-smoke,kinfield-policy-smoke,"{""max_direct_users"": 10, ""unused_observation_days"": 90, ""version"": ""kinfield-policy-smoke""}"

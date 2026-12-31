@@ -1057,6 +1057,16 @@ Partially resolved: G058 Scanner relationship schema remains undocumented; defin
 
 Remain open: G058, G072 scale measurement, live tenant validation, XMLA, Get Pages, field consumption, comprehensive DAX and M parsing, enterprise security, Gold cutover, and the intermittent `test_scanner_resume_polls_existing_job` failure.
 
+## DE-06E notes
+
+DE-06E implemented the 28 approved operational tables, migrated the shared activity taxonomy into Silver, and published fictional operational samples.
+
+Closed or locally resolved for DE-06E: reusable Silver activity classification, operational completeness states, and supported unattended license-assignment standardization.
+
+Partially resolved: gateway inventory remains unavailable on the metadata baseline; incident status history is retained on completeness records because the approved incident contract has no status column.
+
+Remain open: DE-06F integration, Gold cutover, licensing KPI compatibility, G058, G072, live tenant validation, XMLA, Get Pages, field consumption, comprehensive DAX and M parsing, enterprise security, and the intermittent `test_scanner_resume_polls_existing_job` failure.
+
 ## Defects versus preferences
 
 Actual defects: G008, G009, G043, G044.

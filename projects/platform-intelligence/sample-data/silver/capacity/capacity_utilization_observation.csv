@@ -1,0 +1,2 @@
+capacity_utilization_id,capacity_id,interval_start_at,eligible_operations,delayed_operations,rejected_operations,tenant_id,source_observation_id,evidence_availability_at,acquired_at,completeness_status,lineage_id,transformation_run_id
+de4a63d2967e5dbe4a175f19942ae373dd803a0eca6847801631876bbc44b4df,bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb,2026-04-02 00:00:00.000000Z,11,1,0,kinfield-fictional,obs-ea33270dfcba3ef9980e538cd468e10e,2026-12-15 12:00:00.000000Z,2026-12-15 12:00:00.000000Z,complete,f2dcb1c0a83faa5de3c54c2c4d4eb1822552757d3295a0f41cfa4691666163d7,sv2-6616577c216ef2d1

@@ -34,7 +34,35 @@ DEFINITION_SOURCES = {
     "fabric.semantic_model_definition",
 }
 
-PAYLOAD_SOURCES = DE06B_SOURCES | DEFINITION_SOURCES
+OPERATIONAL_SOURCES = {
+    "powerbi.activity_events",
+    "powerbi.refresh_history",
+    "powerbi.refreshables",
+    "powerbi.gateways",
+    "graph.user_license_assignments",
+    "graph.subscribed_skus",
+    "graph.license_details",
+    "fabric.tenant_settings",
+    "telemetry.capacity_overview_events",
+    "supplementary.adoption_targets",
+    "supplementary.approved_external_admins",
+    "supplementary.capacity_expenditure",
+    "supplementary.capacity_performance",
+    "supplementary.content_lifecycle",
+    "supplementary.employment_status",
+    "supplementary.freshness_requirements",
+    "supplementary.gateway_architecture",
+    "supplementary.gateway_availability",
+    "supplementary.gateway_inventory",
+    "supplementary.governance_exceptions",
+    "supplementary.governance_policy",
+    "supplementary.incidents",
+    "supplementary.license_expenditure",
+    "supplementary.ownership_registry",
+    "supplementary.workload_requirements",
+}
+
+PAYLOAD_SOURCES = DE06B_SOURCES | DEFINITION_SOURCES | OPERATIONAL_SOURCES
 
 
 def select_evidence(runtime_root: Path, cutoff: str | None) -> dict:

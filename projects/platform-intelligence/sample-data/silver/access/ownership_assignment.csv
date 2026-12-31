@@ -1,0 +1,2 @@
+ownership_assignment_id,artifact_id,owner_principal_id,ownership_role,tenant_id,source_observation_id,evidence_availability_at,acquired_at,completeness_status,lineage_id,transformation_run_id
+6962127ba6ff6a03df86322e627b24db19b02ace48e9c7bb930706fa42a4c1b1,22222222-2222-2222-2222-222222222222,55555555-5555-5555-5555-555555555555,user,kinfield-fictional,obs-0b42f12588ad94fd0a32383c63344fdf,2026-12-15 12:00:00.000000Z,2026-12-15 12:00:00.000000Z,complete,6bdd802d12b93c5925d441d4efa2a9984d9d2cfdec6b6f731298e7b646d19f30,sv2-6616577c216ef2d1

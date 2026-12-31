@@ -1,0 +1,2 @@
+gateway_interval_id,gateway_id,interval_start_at,availability_state,tenant_id,source_observation_id,evidence_availability_at,acquired_at,completeness_status,lineage_id,transformation_run_id
+fec464646514073f4f57384c8c9fc81a0bf39d311a70a45c8ea3076c3b5b478a,dddddddd-dddd-dddd-dddd-dddddddddddd,2026-04-02 00:00:00.000000Z,available,kinfield-fictional,obs-1367331bdb203cc08d2679fc6b48fd11,2026-12-15 12:00:00.000000Z,2026-12-15 12:00:00.000000Z,complete,f31471cca2a1cadfe3798ed4eedd8bfe7766e8fe62188cfa9f69fa19610ae291,sv2-6616577c216ef2d1

@@ -1,0 +1,14 @@
+{
+  "environment": "local Windows worktree; fictional evidence only",
+  "metadata_transform_seconds": 10.315,
+  "operational_transform_seconds": 1.468,
+  "metadata_observations": 122,
+  "operational_observations": 47,
+  "metadata_activity_events": 6,
+  "operational_activity_events": 12,
+  "runtime_parquet_bytes": 549741,
+  "restricted_parquet_bytes": 39131,
+  "publication_bytes": 1598963,
+  "representative_query_seconds": 1.6562,
+  "limitations": "These measurements are local demonstration-scale timings, not enterprise-scale claims."
+}

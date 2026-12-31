@@ -1,0 +1,2 @@
+lifecycle_observation_id,artifact_id,lifecycle_state,tenant_id,source_observation_id,evidence_availability_at,acquired_at,completeness_status,lineage_id,transformation_run_id
+c4915844786ee52ce94c7816f31820baf496c6ab6cae7957e2d60315f7676a75,bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb,active,kinfield-fictional,obs-57df8d636a408396310972dbafd6157b,2026-12-15 12:00:00.000000Z,2026-12-15 12:00:00.000000Z,complete,d34d6934682f95d068978cfbdcf5235e1e2dfc539f2cc701e7412e8cd3a95411,sv2-6616577c216ef2d1

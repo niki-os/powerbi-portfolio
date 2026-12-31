@@ -1,6 +1,6 @@
 # Silver source authority and reconciliation
 
-Status: proposed DE-06A design.
+Status: implemented for DE-06B through DE-06E attribute-level authority.
 
 ## Rule
 

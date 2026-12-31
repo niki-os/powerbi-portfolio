@@ -1,0 +1,1277 @@
+{
+  "ok": true,
+  "check_count": 254,
+  "failed": [],
+  "checks": [
+    {
+      "name": "metadata.activity_attribution.present",
+      "ok": true,
+      "detail": "activity_attribution missing"
+    },
+    {
+      "name": "metadata.activity_attribution.pk",
+      "ok": true,
+      "detail": "activity_attribution duplicate primary keys"
+    },
+    {
+      "name": "metadata.activity_attribution.schema",
+      "ok": true,
+      "detail": "activity_attribution unexpected columns"
+    },
+    {
+      "name": "metadata.activity_classification.present",
+      "ok": true,
+      "detail": "activity_classification missing"
+    },
+    {
+      "name": "metadata.activity_classification.pk",
+      "ok": true,
+      "detail": "activity_classification duplicate primary keys"
+    },
+    {
+      "name": "metadata.activity_classification.schema",
+      "ok": true,
+      "detail": "activity_classification unexpected columns"
+    },
+    {
+      "name": "metadata.activity_coverage_period.present",
+      "ok": true,
+      "detail": "activity_coverage_period missing"
+    },
+    {
+      "name": "metadata.activity_coverage_period.pk",
+      "ok": true,
+      "detail": "activity_coverage_period duplicate primary keys"
+    },
+    {
+      "name": "metadata.activity_coverage_period.schema",
+      "ok": true,
+      "detail": "activity_coverage_period unexpected columns"
+    },
+    {
+      "name": "metadata.activity_event.present",
+      "ok": true,
+      "detail": "activity_event missing"
+    },
+    {
+      "name": "metadata.activity_event.pk",
+      "ok": true,
+      "detail": "activity_event duplicate primary keys"
+    },
+    {
+      "name": "metadata.activity_event.schema",
+      "ok": true,
+      "detail": "activity_event unexpected columns"
+    },
+    {
+      "name": "metadata.activity_taxonomy.present",
+      "ok": true,
+      "detail": "activity_taxonomy missing"
+    },
+    {
+      "name": "metadata.activity_taxonomy.pk",
+      "ok": true,
+      "detail": "activity_taxonomy duplicate primary keys"
+    },
+    {
+      "name": "metadata.activity_taxonomy.schema",
+      "ok": true,
+      "detail": "activity_taxonomy unexpected columns"
+    },
+    {
+      "name": "metadata.adoption_target.present",
+      "ok": true,
+      "detail": "adoption_target missing"
+    },
+    {
+      "name": "metadata.adoption_target.pk",
+      "ok": true,
+      "detail": "adoption_target duplicate primary keys"
+    },
+    {
+      "name": "metadata.adoption_target.schema",
+      "ok": true,
+      "detail": "adoption_target unexpected columns"
+    },
+    {
+      "name": "metadata.approved_external_admin.present",
+      "ok": true,
+      "detail": "approved_external_admin missing"
+    },
+    {
+      "name": "metadata.approved_external_admin.pk",
+      "ok": true,
+      "detail": "approved_external_admin duplicate primary keys"
+    },
+    {
+      "name": "metadata.approved_external_admin.schema",
+      "ok": true,
+      "detail": "approved_external_admin unexpected columns"
+    },
+    {
+      "name": "metadata.capacity_expenditure.present",
+      "ok": true,
+      "detail": "capacity_expenditure missing"
+    },
+    {
+      "name": "metadata.capacity_expenditure.pk",
+      "ok": true,
+      "detail": "capacity_expenditure duplicate primary keys"
+    },
+    {
+      "name": "metadata.capacity_expenditure.schema",
+      "ok": true,
+      "detail": "capacity_expenditure unexpected columns"
+    },
+    {
+      "name": "metadata.capacity_utilization_observation.present",
+      "ok": true,
+      "detail": "capacity_utilization_observation missing"
+    },
+    {
+      "name": "metadata.capacity_utilization_observation.pk",
+      "ok": true,
+      "detail": "capacity_utilization_observation duplicate primary keys"
+    },
+    {
+      "name": "metadata.capacity_utilization_observation.schema",
+      "ok": true,
+      "detail": "capacity_utilization_observation unexpected columns"
+    },
+    {
+      "name": "metadata.content_lifecycle_observation.present",
+      "ok": true,
+      "detail": "content_lifecycle_observation missing"
+    },
+    {
+      "name": "metadata.content_lifecycle_observation.pk",
+      "ok": true,
+      "detail": "content_lifecycle_observation duplicate primary keys"
+    },
+    {
+      "name": "metadata.content_lifecycle_observation.schema",
+      "ok": true,
+      "detail": "content_lifecycle_observation unexpected columns"
+    },
+    {
+      "name": "metadata.employment_status_observation.present",
+      "ok": true,
+      "detail": "employment_status_observation missing"
+    },
+    {
+      "name": "metadata.employment_status_observation.pk",
+      "ok": true,
+      "detail": "employment_status_observation duplicate primary keys"
+    },
+    {
+      "name": "metadata.employment_status_observation.schema",
+      "ok": true,
+      "detail": "employment_status_observation unexpected columns"
+    },
+    {
+      "name": "metadata.freshness_requirement.present",
+      "ok": true,
+      "detail": "freshness_requirement missing"
+    },
+    {
+      "name": "metadata.freshness_requirement.pk",
+      "ok": true,
+      "detail": "freshness_requirement duplicate primary keys"
+    },
+    {
+      "name": "metadata.freshness_requirement.schema",
+      "ok": true,
+      "detail": "freshness_requirement unexpected columns"
+    },
+    {
+      "name": "metadata.gateway.present",
+      "ok": true,
+      "detail": "gateway missing"
+    },
+    {
+      "name": "metadata.gateway.pk",
+      "ok": true,
+      "detail": "gateway duplicate primary keys"
+    },
+    {
+      "name": "metadata.gateway.schema",
+      "ok": true,
+      "detail": "gateway unexpected columns"
+    },
+    {
+      "name": "metadata.gateway_architecture_assignment.present",
+      "ok": true,
+      "detail": "gateway_architecture_assignment missing"
+    },
+    {
+      "name": "metadata.gateway_architecture_assignment.pk",
+      "ok": true,
+      "detail": "gateway_architecture_assignment duplicate primary keys"
+    },
+    {
+      "name": "metadata.gateway_architecture_assignment.schema",
+      "ok": true,
+      "detail": "gateway_architecture_assignment unexpected columns"
+    },
+    {
+      "name": "metadata.gateway_availability_interval.present",
+      "ok": true,
+      "detail": "gateway_availability_interval missing"
+    },
+    {
+      "name": "metadata.gateway_availability_interval.pk",
+      "ok": true,
+      "detail": "gateway_availability_interval duplicate primary keys"
+    },
+    {
+      "name": "metadata.gateway_availability_interval.schema",
+      "ok": true,
+      "detail": "gateway_availability_interval unexpected columns"
+    },
+    {
+      "name": "metadata.gateway_observation.present",
+      "ok": true,
+      "detail": "gateway_observation missing"
+    },
+    {
+      "name": "metadata.gateway_observation.pk",
+      "ok": true,
+      "detail": "gateway_observation duplicate primary keys"
+    },
+    {
+      "name": "metadata.gateway_observation.schema",
+      "ok": true,
+      "detail": "gateway_observation unexpected columns"
+    },
+    {
+      "name": "metadata.governance_exception.present",
+      "ok": true,
+      "detail": "governance_exception missing"
+    },
+    {
+      "name": "metadata.governance_exception.pk",
+      "ok": true,
+      "detail": "governance_exception duplicate primary keys"
+    },
+    {
+      "name": "metadata.governance_exception.schema",
+      "ok": true,
+      "detail": "governance_exception unexpected columns"
+    },
+    {
+      "name": "metadata.governance_policy.present",
+      "ok": true,
+      "detail": "governance_policy missing"
+    },
+    {
+      "name": "metadata.governance_policy.pk",
+      "ok": true,
+      "detail": "governance_policy duplicate primary keys"
+    },
+    {
+      "name": "metadata.governance_policy.schema",
+      "ok": true,
+      "detail": "governance_policy unexpected columns"
+    },
+    {
+      "name": "metadata.incident.present",
+      "ok": true,
+      "detail": "incident missing"
+    },
+    {
+      "name": "metadata.incident.pk",
+      "ok": true,
+      "detail": "incident duplicate primary keys"
+    },
+    {
+      "name": "metadata.incident.schema",
+      "ok": true,
+      "detail": "incident unexpected columns"
+    },
+    {
+      "name": "metadata.license_expenditure.present",
+      "ok": true,
+      "detail": "license_expenditure missing"
+    },
+    {
+      "name": "metadata.license_expenditure.pk",
+      "ok": true,
+      "detail": "license_expenditure duplicate primary keys"
+    },
+    {
+      "name": "metadata.license_expenditure.schema",
+      "ok": true,
+      "detail": "license_expenditure unexpected columns"
+    },
+    {
+      "name": "metadata.license_sku.present",
+      "ok": true,
+      "detail": "license_sku missing"
+    },
+    {
+      "name": "metadata.license_sku.pk",
+      "ok": true,
+      "detail": "license_sku duplicate primary keys"
+    },
+    {
+      "name": "metadata.license_sku.schema",
+      "ok": true,
+      "detail": "license_sku unexpected columns"
+    },
+    {
+      "name": "metadata.ownership_assignment.present",
+      "ok": true,
+      "detail": "ownership_assignment missing"
+    },
+    {
+      "name": "metadata.ownership_assignment.pk",
+      "ok": true,
+      "detail": "ownership_assignment duplicate primary keys"
+    },
+    {
+      "name": "metadata.ownership_assignment.schema",
+      "ok": true,
+      "detail": "ownership_assignment unexpected columns"
+    },
+    {
+      "name": "metadata.quarantine_record.present",
+      "ok": true,
+      "detail": "quarantine_record missing"
+    },
+    {
+      "name": "metadata.quarantine_record.pk",
+      "ok": true,
+      "detail": "quarantine_record duplicate primary keys"
+    },
+    {
+      "name": "metadata.quarantine_record.schema",
+      "ok": true,
+      "detail": "quarantine_record unexpected columns"
+    },
+    {
+      "name": "metadata.refresh_event.present",
+      "ok": true,
+      "detail": "refresh_event missing"
+    },
+    {
+      "name": "metadata.refresh_event.pk",
+      "ok": true,
+      "detail": "refresh_event duplicate primary keys"
+    },
+    {
+      "name": "metadata.refresh_event.schema",
+      "ok": true,
+      "detail": "refresh_event unexpected columns"
+    },
+    {
+      "name": "metadata.refreshable_observation.present",
+      "ok": true,
+      "detail": "refreshable_observation missing"
+    },
+    {
+      "name": "metadata.refreshable_observation.pk",
+      "ok": true,
+      "detail": "refreshable_observation duplicate primary keys"
+    },
+    {
+      "name": "metadata.refreshable_observation.schema",
+      "ok": true,
+      "detail": "refreshable_observation unexpected columns"
+    },
+    {
+      "name": "metadata.tenant_setting_observation.present",
+      "ok": true,
+      "detail": "tenant_setting_observation missing"
+    },
+    {
+      "name": "metadata.tenant_setting_observation.pk",
+      "ok": true,
+      "detail": "tenant_setting_observation duplicate primary keys"
+    },
+    {
+      "name": "metadata.tenant_setting_observation.schema",
+      "ok": true,
+      "detail": "tenant_setting_observation unexpected columns"
+    },
+    {
+      "name": "metadata.user_license_assignment.present",
+      "ok": true,
+      "detail": "user_license_assignment missing"
+    },
+    {
+      "name": "metadata.user_license_assignment.pk",
+      "ok": true,
+      "detail": "user_license_assignment duplicate primary keys"
+    },
+    {
+      "name": "metadata.user_license_assignment.schema",
+      "ok": true,
+      "detail": "user_license_assignment unexpected columns"
+    },
+    {
+      "name": "metadata.workload_requirement.present",
+      "ok": true,
+      "detail": "workload_requirement missing"
+    },
+    {
+      "name": "metadata.workload_requirement.pk",
+      "ok": true,
+      "detail": "workload_requirement duplicate primary keys"
+    },
+    {
+      "name": "metadata.workload_requirement.schema",
+      "ok": true,
+      "detail": "workload_requirement unexpected columns"
+    },
+    {
+      "name": "metadata.taxonomy.ops",
+      "ok": true,
+      "detail": "taxonomy ops ['AnalyzeInExcel', 'AnalyzeInExcelDataset', 'AnalyzeInExcelReport', 'AnalyzedByExternalApplication', 'CreateDataset', 'CreateReport', 'DownloadReport', 'EditDataset', 'EditDatasetProperties', 'EditReport', 'ExportArtifact', 'ExportArtifactDownload', 'ExportReport', 'ExportTile', 'GenerateEmbedToken', 'GetReportsAsAdmin', 'GetUnusedArtifacts', 'ImportArtifactEnd', 'ImportArtifactStart', 'PrintDashboard', 'PrintReport', 'PublishToWebReport', 'RefreshDataset', 'RefreshDatasetFromExternalApplication', 'RunEmailSubscription', 'ShareReport', 'UpdateDataset', 'UpdateWorkspaceAccess', 'ViewDashboard', 'ViewMetadata', 'ViewReport']"
+    },
+    {
+      "name": "metadata.taxonomy.version",
+      "ok": true,
+      "detail": "taxonomy version"
+    },
+    {
+      "name": "metadata.activity.native_ids",
+      "ok": true,
+      "detail": "bronze ['1842327a-6713-6e4d-e397-b03423bb1fcd', '30890d35-1a3e-544a-1800-d2c2ee91fce8', '347f205d-a476-7b68-6ac0-55827499e9fa', '381788db-1c65-4659-1d2f-27ffc7362a62', 'f5a82349-c9dc-c25e-9f7e-cae3f4a8eb55', 'f91dd3fd-6d00-60d9-4ad5-b255784bbe51'] silver ['1842327a-6713-6e4d-e397-b03423bb1fcd', '30890d35-1a3e-544a-1800-d2c2ee91fce8', '347f205d-a476-7b68-6ac0-55827499e9fa', '381788db-1c65-4659-1d2f-27ffc7362a62', 'f5a82349-c9dc-c25e-9f7e-cae3f4a8eb55', 'f91dd3fd-6d00-60d9-4ad5-b255784bbe51']"
+    },
+    {
+      "name": "metadata.activity.operation.347f205d-a476-7b68-6ac0-55827499e9fa",
+      "ok": true,
+      "detail": "native operation preserved"
+    },
+    {
+      "name": "metadata.activity.id.347f205d-a476-7b68-6ac0-55827499e9fa",
+      "ok": true,
+      "detail": "canonical event identity"
+    },
+    {
+      "name": "metadata.activity.operation.f5a82349-c9dc-c25e-9f7e-cae3f4a8eb55",
+      "ok": true,
+      "detail": "native operation preserved"
+    },
+    {
+      "name": "metadata.activity.id.f5a82349-c9dc-c25e-9f7e-cae3f4a8eb55",
+      "ok": true,
+      "detail": "canonical event identity"
+    },
+    {
+      "name": "metadata.activity.operation.f91dd3fd-6d00-60d9-4ad5-b255784bbe51",
+      "ok": true,
+      "detail": "native operation preserved"
+    },
+    {
+      "name": "metadata.activity.id.f91dd3fd-6d00-60d9-4ad5-b255784bbe51",
+      "ok": true,
+      "detail": "canonical event identity"
+    },
+    {
+      "name": "metadata.activity.operation.381788db-1c65-4659-1d2f-27ffc7362a62",
+      "ok": true,
+      "detail": "native operation preserved"
+    },
+    {
+      "name": "metadata.activity.id.381788db-1c65-4659-1d2f-27ffc7362a62",
+      "ok": true,
+      "detail": "canonical event identity"
+    },
+    {
+      "name": "metadata.activity.operation.1842327a-6713-6e4d-e397-b03423bb1fcd",
+      "ok": true,
+      "detail": "native operation preserved"
+    },
+    {
+      "name": "metadata.activity.id.1842327a-6713-6e4d-e397-b03423bb1fcd",
+      "ok": true,
+      "detail": "canonical event identity"
+    },
+    {
+      "name": "metadata.activity.operation.30890d35-1a3e-544a-1800-d2c2ee91fce8",
+      "ok": true,
+      "detail": "native operation preserved"
+    },
+    {
+      "name": "metadata.activity.id.30890d35-1a3e-544a-1800-d2c2ee91fce8",
+      "ok": true,
+      "detail": "canonical event identity"
+    },
+    {
+      "name": "metadata.class.347f205d-a476-7b68-6ac0-55827499e9fa",
+      "ok": true,
+      "detail": "ViewReport -> consumption expected consumption"
+    },
+    {
+      "name": "metadata.class.f5a82349-c9dc-c25e-9f7e-cae3f4a8eb55",
+      "ok": true,
+      "detail": "CreateReport -> creation_and_authoring expected creation_and_authoring"
+    },
+    {
+      "name": "metadata.no_indirect.f5a82349-c9dc-c25e-9f7e-cae3f4a8eb55",
+      "ok": true,
+      "detail": "non-consumption was not indirectly attributed"
+    },
+    {
+      "name": "metadata.class.f91dd3fd-6d00-60d9-4ad5-b255784bbe51",
+      "ok": true,
+      "detail": "ViewReport -> consumption expected consumption"
+    },
+    {
+      "name": "metadata.class.381788db-1c65-4659-1d2f-27ffc7362a62",
+      "ok": true,
+      "detail": "CreateReport -> creation_and_authoring expected creation_and_authoring"
+    },
+    {
+      "name": "metadata.no_indirect.381788db-1c65-4659-1d2f-27ffc7362a62",
+      "ok": true,
+      "detail": "non-consumption was not indirectly attributed"
+    },
+    {
+      "name": "metadata.class.1842327a-6713-6e4d-e397-b03423bb1fcd",
+      "ok": true,
+      "detail": "ViewReport -> consumption expected consumption"
+    },
+    {
+      "name": "metadata.class.30890d35-1a3e-544a-1800-d2c2ee91fce8",
+      "ok": true,
+      "detail": "CreateReport -> creation_and_authoring expected creation_and_authoring"
+    },
+    {
+      "name": "metadata.no_indirect.30890d35-1a3e-544a-1800-d2c2ee91fce8",
+      "ok": true,
+      "detail": "non-consumption was not indirectly attributed"
+    },
+    {
+      "name": "metadata.refresh.('22029be0-0c14-64a3-9fa5-aa231aa78744', '3fb0c37c-72b4-5cf4-ca56-7af01ccd66d3')",
+      "ok": true,
+      "detail": "native refresh status"
+    },
+    {
+      "name": "metadata.refresh.('e40f9075-db46-c6dd-fcba-8dc5736cc318', '768305fe-49ff-17c0-a02b-b4c24b41bab5')",
+      "ok": true,
+      "detail": "native refresh status"
+    },
+    {
+      "name": "metadata.refresh.('b541db2e-edf1-0f6e-f563-d207e69c2ceb', 'f1c9198d-d6a3-120c-de31-81442b1f4363')",
+      "ok": true,
+      "detail": "native refresh status"
+    },
+    {
+      "name": "metadata.refresh.('0c3c9d75-06b5-d6d8-29a8-ff801b7f11c6', '00414d62-8909-537e-3f1a-ac5b2b5d0cf7')",
+      "ok": true,
+      "detail": "native refresh status"
+    },
+    {
+      "name": "metadata.refresh.('d9ac5a1e-6b46-581a-3868-e492850b1ae6', 'fd095395-3543-412f-f790-432dd31bab6c')",
+      "ok": true,
+      "detail": "native refresh status"
+    },
+    {
+      "name": "metadata.refresh.('a16f2a97-234f-0c76-a330-baca31659b4d', '6fcdc4ef-3b4f-1e2c-7320-56b6e704fd92')",
+      "ok": true,
+      "detail": "native refresh status"
+    },
+    {
+      "name": "metadata.license.canonical_not_inflated",
+      "ok": true,
+      "detail": "canonical principal-SKU count"
+    },
+    {
+      "name": "metadata.origins",
+      "ok": true,
+      "detail": "origins {'supplementary', 'simulated_api'}"
+    },
+    {
+      "name": "operational.activity_attribution.present",
+      "ok": true,
+      "detail": "activity_attribution missing"
+    },
+    {
+      "name": "operational.activity_attribution.pk",
+      "ok": true,
+      "detail": "activity_attribution duplicate primary keys"
+    },
+    {
+      "name": "operational.activity_attribution.schema",
+      "ok": true,
+      "detail": "activity_attribution unexpected columns"
+    },
+    {
+      "name": "operational.activity_classification.present",
+      "ok": true,
+      "detail": "activity_classification missing"
+    },
+    {
+      "name": "operational.activity_classification.pk",
+      "ok": true,
+      "detail": "activity_classification duplicate primary keys"
+    },
+    {
+      "name": "operational.activity_classification.schema",
+      "ok": true,
+      "detail": "activity_classification unexpected columns"
+    },
+    {
+      "name": "operational.activity_coverage_period.present",
+      "ok": true,
+      "detail": "activity_coverage_period missing"
+    },
+    {
+      "name": "operational.activity_coverage_period.pk",
+      "ok": true,
+      "detail": "activity_coverage_period duplicate primary keys"
+    },
+    {
+      "name": "operational.activity_coverage_period.schema",
+      "ok": true,
+      "detail": "activity_coverage_period unexpected columns"
+    },
+    {
+      "name": "operational.activity_event.present",
+      "ok": true,
+      "detail": "activity_event missing"
+    },
+    {
+      "name": "operational.activity_event.pk",
+      "ok": true,
+      "detail": "activity_event duplicate primary keys"
+    },
+    {
+      "name": "operational.activity_event.schema",
+      "ok": true,
+      "detail": "activity_event unexpected columns"
+    },
+    {
+      "name": "operational.activity_taxonomy.present",
+      "ok": true,
+      "detail": "activity_taxonomy missing"
+    },
+    {
+      "name": "operational.activity_taxonomy.pk",
+      "ok": true,
+      "detail": "activity_taxonomy duplicate primary keys"
+    },
+    {
+      "name": "operational.activity_taxonomy.schema",
+      "ok": true,
+      "detail": "activity_taxonomy unexpected columns"
+    },
+    {
+      "name": "operational.adoption_target.present",
+      "ok": true,
+      "detail": "adoption_target missing"
+    },
+    {
+      "name": "operational.adoption_target.pk",
+      "ok": true,
+      "detail": "adoption_target duplicate primary keys"
+    },
+    {
+      "name": "operational.adoption_target.schema",
+      "ok": true,
+      "detail": "adoption_target unexpected columns"
+    },
+    {
+      "name": "operational.approved_external_admin.present",
+      "ok": true,
+      "detail": "approved_external_admin missing"
+    },
+    {
+      "name": "operational.approved_external_admin.pk",
+      "ok": true,
+      "detail": "approved_external_admin duplicate primary keys"
+    },
+    {
+      "name": "operational.approved_external_admin.schema",
+      "ok": true,
+      "detail": "approved_external_admin unexpected columns"
+    },
+    {
+      "name": "operational.capacity_expenditure.present",
+      "ok": true,
+      "detail": "capacity_expenditure missing"
+    },
+    {
+      "name": "operational.capacity_expenditure.pk",
+      "ok": true,
+      "detail": "capacity_expenditure duplicate primary keys"
+    },
+    {
+      "name": "operational.capacity_expenditure.schema",
+      "ok": true,
+      "detail": "capacity_expenditure unexpected columns"
+    },
+    {
+      "name": "operational.capacity_utilization_observation.present",
+      "ok": true,
+      "detail": "capacity_utilization_observation missing"
+    },
+    {
+      "name": "operational.capacity_utilization_observation.pk",
+      "ok": true,
+      "detail": "capacity_utilization_observation duplicate primary keys"
+    },
+    {
+      "name": "operational.capacity_utilization_observation.schema",
+      "ok": true,
+      "detail": "capacity_utilization_observation unexpected columns"
+    },
+    {
+      "name": "operational.content_lifecycle_observation.present",
+      "ok": true,
+      "detail": "content_lifecycle_observation missing"
+    },
+    {
+      "name": "operational.content_lifecycle_observation.pk",
+      "ok": true,
+      "detail": "content_lifecycle_observation duplicate primary keys"
+    },
+    {
+      "name": "operational.content_lifecycle_observation.schema",
+      "ok": true,
+      "detail": "content_lifecycle_observation unexpected columns"
+    },
+    {
+      "name": "operational.employment_status_observation.present",
+      "ok": true,
+      "detail": "employment_status_observation missing"
+    },
+    {
+      "name": "operational.employment_status_observation.pk",
+      "ok": true,
+      "detail": "employment_status_observation duplicate primary keys"
+    },
+    {
+      "name": "operational.employment_status_observation.schema",
+      "ok": true,
+      "detail": "employment_status_observation unexpected columns"
+    },
+    {
+      "name": "operational.freshness_requirement.present",
+      "ok": true,
+      "detail": "freshness_requirement missing"
+    },
+    {
+      "name": "operational.freshness_requirement.pk",
+      "ok": true,
+      "detail": "freshness_requirement duplicate primary keys"
+    },
+    {
+      "name": "operational.freshness_requirement.schema",
+      "ok": true,
+      "detail": "freshness_requirement unexpected columns"
+    },
+    {
+      "name": "operational.gateway.present",
+      "ok": true,
+      "detail": "gateway missing"
+    },
+    {
+      "name": "operational.gateway.pk",
+      "ok": true,
+      "detail": "gateway duplicate primary keys"
+    },
+    {
+      "name": "operational.gateway.schema",
+      "ok": true,
+      "detail": "gateway unexpected columns"
+    },
+    {
+      "name": "operational.gateway_architecture_assignment.present",
+      "ok": true,
+      "detail": "gateway_architecture_assignment missing"
+    },
+    {
+      "name": "operational.gateway_architecture_assignment.pk",
+      "ok": true,
+      "detail": "gateway_architecture_assignment duplicate primary keys"
+    },
+    {
+      "name": "operational.gateway_architecture_assignment.schema",
+      "ok": true,
+      "detail": "gateway_architecture_assignment unexpected columns"
+    },
+    {
+      "name": "operational.gateway_availability_interval.present",
+      "ok": true,
+      "detail": "gateway_availability_interval missing"
+    },
+    {
+      "name": "operational.gateway_availability_interval.pk",
+      "ok": true,
+      "detail": "gateway_availability_interval duplicate primary keys"
+    },
+    {
+      "name": "operational.gateway_availability_interval.schema",
+      "ok": true,
+      "detail": "gateway_availability_interval unexpected columns"
+    },
+    {
+      "name": "operational.gateway_observation.present",
+      "ok": true,
+      "detail": "gateway_observation missing"
+    },
+    {
+      "name": "operational.gateway_observation.pk",
+      "ok": true,
+      "detail": "gateway_observation duplicate primary keys"
+    },
+    {
+      "name": "operational.gateway_observation.schema",
+      "ok": true,
+      "detail": "gateway_observation unexpected columns"
+    },
+    {
+      "name": "operational.governance_exception.present",
+      "ok": true,
+      "detail": "governance_exception missing"
+    },
+    {
+      "name": "operational.governance_exception.pk",
+      "ok": true,
+      "detail": "governance_exception duplicate primary keys"
+    },
+    {
+      "name": "operational.governance_exception.schema",
+      "ok": true,
+      "detail": "governance_exception unexpected columns"
+    },
+    {
+      "name": "operational.governance_policy.present",
+      "ok": true,
+      "detail": "governance_policy missing"
+    },
+    {
+      "name": "operational.governance_policy.pk",
+      "ok": true,
+      "detail": "governance_policy duplicate primary keys"
+    },
+    {
+      "name": "operational.governance_policy.schema",
+      "ok": true,
+      "detail": "governance_policy unexpected columns"
+    },
+    {
+      "name": "operational.incident.present",
+      "ok": true,
+      "detail": "incident missing"
+    },
+    {
+      "name": "operational.incident.pk",
+      "ok": true,
+      "detail": "incident duplicate primary keys"
+    },
+    {
+      "name": "operational.incident.schema",
+      "ok": true,
+      "detail": "incident unexpected columns"
+    },
+    {
+      "name": "operational.license_expenditure.present",
+      "ok": true,
+      "detail": "license_expenditure missing"
+    },
+    {
+      "name": "operational.license_expenditure.pk",
+      "ok": true,
+      "detail": "license_expenditure duplicate primary keys"
+    },
+    {
+      "name": "operational.license_expenditure.schema",
+      "ok": true,
+      "detail": "license_expenditure unexpected columns"
+    },
+    {
+      "name": "operational.license_sku.present",
+      "ok": true,
+      "detail": "license_sku missing"
+    },
+    {
+      "name": "operational.license_sku.pk",
+      "ok": true,
+      "detail": "license_sku duplicate primary keys"
+    },
+    {
+      "name": "operational.license_sku.schema",
+      "ok": true,
+      "detail": "license_sku unexpected columns"
+    },
+    {
+      "name": "operational.ownership_assignment.present",
+      "ok": true,
+      "detail": "ownership_assignment missing"
+    },
+    {
+      "name": "operational.ownership_assignment.pk",
+      "ok": true,
+      "detail": "ownership_assignment duplicate primary keys"
+    },
+    {
+      "name": "operational.ownership_assignment.schema",
+      "ok": true,
+      "detail": "ownership_assignment unexpected columns"
+    },
+    {
+      "name": "operational.quarantine_record.present",
+      "ok": true,
+      "detail": "quarantine_record missing"
+    },
+    {
+      "name": "operational.quarantine_record.pk",
+      "ok": true,
+      "detail": "quarantine_record duplicate primary keys"
+    },
+    {
+      "name": "operational.quarantine_record.schema",
+      "ok": true,
+      "detail": "quarantine_record unexpected columns"
+    },
+    {
+      "name": "operational.refresh_event.present",
+      "ok": true,
+      "detail": "refresh_event missing"
+    },
+    {
+      "name": "operational.refresh_event.pk",
+      "ok": true,
+      "detail": "refresh_event duplicate primary keys"
+    },
+    {
+      "name": "operational.refresh_event.schema",
+      "ok": true,
+      "detail": "refresh_event unexpected columns"
+    },
+    {
+      "name": "operational.refreshable_observation.present",
+      "ok": true,
+      "detail": "refreshable_observation missing"
+    },
+    {
+      "name": "operational.refreshable_observation.pk",
+      "ok": true,
+      "detail": "refreshable_observation duplicate primary keys"
+    },
+    {
+      "name": "operational.refreshable_observation.schema",
+      "ok": true,
+      "detail": "refreshable_observation unexpected columns"
+    },
+    {
+      "name": "operational.tenant_setting_observation.present",
+      "ok": true,
+      "detail": "tenant_setting_observation missing"
+    },
+    {
+      "name": "operational.tenant_setting_observation.pk",
+      "ok": true,
+      "detail": "tenant_setting_observation duplicate primary keys"
+    },
+    {
+      "name": "operational.tenant_setting_observation.schema",
+      "ok": true,
+      "detail": "tenant_setting_observation unexpected columns"
+    },
+    {
+      "name": "operational.user_license_assignment.present",
+      "ok": true,
+      "detail": "user_license_assignment missing"
+    },
+    {
+      "name": "operational.user_license_assignment.pk",
+      "ok": true,
+      "detail": "user_license_assignment duplicate primary keys"
+    },
+    {
+      "name": "operational.user_license_assignment.schema",
+      "ok": true,
+      "detail": "user_license_assignment unexpected columns"
+    },
+    {
+      "name": "operational.workload_requirement.present",
+      "ok": true,
+      "detail": "workload_requirement missing"
+    },
+    {
+      "name": "operational.workload_requirement.pk",
+      "ok": true,
+      "detail": "workload_requirement duplicate primary keys"
+    },
+    {
+      "name": "operational.workload_requirement.schema",
+      "ok": true,
+      "detail": "workload_requirement unexpected columns"
+    },
+    {
+      "name": "operational.taxonomy.ops",
+      "ok": true,
+      "detail": "taxonomy ops ['AnalyzeInExcel', 'AnalyzeInExcelDataset', 'AnalyzeInExcelReport', 'AnalyzedByExternalApplication', 'CreateDataset', 'CreateReport', 'DownloadReport', 'EditDataset', 'EditDatasetProperties', 'EditReport', 'ExportArtifact', 'ExportArtifactDownload', 'ExportReport', 'ExportTile', 'GenerateEmbedToken', 'GetReportsAsAdmin', 'GetUnusedArtifacts', 'ImportArtifactEnd', 'ImportArtifactStart', 'PrintDashboard', 'PrintReport', 'PublishToWebReport', 'RefreshDataset', 'RefreshDatasetFromExternalApplication', 'RunEmailSubscription', 'ShareReport', 'UpdateDataset', 'UpdateWorkspaceAccess', 'ViewDashboard', 'ViewMetadata', 'ViewReport']"
+    },
+    {
+      "name": "operational.taxonomy.version",
+      "ok": true,
+      "detail": "taxonomy version"
+    },
+    {
+      "name": "operational.activity.native_ids",
+      "ok": true,
+      "detail": "bronze ['evt-aug15', 'evt-create-a', 'evt-cross', 'evt-download-a', 'evt-late', 'evt-refresh-a', 'evt-same-attrs-1', 'evt-same-attrs-2', 'evt-share-a', 'evt-unknown-a', 'evt-unresolved', 'evt-view-a'] silver ['evt-aug15', 'evt-create-a', 'evt-cross', 'evt-download-a', 'evt-late', 'evt-refresh-a', 'evt-same-attrs-1', 'evt-same-attrs-2', 'evt-share-a', 'evt-unknown-a', 'evt-unresolved', 'evt-view-a']"
+    },
+    {
+      "name": "operational.activity.operation.evt-view-a",
+      "ok": true,
+      "detail": "native operation preserved"
+    },
+    {
+      "name": "operational.activity.id.evt-view-a",
+      "ok": true,
+      "detail": "canonical event identity"
+    },
+    {
+      "name": "operational.activity.operation.evt-download-a",
+      "ok": true,
+      "detail": "native operation preserved"
+    },
+    {
+      "name": "operational.activity.id.evt-download-a",
+      "ok": true,
+      "detail": "canonical event identity"
+    },
+    {
+      "name": "operational.activity.operation.evt-create-a",
+      "ok": true,
+      "detail": "native operation preserved"
+    },
+    {
+      "name": "operational.activity.id.evt-create-a",
+      "ok": true,
+      "detail": "canonical event identity"
+    },
+    {
+      "name": "operational.activity.operation.evt-refresh-a",
+      "ok": true,
+      "detail": "native operation preserved"
+    },
+    {
+      "name": "operational.activity.id.evt-refresh-a",
+      "ok": true,
+      "detail": "canonical event identity"
+    },
+    {
+      "name": "operational.activity.operation.evt-share-a",
+      "ok": true,
+      "detail": "native operation preserved"
+    },
+    {
+      "name": "operational.activity.id.evt-share-a",
+      "ok": true,
+      "detail": "canonical event identity"
+    },
+    {
+      "name": "operational.activity.operation.evt-unknown-a",
+      "ok": true,
+      "detail": "native operation preserved"
+    },
+    {
+      "name": "operational.activity.id.evt-unknown-a",
+      "ok": true,
+      "detail": "canonical event identity"
+    },
+    {
+      "name": "operational.activity.operation.evt-cross",
+      "ok": true,
+      "detail": "native operation preserved"
+    },
+    {
+      "name": "operational.activity.id.evt-cross",
+      "ok": true,
+      "detail": "canonical event identity"
+    },
+    {
+      "name": "operational.activity.operation.evt-unresolved",
+      "ok": true,
+      "detail": "native operation preserved"
+    },
+    {
+      "name": "operational.activity.id.evt-unresolved",
+      "ok": true,
+      "detail": "canonical event identity"
+    },
+    {
+      "name": "operational.activity.operation.evt-same-attrs-1",
+      "ok": true,
+      "detail": "native operation preserved"
+    },
+    {
+      "name": "operational.activity.id.evt-same-attrs-1",
+      "ok": true,
+      "detail": "canonical event identity"
+    },
+    {
+      "name": "operational.activity.operation.evt-same-attrs-2",
+      "ok": true,
+      "detail": "native operation preserved"
+    },
+    {
+      "name": "operational.activity.id.evt-same-attrs-2",
+      "ok": true,
+      "detail": "canonical event identity"
+    },
+    {
+      "name": "operational.activity.operation.evt-late",
+      "ok": true,
+      "detail": "native operation preserved"
+    },
+    {
+      "name": "operational.activity.id.evt-late",
+      "ok": true,
+      "detail": "canonical event identity"
+    },
+    {
+      "name": "operational.activity.operation.evt-aug15",
+      "ok": true,
+      "detail": "native operation preserved"
+    },
+    {
+      "name": "operational.activity.id.evt-aug15",
+      "ok": true,
+      "detail": "canonical event identity"
+    },
+    {
+      "name": "operational.class.evt-view-a",
+      "ok": true,
+      "detail": "ViewReport -> consumption expected consumption"
+    },
+    {
+      "name": "operational.class.evt-download-a",
+      "ok": true,
+      "detail": "DownloadReport -> consumption expected consumption"
+    },
+    {
+      "name": "operational.class.evt-create-a",
+      "ok": true,
+      "detail": "CreateReport -> creation_and_authoring expected creation_and_authoring"
+    },
+    {
+      "name": "operational.no_indirect.evt-create-a",
+      "ok": true,
+      "detail": "non-consumption was not indirectly attributed"
+    },
+    {
+      "name": "operational.class.evt-refresh-a",
+      "ok": true,
+      "detail": "RefreshDataset -> maintenance_and_upkeep expected maintenance_and_upkeep"
+    },
+    {
+      "name": "operational.no_indirect.evt-refresh-a",
+      "ok": true,
+      "detail": "non-consumption was not indirectly attributed"
+    },
+    {
+      "name": "operational.class.evt-share-a",
+      "ok": true,
+      "detail": "ShareReport -> administration_and_governance expected administration_and_governance"
+    },
+    {
+      "name": "operational.no_indirect.evt-share-a",
+      "ok": true,
+      "detail": "non-consumption was not indirectly attributed"
+    },
+    {
+      "name": "operational.class.evt-unknown-a",
+      "ok": true,
+      "detail": "KinfieldUnknownOperation -> unclassified expected unclassified"
+    },
+    {
+      "name": "operational.no_indirect.evt-unknown-a",
+      "ok": true,
+      "detail": "non-consumption was not indirectly attributed"
+    },
+    {
+      "name": "operational.class.evt-cross",
+      "ok": true,
+      "detail": "ViewReport -> consumption expected consumption"
+    },
+    {
+      "name": "operational.class.evt-unresolved",
+      "ok": true,
+      "detail": "ViewReport -> consumption expected consumption"
+    },
+    {
+      "name": "operational.class.evt-same-attrs-1",
+      "ok": true,
+      "detail": "ViewReport -> consumption expected consumption"
+    },
+    {
+      "name": "operational.class.evt-same-attrs-2",
+      "ok": true,
+      "detail": "ViewReport -> consumption expected consumption"
+    },
+    {
+      "name": "operational.class.evt-late",
+      "ok": true,
+      "detail": "ViewReport -> consumption expected consumption"
+    },
+    {
+      "name": "operational.class.evt-aug15",
+      "ok": true,
+      "detail": "ViewReport -> consumption expected consumption"
+    },
+    {
+      "name": "operational.refresh.('c1111111-1111-4111-8111-111111111111', 'ref-cancel')",
+      "ok": true,
+      "detail": "native refresh status"
+    },
+    {
+      "name": "operational.refresh.('c3333333-3333-4333-8333-333333333333', 'ref-failed')",
+      "ok": true,
+      "detail": "native refresh status"
+    },
+    {
+      "name": "operational.refresh.('c6666666-6666-4666-8666-666666666666', 'ref-trunc')",
+      "ok": true,
+      "detail": "native refresh status"
+    },
+    {
+      "name": "operational.refresh.('c1111111-1111-4111-8111-111111111111', 'ref-complete')",
+      "ok": true,
+      "detail": "native refresh status"
+    },
+    {
+      "name": "operational.refresh.('c1111111-1111-4111-8111-111111111111', 'ref-bad-time')",
+      "ok": true,
+      "detail": "native refresh status"
+    },
+    {
+      "name": "operational.refresh.('c1111111-1111-4111-8111-111111111111', 'ref-progress')",
+      "ok": true,
+      "detail": "native refresh status"
+    },
+    {
+      "name": "operational.license.canonical_not_inflated",
+      "ok": true,
+      "detail": "canonical principal-SKU count"
+    },
+    {
+      "name": "operational.origins",
+      "ok": true,
+      "detail": "origins {'supplementary', 'simulated_api'}"
+    },
+    {
+      "name": "metadata.de06d.edges",
+      "ok": true,
+      "detail": "DE-06D edge count preserved"
+    },
+    {
+      "name": "metadata.de06d.bindings",
+      "ok": true,
+      "detail": "DE-06D binding count preserved"
+    },
+    {
+      "name": "baselines.isolated",
+      "ok": true,
+      "detail": "activity identities isolated"
+    }
+  ]
+}

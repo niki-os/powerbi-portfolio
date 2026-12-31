@@ -1,6 +1,6 @@
 # Silver v2 legacy compatibility results
 
-Legacy Silver remains the authoritative Gold input. DE-06B did not redirect Gold consumers and did not change KPI definitions or scoring configuration.
+Legacy Silver remains the authoritative Gold input. DE-06B through DE-06E did not redirect Gold consumers and did not change KPI definitions or scoring configuration. Licensing compatibility for Workload-to-License Alignment is assessed in `silver-licensing-gold-compatibility.md`.
 
 ## What was compared
 

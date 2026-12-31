@@ -1,0 +1,394 @@
+{
+  "results": [
+    {
+      "scenario": "A",
+      "status": "Passed",
+      "detail": "Native ViewReport preserved"
+    },
+    {
+      "scenario": "B",
+      "status": "Passed",
+      "detail": "Duplicate observation recorded"
+    },
+    {
+      "scenario": "C",
+      "status": "Passed",
+      "detail": "Overlapping windows did not inflate canonical events"
+    },
+    {
+      "scenario": "D",
+      "status": "Passed",
+      "detail": "Distinct events sharing attributes retained"
+    },
+    {
+      "scenario": "E",
+      "status": "Passed",
+      "detail": "Late-arriving activity retained"
+    },
+    {
+      "scenario": "F",
+      "status": "Passed",
+      "detail": "Complete empty window"
+    },
+    {
+      "scenario": "G",
+      "status": "Passed",
+      "detail": "Unauthorized window"
+    },
+    {
+      "scenario": "H",
+      "status": "Passed",
+      "detail": "Recovered August 15 evidence"
+    },
+    {
+      "scenario": "I",
+      "status": "Passed",
+      "detail": "Approved consumption classification"
+    },
+    {
+      "scenario": "J",
+      "status": "Passed",
+      "detail": "Non-consumption excluded"
+    },
+    {
+      "scenario": "K",
+      "status": "Passed",
+      "detail": "Unknown operation unclassified"
+    },
+    {
+      "scenario": "L",
+      "status": "Passed",
+      "detail": "Taxonomy version reproducible"
+    },
+    {
+      "scenario": "M",
+      "status": "Passed",
+      "detail": "Direct report attribution"
+    },
+    {
+      "scenario": "N",
+      "status": "Passed",
+      "detail": "Indirect model attribution"
+    },
+    {
+      "scenario": "O",
+      "status": "Passed",
+      "detail": "Cross-workspace attribution"
+    },
+    {
+      "scenario": "P",
+      "status": "Passed",
+      "detail": "Historical binding used instead of later binding"
+    },
+    {
+      "scenario": "Q",
+      "status": "Passed",
+      "detail": "Unresolved artifact retained"
+    },
+    {
+      "scenario": "R",
+      "status": "Passed",
+      "detail": "No field-level consumption inference"
+    },
+    {
+      "scenario": "S",
+      "status": "Passed",
+      "detail": "Completed refresh"
+    },
+    {
+      "scenario": "T",
+      "status": "Passed",
+      "detail": "Failed refresh"
+    },
+    {
+      "scenario": "U",
+      "status": "Passed",
+      "detail": "Cancelled refresh"
+    },
+    {
+      "scenario": "V",
+      "status": "Passed",
+      "detail": "Valid duration timestamps"
+    },
+    {
+      "scenario": "W",
+      "status": "Passed",
+      "detail": "Invalid timestamps recorded"
+    },
+    {
+      "scenario": "X",
+      "status": "Passed",
+      "detail": "Duplicate refresh identity collapsed to canonical event"
+    },
+    {
+      "scenario": "Y",
+      "status": "Passed",
+      "detail": "Refresh status progression"
+    },
+    {
+      "scenario": "Z",
+      "status": "Passed",
+      "detail": "Unauthorized refresh history"
+    },
+    {
+      "scenario": "AA",
+      "status": "Passed",
+      "detail": "Truncated refresh history"
+    },
+    {
+      "scenario": "AB",
+      "status": "Passed",
+      "detail": "Complete empty refresh history"
+    },
+    {
+      "scenario": "AC",
+      "status": "Passed",
+      "detail": "Refreshables distinct from refresh events"
+    },
+    {
+      "scenario": "AD",
+      "status": "Passed",
+      "detail": "Resolved gateway dependency"
+    },
+    {
+      "scenario": "AE",
+      "status": "Passed",
+      "detail": "Unresolved or unknown gateway remains visible"
+    },
+    {
+      "scenario": "AF",
+      "status": "Passed",
+      "detail": "Supplementary gateway inventory origin"
+    },
+    {
+      "scenario": "AG",
+      "status": "Passed",
+      "detail": "Available and unavailable intervals"
+    },
+    {
+      "scenario": "AH",
+      "status": "Passed",
+      "detail": "Planned maintenance"
+    },
+    {
+      "scenario": "AI",
+      "status": "Passed",
+      "detail": "Unknown interval"
+    },
+    {
+      "scenario": "AJ",
+      "status": "Passed",
+      "detail": "Conflicting gateway observations"
+    },
+    {
+      "scenario": "AK",
+      "status": "Passed",
+      "detail": "Capacity identity resolution"
+    },
+    {
+      "scenario": "AL",
+      "status": "Passed",
+      "detail": "Operation-count units preserved"
+    },
+    {
+      "scenario": "AM",
+      "status": "Passed",
+      "detail": "Observed zero delay"
+    },
+    {
+      "scenario": "AN",
+      "status": "Passed",
+      "detail": "Missing telemetry distinct from zero"
+    },
+    {
+      "scenario": "AO",
+      "status": "Passed",
+      "detail": "Throttling counts preserved"
+    },
+    {
+      "scenario": "AP",
+      "status": "Passed",
+      "detail": "Non-reconciling classifications quarantined"
+    },
+    {
+      "scenario": "AQ",
+      "status": "Passed",
+      "detail": "Historical workspace placement"
+    },
+    {
+      "scenario": "AR",
+      "status": "Passed",
+      "detail": "Incomplete capacity coverage"
+    },
+    {
+      "scenario": "AS",
+      "status": "Passed",
+      "detail": "Direct license assignment"
+    },
+    {
+      "scenario": "AT",
+      "status": "Passed",
+      "detail": "Group license assignment"
+    },
+    {
+      "scenario": "AU",
+      "status": "Passed",
+      "detail": "Multiple origins retained"
+    },
+    {
+      "scenario": "AV",
+      "status": "Passed",
+      "detail": "Multiple SKUs"
+    },
+    {
+      "scenario": "AW",
+      "status": "Passed",
+      "detail": "Assignment error"
+    },
+    {
+      "scenario": "AX",
+      "status": "Passed",
+      "detail": "Historical license change observation"
+    },
+    {
+      "scenario": "AY",
+      "status": "Passed",
+      "detail": "Missing or unsupported license evidence"
+    },
+    {
+      "scenario": "AZ",
+      "status": "Passed",
+      "detail": "Subscribed SKU inventory"
+    },
+    {
+      "scenario": "BA",
+      "status": "Passed",
+      "detail": "Unsupported licenseDetails remains explicit"
+    },
+    {
+      "scenario": "BB",
+      "status": "Passed",
+      "detail": "Commercial currency preserved"
+    },
+    {
+      "scenario": "BC",
+      "status": "Passed",
+      "detail": "Metadata commercial evidence present; missing commercial remains uninvented"
+    },
+    {
+      "scenario": "BD",
+      "status": "Passed",
+      "detail": "One incident identity"
+    },
+    {
+      "scenario": "BE",
+      "status": "Passed",
+      "detail": "Incident status progression observed"
+    },
+    {
+      "scenario": "BF",
+      "status": "Passed",
+      "detail": "Authoritative ownership separate from configured-by"
+    },
+    {
+      "scenario": "BG",
+      "status": "Passed",
+      "detail": "Multiple valid owners"
+    },
+    {
+      "scenario": "BH",
+      "status": "Passed",
+      "detail": "Employment distinct from directory state"
+    },
+    {
+      "scenario": "BI",
+      "status": "Passed",
+      "detail": "Non-person ownership"
+    },
+    {
+      "scenario": "BJ",
+      "status": "Passed",
+      "detail": "Missing ownership not treated as confirmed absence"
+    },
+    {
+      "scenario": "BK",
+      "status": "Passed",
+      "detail": "Effective exception retained"
+    },
+    {
+      "scenario": "BL",
+      "status": "Passed",
+      "detail": "Expired exception retained as historical evidence"
+    },
+    {
+      "scenario": "BM",
+      "status": "Passed",
+      "detail": "Historical lifecycle observations"
+    },
+    {
+      "scenario": "BN",
+      "status": "Passed",
+      "detail": "Missing endorsement not stored as unendorsed"
+    },
+    {
+      "scenario": "BO",
+      "status": "Passed",
+      "detail": "Historical eligibility cutoff"
+    },
+    {
+      "scenario": "BP",
+      "status": "Passed",
+      "detail": "Later refresh state retained"
+    },
+    {
+      "scenario": "BQ",
+      "status": "Passed",
+      "detail": "Operational reference resolution"
+    },
+    {
+      "scenario": "BR",
+      "status": "Passed",
+      "detail": "Completeness propagation"
+    },
+    {
+      "scenario": "BS",
+      "status": "Passed",
+      "detail": "Conflicts persisted"
+    },
+    {
+      "scenario": "BT",
+      "status": "Passed",
+      "detail": "Restricted structural tables remain unpublished separately"
+    },
+    {
+      "scenario": "BU",
+      "status": "Passed",
+      "detail": "Supplementary origin preserved"
+    },
+    {
+      "scenario": "BV",
+      "status": "Passed",
+      "detail": "Incremental equivalence"
+    },
+    {
+      "scenario": "BW",
+      "status": "Passed",
+      "detail": "Interrupted transformation recovery"
+    },
+    {
+      "scenario": "BX",
+      "status": "Passed",
+      "detail": "Publication correspondence"
+    },
+    {
+      "scenario": "BY",
+      "status": "Passed",
+      "detail": "Historical analytical regression"
+    },
+    {
+      "scenario": "BZ",
+      "status": "Passed",
+      "detail": "Baseline isolation"
+    }
+  ]
+}
