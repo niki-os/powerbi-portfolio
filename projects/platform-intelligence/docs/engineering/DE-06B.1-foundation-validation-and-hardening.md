@@ -1,6 +1,6 @@
 # DE-06B.1 — Silver v2 foundation validation and hardening
 
-Status: implemented for owner review. DE-06C has not begun.
+Status: accepted. Owner issuance of DE-06C is the recorded acceptance of DE-06B and DE-06B.1.
 
 ## Objective
 

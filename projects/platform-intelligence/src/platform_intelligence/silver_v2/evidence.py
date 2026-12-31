@@ -29,6 +29,13 @@ DE06B_SOURCES = {
     "supplementary.item_permissions",
 }
 
+DEFINITION_SOURCES = {
+    "fabric.report_definition",
+    "fabric.semantic_model_definition",
+}
+
+PAYLOAD_SOURCES = DE06B_SOURCES | DEFINITION_SOURCES
+
 
 def select_evidence(runtime_root: Path, cutoff: str | None) -> dict:
     reader = BronzeEvidenceReader(runtime_root)
@@ -44,7 +51,7 @@ def select_evidence(runtime_root: Path, cutoff: str | None) -> dict:
         available = (observation.get("timing") or {}).get("evidence_availability_time")
         if cutoff and available and available > cutoff:
             continue
-        if observation.get("source_id") not in DE06B_SOURCES and observation.get("source_id"):
+        if observation.get("source_id") not in PAYLOAD_SOURCES and observation.get("source_id"):
             selected.append({"observation": observation, "payload": None})
             continue
         payload = None

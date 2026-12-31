@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "mismatches": [],
+  "timings": {
+    "initial_full": 1.138,
+    "incremental_repeated": 1.675,
+    "incremental_changed": 1.33,
+    "incremental_final": 2.345,
+    "clean_full": 1.466
+  },
+  "page_observations_initial": 6,
+  "page_observations_repeated": 11,
+  "recovery": {
+    "before_persist": {
+      "failed_closed": true,
+      "rerun_matches_full": true,
+      "run_status": "complete"
+    },
+    "during_staging": {
+      "failed_closed": true,
+      "rerun_matches_full": true,
+      "run_status": "complete"
+    },
+    "before_promote": {
+      "failed_closed": true,
+      "rerun_matches_full": true,
+      "run_status": "complete"
+    },
+    "before_state": {
+      "failed_closed": true,
+      "rerun_matches_full": true,
+      "run_status": "complete"
+    },
+    "invalid_manifest": {
+      "failed_closed": true,
+      "rerun_matches_full": true,
+      "run_status": "complete"
+    }
+  },
+  "incremental_reuse_claimed": false,
+  "note": "Incremental correctness is required. Efficient parsed-definition reuse is not claimed."
+}

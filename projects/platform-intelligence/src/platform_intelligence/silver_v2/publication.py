@@ -32,7 +32,7 @@ def publish_samples(project_root: Path, parquet_dir: Path, destination: Path, ma
     if not origins or not origins.issubset(APPROVED_ORIGINS):
         raise PublicationError("Publication rejected enterprise or unknown-origin evidence.")
     contracts = load_contracts(project_root)
-    tables = implemented_tables(contracts)
+    tables = implemented_tables(contracts, ("DE-06B", "DE-06C"))
     if "data_quality_issue" not in tables:
         tables.append("data_quality_issue")
     destination.mkdir(parents=True, exist_ok=True)
@@ -42,6 +42,27 @@ def publish_samples(project_root: Path, parquet_dir: Path, destination: Path, ma
     published = {}
     for name in tables:
         if name in RESTRICTED_TABLES:
+            catalog = next(item for item in contracts["catalog"]["tables"] if item["table_name"] == name)
+            index_rows.append({
+                "table_name": name,
+                "domain": catalog["domain"],
+                "description": catalog["description"],
+                "row_grain": catalog["row_grain"],
+                "primary_key": ",".join(catalog["primary_key"]),
+                "csv_path": "",
+                "schema_reference": f"schemas/{name}.json",
+                "evidence_baseline": manifest["baseline_id"],
+                "schema_version": manifest["schema_version"],
+                "transformation_version": manifest["transform_version"],
+                "full_runtime_row_count": ((manifest.get("tables") or {}).get(name) or {}).get("row_count"),
+                "published_sample_row_count": 0,
+                "completeness": "see completeness_record",
+                "sensitivity": catalog["sensitivity"],
+                "publication_status": "restricted_not_published",
+                "limitations": "Restricted structural metadata is retained in local runtime storage and is not published to the repository.",
+            })
+            schema_path = schemas / f"{name}.json"
+            schema_path.write_text(json.dumps(contracts["columns"]["tables"][name], indent=2) + "\n", encoding="utf-8")
             continue
         source = parquet_dir / f"{name}.parquet"
         if not source.is_file():

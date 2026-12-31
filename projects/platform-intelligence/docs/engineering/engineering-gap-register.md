@@ -1039,6 +1039,14 @@ Closed or locally resolved for DE-06B.1: historical fixture coverage, independen
 
 Remain open: G061, G068, G069, G070, G072 scale measurement, live tenant validation, XMLA, Get Pages, enterprise security, Gold cutover, and the intermittent `test_scanner_resume_polls_existing_job` failure.
 
+## DE-06C notes
+
+DE-06C implemented the 29 approved structural tables, native definition parsers, restricted expression storage, and fictional structural samples.
+
+Closed or locally resolved for DE-06C: G061 for Scanner schema standardization, G068 for native definition parsing to the documented subset, and G070 for restricted expression and data-source isolation.
+
+Remain open: G069 cross-workspace binding, G058 undocumented Scanner relationship schema, G072 scale measurement, live tenant validation, XMLA, Get Pages, field consumption, comprehensive dependency extraction, enterprise security, Gold cutover, and the intermittent `test_scanner_resume_polls_existing_job` failure.
+
 ## Defects versus preferences
 
 Actual defects: G008, G009, G043, G044.

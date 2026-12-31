@@ -24,6 +24,10 @@ AUTHORITY = {
     "directory.account_enabled": {"preferred": "graph.users", "fallback": None},
     "workspace.access.role": {"preferred": "powerbi.workspace_access", "fallback": "powerbi.workspace_scanner"},
     "artifact.permission": {"preferred": "powerbi.admin_item_permissions", "fallback": "supplementary.item_permissions"},
+    "report.page.structure": {"preferred": "fabric.report_definition", "fallback": None},
+    "model.schema.objects": {"preferred": "fabric.semantic_model_definition", "fallback": "powerbi.workspace_scanner"},
+    "table.name": {"preferred": "fabric.semantic_model_definition", "fallback": "powerbi.workspace_scanner"},
+    "measure.expression": {"preferred": "fabric.semantic_model_definition", "fallback": "powerbi.workspace_scanner"},
 }
 
 

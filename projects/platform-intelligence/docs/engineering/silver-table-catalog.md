@@ -1,6 +1,6 @@
 # Silver table catalog
 
-Status: approved architecture. DE-06B implemented the tables assigned to that phase.
+Status: approved architecture. DE-06B and DE-06C implemented the tables assigned to those phases. DE-06D and later tables remain unimplemented.
 
 Machine-readable catalog: `config/contracts/silver/table-catalog.json`.
 

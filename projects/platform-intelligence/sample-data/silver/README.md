@@ -1,10 +1,10 @@
 # Fictional Silver v2 samples
 
-These CSV files are actual DE-06B Silver v2 transformation output from the approved fictional metadata baseline. They are not manually constructed rows, and they are not the official `kinfield-evidence-4` analytical baseline.
+These CSV files are actual DE-06B and DE-06C Silver v2 transformation output from the approved fictional metadata baseline. They are not manually constructed rows, and they are not the official `kinfield-evidence-4` analytical baseline.
 
 - Evidence baseline: `kinfield-metadata-acquisition-1`
 - Schema version: `silver-schema-0`
-- Transformation version: `silver-v2-de06b1-1`
+- Transformation version: `silver-v2-de06c-1`
 - Tenant: `kinfield-fictional`
 
 Start with [table-index.csv](table-index.csv) and [sample-manifest.json](sample-manifest.json).
@@ -13,7 +13,9 @@ Users, groups, and service principals are stored in `directory_principal` and di
 
 Capacity placement is stored on `workspace_observation.capacity_id`. The approved `workspace_capacity_assignment` table remains DE-06D.
 
-Confidential identity and access tables are published here only because the source evidence is fictional. Physical directory separation is not enterprise access control.
+Restricted tables `model_expression`, `model_data_source`, and `semantic_model_definition_observation` are retained in local runtime storage and are not published. Their schema references and publication disposition are recorded in the table index.
+
+Confidential identity, access, and structural tables are published here only because the source evidence is fictional. Physical directory separation is not enterprise access control.
 
 ## Reproduce
 

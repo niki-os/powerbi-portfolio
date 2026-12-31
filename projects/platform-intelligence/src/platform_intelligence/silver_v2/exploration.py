@@ -124,6 +124,113 @@ VIEWS = {
         FROM artifact a
         JOIN artifact_observation obs ON obs.artifact_key = a.artifact_key
     """,
+    "current_report_pages": """
+        SELECT r.report_id, p.page_name, o.page_display_name, o.page_order, o.visibility_state, o.page_width, o.page_height, o.source_observation_id, o.evidence_availability_at
+        FROM report r
+        JOIN report_page p ON p.report_key = r.report_key
+        JOIN (
+            SELECT * EXCLUDE (rn) FROM (
+                SELECT *, ROW_NUMBER() OVER (PARTITION BY page_key ORDER BY CASE WHEN completeness_status IN ('complete', 'partial') THEN 0 ELSE 1 END, evidence_availability_at DESC, source_observation_id DESC) AS rn
+                FROM report_page_observation
+            ) ranked WHERE rn = 1
+        ) o ON o.page_key = p.page_key
+    """,
+    "current_report_visuals": """
+        SELECT r.report_id, p.page_name, v.visual_name, o.visual_type, o.position_x, o.position_y, o.visual_width, o.visual_height, o.source_observation_id
+        FROM report_visual v
+        JOIN report_page p ON p.page_key = v.page_key
+        JOIN report r ON r.report_key = p.report_key
+        JOIN (
+            SELECT * EXCLUDE (rn) FROM (
+                SELECT *, ROW_NUMBER() OVER (PARTITION BY visual_key ORDER BY evidence_availability_at DESC, source_observation_id DESC) AS rn
+                FROM report_visual_observation
+            ) ranked WHERE rn = 1
+        ) o ON o.visual_key = v.visual_key
+    """,
+    "visual_inventory_by_report_page": """
+        SELECT r.report_id, p.page_name, COUNT(*) AS visual_count
+        FROM report_visual v
+        JOIN report_page p ON p.page_key = v.page_key
+        JOIN report r ON r.report_key = p.report_key
+        GROUP BY r.report_id, p.page_name
+    """,
+    "report_filter_inventory": "SELECT filter_scope, filter_name, owner_object_key, source_observation_id, completeness_status FROM report_filter",
+    "direct_visual_field_references": """
+        SELECT v.visual_name, f.query_ref, f.referenced_entity_name, f.referenced_property_name, f.reference_kind, f.resolution_status, f.source_observation_id
+        FROM report_visual_field_reference f
+        JOIN report_visual v ON v.visual_key = f.visual_key
+    """,
+    "current_semantic_model_tables": """
+        SELECT m.model_id, t.table_name, o.table_description, o.is_hidden, o.source_id, o.source_observation_id
+        FROM model_table t
+        JOIN semantic_model m ON m.model_key = t.model_key
+        JOIN (
+            SELECT * EXCLUDE (rn) FROM (
+                SELECT *, ROW_NUMBER() OVER (
+                    PARTITION BY table_key
+                    ORDER BY CASE WHEN source_id = 'fabric.semantic_model_definition' THEN 0 ELSE 1 END, evidence_availability_at DESC, source_observation_id DESC
+                ) AS rn
+                FROM model_table_observation
+            ) ranked WHERE rn = 1
+        ) o ON o.table_key = t.table_key
+    """,
+    "current_semantic_model_columns": """
+        SELECT t.table_name, c.column_name, o.data_type, o.is_hidden, o.is_calculated, o.source_column, o.source_observation_id
+        FROM model_column c
+        JOIN model_table t ON t.table_key = c.table_key
+        JOIN (
+            SELECT * EXCLUDE (rn) FROM (
+                SELECT *, ROW_NUMBER() OVER (PARTITION BY column_key ORDER BY evidence_availability_at DESC, source_observation_id DESC) AS rn
+                FROM model_column_observation
+            ) ranked WHERE rn = 1
+        ) o ON o.column_key = c.column_key
+    """,
+    "current_semantic_model_measures": """
+        SELECT t.table_name, m.measure_name, o.display_folder, o.format_string, o.is_hidden, o.has_expression, o.source_observation_id
+        FROM model_measure m
+        JOIN model_table t ON t.table_key = m.table_key
+        JOIN (
+            SELECT * EXCLUDE (rn) FROM (
+                SELECT *, ROW_NUMBER() OVER (PARTITION BY measure_key ORDER BY evidence_availability_at DESC, source_observation_id DESC) AS rn
+                FROM model_measure_observation
+            ) ranked WHERE rn = 1
+        ) o ON o.measure_key = m.measure_key
+    """,
+    "model_relationship_inventory": """
+        SELECT r.relationship_name, o.from_column_key, o.to_column_key, o.from_cardinality, o.to_cardinality, o.cross_filter_behavior, o.is_active, o.source_observation_id
+        FROM model_relationship r
+        JOIN model_relationship_observation o ON o.model_relationship_key = r.model_relationship_key
+    """,
+    "partition_inventory": """
+        SELECT t.table_name, p.partition_name, o.partition_mode, o.has_expression, o.source_observation_id
+        FROM model_partition p
+        JOIN model_table t ON t.table_key = p.table_key
+        JOIN model_partition_observation o ON o.partition_key = p.partition_key
+    """,
+    "calculation_group_inventory": """
+        SELECT g.calculation_group_name, i.calculation_item_name, i.precedence, i.has_expression, i.source_observation_id
+        FROM model_calculation_group g
+        LEFT JOIN model_calculation_item i ON i.calculation_group_key = g.calculation_group_key
+    """,
+    "role_inventory": "SELECT model_key, role_name, model_permission, source_observation_id FROM model_role",
+    "structural_completeness": """
+        SELECT scope_kind, scope_key, completeness_status, source_observation_id
+        FROM completeness_record
+        WHERE scope_kind IN ('definition', 'page', 'attribute', 'relationship')
+    """,
+    "unsupported_constructs": "SELECT definition_format, parser_status, parser_version, unsupported_constructs, source_observation_id FROM parser_outcome",
+    "structural_source_conflicts": """
+        SELECT table_key, COUNT(DISTINCT source_id) AS source_count
+        FROM model_table_observation
+        GROUP BY table_key
+        HAVING COUNT(DISTINCT source_id) > 1
+    """,
+    "ordinary_measure_inventory": """
+        SELECT t.table_name, m.measure_name, o.has_expression, o.source_observation_id
+        FROM model_measure m
+        JOIN model_table t ON t.table_key = m.table_key
+        JOIN model_measure_observation o ON o.measure_key = m.measure_key
+    """,
 }
 
 
@@ -167,7 +274,11 @@ def connect(table_dir: Path, cutoff: str | None = None):
         connection.execute("SET TimeZone='UTC'")
     except Exception:
         pass
-    for path in sorted(table_dir.glob("*.parquet")):
+    parquet_paths = list(sorted(table_dir.glob("*.parquet")))
+    restricted_dir = table_dir.parent / "restricted"
+    if restricted_dir.is_dir():
+        parquet_paths.extend(sorted(restricted_dir.glob("*.parquet")))
+    for path in parquet_paths:
         connection.execute(f"CREATE VIEW {path.stem}_all AS SELECT * FROM read_parquet('{path.as_posix()}')")
         columns = [row[0] for row in connection.sql(f"DESCRIBE {path.stem}_all").fetchall()]
         if cutoff and "evidence_availability_at" in columns:
@@ -176,6 +287,10 @@ def connect(table_dir: Path, cutoff: str | None = None):
             )
         else:
             connection.execute(f"CREATE VIEW {path.stem} AS SELECT * FROM {path.stem}_all")
+    if restricted_dir.is_dir() and (restricted_dir / "model_expression.parquet").is_file():
+        connection.execute(
+            "CREATE VIEW ordinary_restricted_expression_index AS SELECT expression_id, owner_object_key, expression_kind, expression_availability, source_observation_id FROM model_expression"
+        )
     workspace_rows = []
     artifact_rows = []
     if (table_dir / "workspace_observation.parquet").is_file():

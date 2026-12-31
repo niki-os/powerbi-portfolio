@@ -21,6 +21,10 @@ APPROVED_BASELINES = {
         "tenant_id": "kinfield-fictional",
         "publication_eligible": False,
     },
+    "kinfield-silver-structural-validation-1": {
+        "tenant_id": "kinfield-fictional",
+        "publication_eligible": False,
+    },
 }
 
 

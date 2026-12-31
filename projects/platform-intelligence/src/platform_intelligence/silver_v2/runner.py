@@ -9,7 +9,8 @@ from pathlib import Path
 
 from platform_intelligence.silver_v2.context import TransformContext
 from platform_intelligence.silver_v2.contracts import implemented_tables, load_contracts
-from platform_intelligence.silver_v2.evidence import DE06B_SOURCES, EvidenceError, select_evidence
+from platform_intelligence.silver_v2.evidence import DE06B_SOURCES, DEFINITION_SOURCES, EvidenceError, select_evidence
+from platform_intelligence.silver_v2.structural import RESTRICTED_TABLES
 from platform_intelligence.silver_v2.identity import observation_key
 from platform_intelligence.silver_v2.quality import validate_tables
 from platform_intelligence.silver_v2.state import compatible, load_state, state_path
@@ -20,11 +21,15 @@ from platform_intelligence.silver_v2.transform import Builder
 IMPLEMENTED = None
 
 
-def de06b_tables(contracts: dict) -> list[str]:
-    tables = implemented_tables(contracts)
+def implemented_silver_tables(contracts: dict) -> list[str]:
+    tables = implemented_tables(contracts, ("DE-06B", "DE-06C"))
     if "data_quality_issue" not in tables:
         tables.append("data_quality_issue")
     return tables
+
+
+def de06b_tables(contracts: dict) -> list[str]:
+    return implemented_silver_tables(contracts)
 
 
 def plan(context: TransformContext) -> dict:
@@ -37,6 +42,7 @@ def plan(context: TransformContext) -> dict:
         "observations": len(selected["observations"]),
         "sources": sources,
         "de06b_sources_present": sorted(set(sources) & DE06B_SOURCES),
+        "definition_sources_present": sorted(set(sources) & DEFINITION_SOURCES),
         "integrity_ok": selected["integrity"].get("ok"),
         "publication_eligible": context.publication_eligible,
     }
@@ -55,7 +61,7 @@ def transform(context: TransformContext) -> dict:
     started = time.perf_counter()
     context.validate()
     contracts = load_contracts(context.project_root)
-    tables_needed = de06b_tables(contracts)
+    tables_needed = implemented_silver_tables(contracts)
     available = context.cutoff or "current"
     context.run_id = context.run_id or ("sv2-" + observation_key(context.baseline_id, context.schema_version, context.transform_version, available, context.mode)[:16])
     context.started_at = context.cutoff or "2026-12-15T12:00:00Z"
@@ -96,7 +102,11 @@ def transform(context: TransformContext) -> dict:
         import shutil
 
         shutil.rmtree(staging)
-    table_manifest = write_tables(contracts, tables, staging / "tables", tables_needed)
+    ordinary = [name for name in tables_needed if name not in RESTRICTED_TABLES]
+    restricted = [name for name in tables_needed if name in RESTRICTED_TABLES]
+    table_manifest = write_tables(contracts, tables, staging / "tables", ordinary)
+    restricted_manifest = write_tables(contracts, tables, staging / "restricted", restricted)
+    table_manifest.update({name: {**item, "restricted": True, "path": f"restricted/{item['path']}"} for name, item in restricted_manifest.items()})
     _fault(context, "during_staging")
     elapsed = time.perf_counter() - started
     manifest = {

@@ -1,6 +1,6 @@
 # DE-06B — Silver v2 foundation, core inventory, identity, and access
 
-Status: implemented for owner review. DE-06C has not begun.
+Status: accepted. Owner issuance of DE-06C is the recorded acceptance of DE-06B.
 
 ## Scope
 

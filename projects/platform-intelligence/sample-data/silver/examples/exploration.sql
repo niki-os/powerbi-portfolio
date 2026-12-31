@@ -61,3 +61,25 @@ FROM workspace_observation o
 JOIN workspace w ON w.workspace_key = o.workspace_key
 JOIN evidence_lineage l ON l.lineage_id = o.lineage_id
 ORDER BY w.workspace_id, o.source_id;
+
+-- Example L. Current report pages
+SELECT * FROM current_report_pages ORDER BY report_id, page_order;
+
+-- Example M. Current report visuals
+SELECT * FROM current_report_visuals ORDER BY report_id, page_name, visual_name;
+
+-- Example N. Direct visual field references
+SELECT * FROM direct_visual_field_references ORDER BY visual_name, query_ref;
+
+-- Example O. Current semantic model tables
+SELECT * FROM current_semantic_model_tables ORDER BY model_id, table_name;
+
+-- Example P. Current measures without restricted expression text
+SELECT * FROM ordinary_measure_inventory ORDER BY table_name, measure_name;
+
+-- Example Q. Model relationships
+SELECT * FROM model_relationship_inventory ORDER BY relationship_name;
+
+-- Example R. Structural completeness and unsupported constructs
+SELECT * FROM structural_completeness ORDER BY scope_kind, scope_key;
+SELECT * FROM unsupported_constructs ORDER BY source_observation_id;

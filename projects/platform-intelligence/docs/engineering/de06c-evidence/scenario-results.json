@@ -1,0 +1,133 @@
+{
+  "ok": true,
+  "scenarios": {
+    "A": {
+      "passed": true,
+      "executed": true
+    },
+    "B": {
+      "passed": true,
+      "executed": true
+    },
+    "C": {
+      "passed": true,
+      "executed": true
+    },
+    "D": {
+      "passed": true,
+      "executed": true
+    },
+    "E": {
+      "passed": true,
+      "executed": true
+    },
+    "F": {
+      "passed": true,
+      "executed": true
+    },
+    "G": {
+      "passed": true,
+      "executed": true
+    },
+    "H": {
+      "passed": true,
+      "executed": true
+    },
+    "I": {
+      "passed": true,
+      "executed": true
+    },
+    "J": {
+      "passed": true,
+      "executed": true
+    },
+    "K": {
+      "passed": true,
+      "executed": true
+    },
+    "L": {
+      "passed": true,
+      "executed": true
+    },
+    "M": {
+      "passed": true,
+      "executed": true
+    },
+    "N": {
+      "passed": true,
+      "executed": true
+    },
+    "O": {
+      "passed": true,
+      "executed": true
+    },
+    "P": {
+      "passed": true,
+      "executed": true
+    },
+    "Q": {
+      "passed": true,
+      "executed": true
+    },
+    "R": {
+      "passed": true,
+      "executed": true
+    },
+    "S": {
+      "passed": true,
+      "executed": true
+    },
+    "T": {
+      "passed": true,
+      "executed": true
+    },
+    "U": {
+      "passed": true,
+      "executed": true
+    },
+    "V": {
+      "passed": true,
+      "executed": true
+    },
+    "W": {
+      "passed": true,
+      "executed": true
+    },
+    "X": {
+      "passed": true,
+      "executed": true
+    },
+    "Y": {
+      "passed": true,
+      "executed": true
+    },
+    "Z": {
+      "passed": true,
+      "executed": true
+    },
+    "AA": {
+      "passed": true,
+      "executed": true
+    },
+    "AB": {
+      "passed": true,
+      "executed": true
+    },
+    "AC": {
+      "passed": true,
+      "executed": true
+    },
+    "AD": {
+      "passed": true,
+      "executed": true
+    },
+    "AE": {
+      "passed": true,
+      "executed": true
+    }
+  },
+  "limitations": [
+    "Scenario G uses name-based fallback because acquired TMDL fixtures do not include lineage tags. Continuity is not fabricated.",
+    "Page type is parsed from native definitions and recorded in parser coverage notes; the approved page observation schema has no page_type column."
+  ]
+}

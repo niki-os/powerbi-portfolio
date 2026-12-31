@@ -51,8 +51,9 @@ def load_contracts(project_root: Path) -> dict:
     return payload
 
 
-def implemented_tables(contracts: dict, phase: str = "DE-06B") -> list[str]:
-    return sorted(name for name, assigned in contracts["phases"]["phases"].items() if assigned == phase)
+def implemented_tables(contracts: dict, phase: str | tuple[str, ...] | list[str] = "DE-06B") -> list[str]:
+    phases = {phase} if isinstance(phase, str) else set(phase)
+    return sorted(name for name, assigned in contracts["phases"]["phases"].items() if assigned in phases)
 
 
 def arrow_schema(contracts: dict, table_name: str) -> pa.Schema:

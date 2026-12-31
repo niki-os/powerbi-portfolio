@@ -1,0 +1,82 @@
+{
+  "baseline": "kinfield-metadata-acquisition-1",
+  "transform_version": "silver-v2-de06c-1",
+  "parser_version": "silver-parser-de06c-1",
+  "observations_selected": 122,
+  "payloads_read": 59,
+  "full_transformation_seconds": 0.977,
+  "tables": {
+    "artifact": 25,
+    "artifact_observation": 81,
+    "artifact_permission_assignment": 57,
+    "capacity": 1,
+    "capacity_observation": 1,
+    "completeness_record": 239,
+    "data_quality_issue": 24,
+    "directory_principal": 7,
+    "directory_principal_observation": 7,
+    "evidence_lineage": 122,
+    "group_membership_observation": 8,
+    "model_calculation_group": 7,
+    "model_calculation_item": 35,
+    "model_column": 112,
+    "model_column_observation": 193,
+    "model_column_permission": 16,
+    "model_data_source": 74,
+    "model_expression": 248,
+    "model_hierarchy": 7,
+    "model_measure": 42,
+    "model_measure_observation": 87,
+    "model_partition": 43,
+    "model_partition_observation": 59,
+    "model_relationship": 21,
+    "model_relationship_observation": 39,
+    "model_role": 24,
+    "model_table": 42,
+    "model_table_observation": 72,
+    "model_table_permission": 40,
+    "parser_outcome": 44,
+    "report": 13,
+    "report_bookmark": 0,
+    "report_definition_observation": 15,
+    "report_filter": 96,
+    "report_observation": 40,
+    "report_page": 41,
+    "report_page_observation": 41,
+    "report_sort": 48,
+    "report_visual": 49,
+    "report_visual_field_reference": 80,
+    "report_visual_observation": 49,
+    "semantic_model": 9,
+    "semantic_model_definition_observation": 29,
+    "semantic_model_observation": 37,
+    "tenant": 1,
+    "transformation_run": 1,
+    "unresolved_principal": 1,
+    "workspace": 3,
+    "workspace_observation": 9,
+    "workspace_role_assignment": 16
+  },
+  "ordinary_parquet_bytes": 333498,
+  "restricted_parquet_bytes": 39136,
+  "publication_bytes": 884507,
+  "duckdb_query_seconds": 6.074,
+  "duckdb_counts": {
+    "pages": [
+      {
+        "n": 41
+      }
+    ],
+    "visuals": [
+      {
+        "n": 49
+      }
+    ],
+    "tables": [
+      {
+        "n": 42
+      }
+    ]
+  },
+  "limitations": "Local fictional baseline only. No enterprise-scale claim."
+}

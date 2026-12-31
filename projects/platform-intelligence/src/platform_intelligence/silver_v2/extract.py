@@ -1,4 +1,4 @@
-"""Source-specific extraction. Nested definition contents are not parsed."""
+"""Source-specific extraction. Nested definition contents are parsed by silver_v2.parsers."""
 
 from __future__ import annotations
 

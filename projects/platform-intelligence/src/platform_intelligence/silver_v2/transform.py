@@ -6,6 +6,7 @@ from platform_intelligence.silver_v2.extract import artifact_type, graph_member_
 from platform_intelligence.silver_v2.history import completeness_of, envelope
 from platform_intelligence.silver_v2.identity import entity_key, lineage_key, observation_key
 from platform_intelligence.silver_v2.quality import issue
+from platform_intelligence.silver_v2.structural import DE06C_TABLES, consume_definition, consume_scanner_structure
 
 
 def _origin(observation: dict) -> str:
@@ -44,6 +45,7 @@ class Builder:
                 "completeness_record",
                 "transformation_run",
                 "data_quality_issue",
+                *DE06C_TABLES,
             ]
         }
         self.seen = {name: set() for name in self.tables}
@@ -381,10 +383,30 @@ class Builder:
             if workspace["workspace_key"] not in access_workspaces:
                 self.completeness(access_observation, "relationship", workspace["workspace_key"], "missing")
         definition_observation = next((item["observation"] for item in self.selected if item["observation"].get("source_id") in {"fabric.report_definition", "fabric.semantic_model_definition"}), dummy)
+        report_definitions = {row["report_key"]: row for row in self.tables["report_definition_observation"]}
+        model_definitions = {row["model_key"]: row for row in self.tables["semantic_model_definition_observation"]}
         for report in self.tables["report"]:
-            self.completeness(definition_observation, "attribute", report["report_key"], "not_evaluated")
+            related = report_definitions.get(report["report_key"])
+            source_observation = self.observation_by_id.get((related or {}).get("source_observation_id"), definition_observation)
+            status = "not_evaluated" if related is None else related.get("completeness_status")
+            if related and related.get("parser_status") == "parsed":
+                status = "complete"
+            elif related and related.get("parser_status") == "partial":
+                status = "partial"
+            elif related and related.get("parser_status") in {"unauthorized", "unsupported", "failed", "incomplete"}:
+                status = related.get("parser_status") if related.get("parser_status") != "failed" else "parse_failure"
+            self.completeness(source_observation, "attribute", report["report_key"], status)
         for model in self.tables["semantic_model"]:
-            self.completeness(definition_observation, "attribute", model["model_key"], "not_evaluated")
+            related = model_definitions.get(model["model_key"])
+            source_observation = self.observation_by_id.get((related or {}).get("source_observation_id"), definition_observation)
+            status = "not_evaluated" if related is None else related.get("completeness_status")
+            if related and related.get("parser_status") == "parsed":
+                status = "complete"
+            elif related and related.get("parser_status") == "partial":
+                status = "partial"
+            elif related and related.get("parser_status") in {"unauthorized", "unsupported", "failed", "incomplete"}:
+                status = related.get("parser_status") if related.get("parser_status") != "failed" else "parse_failure"
+            self.completeness(source_observation, "attribute", model["model_key"], status)
         for row in self.tables["workspace_observation"]:
             if row.get("source_id") == "fabric.admin_workspaces" and not row.get("capacity_id"):
                 source_observation = self.observation_by_id.get(row["source_observation_id"], dummy)
@@ -447,6 +469,9 @@ class Builder:
             )
             self.add("data_quality_issue", quality_row, (quality_row["issue_id"],))
             return
+        if source_id in {"fabric.report_definition", "fabric.semantic_model_definition"}:
+            consume_definition(self, observation, payload)
+            return
         if status in {"unauthorized", "failed", "pending"}:
             if source_id in {"graph.group_members", "graph.group_transitive_members"}:
                 group_id = observation.get("resource_id") or source_id
@@ -500,6 +525,7 @@ class Builder:
                         self.observe_artifact(observation, native, "Dataflow", workspace_id, dataflow.get("name"))
                 for user in workspace.get("users") or []:
                     self.observe_workspace_role(observation, workspace_id, user, "powerbi.workspace_scanner")
+            consume_scanner_structure(self, observation, payload)
             return
         if source_id == "fabric.admin_workspaces":
             for workspace in values(payload):

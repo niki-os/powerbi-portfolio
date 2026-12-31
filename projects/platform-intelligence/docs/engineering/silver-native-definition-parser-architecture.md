@@ -1,6 +1,6 @@
 # Silver native definition parser architecture
 
-Status: proposed DE-06A design. Production parsers are not implemented in this phase.
+Status: DE-06C implemented the approved parser architecture with a documented Python subset. Official .NET TMDL deserialization remains optional and was unavailable locally.
 
 ## Supported formats
 

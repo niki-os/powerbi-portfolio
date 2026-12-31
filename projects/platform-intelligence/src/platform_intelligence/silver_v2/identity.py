@@ -17,5 +17,11 @@ def observation_key(*parts: str) -> str:
     return hashlib.sha256(material.encode("utf-8")).hexdigest()
 
 
+def subartifact_key(parent_key: str, object_type: str, native_name: str) -> str:
+    if not parent_key or not object_type or not native_name:
+        raise ValueError("Subartifact identity requires parent, object type, and native name.")
+    return observation_key(object_type, parent_key, native_name)
+
+
 def lineage_key(observation_id: str, payload_id: str | None, run_id: str) -> str:
     return observation_key("lineage", observation_id, payload_id or "", run_id)
