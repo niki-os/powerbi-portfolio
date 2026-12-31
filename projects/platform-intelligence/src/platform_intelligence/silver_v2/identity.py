@@ -23,5 +23,11 @@ def subartifact_key(parent_key: str, object_type: str, native_name: str) -> str:
     return observation_key(object_type, parent_key, native_name)
 
 
+def structural_object_key(parent_key: str, object_type: str, native_name: str, lineage_tag: str | None = None) -> str:
+    if lineage_tag:
+        return observation_key(object_type, parent_key, "lineage", str(lineage_tag))
+    return subartifact_key(parent_key, object_type, native_name)
+
+
 def lineage_key(observation_id: str, payload_id: str | None, run_id: str) -> str:
     return observation_key("lineage", observation_id, payload_id or "", run_id)

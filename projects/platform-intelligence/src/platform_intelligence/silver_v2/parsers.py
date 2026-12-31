@@ -46,6 +46,7 @@ def empty_report() -> dict:
         "sorts": [],
         "bookmarks": [],
         "field_references": [],
+        "dataset_id": None,
         "unsupported": [],
         "limitations": [],
     }
@@ -187,6 +188,7 @@ def parse_pbir(parts: list[dict]) -> dict:
     pages_meta = (by_path.get("definition/pages/pages.json") or {}).get("json") or {}
     page_order = list(pages_meta.get("pageOrder") or [])
     report_json = (by_path.get("definition/report.json") or {}).get("json") or {}
+    report["dataset_id"] = _dataset_id_from_pbir((by_path.get("definition.pbir") or {}).get("json"))
     _collect_filters(report, report_json.get("filterConfig"), "report", None)
     bookmarks = (by_path.get("definition/bookmarks/bookmarks.json") or {}).get("json") or {}
     for item in bookmarks.get("items") or bookmarks.get("bookmarks") or []:
@@ -267,6 +269,7 @@ def parse_pbir_legacy(parts: list[dict]) -> dict:
     report = empty_report()
     by_path = {part.get("path"): part for part in parts}
     report_json = (by_path.get("report.json") or {}).get("json")
+    report["dataset_id"] = _dataset_id_from_pbir((by_path.get("definition.pbir") or {}).get("json"))
     if not isinstance(report_json, dict):
         report["limitations"].append("missing_legacy_report_json")
         return report
@@ -464,6 +467,7 @@ def parse_scanner_model(dataset: dict) -> dict:
                         "source_column": column.get("sourceColumn") or column.get("name"),
                         "is_calculated": bool(column.get("expression")),
                         "expression_text": _expression_text(column.get("expression")),
+                        "lineage_tag": column.get("lineageTag"),
                     }
                 )
         for measure in table.get("measures") or []:
@@ -477,6 +481,7 @@ def parse_scanner_model(dataset: dict) -> dict:
                         "format_string": measure.get("formatString"),
                         "is_hidden": measure.get("isHidden"),
                         "expression_text": _expression_text(measure.get("expression")),
+                        "lineage_tag": measure.get("lineageTag"),
                     }
                 )
     for relationship in dataset.get("relationships") or []:
@@ -535,6 +540,7 @@ def _consume_tmsl_table(model: dict, table: object) -> None:
                 "is_calculated": calculated_column,
                 "expression_text": _expression_text(column.get("expression")),
                 "column_type": column.get("type") or ("calculated" if calculated_column else "data"),
+                "lineage_tag": column.get("lineageTag"),
             }
         )
     for measure in table.get("measures") or []:
@@ -548,6 +554,7 @@ def _consume_tmsl_table(model: dict, table: object) -> None:
                     "format_string": measure.get("formatString"),
                     "is_hidden": measure.get("isHidden"),
                     "expression_text": _expression_text(measure.get("expression")),
+                    "lineage_tag": measure.get("lineageTag"),
                 }
             )
     for partition in partitions:
@@ -693,7 +700,7 @@ def _parse_tmdl_text(text: str, model: dict, path: str) -> None:
                 continue
             if kind == "measure":
                 expr, index = _consume_assignment(lines, index, remainder)
-                measure = {"table_name": current_table, "measure_name": name, "description": None, "display_folder": None, "format_string": None, "is_hidden": False, "expression_text": expr}
+                measure = {"table_name": current_table, "measure_name": name, "description": None, "display_folder": None, "format_string": None, "is_hidden": False, "expression_text": expr, "lineage_tag": None}
                 index = _consume_tmdl_properties(lines, index, 2, measure, model, kind="measure")
                 model["measures"].append(measure)
                 continue
@@ -704,7 +711,7 @@ def _parse_tmdl_text(text: str, model: dict, path: str) -> None:
                     expr, index = _consume_assignment(lines, index, remainder)
                 else:
                     index += 1
-                column = {"table_name": current_table, "column_name": name, "data_type": None, "is_hidden": False, "format_string": None, "source_column": None, "is_calculated": calculated, "expression_text": expr, "column_type": "calculated" if calculated else "data"}
+                column = {"table_name": current_table, "column_name": name, "data_type": None, "is_hidden": False, "format_string": None, "source_column": None, "is_calculated": calculated, "expression_text": expr, "column_type": "calculated" if calculated else "data", "lineage_tag": None}
                 index = _consume_tmdl_properties(lines, index, 2, column, model, kind="column")
                 model["columns"].append(column)
                 continue
@@ -787,6 +794,8 @@ def _consume_tmdl_properties(lines: list[str], index: int, indent: int, target: 
             target["format_string"] = stripped.split(":", 1)[1].strip()
         elif stripped.startswith("displayFolder:"):
             target["display_folder"] = stripped.split(":", 1)[1].strip()
+        elif stripped.startswith("lineageTag:"):
+            target["lineage_tag"] = stripped.split(":", 1)[1].strip()
         elif stripped.startswith("sourceColumn:"):
             target["source_column"] = stripped.split(":", 1)[1].strip()
         elif stripped.startswith("fromColumn:"):
@@ -1026,11 +1035,20 @@ def _collect_sorts(report: dict, page_name: str, visual_name: str, visual_body: 
 
 
 def _field_parts(field: dict) -> tuple[str | None, str | None, str | None]:
-    for kind in ("Column", "Measure", "Hierarchy", "HierarchyLevel", "Aggregation"):
+    for kind in ("Column", "Measure", "Hierarchy", "HierarchyLevel"):
         body = field.get(kind)
         if isinstance(body, dict):
             entity = (((body.get("Expression") or {}).get("SourceRef") or {}).get("Entity"))
             return kind.lower(), entity, body.get("Property")
+    aggregation = field.get("Aggregation")
+    if isinstance(aggregation, dict):
+        expression = aggregation.get("Expression") if isinstance(aggregation.get("Expression"), dict) else {}
+        nested_column = expression.get("Column") if isinstance(expression.get("Column"), dict) else None
+        if nested_column:
+            entity = (((nested_column.get("Expression") or {}).get("SourceRef") or {}).get("Entity"))
+            return "aggregation", entity, nested_column.get("Property")
+        entity = ((expression.get("SourceRef") or {}).get("Entity")) if expression else None
+        return "aggregation", entity, aggregation.get("Property")
     if field:
         return "unsupported", None, None
     return None, None, None
@@ -1059,6 +1077,24 @@ def _as_int(value: object) -> int | None:
         return int(value)
     except (TypeError, ValueError):
         return None
+
+
+def _dataset_id_from_pbir(payload: object) -> str | None:
+    if not isinstance(payload, dict):
+        return None
+    reference = payload.get("datasetReference")
+    if not isinstance(reference, dict):
+        return None
+    by_connection = reference.get("byConnection") if isinstance(reference.get("byConnection"), dict) else {}
+    connection = str(by_connection.get("connectionString") or "")
+    marker = "semanticmodelid="
+    if marker in connection.lower():
+        start = connection.lower().index(marker) + len(marker)
+        value = connection[start:].split(";")[0].strip()
+        return value or None
+    by_path = reference.get("byPath") if isinstance(reference.get("byPath"), dict) else {}
+    path = by_path.get("path")
+    return str(path) if path else None
 
 
 def _as_float(value: object) -> float | None:

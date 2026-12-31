@@ -1018,9 +1018,9 @@ DE-06A designed the Silver architecture and contracts. Design completion does no
 | DE-01-G029 | No explicit Silver schema enforcement | P2 | Closed for Silver v2 | Machine-readable contracts and explicit Parquet schemas | DE-06B | Schema validation on write | Legacy Silver writer unchanged |
 | DE-01-G030 | Group membership incomplete | P2 | Closed for Silver v2 standardization | Directory and membership tables | DE-06B | Membership observations standardized | Graph v1.0 service principal membership limits remain |
 | DE-04.1A-G061 | Nested scanner metadata not standardized | P1 | Design completed. Implementation pending | Structural Silver tables | DE-06C | Scanner schema objects standardized | Parser limits remain |
-| DE-04.1A-G058 | Scanner relationship schema undocumented | P1 | Open | Prefer definition relationships; preserve Scanner evidence | DE-06D | Conflicts preserved | Scanner schema still undocumented |
+| DE-04.1A-G058 | Scanner relationship schema undocumented | P1 | Partially resolved | Prefer definition relationships; preserve Scanner evidence | DE-06D | Conflicts preserved | Scanner schema still undocumented |
 | DE-06A-G068 | Native definition parsing unimplemented | P1 | Design completed. Implementation pending | Format-aware parser architecture | DE-06C | Parser outcomes independently validated | TMDL and DAX subsets remain limited |
-| DE-06A-G069 | Cross-workspace bindings not standardized | P1 | Partially prepared | Preserve `dataset_id` and `dataset_workspace_id` | DE-06D | Cross-workspace binding resolved | Binding table unimplemented |
+| DE-06A-G069 | Cross-workspace bindings not standardized | P1 | Closed for Silver v2 | Preserve `dataset_id` and `dataset_workspace_id` | DE-06D | Cross-workspace binding resolved | Binding completeness depends on acquisition |
 | DE-06A-G070 | Sensitive expressions not separated in Silver | P1 | Design completed. Implementation pending | Restricted expression and data-source tables | DE-06C | Restricted tables isolated | Enterprise access control unimplemented |
 | DE-06A-G071 | Silver repository samples unpublished | P2 | Closed for DE-06B tables | Related-key CSV publication | DE-06B onward | Actual transformed samples committed | Later-phase tables unpublished |
 | DE-06A-G072 | Incremental Silver processing unimplemented | P2 | Partially resolved | Separate Silver checkpoints and rebuild rules | DE-06F | Idempotent incremental runs | Scale unmeasured. Incremental reuse was not faster on this baseline |
@@ -1045,7 +1045,17 @@ DE-06C implemented the 29 approved structural tables, native definition parsers,
 
 Closed or locally resolved for DE-06C: G061 for Scanner schema standardization, G068 for native definition parsing to the documented subset, and G070 for restricted expression and data-source isolation.
 
-Remain open: G069 cross-workspace binding, G058 undocumented Scanner relationship schema, G072 scale measurement, live tenant validation, XMLA, Get Pages, field consumption, comprehensive dependency extraction, enterprise security, Gold cutover, and the intermittent `test_scanner_resume_polls_existing_job` failure.
+Remain open: G058 undocumented Scanner relationship schema, G072 scale measurement, live tenant validation, XMLA, Get Pages, field consumption, comprehensive dependency extraction, enterprise security, Gold cutover, and the intermittent `test_scanner_resume_polls_existing_job` failure.
+
+## DE-06D notes
+
+DE-06D implemented the six approved relationship tables, durable timing sidecar formalization, cross-format identity reconciliation, and fictional lineage samples.
+
+Closed or locally resolved for DE-06D: G069 cross-workspace binding resolution.
+
+Partially resolved: G058 Scanner relationship schema remains undocumented; definition relationships are preferred and Scanner evidence is preserved.
+
+Remain open: G058, G072 scale measurement, live tenant validation, XMLA, Get Pages, field consumption, comprehensive DAX and M parsing, enterprise security, Gold cutover, and the intermittent `test_scanner_resume_polls_existing_job` failure.
 
 ## Defects versus preferences
 

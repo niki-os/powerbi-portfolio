@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "recovery_ok": true,
+  "mismatches": [],
+  "timings": {
+    "initial_full": 2.262,
+    "incremental_repeated": 2.687,
+    "incremental_changed": 2.292,
+    "incremental_final": 2.678,
+    "clean_full": 1.97
+  },
+  "bindings_initial": 8,
+  "bindings_repeated": 8,
+  "bindings_changed": 9,
+  "bindings_final": 9,
+  "recovery": {
+    "before_persist": {
+      "failed_closed": true,
+      "rerun_matches_full": true,
+      "run_status": "complete"
+    },
+    "during_staging": {
+      "failed_closed": true,
+      "rerun_matches_full": true,
+      "run_status": "complete"
+    },
+    "before_promote": {
+      "failed_closed": true,
+      "rerun_matches_full": true,
+      "run_status": "complete"
+    },
+    "before_state": {
+      "failed_closed": true,
+      "rerun_matches_full": true,
+      "run_status": "complete"
+    },
+    "invalid_manifest": {
+      "failed_closed": true,
+      "rerun_matches_full": true,
+      "run_status": "complete"
+    }
+  },
+  "incremental_reuse_claimed": false
+}

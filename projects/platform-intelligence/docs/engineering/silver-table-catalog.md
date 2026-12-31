@@ -1,6 +1,6 @@
 # Silver table catalog
 
-Status: approved architecture. DE-06B and DE-06C implemented the tables assigned to those phases. DE-06D and later tables remain unimplemented.
+Status: approved architecture. DE-06B, DE-06C, and DE-06D implemented the tables assigned to those phases. DE-06E and later tables remain unimplemented.
 
 Machine-readable catalog: `config/contracts/silver/table-catalog.json`.
 
@@ -111,4 +111,4 @@ Proposed table count: 85.
 
 ## Publication
 
-Every approved table has a publication disposition of related-key CSV after the implementing phase produces actual transformed rows. DE-06B and DE-06C published eligible implemented tables under `sample-data/silver/`. Restricted DE-06C tables remain unpublished. DE-06D and later tables remain unpublished.
+Every approved table has a publication disposition of related-key CSV after the implementing phase produces actual transformed rows. DE-06B, DE-06C, and DE-06D published eligible implemented tables under `sample-data/silver/`. Restricted DE-06C tables remain unpublished. DE-06E and later tables remain unpublished.

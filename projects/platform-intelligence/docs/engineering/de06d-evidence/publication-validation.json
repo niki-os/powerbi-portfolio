@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "failures": [],
+  "published": {
+    "expression_dependency": {
+      "rows": 294,
+      "sha256": "3a097bb06ecce1475341e92ee913c5ea52ba6161f5427362f9b34323b8ae6573",
+      "csv": "relationships/expression_dependency.csv"
+    },
+    "relationship_edge": {
+      "rows": 840,
+      "sha256": "82271bc8e5b631ff373ee1c59a7c4d8c519faaef4f93ee08b31b81b465fbb876",
+      "csv": "relationships/relationship_edge.csv"
+    },
+    "report_model_binding": {
+      "rows": 49,
+      "sha256": "3749671f3ce5e95c005c4a261f8e5548461c29a20a96c575ae3884e8cbf59b36",
+      "csv": "relationships/report_model_binding.csv"
+    },
+    "source_conflict": {
+      "rows": 2,
+      "sha256": "1c3b9b5d2ae3f9745d5c0922800016b981734070ce710d2a320c002efebd5911",
+      "csv": "quality/source_conflict.csv"
+    },
+    "unresolved_reference": {
+      "rows": 8,
+      "sha256": "4f47f603844917bd314cd0b93c030708caec9f8865c02f47260f3c0cfe5a1d8d",
+      "csv": "relationships/unresolved_reference.csv"
+    },
+    "workspace_capacity_assignment": {
+      "rows": 9,
+      "sha256": "a0c793b63a11e2f6bcb7a4a34c271e5e2c64b6ee3d59c6ed3f4fabaf1f86925a",
+      "csv": "relationships/workspace_capacity_assignment.csv"
+    }
+  }
+}

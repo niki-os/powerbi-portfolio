@@ -8,7 +8,7 @@ Baselines:
 - `kinfield-silver-validation-1`
 - `kinfield-silver-structural-validation-1`
 
-Machine-readable results: `de06b1-evidence/independent-validation.json` and `de06c-evidence/independent-validation.json`.
+Machine-readable results: `de06b1-evidence/independent-validation.json`, `de06c-evidence/independent-validation.json`, and `de06d-evidence/independent-validation.json`.
 
 | Table | Grain | Identity | Metadata rows | Validation rows | Independent checks | Outcome |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -73,3 +73,16 @@ Independent DE-06C validation decoded native definition parts without production
 | report_visual_field_reference | 80 | published |
 | report_visual_observation | 49 | published |
 | semantic_model_definition_observation | 29 | restricted_not_published |
+
+## DE-06D relationship tables
+
+Independent DE-06D validation derived expected bindings, field resolutions, and DAX references without production resolvers. All 6 assigned tables passed. Metadata-baseline row counts:
+
+| Table | Metadata rows | Publication |
+| --- | --- | --- |
+| report_model_binding | 49 | published |
+| relationship_edge | 840 | published |
+| expression_dependency | 294 | published |
+| unresolved_reference | 8 | published |
+| source_conflict | 2 | published |
+| workspace_capacity_assignment | 9 | published |

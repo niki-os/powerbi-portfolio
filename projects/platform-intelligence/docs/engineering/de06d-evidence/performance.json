@@ -1,0 +1,18 @@
+{
+  "environment": "local Windows worktree",
+  "baseline": "kinfield-metadata-acquisition-1",
+  "full_transformation_seconds": 4.623,
+  "field_references": 80,
+  "field_resolved": 80,
+  "field_unresolved": 0,
+  "expression_dependencies": 294,
+  "relationship_edges": 840,
+  "source_conflicts": 2,
+  "unresolved_references": 8,
+  "direct_lookup_seconds": 2.9515,
+  "recursive_traversal_seconds": 4.3881,
+  "max_tested_traversal_depth": 6,
+  "runtime_parquet_bytes": 491496,
+  "publication_bytes": 1454836,
+  "enterprise_scale_claimed": false
+}

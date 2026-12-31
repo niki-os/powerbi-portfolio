@@ -1,0 +1,211 @@
+{
+  "ok": true,
+  "failed": [],
+  "scenarios": {
+    "A": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "B": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "C": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "D": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "E": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "F": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "G": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "H": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "I": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "J": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "K": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "L": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "M": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "N": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "O": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "P": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "Q": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "R": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "S": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "T": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "U": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "V": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "W": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "X": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "Y": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "Z": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "AA": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "AB": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "AC": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "AD": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "AE": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "AF": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "AG": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "AH": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "AI": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "AJ": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "AK": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "AL": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "AM": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "AN": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    },
+    "AO": {
+      "status": "Passed",
+      "executed": true,
+      "passed": true
+    }
+  }
+}

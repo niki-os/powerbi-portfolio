@@ -22,7 +22,7 @@ IMPLEMENTED = None
 
 
 def implemented_silver_tables(contracts: dict) -> list[str]:
-    tables = implemented_tables(contracts, ("DE-06B", "DE-06C"))
+    tables = implemented_tables(contracts, ("DE-06B", "DE-06C", "DE-06D"))
     if "data_quality_issue" not in tables:
         tables.append("data_quality_issue")
     return tables
@@ -107,7 +107,7 @@ def transform(context: TransformContext) -> dict:
     table_manifest = write_tables(contracts, tables, staging / "tables", ordinary)
     restricted_manifest = write_tables(contracts, tables, staging / "restricted", restricted)
     table_manifest.update({name: {**item, "restricted": True, "path": f"restricted/{item['path']}"} for name, item in restricted_manifest.items()})
-    write_observation_timing(staging / "timing" / "observation_timing.parquet", selected["observations"])
+    timing_manifest = write_observation_timing(staging / "timing" / "observation_timing.parquet", selected["observations"])
     _fault(context, "during_staging")
     elapsed = time.perf_counter() - started
     manifest = {
@@ -126,6 +126,7 @@ def transform(context: TransformContext) -> dict:
         "unique_payloads": selected["unique_payloads"],
         "parsed_reuse": selected["parsed_reuse"],
         "tables": table_manifest,
+        "timing": timing_manifest,
         "elapsed_seconds": round(elapsed, 3),
         "publication_eligible": context.publication_eligible,
         "microsoft_endpoints_contacted": False,

@@ -6,6 +6,8 @@ from platform_intelligence.silver_v2.extract import artifact_type, graph_member_
 from platform_intelligence.silver_v2.history import completeness_of, envelope
 from platform_intelligence.silver_v2.identity import entity_key, lineage_key, observation_key
 from platform_intelligence.silver_v2.quality import issue
+from platform_intelligence.silver_v2.identity_resolution import reconcile_structural_identity
+from platform_intelligence.silver_v2.lineage import DE06D_TABLES, apply_lineage
 from platform_intelligence.silver_v2.structural import DE06C_TABLES, consume_definition, consume_scanner_structure
 
 
@@ -46,6 +48,7 @@ class Builder:
                 "transformation_run",
                 "data_quality_issue",
                 *DE06C_TABLES,
+                *DE06D_TABLES,
             ]
         }
         self.seen = {name: set() for name in self.tables}
@@ -55,6 +58,9 @@ class Builder:
         self.origins: set[str] = set()
         self.membership_groups_observed: set[str] = set()
         self.observation_by_id: dict[str, dict] = {}
+        self.definition_bindings: dict = {}
+        self.shared_expression_names: dict = {}
+        self.shared_expression_owners: dict = {}
 
     def add(self, table: str, row: dict, key: tuple) -> None:
         if key in self.seen[table]:
@@ -349,6 +355,8 @@ class Builder:
         remainder = [item for item in self.selected if item["observation"].get("source_id") not in directory_sources | inventory_sources]
         for item in directory_first + inventory_next + remainder:
             self.consume(item["observation"], item["payload"])
+        reconcile_structural_identity(self)
+        apply_lineage(self)
         self.finalize_quality()
         first = self.selected[0]["observation"] if self.selected else None
         available = ((first or {}).get("timing") or {}).get("evidence_availability_time") or self.context.cutoff or "2026-12-15T12:00:00Z"

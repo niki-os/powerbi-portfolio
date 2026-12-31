@@ -61,7 +61,7 @@ def promote(staging: Path, current: Path) -> None:
     staging.replace(current)
 
 
-def write_observation_timing(path: Path, observations: list[dict]) -> None:
+def write_observation_timing(path: Path, observations: list[dict]) -> dict:
     path.parent.mkdir(parents=True, exist_ok=True)
     rows = []
     for item in observations:
@@ -87,6 +87,16 @@ def write_observation_timing(path: Path, observations: list[dict]) -> None:
         ),
     )
     pq.write_table(table, path, compression="zstd")
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    return {
+        "path": "timing/observation_timing.parquet",
+        "timing_version": "silver-timing-1",
+        "row_count": table.num_rows,
+        "sha256": digest,
+        "columns": table.column_names,
+        "durable": True,
+        "source": "BronzeEvidenceReader observation timing",
+    }
 
 
 def write_json(path: Path, payload: dict) -> None:

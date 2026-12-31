@@ -1,0 +1,13 @@
+construct,language,support,parser_version,validation,limitation
+qualified_column_or_measure,DAX,supported,silver-dax-refs-1,independent expected set,object type resolved against historical model structure
+unqualified_measure,DAX,supported,silver-dax-refs-1,independent expected set,unique measure name in the same model only
+quoted_table_name,DAX,supported,silver-dax-refs-1,unit fixture,escaped quotes supported in tokenizer
+comments_and_strings,DAX,supported,silver-dax-refs-1,independent expected set,reference-like text ignored
+variables,DAX,supported,silver-dax-refs-1,unit fixture,bracketed names remain model references
+selectedmeasure,DAX,partial,silver-dax-refs-1,unit fixture,no runtime measure invented
+dax_format,DAX,unsupported,silver-dax-refs-1,runtime unsupported rows,format expressions not parsed
+role_filter,DAX,unsupported,silver-dax-refs-1,runtime unsupported rows,security expressions remain restricted
+shared_expression_name,M,supported_subset,silver-m-refs-1,metadata shared expressions,only known shared names
+arbitrary_m_identifier,M,unsupported,silver-m-refs-1,documented,not treated as a dependency
+sql_column_lineage,SQL,unsupported,none,documented,SQL is not parsed
+xmla_engine_dependency,DAX,deferred,none,not executed,XMLA out of scope

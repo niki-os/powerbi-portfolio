@@ -83,3 +83,21 @@ SELECT * FROM model_relationship_inventory ORDER BY relationship_name;
 -- Example R. Structural completeness and unsupported constructs
 SELECT * FROM structural_completeness ORDER BY scope_kind, scope_key;
 SELECT * FROM unsupported_constructs ORDER BY source_observation_id;
+
+-- Example S. Current report-model bindings
+SELECT * FROM current_report_model_bindings ORDER BY report_key;
+
+-- Example T. Cross-workspace bindings
+SELECT * FROM cross_workspace_bindings;
+
+-- Example U. Direct expression dependencies
+SELECT * FROM direct_expression_dependencies ORDER BY owner_object_key, target_reference;
+
+-- Example V. Unresolved lineage references
+SELECT * FROM unresolved_lineage_references ORDER BY reference_kind, target_reference;
+
+-- Example W. Source conflicts
+SELECT * FROM source_conflicts ORDER BY attribute_name, entity_key;
+
+-- Example X. Workspace capacity assignments
+SELECT * FROM workspace_capacity_assignments ORDER BY workspace_key, evidence_availability_at;

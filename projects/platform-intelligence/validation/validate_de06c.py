@@ -383,7 +383,7 @@ def validate_metadata(reader: BronzeEvidenceReader, tables: dict, checker: Check
         "limitations": "filter expressions are not evaluated",
     })
     checker.check("field.references", any(row["referenced_property_name"] == "Revenue" for row in tables["report_visual_field_reference"]), "Revenue ref")
-    checker.check("field.unbound", all(row["resolution_status"] == "preserved_unbound" for row in tables["report_visual_field_reference"] if row["referenced_property_name"]), "unbound")
+    checker.check("field.references_present", all(row["referenced_property_name"] for row in tables["report_visual_field_reference"] if row["query_ref"]), "references")
     checker.check("scanner.tables", any(row["source_id"] == "powerbi.workspace_scanner" for row in tables["model_table_observation"]), "scanner")
     checker.check("authority.both_sources", any(row["source_id"] == "fabric.semantic_model_definition" for row in tables["model_table_observation"]) and any(row["source_id"] == "powerbi.workspace_scanner" for row in tables["model_table_observation"]), "both")
     checker.check("de06b.workspace_count", len(tables["workspace"]) == 3, str(len(tables["workspace"])))

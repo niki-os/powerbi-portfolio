@@ -2,7 +2,7 @@
 
 Acquisition coverage remains 84 of 97. Silver design coverage is not acquisition coverage.
 
-DE-06B implemented inventory, identity, and access attributes. DE-06C implemented and independently validated the assigned structural attributes.
+DE-06B implemented inventory, identity, and access attributes. DE-06C implemented and independently validated the assigned structural attributes. DE-06D implemented binding, capacity assignment, upstream lineage, and focused parsed dependency attributes.
 
 | Attribute | Acquisition status | Source | Proposed table | Proposed column | Standardization status | Phase |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -71,13 +71,13 @@ DE-06B implemented inventory, identity, and access attributes. DE-06C implemente
 | `semantic_model.shared_expression` | acquired_if_returned | `powerbi.workspace_scanner` | `model_expression` | `expression_text` | standardization_independently_validated | DE-06C |
 | `semantic_model.role.name` | acquired_if_returned | `powerbi.workspace_scanner` | `model_role` | `role_name` | standardization_independently_validated | DE-06C |
 | `data_source.connection_details` | acquired_if_returned | `powerbi.workspace_scanner` | `model_data_source` | `connection_details` | standardization_independently_validated | DE-06C |
-| `dependency.upstream_dataflow` | acquired_if_returned | `powerbi.workspace_scanner` | `relationship_edge` | `target_reference` | standardization_designed | DE-06B |
-| `dependency.upstream_dataset` | acquired_if_returned | `powerbi.workspace_scanner` | `relationship_edge` | `target_reference` | standardization_designed | DE-06B |
+| `dependency.upstream_dataflow` | acquired_if_returned | `powerbi.workspace_scanner` | `relationship_edge` | `target_reference` | standardization_independently_validated | DE-06D |
+| `dependency.upstream_dataset` | acquired_if_returned | `powerbi.workspace_scanner` | `relationship_edge` | `target_reference` | standardization_implemented_incomplete | DE-06D |
 | `fabric_artifact.item.id` | acquired | `fabric.items` | `artifact` | `artifact_id` | standardization_independently_validated | DE-06B |
 | `fabric_artifact.notebook.definition` | not_implemented | `proposed.fabric.item_definition` | `artifact` | `artifact_id` | deferred | deferred |
 | `usage.activity.operation` | acquired | `powerbi.activity_events` | `activity_event` | `operation_name` | standardization_designed | DE-06B |
 | `usage.field.consumed` | not_applicable | `unresolved` | `activity_event` | `operation_name` | excluded | DE-06B |
-| `dependency.dax.parsed` | not_implemented | `derived.dax_parser` | `expression_dependency` | `target_reference` | deferred | deferred |
+| `dependency.dax.parsed` | not_implemented | `derived.dax_parser` | `expression_dependency` | `target_reference` | standardization_independently_validated_subset | DE-06D |
 | `xmla.calculation_dependency` | not_implemented | `proposed.xmla.semantic_model_metadata` | `expression_dependency` | `target_reference` | deferred | deferred |
 | `tenant.capacity.sku` | acquired | `powerbi.capacities` | `capacity_observation` | `sku_name` | standardization_independently_validated | DE-06B |
 | `workspace.is_on_dedicated_capacity` | acquired_if_returned | `powerbi.workspace_scanner` | `workspace_observation` | `is_on_dedicated_capacity` | standardization_independently_validated | DE-06B |
@@ -104,8 +104,10 @@ DE-06B implemented inventory, identity, and access attributes. DE-06C implemente
 | `usage.refresh.history` | acquired | `powerbi.refresh_history` | `refresh_event` | `refresh_status` | standardization_designed | DE-06B |
 | `directory.user.id` | acquired | `graph.users` | `directory_principal` | `principal_id` | standardization_independently_validated | DE-06B |
 
-- Standardization designed remaining: 4
-- Deferred: 12
+- Standardization designed remaining: 2
+- Deferred: 11
 - Excluded: 1
-- Standardization implemented: 80
-- Standardization independently validated: 80
+- Standardization implemented: 83
+- Standardization independently validated: 81 plus a documented DAX subset
+- `dependency.upstream_dataset` is implemented as an edge type when Scanner returns the relationship; the metadata baseline produced upstream dataflow edges and no upstream dataset edges
+- `dependency.dax.parsed` remains unacquired as a source attribute; Silver derives a documented static subset

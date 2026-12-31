@@ -1,0 +1,821 @@
+{
+  "ok": true,
+  "timings": {
+    "01_reports_and_models": 5.2202,
+    "02_cross_workspace": 4.3453,
+    "03_reports_sharing_model1": 4.0505,
+    "04_visuals_referencing_sales_revenue": 2.8647,
+    "05_model_objects_referenced_by_sales_performance": 3.0144,
+    "06_direct_dependencies_of_gross_profit": 3.143,
+    "07_measures_depending_on_amount": 3.9103,
+    "08_transitive_dependents_of_amount": 4.2507,
+    "09_reports_affected_by_revenue": 3.002,
+    "10_unresolved_visual_fields": 2.7926,
+    "11_unresolved_bindings": 2.0107,
+    "12_conflicts_for_model1_reports": 2.3929,
+    "13_capacity_placement": 2.1712,
+    "14_historical_binding_comparison": 2.7601,
+    "15_relationship_provenance": 3.3028,
+    "16_relationship_completeness": 2.8282,
+    "17_canonical_vs_observation_counts": 2.4774,
+    "18_cycle_safe_traversal": 2.3812
+  },
+  "results": {
+    "01_reports_and_models": {
+      "row_count": 13,
+      "sample": [
+        {
+          "report_id": "0692b304-977c-03e5-40ba-71e6d9b1c399",
+          "model_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+          "resolution_status": "resolved",
+          "is_cross_workspace": "False",
+          "report_workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+          "model_workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e"
+        },
+        {
+          "report_id": "1bca0e88-af40-b0f1-31ac-91a88deed5f0",
+          "model_id": "e4c060c4-0d70-24b4-2b1a-f979b4ad1ebd",
+          "resolution_status": "resolved",
+          "is_cross_workspace": "False",
+          "report_workspace_id": "7930c796-dbd1-71c8-1adf-e1bce68539ca",
+          "model_workspace_id": "7930c796-dbd1-71c8-1adf-e1bce68539ca"
+        },
+        {
+          "report_id": "54cc2696-25e0-ae94-d822-bec662e5ba35",
+          "model_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+          "resolution_status": "resolved",
+          "is_cross_workspace": "False",
+          "report_workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+          "model_workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e"
+        },
+        {
+          "report_id": "5eb248b4-2697-7727-1ed5-6baef7451786",
+          "model_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+          "resolution_status": "resolved",
+          "is_cross_workspace": "False",
+          "report_workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+          "model_workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e"
+        },
+        {
+          "report_id": "620f5a58-b77c-1805-fede-83221c3db520",
+          "model_id": "7d80da8d-051b-e529-b637-796328910224",
+          "resolution_status": "resolved",
+          "is_cross_workspace": "False",
+          "report_workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+          "model_workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613"
+        },
+        {
+          "report_id": "8c3a31a8-d63c-6c55-53f0-0cc6a5c14030",
+          "model_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+          "resolution_status": "resolved",
+          "is_cross_workspace": "True",
+          "report_workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+          "model_workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e"
+        },
+        {
+          "report_id": "b0328991-9d41-ee52-a5be-65dd2e01505b",
+          "model_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+          "resolution_status": "resolved",
+          "is_cross_workspace": "False",
+          "report_workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+          "model_workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e"
+        },
+        {
+          "report_id": "b1c9bc25-f508-4abe-5b3e-caf893d53fcc",
+          "model_id": "7d80da8d-051b-e529-b637-796328910224",
+          "resolution_status": "resolved",
+          "is_cross_workspace": "False",
+          "report_workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+          "model_workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613"
+        },
+        {
+          "report_id": "bc2d6091-5813-02b5-8b3e-c6b2469b3072",
+          "model_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+          "resolution_status": "resolved",
+          "is_cross_workspace": "False",
+          "report_workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+          "model_workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e"
+        },
+        {
+          "report_id": "bf140288-f151-cf9f-e00b-b8a7a7f72d43",
+          "model_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+          "resolution_status": "resolved",
+          "is_cross_workspace": "False",
+          "report_workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+          "model_workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e"
+        },
+        {
+          "report_id": "e18a9d52-e807-1fd9-140f-6f62047513a9",
+          "model_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+          "resolution_status": "resolved",
+          "is_cross_workspace": "False",
+          "report_workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+          "model_workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e"
+        },
+        {
+          "report_id": "e4e25f9b-c66e-4139-5b2f-880e560ba2bd",
+          "model_id": "7d80da8d-051b-e529-b637-796328910224",
+          "resolution_status": "resolved",
+          "is_cross_workspace": "False",
+          "report_workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+          "model_workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613"
+        }
+      ]
+    },
+    "02_cross_workspace": {
+      "row_count": 1,
+      "sample": [
+        {
+          "binding_id": "adfc692fa2964c1f016f36bbcf6bca10777a42f53b4f67adc907e990c0899234",
+          "report_key": "05580326769ea654eb431ce751ba048d47630cb6f4a2df27a2a1b7fe4dddbe58",
+          "report_workspace_id": "c7b24231-a67a-37f8-b7ae-73792043a613",
+          "model_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+          "binding_evidence_type": "definition",
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-6f233abeb0102a1ba5b33989dac42d76",
+          "evidence_availability_at": "2026-12-15 12:00:00.000000Z",
+          "acquired_at": "2026-12-15 12:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "0a0922e660f2fc4e22acbd0ea6a69c187cc3f50089e5232b680492499c9f69a8",
+          "transformation_run_id": "sv2-2ac870cbf757204d",
+          "rn": "1",
+          "resolution_status": "resolved",
+          "model_workspace_id": "3152c861-3637-3245-b441-7dcc35ff534e",
+          "is_cross_workspace": "True"
+        }
+      ]
+    },
+    "03_reports_sharing_model1": {
+      "row_count": 9,
+      "sample": [
+        {
+          "report_id": "0692b304-977c-03e5-40ba-71e6d9b1c399",
+          "model_id": "a16f2a97-234f-0c76-a330-baca31659b4d"
+        },
+        {
+          "report_id": "54cc2696-25e0-ae94-d822-bec662e5ba35",
+          "model_id": "a16f2a97-234f-0c76-a330-baca31659b4d"
+        },
+        {
+          "report_id": "5eb248b4-2697-7727-1ed5-6baef7451786",
+          "model_id": "a16f2a97-234f-0c76-a330-baca31659b4d"
+        },
+        {
+          "report_id": "8c3a31a8-d63c-6c55-53f0-0cc6a5c14030",
+          "model_id": "a16f2a97-234f-0c76-a330-baca31659b4d"
+        },
+        {
+          "report_id": "b0328991-9d41-ee52-a5be-65dd2e01505b",
+          "model_id": "a16f2a97-234f-0c76-a330-baca31659b4d"
+        },
+        {
+          "report_id": "bc2d6091-5813-02b5-8b3e-c6b2469b3072",
+          "model_id": "a16f2a97-234f-0c76-a330-baca31659b4d"
+        },
+        {
+          "report_id": "bf140288-f151-cf9f-e00b-b8a7a7f72d43",
+          "model_id": "a16f2a97-234f-0c76-a330-baca31659b4d"
+        },
+        {
+          "report_id": "e18a9d52-e807-1fd9-140f-6f62047513a9",
+          "model_id": "a16f2a97-234f-0c76-a330-baca31659b4d"
+        },
+        {
+          "report_id": "ec6c7718-2445-b9e6-1172-c328b7acc143",
+          "model_id": "a16f2a97-234f-0c76-a330-baca31659b4d"
+        }
+      ]
+    },
+    "04_visuals_referencing_sales_revenue": {
+      "row_count": 16,
+      "sample": [
+        {
+          "visual_name": "cardrevenue000000001",
+          "query_ref": "Sales.Revenue",
+          "resolution_status": "resolved",
+          "resolved_object_key": "f41f2a82f5cbc7f3cd61ac7734bc7e1005b4ac2c3cc755f642e7a222b71b7c40"
+        },
+        {
+          "visual_name": "linerevenue00000003",
+          "query_ref": "Sales.Revenue",
+          "resolution_status": "resolved",
+          "resolved_object_key": "f41f2a82f5cbc7f3cd61ac7734bc7e1005b4ac2c3cc755f642e7a222b71b7c40"
+        },
+        {
+          "visual_name": "cardrevenue000000001",
+          "query_ref": "Sales.Revenue",
+          "resolution_status": "resolved",
+          "resolved_object_key": "6b2e45a32a75c6fa458fc323c6e3561bb21dac9893328f25a4b3aaaf78aad5b7"
+        },
+        {
+          "visual_name": "linerevenue00000003",
+          "query_ref": "Sales.Revenue",
+          "resolution_status": "resolved",
+          "resolved_object_key": "6b2e45a32a75c6fa458fc323c6e3561bb21dac9893328f25a4b3aaaf78aad5b7"
+        },
+        {
+          "visual_name": "cardrevenue000000001",
+          "query_ref": "Sales.Revenue",
+          "resolution_status": "resolved",
+          "resolved_object_key": "8a6d98f6aa4f0580d9ec2e895ce62bd2cc95f616d6196ee0759a39ac46bf1cb2"
+        },
+        {
+          "visual_name": "linerevenue00000003",
+          "query_ref": "Sales.Revenue",
+          "resolution_status": "resolved",
+          "resolved_object_key": "8a6d98f6aa4f0580d9ec2e895ce62bd2cc95f616d6196ee0759a39ac46bf1cb2"
+        },
+        {
+          "visual_name": "cardrevenue000000001",
+          "query_ref": "Sales.Revenue",
+          "resolution_status": "resolved",
+          "resolved_object_key": "6b2e45a32a75c6fa458fc323c6e3561bb21dac9893328f25a4b3aaaf78aad5b7"
+        },
+        {
+          "visual_name": "linerevenue00000003",
+          "query_ref": "Sales.Revenue",
+          "resolution_status": "resolved",
+          "resolved_object_key": "6b2e45a32a75c6fa458fc323c6e3561bb21dac9893328f25a4b3aaaf78aad5b7"
+        },
+        {
+          "visual_name": "cardrevenue000000001",
+          "query_ref": "Sales.Revenue",
+          "resolution_status": "resolved",
+          "resolved_object_key": "f41f2a82f5cbc7f3cd61ac7734bc7e1005b4ac2c3cc755f642e7a222b71b7c40"
+        },
+        {
+          "visual_name": "linerevenue00000003",
+          "query_ref": "Sales.Revenue",
+          "resolution_status": "resolved",
+          "resolved_object_key": "f41f2a82f5cbc7f3cd61ac7734bc7e1005b4ac2c3cc755f642e7a222b71b7c40"
+        },
+        {
+          "visual_name": "cardrevenue000000001",
+          "query_ref": "Sales.Revenue",
+          "resolution_status": "resolved",
+          "resolved_object_key": "f41f2a82f5cbc7f3cd61ac7734bc7e1005b4ac2c3cc755f642e7a222b71b7c40"
+        },
+        {
+          "visual_name": "linerevenue00000003",
+          "query_ref": "Sales.Revenue",
+          "resolution_status": "resolved",
+          "resolved_object_key": "f41f2a82f5cbc7f3cd61ac7734bc7e1005b4ac2c3cc755f642e7a222b71b7c40"
+        }
+      ]
+    },
+    "05_model_objects_referenced_by_sales_performance": {
+      "row_count": 6,
+      "sample": [
+        {
+          "query_ref": "Sales.Gross Margin",
+          "reference_kind": "measure",
+          "resolution_status": "resolved",
+          "resolved_object_key": "500681e0e7813f479dd393829fed9245e42826e9ff72b26a59d43c679de36f6c"
+        },
+        {
+          "query_ref": "Sales.Gross Profit",
+          "reference_kind": "measure",
+          "resolution_status": "resolved",
+          "resolved_object_key": "df7ae1fa9014d2b4e5b7e3829d08d4354d2442cc6af2da51c3169bb4121205cf"
+        },
+        {
+          "query_ref": "Sales.Order Count",
+          "reference_kind": "measure",
+          "resolution_status": "resolved",
+          "resolved_object_key": "22c7b2e4bf6d9d76c0a579be017898abafec55d9b976cc3e1908848db3841451"
+        },
+        {
+          "query_ref": "Sales.OrderDate",
+          "reference_kind": "column",
+          "resolution_status": "resolved",
+          "resolved_object_key": "4e37c14fdf096946e430cf240fd5c6b241709dac534193cc1c50717df0dd3bcb"
+        },
+        {
+          "query_ref": "Sales.Region",
+          "reference_kind": "column",
+          "resolution_status": "resolved",
+          "resolved_object_key": "fd51c73ac0260bb4a0afb68ba0553f8606ec2a189e1bee2ca9f1a24097fcba58"
+        },
+        {
+          "query_ref": "Sales.Revenue",
+          "reference_kind": "measure",
+          "resolution_status": "resolved",
+          "resolved_object_key": "6b2e45a32a75c6fa458fc323c6e3561bb21dac9893328f25a4b3aaaf78aad5b7"
+        }
+      ]
+    },
+    "06_direct_dependencies_of_gross_profit": {
+      "row_count": 6,
+      "sample": [
+        {
+          "target_reference": "[Revenue]",
+          "dependency_kind": "parsed",
+          "parser_status": "parsed"
+        },
+        {
+          "target_reference": "[Cost]",
+          "dependency_kind": "parsed",
+          "parser_status": "parsed"
+        },
+        {
+          "target_reference": "[Revenue]",
+          "dependency_kind": "parsed",
+          "parser_status": "parsed"
+        },
+        {
+          "target_reference": "[Cost]",
+          "dependency_kind": "parsed",
+          "parser_status": "parsed"
+        },
+        {
+          "target_reference": "[Revenue]",
+          "dependency_kind": "parsed",
+          "parser_status": "parsed"
+        },
+        {
+          "target_reference": "[Cost]",
+          "dependency_kind": "parsed",
+          "parser_status": "parsed"
+        }
+      ]
+    },
+    "07_measures_depending_on_amount": {
+      "row_count": 2,
+      "sample": [
+        {
+          "measure_name": "Cost",
+          "target_reference": "Sales[Amount]"
+        },
+        {
+          "measure_name": "Revenue",
+          "target_reference": "Sales[Amount]"
+        }
+      ]
+    },
+    "08_transitive_dependents_of_amount": {
+      "row_count": 49,
+      "sample": [
+        {
+          "owner_object_key": "1fb2e9cc25bfbb4ff0c53a82b696b154fe2152a9156f71173d7836d4d99d8fb4",
+          "depth": "1"
+        },
+        {
+          "owner_object_key": "213e66e3931e3aeee0a994422fd4abcc4aacffe286d564a3d0d3c5abc4a96937",
+          "depth": "1"
+        },
+        {
+          "owner_object_key": "24651499dc94cf5982f64a643faa6bead721111e3975bcac45708d1c00202a91",
+          "depth": "1"
+        },
+        {
+          "owner_object_key": "275abe899669d15c247cf37f1f1566a7004980636b33fc360c50dae5089a5b67",
+          "depth": "1"
+        },
+        {
+          "owner_object_key": "32912dd812010b008a57ffa86aca3768594ec5ea5e5d30fd23bd5caa3b4aa187",
+          "depth": "1"
+        },
+        {
+          "owner_object_key": "48924fbcb2bbe06fa1e976d7361832e96a0963c97e3ae47fa028c93ec321b332",
+          "depth": "1"
+        },
+        {
+          "owner_object_key": "4db755aa3612df5f602fc1d109d6d3e8c0511ee25a7d84bb7170bc04eb8cea17",
+          "depth": "1"
+        },
+        {
+          "owner_object_key": "6b2e45a32a75c6fa458fc323c6e3561bb21dac9893328f25a4b3aaaf78aad5b7",
+          "depth": "1"
+        },
+        {
+          "owner_object_key": "7934565f4882852f0abb1b90b5f88ad682e3cd90ac39b7be1465a91f4d7c9fc0",
+          "depth": "1"
+        },
+        {
+          "owner_object_key": "85d489eca2575e3f1783f57d032fbec788d2fee2c6f64f52d4d3933a4edb801c",
+          "depth": "1"
+        },
+        {
+          "owner_object_key": "8a6d98f6aa4f0580d9ec2e895ce62bd2cc95f616d6196ee0759a39ac46bf1cb2",
+          "depth": "1"
+        },
+        {
+          "owner_object_key": "947715695be23e821a4785294ebd461669d735ac45cdcac9e313fc8f2d009ef1",
+          "depth": "1"
+        }
+      ]
+    },
+    "09_reports_affected_by_revenue": {
+      "row_count": 16,
+      "sample": [
+        {
+          "report_id": "0692b304-977c-03e5-40ba-71e6d9b1c399",
+          "visual_name": "cardrevenue000000001",
+          "query_ref": "Sales.Revenue"
+        },
+        {
+          "report_id": "0692b304-977c-03e5-40ba-71e6d9b1c399",
+          "visual_name": "linerevenue00000003",
+          "query_ref": "Sales.Revenue"
+        },
+        {
+          "report_id": "1bca0e88-af40-b0f1-31ac-91a88deed5f0",
+          "visual_name": "cardrevenue000000001",
+          "query_ref": "Sales.Revenue"
+        },
+        {
+          "report_id": "1bca0e88-af40-b0f1-31ac-91a88deed5f0",
+          "visual_name": "linerevenue00000003",
+          "query_ref": "Sales.Revenue"
+        },
+        {
+          "report_id": "620f5a58-b77c-1805-fede-83221c3db520",
+          "visual_name": "cardrevenue000000001",
+          "query_ref": "Sales.Revenue"
+        },
+        {
+          "report_id": "620f5a58-b77c-1805-fede-83221c3db520",
+          "visual_name": "linerevenue00000003",
+          "query_ref": "Sales.Revenue"
+        },
+        {
+          "report_id": "8c3a31a8-d63c-6c55-53f0-0cc6a5c14030",
+          "visual_name": "cardrevenue000000001",
+          "query_ref": "Sales.Revenue"
+        },
+        {
+          "report_id": "8c3a31a8-d63c-6c55-53f0-0cc6a5c14030",
+          "visual_name": "linerevenue00000003",
+          "query_ref": "Sales.Revenue"
+        },
+        {
+          "report_id": "b1c9bc25-f508-4abe-5b3e-caf893d53fcc",
+          "visual_name": "cardrevenue000000001",
+          "query_ref": "Sales.Revenue"
+        },
+        {
+          "report_id": "b1c9bc25-f508-4abe-5b3e-caf893d53fcc",
+          "visual_name": "linerevenue00000003",
+          "query_ref": "Sales.Revenue"
+        },
+        {
+          "report_id": "e18a9d52-e807-1fd9-140f-6f62047513a9",
+          "visual_name": "cardrevenue000000001",
+          "query_ref": "Sales.Revenue"
+        },
+        {
+          "report_id": "e18a9d52-e807-1fd9-140f-6f62047513a9",
+          "visual_name": "linerevenue00000003",
+          "query_ref": "Sales.Revenue"
+        }
+      ]
+    },
+    "10_unresolved_visual_fields": {
+      "row_count": 0,
+      "sample": []
+    },
+    "11_unresolved_bindings": {
+      "row_count": 1,
+      "sample": [
+        {
+          "report_key": "c8a23bbb286a9a4017d3147bf05dbf86f03691f7ed46be78cbcaf773e799466c",
+          "model_id": null,
+          "resolution_status": "unresolved",
+          "binding_evidence_type": "scanner"
+        }
+      ]
+    },
+    "12_conflicts_for_model1_reports": {
+      "row_count": 2,
+      "sample": [
+        {
+          "entity_key": "8c15b2cf338d0aba3206d075f93a7dd3231806272a9da96be6b60bff73f94ef6",
+          "attribute_name": "report.dataset_id",
+          "selected_value": "7d80da8d-051b-e529-b637-796328910224",
+          "conflict_status": "selected"
+        },
+        {
+          "entity_key": "8c15b2cf338d0aba3206d075f93a7dd3231806272a9da96be6b60bff73f94ef6",
+          "attribute_name": "report.dataset_id",
+          "selected_value": "7d80da8d-051b-e529-b637-796328910224",
+          "conflict_status": "selected"
+        }
+      ]
+    },
+    "13_capacity_placement": {
+      "row_count": 6,
+      "sample": [
+        {
+          "workspace_id": "a1111111-1111-4111-8111-111111111111",
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "resolution_status": "resolved",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z"
+        },
+        {
+          "workspace_id": "a1111111-1111-4111-8111-111111111111",
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "resolution_status": "resolved",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z"
+        },
+        {
+          "workspace_id": "a1111111-1111-4111-8111-111111111111",
+          "capacity_id": "e2222222-2222-4222-8222-222222222222",
+          "resolution_status": "resolved",
+          "evidence_availability_at": "2026-12-14 10:00:00.000000Z"
+        },
+        {
+          "workspace_id": "a2222222-2222-4222-8222-222222222222",
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "resolution_status": "resolved",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z"
+        },
+        {
+          "workspace_id": "a2222222-2222-4222-8222-222222222222",
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "resolution_status": "resolved",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z"
+        },
+        {
+          "workspace_id": "a2222222-2222-4222-8222-222222222222",
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "resolution_status": "resolved",
+          "evidence_availability_at": "2026-12-14 10:00:00.000000Z"
+        }
+      ]
+    },
+    "13b_capacity_at_cutoff": {
+      "row_count": 4,
+      "sample": [
+        {
+          "workspace_id": "a1111111-1111-4111-8111-111111111111",
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "resolution_status": "resolved",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z"
+        },
+        {
+          "workspace_id": "a1111111-1111-4111-8111-111111111111",
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "resolution_status": "resolved",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z"
+        },
+        {
+          "workspace_id": "a2222222-2222-4222-8222-222222222222",
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "resolution_status": "resolved",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z"
+        },
+        {
+          "workspace_id": "a2222222-2222-4222-8222-222222222222",
+          "capacity_id": "e1111111-1111-4111-8111-111111111111",
+          "resolution_status": "resolved",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z"
+        }
+      ]
+    },
+    "14_historical_binding_comparison": {
+      "row_count": 49,
+      "sample": [
+        {
+          "report_key": "05580326769ea654eb431ce751ba048d47630cb6f4a2df27a2a1b7fe4dddbe58",
+          "model_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+          "binding_evidence_type": "definition",
+          "resolution_status": "resolved",
+          "evidence_availability_at": "2026-12-15 12:00:00.000000Z"
+        },
+        {
+          "report_key": "05580326769ea654eb431ce751ba048d47630cb6f4a2df27a2a1b7fe4dddbe58",
+          "model_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+          "binding_evidence_type": "scanner",
+          "resolution_status": "resolved",
+          "evidence_availability_at": "2026-12-15 12:00:00.000000Z"
+        },
+        {
+          "report_key": "05580326769ea654eb431ce751ba048d47630cb6f4a2df27a2a1b7fe4dddbe58",
+          "model_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+          "binding_evidence_type": "scanner",
+          "resolution_status": "resolved",
+          "evidence_availability_at": "2026-12-15 12:00:00.000000Z"
+        },
+        {
+          "report_key": "05580326769ea654eb431ce751ba048d47630cb6f4a2df27a2a1b7fe4dddbe58",
+          "model_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+          "binding_evidence_type": "scanner",
+          "resolution_status": "resolved",
+          "evidence_availability_at": "2026-12-15 12:00:00.000000Z"
+        },
+        {
+          "report_key": "0b4602e4a237ef04ec9ac2657e2445e74061a26189e9fc9fea435d3813759800",
+          "model_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+          "binding_evidence_type": "scanner",
+          "resolution_status": "resolved",
+          "evidence_availability_at": "2026-12-15 12:00:00.000000Z"
+        },
+        {
+          "report_key": "0b4602e4a237ef04ec9ac2657e2445e74061a26189e9fc9fea435d3813759800",
+          "model_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+          "binding_evidence_type": "scanner",
+          "resolution_status": "resolved",
+          "evidence_availability_at": "2026-12-15 12:00:00.000000Z"
+        },
+        {
+          "report_key": "0b4602e4a237ef04ec9ac2657e2445e74061a26189e9fc9fea435d3813759800",
+          "model_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+          "binding_evidence_type": "definition",
+          "resolution_status": "resolved",
+          "evidence_availability_at": "2026-12-15 12:00:00.000000Z"
+        },
+        {
+          "report_key": "0b4602e4a237ef04ec9ac2657e2445e74061a26189e9fc9fea435d3813759800",
+          "model_id": "a16f2a97-234f-0c76-a330-baca31659b4d",
+          "binding_evidence_type": "scanner",
+          "resolution_status": "resolved",
+          "evidence_availability_at": "2026-12-15 12:00:00.000000Z"
+        },
+        {
+          "report_key": "13e7cedb68273bec5cf45b653cce1279c548a9835476e8f6da6f1f38492c48e3",
+          "model_id": "7d80da8d-051b-e529-b637-796328910224",
+          "binding_evidence_type": "scanner",
+          "resolution_status": "resolved",
+          "evidence_availability_at": "2026-12-15 12:00:00.000000Z"
+        },
+        {
+          "report_key": "13e7cedb68273bec5cf45b653cce1279c548a9835476e8f6da6f1f38492c48e3",
+          "model_id": "7d80da8d-051b-e529-b637-796328910224",
+          "binding_evidence_type": "definition",
+          "resolution_status": "resolved",
+          "evidence_availability_at": "2026-12-15 12:00:00.000000Z"
+        },
+        {
+          "report_key": "13e7cedb68273bec5cf45b653cce1279c548a9835476e8f6da6f1f38492c48e3",
+          "model_id": "7d80da8d-051b-e529-b637-796328910224",
+          "binding_evidence_type": "scanner",
+          "resolution_status": "resolved",
+          "evidence_availability_at": "2026-12-15 12:00:00.000000Z"
+        },
+        {
+          "report_key": "13e7cedb68273bec5cf45b653cce1279c548a9835476e8f6da6f1f38492c48e3",
+          "model_id": "7d80da8d-051b-e529-b637-796328910224",
+          "binding_evidence_type": "scanner",
+          "resolution_status": "resolved",
+          "evidence_availability_at": "2026-12-15 12:00:00.000000Z"
+        }
+      ]
+    },
+    "15_relationship_provenance": {
+      "row_count": 5,
+      "sample": [
+        {
+          "relationship_edge_id": "6ee3485e71aa5e0b499d0851ded7046e98adc11772ad8211a947dbc27d03d596",
+          "relationship_type": "report_bound_to_model",
+          "evidence_type": "direct",
+          "resolution_status": "resolved",
+          "source_observation_id": "obs-0e32b5b0b291a9fe9958e33aec586b76",
+          "lineage_id": "d3985661dbc541dfdf276467b49d6c22ccd11d549ad40a77576a80e62cc7684f",
+          "payload_id": "79a6f058c044d8ba496d90646a6a932fead279fffc72b12ce2b1f38b27aa46f3",
+          "source_id": "powerbi.admin_reports"
+        },
+        {
+          "relationship_edge_id": "e2adfde38c1beaeaeac257db0ae4fa3d10865f42f2972f41129bfc0de45b1bf7",
+          "relationship_type": "report_bound_to_model",
+          "evidence_type": "direct",
+          "resolution_status": "resolved",
+          "source_observation_id": "obs-0e32b5b0b291a9fe9958e33aec586b76",
+          "lineage_id": "d3985661dbc541dfdf276467b49d6c22ccd11d549ad40a77576a80e62cc7684f",
+          "payload_id": "79a6f058c044d8ba496d90646a6a932fead279fffc72b12ce2b1f38b27aa46f3",
+          "source_id": "powerbi.admin_reports"
+        },
+        {
+          "relationship_edge_id": "d2f9f90f2e362bd2c2bcb3c2fb86a4aabd4fd65e2cc16ded80978a111e6034e7",
+          "relationship_type": "report_bound_to_model",
+          "evidence_type": "direct",
+          "resolution_status": "resolved",
+          "source_observation_id": "obs-1162b91907f992a236f392eb25c0f9fd",
+          "lineage_id": "2d0d6a839087afc1ea315861c78d79ad22d1a40696d25f9e3db8f7a2cff03020",
+          "payload_id": "742bcadac3129069ad87a657e4671923aa833e4aa5b7453e032478cc0172d2e8",
+          "source_id": "powerbi.admin_reports"
+        },
+        {
+          "relationship_edge_id": "e54d79a6c783110ea6e66df0ae53ab0c4873954dca354e1881248a5ae384885c",
+          "relationship_type": "report_bound_to_model",
+          "evidence_type": "direct",
+          "resolution_status": "resolved",
+          "source_observation_id": "obs-23009d7ef34813669091426de428e836",
+          "lineage_id": "17ce6f89175b80cb390b8a8add7d0d2df7d6284d2374c7df8dc65c425a96c424",
+          "payload_id": "f9dea7b6855ef4dce964d4dea0b53de8cd41f18013d784fcd7a04e3277370469",
+          "source_id": "powerbi.admin_reports"
+        },
+        {
+          "relationship_edge_id": "cb9b3e9cb08c593214b2adea73dc785f88b92d5c73433d18323967fdac86676f",
+          "relationship_type": "report_bound_to_model",
+          "evidence_type": "direct",
+          "resolution_status": "resolved",
+          "source_observation_id": "obs-23009d7ef34813669091426de428e836",
+          "lineage_id": "17ce6f89175b80cb390b8a8add7d0d2df7d6284d2374c7df8dc65c425a96c424",
+          "payload_id": "f9dea7b6855ef4dce964d4dea0b53de8cd41f18013d784fcd7a04e3277370469",
+          "source_id": "powerbi.admin_reports"
+        }
+      ]
+    },
+    "16_relationship_completeness": {
+      "row_count": 20,
+      "sample": [
+        {
+          "scope_kind": "relationship",
+          "scope_key": "7e199615-e60e-87a3-f439-3bf6422797e0",
+          "completeness_status": "complete",
+          "source_observation_id": "obs-414647ddbe136260b21a529082947923"
+        },
+        {
+          "scope_kind": "relationship",
+          "scope_key": "7e199615-e60e-87a3-f439-3bf6422797e0",
+          "completeness_status": "complete",
+          "source_observation_id": "obs-4beea91e039038b2bcbaf13f475b6197"
+        },
+        {
+          "scope_kind": "relationship",
+          "scope_key": "61effb86-7cd4-e562-a50d-8d237cef3f77",
+          "completeness_status": "complete",
+          "source_observation_id": "obs-4e89c5495cd3b2ff0e9ffd7e84cf62bb"
+        },
+        {
+          "scope_kind": "relationship",
+          "scope_key": "7e199615-e60e-87a3-f439-3bf6422797e0",
+          "completeness_status": "complete",
+          "source_observation_id": "obs-648c7d31ae046ee17c98c2acecd71561"
+        },
+        {
+          "scope_kind": "relationship",
+          "scope_key": "61effb86-7cd4-e562-a50d-8d237cef3f77",
+          "completeness_status": "complete",
+          "source_observation_id": "obs-a43914ba35e53bfa024d88f18cadf01e"
+        },
+        {
+          "scope_kind": "relationship",
+          "scope_key": "7e199615-e60e-87a3-f439-3bf6422797e0",
+          "completeness_status": "complete",
+          "source_observation_id": "obs-eb581400e3f6eadfa062a54b7d653804"
+        },
+        {
+          "scope_kind": "relationship",
+          "scope_key": "1d8105ffc4e3c6a82728ea719cb91a91abc4e08e2fc550ffc308330f1d02e873",
+          "completeness_status": "complete",
+          "source_observation_id": "obs-02df283e1effe2afbe504c0e804de03e"
+        },
+        {
+          "scope_kind": "relationship",
+          "scope_key": "fe6e5ab679c972c372465399ed1d7d83007b5e4d579cd963a26b637b6f4fcbe6",
+          "completeness_status": "complete",
+          "source_observation_id": "obs-02df283e1effe2afbe504c0e804de03e"
+        },
+        {
+          "scope_kind": "relationship",
+          "scope_key": "5a5c4d2d4e4988035b5ee137e65ab52083b96f9fb73bdaf72fdaaff62d8f0ee1",
+          "completeness_status": "complete",
+          "source_observation_id": "obs-02df283e1effe2afbe504c0e804de03e"
+        },
+        {
+          "scope_kind": "relationship",
+          "scope_key": "0b4602e4a237ef04ec9ac2657e2445e74061a26189e9fc9fea435d3813759800",
+          "completeness_status": "complete",
+          "source_observation_id": "obs-02df283e1effe2afbe504c0e804de03e"
+        },
+        {
+          "scope_kind": "relationship",
+          "scope_key": "05580326769ea654eb431ce751ba048d47630cb6f4a2df27a2a1b7fe4dddbe58",
+          "completeness_status": "complete",
+          "source_observation_id": "obs-02df283e1effe2afbe504c0e804de03e"
+        },
+        {
+          "scope_kind": "relationship",
+          "scope_key": "c8a23bbb286a9a4017d3147bf05dbf86f03691f7ed46be78cbcaf773e799466c",
+          "completeness_status": "partial",
+          "source_observation_id": "obs-02df283e1effe2afbe504c0e804de03e"
+        }
+      ]
+    },
+    "17_canonical_vs_observation_counts": {
+      "row_count": 2,
+      "sample": [
+        {
+          "kind": "measure",
+          "canonical_count": "42",
+          "observation_count": "87"
+        },
+        {
+          "kind": "binding",
+          "canonical_count": "13",
+          "observation_count": "49"
+        }
+      ]
+    },
+    "18_cycle_safe_traversal": {
+      "row_count": 1,
+      "sample": [
+        {
+          "n": "12",
+          "max_depth": "6"
+        }
+      ]
+    }
+  }
+}

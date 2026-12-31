@@ -290,6 +290,85 @@ VIEWS = {
         JOIN model_table t ON t.table_key = m.table_key
         JOIN model_measure_observation o ON o.measure_key = m.measure_key
     """,
+    "current_report_model_bindings": """
+        SELECT
+            selected.* EXCLUDE (resolution_status, model_workspace_id, is_cross_workspace),
+            CASE
+                WHEN selected.model_id IS NOT NULL AND m.model_key IS NOT NULL THEN 'resolved'
+                ELSE selected.resolution_status
+            END AS resolution_status,
+            COALESCE(w.workspace_id, selected.model_workspace_id) AS model_workspace_id,
+            CASE
+                WHEN selected.report_workspace_id IS NOT NULL AND COALESCE(w.workspace_id, selected.model_workspace_id) IS NOT NULL
+                    THEN selected.report_workspace_id <> COALESCE(w.workspace_id, selected.model_workspace_id)
+                ELSE selected.is_cross_workspace
+            END AS is_cross_workspace
+        FROM (
+            SELECT b.*, ROW_NUMBER() OVER (
+                PARTITION BY b.report_key
+                ORDER BY CASE WHEN b.binding_evidence_type = 'definition' THEN 0 ELSE 1 END,
+                         COALESCE(t.source_observation_time, b.evidence_availability_at) DESC,
+                         b.evidence_availability_at DESC,
+                         b.source_observation_id DESC
+            ) AS rn
+            FROM report_model_binding b
+            LEFT JOIN observation_timing t ON t.source_observation_id = b.source_observation_id
+        ) selected
+        LEFT JOIN semantic_model m ON m.model_id = selected.model_id
+        LEFT JOIN (
+            SELECT model_key, workspace_key
+            FROM semantic_model_observation
+            WHERE workspace_key IS NOT NULL
+            QUALIFY ROW_NUMBER() OVER (PARTITION BY model_key ORDER BY evidence_availability_at DESC, source_observation_id DESC) = 1
+        ) o ON o.model_key = m.model_key
+        LEFT JOIN workspace w ON w.workspace_key = o.workspace_key
+        WHERE selected.rn = 1
+    """,
+    "canonical_relationship_edges": """
+        SELECT source_object_key, target_object_key, target_reference, relationship_type, evidence_type, resolution_status
+        FROM relationship_edge
+        QUALIFY ROW_NUMBER() OVER (
+            PARTITION BY source_object_key, relationship_type, COALESCE(target_object_key, target_reference)
+            ORDER BY evidence_availability_at DESC, source_observation_id DESC
+        ) = 1
+    """,
+    "historical_report_model_bindings": "SELECT * FROM report_model_binding",
+    "cross_workspace_bindings": "SELECT * FROM current_report_model_bindings WHERE is_cross_workspace IS TRUE",
+    "reports_sharing_semantic_model": """
+        SELECT model_id, COUNT(*) AS report_count
+        FROM current_report_model_bindings
+        WHERE resolution_status = 'resolved'
+        GROUP BY model_id
+    """,
+    "canonical_model_objects": """
+        SELECT 'table' AS object_kind, COUNT(*) AS canonical_count FROM model_table
+        UNION ALL SELECT 'column', COUNT(*) FROM model_column
+        UNION ALL SELECT 'measure', COUNT(*) FROM model_measure
+    """,
+    "resolved_visual_field_references": """
+        SELECT v.visual_name, f.query_ref, f.reference_kind, f.resolution_status, f.resolved_object_key, f.source_observation_id
+        FROM report_visual_field_reference f
+        JOIN report_visual v ON v.visual_key = f.visual_key
+    """,
+    "direct_expression_dependencies": "SELECT * FROM expression_dependency WHERE target_reference IS NOT NULL",
+    "reverse_expression_dependencies": """
+        SELECT target_reference, owner_object_key, dependency_kind, parser_status, source_observation_id
+        FROM expression_dependency
+        WHERE target_reference IS NOT NULL
+    """,
+    "workspace_capacity_assignments": "SELECT * FROM workspace_capacity_assignment",
+    "unresolved_lineage_references": "SELECT * FROM unresolved_reference",
+    "source_conflicts": "SELECT * FROM source_conflict",
+    "relationship_completeness": """
+        SELECT scope_kind, scope_key, completeness_status, source_observation_id
+        FROM completeness_record
+        WHERE scope_kind = 'relationship'
+    """,
+    "relationship_provenance": """
+        SELECT e.relationship_edge_id, e.relationship_type, e.evidence_type, e.resolution_status, e.source_observation_id, e.lineage_id, l.payload_id, l.source_id
+        FROM relationship_edge e
+        LEFT JOIN evidence_lineage l ON l.lineage_id = e.lineage_id
+    """,
 }
 
 

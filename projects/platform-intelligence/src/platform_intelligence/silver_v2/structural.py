@@ -7,7 +7,8 @@ import json
 from platform_intelligence.silver_v2 import PARSER_VERSION
 from platform_intelligence.silver_v2.extract import scanner_result
 from platform_intelligence.silver_v2.history import completeness_of, envelope
-from platform_intelligence.silver_v2.identity import entity_key, observation_key, subartifact_key
+from platform_intelligence.silver_v2.identity import entity_key, observation_key, structural_object_key, subartifact_key
+from platform_intelligence.silver_v2.identity_resolution import record_structural_object
 from platform_intelligence.silver_v2.parsers import parse_definition, parse_scanner_model
 from platform_intelligence.silver_v2.quality import issue
 
@@ -101,6 +102,14 @@ def consume_definition(builder, observation: dict, payload: object) -> None:
         )
         if parsed["parser_status"] in {"parsed", "partial"}:
             _write_report(builder, observation, env, report_key, parsed["report"])
+            if not hasattr(builder, "definition_bindings"):
+                builder.definition_bindings = {}
+            if parsed["report"].get("dataset_id"):
+                builder.definition_bindings[(report_key, observation["observation_id"])] = {
+                    "model_id": parsed["report"].get("dataset_id"),
+                    "source_observation_id": observation["observation_id"],
+                }
+                builder.definition_bindings[report_key] = builder.definition_bindings[(report_key, observation["observation_id"])]
         return
     model_key = entity_key(builder.context.tenant_id, "semantic_model", resource_id)
     observation_id = observation_key("semantic_model_definition_observation", model_key, observation["observation_id"])
@@ -297,8 +306,9 @@ def _write_model(builder, observation: dict, env: dict, model_key: str, model: d
         table_name = table.get("table_name")
         if not table_name:
             continue
-        table_key = subartifact_key(model_key, "model_table", table_name)
+        table_key = structural_object_key(model_key, "model_table", table_name, table.get("lineage_tag"))
         table_keys[table_name] = table_key
+        record_structural_object(builder, observation, kind="table", model_key=model_key, table_name=table_name, object_name=table_name, object_key=table_key, parent_key=model_key, lineage_tag=table.get("lineage_tag"))
         builder.add("model_table", {"table_key": table_key, "model_key": model_key, "table_name": table_name}, (table_key,))
         observation_id = observation_key("model_table_observation", table_key, observation["observation_id"], source_id)
         builder.add(
@@ -318,8 +328,9 @@ def _write_model(builder, observation: dict, env: dict, model_key: str, model: d
         column_name = column.get("column_name")
         if not table_key or not column_name:
             continue
-        column_key = subartifact_key(table_key, "model_column", column_name)
+        column_key = structural_object_key(table_key, "model_column", column_name, column.get("lineage_tag"))
         column_keys[(column.get("table_name"), column_name)] = column_key
+        record_structural_object(builder, observation, kind="column", model_key=model_key, table_name=column.get("table_name"), object_name=column_name, object_key=column_key, parent_key=table_key, lineage_tag=column.get("lineage_tag"))
         builder.add("model_column", {"column_key": column_key, "table_key": table_key, "column_name": column_name}, (column_key,))
         observation_id = observation_key("model_column_observation", column_key, observation["observation_id"], source_id)
         builder.add(
@@ -343,8 +354,9 @@ def _write_model(builder, observation: dict, env: dict, model_key: str, model: d
         measure_name = measure.get("measure_name")
         if not table_key or not measure_name:
             continue
-        measure_key = subartifact_key(table_key, "model_measure", measure_name)
+        measure_key = structural_object_key(table_key, "model_measure", measure_name, measure.get("lineage_tag"))
         measure_keys[(measure.get("table_name"), measure_name)] = measure_key
+        record_structural_object(builder, observation, kind="measure", model_key=model_key, table_name=measure.get("table_name"), object_name=measure_name, object_key=measure_key, parent_key=table_key, lineage_tag=measure.get("lineage_tag"))
         builder.add("model_measure", {"measure_key": measure_key, "table_key": table_key, "measure_name": measure_name}, (measure_key,))
         observation_id = observation_key("model_measure_observation", measure_key, observation["observation_id"], source_id)
         builder.add(
@@ -523,6 +535,13 @@ def _write_model(builder, observation: dict, env: dict, model_key: str, model: d
     for expression in model.get("expressions") or []:
         owner = expression.get("owner_name") or model_key
         owner_key = subartifact_key(model_key, "model_expression_owner", str(owner))
+        if not hasattr(builder, "shared_expression_names"):
+            builder.shared_expression_names = {}
+        if expression.get("owner_kind") == "shared" and expression.get("owner_name"):
+            builder.shared_expression_names.setdefault(model_key, set()).add(expression.get("owner_name"))
+            if not hasattr(builder, "shared_expression_owners"):
+                builder.shared_expression_owners = {}
+            builder.shared_expression_owners[owner_key] = model_key
         _write_expression(builder, env, owner_key, expression.get("expression_kind") or "shared_m", expression.get("expression_text"))
     for source in model.get("data_sources") or []:
         data_source_id = observation_key("model_data_source", model_key, observation["observation_id"], str(source.get("connection_details") or ""), source_id)

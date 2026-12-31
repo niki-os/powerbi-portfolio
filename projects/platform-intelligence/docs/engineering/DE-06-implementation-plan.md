@@ -1,6 +1,6 @@
 # DE-06 implementation plan
 
-Status: DE-06A architecture approved. DE-06B and DE-06B.1 accepted. DE-06C implemented for owner review. DE-06D has not begun.
+Status: DE-06A architecture approved. DE-06B, DE-06B.1, and DE-06C accepted. DE-06D implemented for owner review. DE-06E has not begun.
 
 ## Sequence adjustment
 
@@ -66,4 +66,4 @@ DE-06B must deliver the reader adapter, key helpers, observation envelope, linea
 
 ## Decisions requiring approval before DE-06B
 
-The owner approved D-06A-01 through D-06A-10. DE-06B and DE-06B.1 recorded that approval and implemented the assigned tables. DE-06C implemented the assigned structural tables. DE-06D must wait for owner review of DE-06C.
+The owner approved D-06A-01 through D-06A-10. DE-06B and DE-06B.1 recorded that approval and implemented the assigned tables. DE-06C implemented the assigned structural tables. DE-06D implemented the assigned relationship tables. DE-06E must wait for owner review of DE-06D.
