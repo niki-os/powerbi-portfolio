@@ -1,0 +1,35 @@
+[
+  {
+    "arrow_type": "utf8",
+    "key_participation": true,
+    "logical_type": "string",
+    "meaning": "Policy key.",
+    "missing_value_behavior": "required",
+    "name": "policy_id",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Policy version.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "policy_version",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Policy document text.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "policy_document",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  }
+]

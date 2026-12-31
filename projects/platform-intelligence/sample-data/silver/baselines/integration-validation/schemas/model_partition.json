@@ -1,0 +1,35 @@
+[
+  {
+    "arrow_type": "utf8",
+    "key_participation": true,
+    "logical_type": "string",
+    "meaning": "Partition key.",
+    "missing_value_behavior": "required",
+    "name": "partition_key",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": true,
+    "logical_type": "string",
+    "meaning": "Table key.",
+    "missing_value_behavior": "required",
+    "name": "table_key",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": true,
+    "logical_type": "string",
+    "meaning": "Partition name.",
+    "missing_value_behavior": "required",
+    "name": "partition_name",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  }
+]

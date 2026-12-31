@@ -1,0 +1,2 @@
+policy_id,policy_version,policy_document
+kinfield-policy-1,kinfield-policy-1,"{""full_month_days_december"": 31, ""gateway_outage_hours"": 12, ""max_direct_users"": 8, ""observed_days_december"": 15, ""rejected_operations_month"": 100, ""required_workspace_tag"": ""Kinfield-Governed"", ""unused_observation_days"": 90, ""version"": ""kinfield-policy-1""}"

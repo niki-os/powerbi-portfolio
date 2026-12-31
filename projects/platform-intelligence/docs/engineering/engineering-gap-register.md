@@ -1067,6 +1067,14 @@ Partially resolved: gateway inventory remains unavailable on the metadata baseli
 
 Remain open: DE-06F integration, Gold cutover, licensing KPI compatibility, G058, G072, live tenant validation, XMLA, Get Pages, field consumption, comprehensive DAX and M parsing, enterprise security, and the intermittent `test_scanner_resume_polls_existing_job` failure.
 
+## DE-06F notes
+
+DE-06F finalized the Silver architecture, processed the full historical analytical evidence through Silver v2, and published isolated fictional samples.
+
+Closed or locally resolved for DE-06F: relational temporal evidence, incident observation history, capacity measurement semantics, supported service-plan structures, historical attribution using effective and observation time, and `legacy_silver_compat_map`.
+
+Remain open: DE-07 Gold cutover, D-07-LIC-01, G058, G072 scale measurement, live tenant validation, XMLA, Get Pages, field consumption, comprehensive DAX and M parsing, enterprise security, and the intermittent `test_scanner_resume_polls_existing_job` failure.
+
 ## Defects versus preferences
 
 Actual defects: G008, G009, G043, G044.

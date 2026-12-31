@@ -1,5 +1,5 @@
 {
-  "contract_status": "approved_de06b",
+  "contract_status": "approved_de06f",
   "tables": {
     "activity_attribution": [
       "powerbi.activity_events"
@@ -106,11 +106,17 @@
     "incident": [
       "supplementary.incidents"
     ],
+    "incident_observation": [
+      "supplementary.incidents"
+    ],
     "legacy_silver_compat_map": [
       "legacy_silver"
     ],
     "license_expenditure": [
       "supplementary.license_expenditure"
+    ],
+    "license_service_plan": [
+      "graph.subscribed_skus"
     ],
     "license_sku": [
       "graph.subscribed_skus"
@@ -179,12 +185,19 @@
     "model_table_permission": [
       "fabric.semantic_model_definition"
     ],
+    "observation_temporal_evidence": [
+      "framework"
+    ],
     "ownership_assignment": [
       "supplementary.ownership_registry"
     ],
     "parser_outcome": [
       "fabric.report_definition",
       "fabric.semantic_model_definition"
+    ],
+    "principal_service_plan_observation": [
+      "graph.user_license_assignments",
+      "graph.license_details"
     ],
     "quarantine_record": [
       "multiple"

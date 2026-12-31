@@ -1,0 +1,2 @@
+quarantine_id,source_id,record_key,quarantine_reason,tenant_id,source_observation_id,evidence_availability_at,acquired_at,completeness_status,lineage_id,transformation_run_id
+cfb4f43d013e429712026fb1544b32c44bc7f11e434ded1614b135d0de2d9319,supplementary.capacity_performance,e1111111-1111-4111-8111-111111111111|2026-12-10T03:00:00Z,operation_counts_do_not_reconcile,kinfield-fictional,obs-864d3b4b6f78e8c027516687179c2b0c,2026-12-10 10:00:00.000000Z,2026-12-10 10:00:00.000000Z,complete,390a02fff82754783644a9743967516243f7cf95b770260f6f77c8aeacb93f6c,sv2-d42f41bfcb96c03a

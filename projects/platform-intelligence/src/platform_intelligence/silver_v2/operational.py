@@ -4,13 +4,14 @@ from __future__ import annotations
 
 import json
 import re
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 from urllib.parse import parse_qs, urlparse
 
 from platform_intelligence.silver_v2.extract import records, scanner_result, values
 from platform_intelligence.silver_v2.history import completeness_of, envelope
 from platform_intelligence.silver_v2.identity import entity_key, observation_key
+from platform_intelligence.silver_v2.identity_resolution import source_observation_time
 from platform_intelligence.silver_v2.quality import issue
 from platform_intelligence.silver_v2.taxonomy import classify_operation, taxonomy_rows
 
@@ -92,6 +93,16 @@ GATEWAY_STATE = {
 }
 
 DATE_RE = re.compile(r"(\d{4}-\d{2}-\d{2})")
+USER_RE = re.compile(r"/users/([0-9a-fA-F-]{36})")
+DATASET_RE = re.compile(r"/datasets/([0-9a-fA-F-]{36})")
+
+
+def _after_cutoff(builder, value) -> bool:
+    cutoff = getattr(builder.context, "cutoff", None)
+    stamp = _utc(value) or _as_text(value)
+    if not cutoff or not stamp:
+        return False
+    return stamp >= str(cutoff).replace("+00:00", "Z")
 
 
 def apply_operational(builder) -> None:
@@ -126,7 +137,7 @@ def apply_operational(builder) -> None:
         elif source_id == "graph.subscribed_skus":
             _skus(builder, observation, payload)
         elif source_id == "graph.license_details":
-            builder.completeness(observation, "source", source_id, "unsupported")
+            _legacy_license_details(builder, observation, payload)
         elif source_id == "fabric.tenant_settings":
             _tenant_settings(builder, observation, payload)
         elif source_id == "supplementary.ownership_registry":
@@ -295,7 +306,7 @@ def _attribute_activity(builder) -> None:
             resolved = model_id in models or model_id in artifacts
             _add_attribution(builder, event, model_id, "direct_model" if resolved else "unresolved_model", None, env)
         if classified["activity_category"] == "consumption" and classified["item_attribution"] in {"report_and_bound_model", "contextual_report_or_model"} and report_id:
-            binding, binding_status = _historical_binding(bindings_by_report.get(report_id) or [], event_at)
+            binding, binding_status = _historical_binding(builder, bindings_by_report.get(report_id) or [], event_at)
             if binding and binding.get("model_id"):
                 _add_attribution(builder, event, binding.get("model_id"), "indirect_model", binding.get("source_observation_id"), env)
             else:
@@ -323,18 +334,38 @@ def _add_attribution(builder, event: dict, target: str | None, kind: str, bindin
     )
 
 
-def _historical_binding(bindings: list[dict], event_at: str | None) -> tuple[dict | None, str]:
-    eligible = []
-    for binding in bindings:
-        available = _as_text(binding.get("evidence_availability_at"))
-        if event_at and available and available > event_at:
-            continue
-        eligible.append(binding)
+def _binding_covers_event(builder, binding: dict, event_at: str | None) -> bool:
+    if not event_at:
+        return True
+    start = _as_text(binding.get("effective_start_at"))
+    end = _as_text(binding.get("effective_end_at"))
+    if start:
+        if start > event_at:
+            return False
+        if end and end <= event_at:
+            return False
+        return True
+    observation = builder.observation_by_id.get(binding.get("source_observation_id"))
+    observed = source_observation_time(observation)
+    if not observed or observed > event_at:
+        return False
+    return True
+
+
+def _historical_binding(builder, bindings: list[dict], event_at: str | None) -> tuple[dict | None, str]:
+    eligible = [binding for binding in bindings if _binding_covers_event(builder, binding, event_at)]
     if not eligible:
         return None, "missing_historical_binding"
-    eligible.sort(key=lambda row: (_as_text(row.get("evidence_availability_at")) or "", row.get("source_observation_id") or ""))
-    latest_time = _as_text(eligible[-1].get("evidence_availability_at"))
-    latest = [row for row in eligible if _as_text(row.get("evidence_availability_at")) == latest_time]
+    dated = [row for row in eligible if row.get("effective_start_at")]
+    pool = dated or eligible
+    if dated:
+        pool.sort(key=lambda row: (_as_text(row.get("effective_start_at")) or "", _as_text(row.get("evidence_availability_at")) or "", row.get("source_observation_id") or ""))
+        latest_time = _as_text(pool[-1].get("effective_start_at"))
+        latest = [row for row in pool if _as_text(row.get("effective_start_at")) == latest_time]
+    else:
+        pool.sort(key=lambda row: (_as_text(row.get("evidence_availability_at")) or "", row.get("source_observation_id") or ""))
+        latest_time = _as_text(pool[-1].get("evidence_availability_at"))
+        latest = [row for row in pool if _as_text(row.get("evidence_availability_at")) == latest_time]
     models = {row.get("model_id") for row in latest if row.get("model_id")}
     if len(models) > 1:
         return None, "conflicting_historical_binding"
@@ -346,7 +377,7 @@ def _historical_binding(bindings: list[dict], event_at: str | None) -> tuple[dic
 
 def _refresh(builder, observation: dict, payload: object, seen: dict[tuple[str, str], dict]) -> None:
     status = completeness_of(observation)
-    model_id = observation.get("resource_id")
+    model_id = observation.get("resource_id") or _dataset_id(observation)
     if status in {"unauthorized", "failed", "pending"}:
         builder.completeness(observation, "resource", model_id or observation["observation_id"], status)
         return
@@ -395,11 +426,11 @@ def _refresh(builder, observation: dict, payload: object, seen: dict[tuple[str, 
         }
         key = (native_model, request_id)
         previous = seen.get(key)
-        if previous is None or (env["evidence_availability_at"] or "") >= (previous.get("evidence_availability_at") or ""):
+        if previous is None or _newer_source_observation(builder, observation, previous):
             if previous is not None:
                 builder.tables["refresh_event"] = [item for item in builder.tables["refresh_event"] if item["refresh_event_id"] != previous["refresh_event_id"]]
                 builder.seen["refresh_event"].discard((previous["refresh_event_id"],))
-            seen[key] = row
+            seen[key] = {**row, "source_observation_id": observation["observation_id"]}
             builder.add("refresh_event", row, (row["refresh_event_id"],))
         else:
             builder.completeness(observation, "event", request_id, "duplicate_extraction")
@@ -464,6 +495,8 @@ def _gateway_intervals(builder, observation: dict, payload: object) -> None:
     for item in records(payload):
         gateway_id = item.get("gateway_id")
         start = _utc(item.get("interval_start") or item.get("interval_start_at"))
+        if _after_cutoff(builder, start):
+            continue
         native = (item.get("state") or item.get("availability_state") or "unknown")
         state = GATEWAY_STATE.get(str(native).lower(), "unknown")
         if gateway_id:
@@ -492,6 +525,7 @@ def _gateway_intervals(builder, observation: dict, payload: object) -> None:
                 "gateway_id": gateway_id,
                 "interval_start_at": start,
                 "availability_state": state,
+                "interval_end_at": _utc(item.get("interval_end") or item.get("interval_end_at")),
                 **env,
             },
             (interval_id,),
@@ -541,18 +575,27 @@ def _capacity(builder, observation: dict, payload: object, source_id: str) -> No
     for item in rows:
         capacity_id = item.get("capacity_id") or item.get("capacityId")
         start = _utc(item.get("hour_start") or item.get("interval_start") or item.get("timestamp"))
+        if _after_cutoff(builder, start):
+            continue
         observed = item.get("telemetry_observed")
         eligible = item.get("eligible_operations")
         delayed = item.get("delayed_operations")
         rejected = item.get("rejected_operations")
         normal = item.get("normal_operations")
+        interactive = item.get("interactive_operations")
+        background = item.get("background_operations")
+        provisioned_minutes = item.get("provisioned_minutes")
+        observed_minutes = item.get("observed_minutes")
+        utilization = item.get("utilization_pct")
         if observed is False:
             builder.completeness(observation, "interval", f"{capacity_id}|{start}", "missing")
-            eligible = delayed = rejected = None
+            eligible = delayed = rejected = normal = interactive = background = observed_minutes = utilization = None
         elif None not in {normal, delayed, rejected, eligible}:
             if int(normal) + int(delayed) + int(rejected) != int(eligible) or int(delayed) < 0 or int(rejected) < 0:
                 _quarantine(builder, observation, source_id, f"{capacity_id}|{start}", "operation_counts_do_not_reconcile")
                 continue
+        duration_seconds = None if provisioned_minutes is None else int(provisioned_minutes) * 60
+        interval_end = _utc(item.get("interval_end") or item.get("interval_end_at")) or _add_seconds(start, duration_seconds)
         utilization_id = observation_key("capacity_utilization", capacity_id or "", start or "", observation["observation_id"])
         row_env = dict(env)
         if observed is False:
@@ -563,6 +606,22 @@ def _capacity(builder, observation: dict, payload: object, source_id: str) -> No
                 "capacity_utilization_id": utilization_id,
                 "capacity_id": capacity_id,
                 "interval_start_at": start,
+                "interval_end_at": interval_end,
+                "observation_duration_seconds": duration_seconds,
+                "provisioned_minutes": None if provisioned_minutes is None else int(provisioned_minutes),
+                "observed_minutes": None if observed_minutes is None else int(observed_minutes),
+                "utilization_pct": None if utilization is None else float(utilization),
+                "utilization_unit": None if utilization is None else "percent",
+                "interactive_operations": None if interactive is None else int(interactive),
+                "background_operations": None if background is None else int(background),
+                "normal_operations": None if normal is None else int(normal),
+                "telemetry_observed": observed,
+                "sku_name": item.get("sku_name") or item.get("sku"),
+                "provisioned_capacity_units": item.get("provisioned_capacity_units"),
+                "consumed_capacity_unit_seconds": item.get("consumed_capacity_unit_seconds"),
+                "provisioned_capacity_unit_seconds": item.get("provisioned_capacity_unit_seconds"),
+                "measurement_origin": source_id,
+                "throttling_classification": _throttling_classification(observed, delayed, rejected),
                 "eligible_operations": None if eligible is None else int(eligible),
                 "delayed_operations": None if delayed is None else int(delayed),
                 "rejected_operations": None if rejected is None else int(rejected),
@@ -591,6 +650,7 @@ def _licenses(builder, observation: dict, payload: object) -> None:
         if not states:
             for sku_id, item in assigned.items():
                 _license_row(builder, observation, env, principal_id, sku_id, sku_parts.get(sku_id), "unknown", "assigned_licenses", item)
+                _principal_plans(builder, observation, env, principal_id, sku_id, item, "assigned_licenses")
             continue
         for state in states:
             sku_id = state.get("skuId")
@@ -599,6 +659,8 @@ def _licenses(builder, observation: dict, payload: object) -> None:
             if state.get("error") and str(state.get("error")) not in {"None", "none", ""}:
                 assignment_state = f"error:{state.get('error')}"
             _license_row(builder, observation, env, principal_id, sku_id, sku_parts.get(sku_id), assignment_state, origin, state)
+            assigned_item = assigned.get(sku_id) or {}
+            _principal_plans(builder, observation, env, principal_id, sku_id, assigned_item, origin)
 
 
 def _license_row(builder, observation, env, principal_id, sku_id, sku_part, state, origin, raw) -> None:
@@ -612,6 +674,7 @@ def _license_row(builder, observation, env, principal_id, sku_id, sku_part, stat
             "sku_part_number": sku_part,
             "assignment_state": state,
             "assignment_source": origin,
+            "assigned_by_group_id": (raw or {}).get("assignedByGroup"),
             **env,
         },
         (assignment_id,),
@@ -621,13 +684,165 @@ def _license_row(builder, observation, env, principal_id, sku_id, sku_part, stat
 def _skus(builder, observation: dict, payload: object) -> None:
     if completeness_of(observation) not in {"complete", "partial"} or payload is None:
         return
+    _, env = _env(builder, observation)
     for item in values(payload):
         sku_id = item.get("skuId") or item.get("id")
         observation_id = observation_key("license_sku", sku_id or "", observation["observation_id"])
+        prepaid = item.get("prepaidUnits") if isinstance(item.get("prepaidUnits"), dict) else {}
         builder.add(
             "license_sku",
-            {"sku_observation_id": observation_id, "sku_id": sku_id, "sku_part_number": item.get("skuPartNumber")},
+            {
+                "sku_observation_id": observation_id,
+                "sku_id": sku_id,
+                "sku_part_number": item.get("skuPartNumber"),
+                "capability_status": item.get("capabilityStatus"),
+                "consumed_units": item.get("consumedUnits"),
+                "enabled_units": prepaid.get("enabled"),
+            },
             (observation_id,),
+        )
+        plans = item.get("servicePlans")
+        if not isinstance(plans, list):
+            builder.completeness(observation, "sku_service_plans", sku_id or "", "unknown")
+            continue
+        if not plans:
+            builder.completeness(observation, "sku_service_plans", sku_id or "", "complete_empty")
+        for plan in plans:
+            if not isinstance(plan, dict):
+                continue
+            plan_id = plan.get("servicePlanId") or plan.get("id")
+            plan_observation_id = observation_key("license_service_plan", sku_id or "", plan_id or "", observation["observation_id"])
+            builder.add(
+                "license_service_plan",
+                {
+                    "service_plan_observation_id": plan_observation_id,
+                    "sku_id": sku_id,
+                    "service_plan_id": plan_id,
+                    "service_plan_name": plan.get("servicePlanName") or plan.get("name"),
+                    "provisioning_status": plan.get("provisioningStatus"),
+                    "applies_to": plan.get("appliesTo"),
+                    **env,
+                },
+                (plan_observation_id,),
+            )
+
+
+def _legacy_license_details(builder, observation: dict, payload: object) -> None:
+    origin = ((observation.get("provenance") or {}).get("origin") or "")
+    status = completeness_of(observation)
+    if status == "unsupported" or origin not in {"historical_replay", "simulated_api", "simulator", "supplementary", "legacy_import"}:
+        builder.completeness(observation, "source", "graph.license_details", "unsupported")
+        return
+    if status not in {"complete", "partial"} or payload is None:
+        builder.completeness(observation, "source", "graph.license_details", status)
+        return
+    _, env = _env(builder, observation)
+    principal_id = observation.get("resource_id") or _license_user_id(observation)
+    builder.completeness(observation, "source", "graph.license_details", "complete")
+    builder.completeness(observation, "acquisition", "graph.license_details.unattended", "unsupported")
+    rows = values(payload)
+    if not rows:
+        builder.completeness(observation, "principal", principal_id or "", "complete_empty")
+        return
+    for item in rows:
+        sku_id = item.get("skuId")
+        sku_part = item.get("skuPartNumber")
+        _license_row(builder, observation, env, principal_id, sku_id, sku_part, "unknown", "legacy_license_details", item)
+        _principal_plans(builder, observation, env, principal_id, sku_id, item, "legacy_license_details")
+
+
+def _principal_plans(builder, observation, env, principal_id, sku_id, raw, origin) -> None:
+    sku_plans = [row for row in builder.tables["license_service_plan"] if row.get("sku_id") == sku_id]
+    disabled = None
+    if isinstance(raw, dict) and "disabledPlans" in raw:
+        disabled = {str(item) for item in (raw.get("disabledPlans") or [])}
+    if disabled is None:
+        if not sku_plans:
+            plan_id = observation_key("principal_plan", principal_id or "", sku_id or "", "unknown", observation["observation_id"], origin)
+            builder.add(
+                "principal_service_plan_observation",
+                {
+                    "principal_service_plan_id": plan_id,
+                    "principal_id": principal_id,
+                    "sku_id": sku_id,
+                    "service_plan_id": None,
+                    "service_plan_name": None,
+                    "plan_state": "unknown",
+                    "assignment_source": origin,
+                    **env,
+                },
+                (plan_id,),
+            )
+            return
+        for plan in sku_plans:
+            plan_id = observation_key("principal_plan", principal_id or "", sku_id or "", plan.get("service_plan_id") or "", observation["observation_id"], origin)
+            builder.add(
+                "principal_service_plan_observation",
+                {
+                    "principal_service_plan_id": plan_id,
+                    "principal_id": principal_id,
+                    "sku_id": sku_id,
+                    "service_plan_id": plan.get("service_plan_id"),
+                    "service_plan_name": plan.get("service_plan_name"),
+                    "plan_state": "unknown",
+                    "assignment_source": origin,
+                    **env,
+                },
+                (plan_id,),
+            )
+        return
+    known = {plan.get("service_plan_id"): plan for plan in sku_plans}
+    for plan_id_value in sorted(disabled):
+        plan = known.get(plan_id_value) or {}
+        row_id = observation_key("principal_plan", principal_id or "", sku_id or "", plan_id_value, observation["observation_id"], origin)
+        builder.add(
+            "principal_service_plan_observation",
+            {
+                "principal_service_plan_id": row_id,
+                "principal_id": principal_id,
+                "sku_id": sku_id,
+                "service_plan_id": plan_id_value,
+                "service_plan_name": plan.get("service_plan_name"),
+                "plan_state": "disabled",
+                "assignment_source": origin,
+                **env,
+            },
+            (row_id,),
+        )
+    if not sku_plans:
+        row_id = observation_key("principal_plan", principal_id or "", sku_id or "", "unknown", observation["observation_id"], origin)
+        builder.add(
+            "principal_service_plan_observation",
+            {
+                "principal_service_plan_id": row_id,
+                "principal_id": principal_id,
+                "sku_id": sku_id,
+                "service_plan_id": None,
+                "service_plan_name": None,
+                "plan_state": "unknown",
+                "assignment_source": origin,
+                **env,
+            },
+            (row_id,),
+        )
+        return
+    for plan in sku_plans:
+        if plan.get("service_plan_id") in disabled:
+            continue
+        row_id = observation_key("principal_plan", principal_id or "", sku_id or "", plan.get("service_plan_id") or "", observation["observation_id"], origin)
+        builder.add(
+            "principal_service_plan_observation",
+            {
+                "principal_service_plan_id": row_id,
+                "principal_id": principal_id,
+                "sku_id": sku_id,
+                "service_plan_id": plan.get("service_plan_id"),
+                "service_plan_name": plan.get("service_plan_name"),
+                "plan_state": "enabled",
+                "assignment_source": origin,
+                **env,
+            },
+            (row_id,),
         )
 
 
@@ -811,6 +1026,23 @@ def _adoption(builder, observation: dict, payload: object) -> None:
         for key, value in document.items():
             if key == "version":
                 continue
+            if isinstance(value, list):
+                for item in value:
+                    if not isinstance(item, dict):
+                        continue
+                    scope = item.get("period_start") or item.get("target_scope") or key
+                    numeric = item.get("full_month_active_users")
+                    if numeric is None:
+                        numeric = item.get("target_value")
+                    target_id = observation_key("adoption_target", str(scope), observation["observation_id"])
+                    builder.add(
+                        "adoption_target",
+                        {"adoption_target_id": target_id, "target_scope": str(scope), "target_value": None if numeric is None else float(numeric)},
+                        (target_id,),
+                    )
+                continue
+            if isinstance(value, dict):
+                continue
             target_id = observation_key("adoption_target", key, observation["observation_id"])
             builder.add("adoption_target", {"adoption_target_id": target_id, "target_scope": key, "target_value": None if value is None else float(value)}, (target_id,))
     for item in rows:
@@ -845,6 +1077,8 @@ def _incidents(builder, observation: dict, payload: object, seen: dict[str, dict
     _, env = _env(builder, observation)
     for item in records(payload):
         incident_id = item.get("incident_id")
+        if _after_cutoff(builder, item.get("opened_time") or item.get("opened_at")):
+            continue
         if not incident_id:
             _quarantine(builder, observation, "supplementary.incidents", "missing-incident-id", "missing_incident_identifier")
             continue
@@ -856,13 +1090,41 @@ def _incidents(builder, observation: dict, payload: object, seen: dict[str, dict
             **env,
         }
         previous = seen.get(incident_id)
-        if previous is None or (env["evidence_availability_at"] or "") >= (previous.get("evidence_availability_at") or ""):
+        native_status = item.get("status")
+        normalized_status = _normalize_incident_status(native_status)
+        previous_status = None if previous is None else previous.get("normalized_status")
+        reopened = bool(previous_status in {"resolved", "closed"} and normalized_status in {"open", "active", "reopened"})
+        if item.get("reopened") is True:
+            reopened = True
+        observation_id = observation_key("incident_observation", incident_id, observation["observation_id"], native_status or "", str(item.get("severity") or ""), item.get("resolved_time") or item.get("resolved_at") or "")
+        builder.add(
+            "incident_observation",
+            {
+                "incident_observation_id": observation_id,
+                "incident_id": incident_id,
+                "native_status": native_status,
+                "normalized_status": normalized_status,
+                "severity": None if item.get("severity") is None else int(item.get("severity")),
+                "normalized_severity": _normalize_incident_severity(item.get("severity")),
+                "opened_at": _utc(item.get("opened_time") or item.get("opened_at")),
+                "resolved_at": _utc(item.get("resolved_time") or item.get("resolved_at")),
+                "reopened": reopened,
+                "category": item.get("category"),
+                "affected_resource_id": item.get("affected_resource_id") or item.get("resource_id"),
+                "impact": item.get("impact"),
+                "effective_at": _utc(item.get("effective_at") or item.get("resolved_time") or item.get("opened_time") or item.get("opened_at")),
+                "duplicate_of": item.get("duplicate_of"),
+                **env,
+            },
+            (observation_id,),
+        )
+        if previous is None or _newer_source_observation(builder, observation, previous):
             if previous is not None:
                 builder.tables["incident"] = [existing for existing in builder.tables["incident"] if existing["incident_id"] != incident_id]
                 builder.seen["incident"].discard((incident_id,))
-            seen[incident_id] = row
+            seen[incident_id] = {**row, "normalized_status": normalized_status, "source_observation_id": observation["observation_id"]}
             builder.add("incident", row, (incident_id,))
-        builder.completeness(observation, "incident", f"{incident_id}|{item.get('status') or 'unknown'}", completeness_of(observation))
+        builder.completeness(observation, "incident", incident_id, completeness_of(observation))
 
 
 def _license_cost(builder, observation: dict, payload: object) -> None:
@@ -874,6 +1136,8 @@ def _license_cost(builder, observation: dict, payload: object) -> None:
     if not rows:
         builder.completeness(observation, "source", "supplementary.license_expenditure", "complete_empty")
     for item in rows:
+        if _after_cutoff(builder, item.get("period_start")):
+            continue
         expenditure_id = observation_key("license_expenditure", item.get("period_start") or "", item.get("sku_part_number") or "", observation["observation_id"])
         builder.add(
             "license_expenditure",
@@ -895,6 +1159,8 @@ def _capacity_cost(builder, observation: dict, payload: object) -> None:
         return
     _, env = _env(builder, observation)
     for item in records(payload):
+        if _after_cutoff(builder, item.get("period_start")):
+            continue
         expenditure_id = observation_key("capacity_expenditure", item.get("capacity_id") or "", item.get("period_start") or "", observation["observation_id"])
         builder.add(
             "capacity_expenditure",
@@ -981,6 +1247,69 @@ def _activity_days(observation: dict, payload: object) -> list[str]:
     return sorted(day for day in days if day)
 
 
+def _request_url(observation: dict) -> str:
+    request = observation.get("request") or {}
+    return str(request.get("sanitized_url") or request.get("destination") or "")
+
+
+def _dataset_id(observation: dict) -> str | None:
+    match = DATASET_RE.search(_request_url(observation))
+    return match.group(1) if match else None
+
+
+def _license_user_id(observation: dict) -> str | None:
+    match = USER_RE.search(_request_url(observation))
+    return match.group(1) if match else None
+
+
+def _add_seconds(start: str | None, seconds: int | None) -> str | None:
+    if not start or seconds is None:
+        return None
+    parsed = datetime.fromisoformat(start.replace("Z", "+00:00"))
+    return (parsed + timedelta(seconds=int(seconds))).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _throttling_classification(observed, delayed, rejected) -> str:
+    if observed is False:
+        return "missing_telemetry"
+    if delayed is None and rejected is None:
+        return "unknown"
+    delayed_n = 0 if delayed is None else int(delayed)
+    rejected_n = 0 if rejected is None else int(rejected)
+    if delayed_n > 0 or rejected_n > 0:
+        return "throttled"
+    return "none_observed"
+
+
+def _normalize_incident_status(value) -> str:
+    if value is None or str(value).strip() == "":
+        return "unknown"
+    text = str(value).strip().lower()
+    if text in {"open", "active", "new"}:
+        return "open"
+    if text in {"resolved", "closed", "complete"}:
+        return "resolved"
+    if text in {"reopened", "reopen"}:
+        return "reopened"
+    return "unknown"
+
+
+def _normalize_incident_severity(value) -> str | None:
+    if value is None or value == "":
+        return None
+    try:
+        number = int(value)
+    except (TypeError, ValueError):
+        return "unknown"
+    if number <= 1:
+        return "critical"
+    if number == 2:
+        return "high"
+    if number == 3:
+        return "medium"
+    return "low"
+
+
 def _utc(value) -> str | None:
     if not value:
         return None
@@ -1010,6 +1339,17 @@ def _day(value) -> str | None:
     if not value:
         return None
     return str(value)[:10]
+
+
+def _newer_source_observation(builder, observation: dict, previous: dict) -> bool:
+    current = source_observation_time(observation)
+    prior_observation = builder.observation_by_id.get(previous.get("source_observation_id"))
+    prior = source_observation_time(prior_observation)
+    if current and prior:
+        return current >= prior
+    if current and not prior:
+        return True
+    return False
 
 
 def _as_text(value) -> str | None:

@@ -69,6 +69,17 @@
     "arrow_type": "utf8",
     "key_participation": false,
     "logical_type": "string",
+    "meaning": "Group that assigned the SKU when supplied.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "assigned_by_group_id",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
     "meaning": "Fictional or enterprise tenant identifier.",
     "missing_value_behavior": "required",
     "name": "tenant_id",

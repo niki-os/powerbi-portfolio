@@ -63,6 +63,33 @@ OPERATIONAL_SOURCES = {
 }
 
 PAYLOAD_SOURCES = DE06B_SOURCES | DEFINITION_SOURCES | OPERATIONAL_SOURCES
+HISTORICAL_REPLAY_PERSISTED_AT = "2026-12-16T00:00:00"
+
+
+def _normalize_time(value: str | None) -> str | None:
+    if not value:
+        return None
+    return str(value).replace("+00:00", "Z")
+
+
+def observation_eligible(observation: dict, cutoff: str | None) -> bool:
+    if not cutoff:
+        return True
+    timing = observation.get("timing") or {}
+    available = _normalize_time(timing.get("evidence_availability_time"))
+    observed = _normalize_time(timing.get("source_observation_time"))
+    origin = ((observation.get("provenance") or {}).get("origin") or "")
+    cutoff_text = _normalize_time(cutoff) or cutoff
+    replay_persisted = bool(available and available.startswith(HISTORICAL_REPLAY_PERSISTED_AT[:10]))
+    if origin in {"historical_replay", "supplementary"} and (origin == "historical_replay" or replay_persisted):
+        if observed and observed > cutoff_text:
+            return False
+        if available and available > cutoff_text and not replay_persisted:
+            return False
+        return True
+    if available and available > cutoff_text:
+        return False
+    return True
 
 
 def select_evidence(runtime_root: Path, cutoff: str | None) -> dict:
@@ -70,14 +97,13 @@ def select_evidence(runtime_root: Path, cutoff: str | None) -> dict:
     integrity = reader.verify()
     if not integrity.get("ok"):
         raise EvidenceError("Bronze integrity verification failed.")
-    observations = reader.enumerate(cutoff=cutoff) if cutoff else reader.enumerate()
+    observations = reader.enumerate()
     selected = []
     payloads_read = 0
     unique_payloads = set()
     cache: dict[str, object] = {}
     for observation in observations:
-        available = (observation.get("timing") or {}).get("evidence_availability_time")
-        if cutoff and available and available > cutoff:
+        if not observation_eligible(observation, cutoff):
             continue
         if observation.get("source_id") not in PAYLOAD_SOURCES and observation.get("source_id"):
             selected.append({"observation": observation, "payload": None})

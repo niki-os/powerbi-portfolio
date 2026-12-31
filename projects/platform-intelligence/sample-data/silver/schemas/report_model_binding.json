@@ -88,6 +88,28 @@
     "timezone": null
   },
   {
+    "arrow_type": "timestamp[us, UTC]",
+    "key_participation": false,
+    "logical_type": "timestamp_utc",
+    "meaning": "Authoritative effective start when supplied.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "effective_start_at",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": "UTC"
+  },
+  {
+    "arrow_type": "timestamp[us, UTC]",
+    "key_participation": false,
+    "logical_type": "timestamp_utc",
+    "meaning": "Authoritative effective end when supplied.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "effective_end_at",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": "UTC"
+  },
+  {
     "arrow_type": "utf8",
     "key_participation": false,
     "logical_type": "string",

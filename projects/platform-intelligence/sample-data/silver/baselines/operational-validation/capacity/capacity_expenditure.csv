@@ -1,0 +1,2 @@
+capacity_expenditure_id,period_start,capacity_id,amount,currency_code,tenant_id,source_observation_id,evidence_availability_at,acquired_at,completeness_status,lineage_id,transformation_run_id
+6b02db0900cdfc08b36b763d6fa2b39f81f6d01c277d751ab04403f2eb44074c,2026-12-01,e1111111-1111-4111-8111-111111111111,250.00,USD,kinfield-fictional,obs-e17fbeea317ce9bb6c00a6e30f0011e6,2026-12-10 10:00:00.000000Z,2026-12-10 10:00:00.000000Z,complete,4d422cc6db9b2ad808bf00d28e57a53170568d8c990aa8e44b9ea66dd65b616b,sv2-d42f41bfcb96c03a

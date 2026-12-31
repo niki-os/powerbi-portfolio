@@ -14,12 +14,12 @@ Silver v2 now standardizes `graph.user_license_assignments` and `graph.subscribe
 | SKU identity | `skuId`, `skuPartNumber` | `skuId` on assignment; part number from subscribed SKUs |
 | Assignment origin | Not distinguished | Direct versus group via `assignedByGroup` |
 | Assignment state | Presence of a license-detail row | `licenseAssignmentStates.state` and error |
-| Disabled plans | Available on some payloads | Available on `assignedLicenses.disabledPlans` in Bronze; not a Silver catalog column |
+| Disabled plans | Available on some payloads | Standardized on `principal_service_plan_observation` when returned |
 | Historical coverage | Snapshot extracts | Observation history |
 
 ## Compatibility finding
 
-The new structures preserve principal, SKU, and assignment presence. They add assignment origin and state. They do not reproduce every delegated license-detail attribute. Disabled service plans remain in Bronze and are not a Silver catalog column.
+The new structures preserve principal, SKU, assignment origin, assignment state, and supported service-plan evidence. Historical replay `license_details` evidence is standardized as legacy compatibility. Unattended `license_details` acquisition remains unsupported. Complete-empty license details are recorded as completeness, not as placeholder assignment rows.
 
 ## DE-07 decision
 

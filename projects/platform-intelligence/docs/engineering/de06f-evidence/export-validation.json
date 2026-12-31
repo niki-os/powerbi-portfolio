@@ -1,0 +1,7 @@
+{
+  "analytics_export_exit_code": 0,
+  "scoring_export_exit_code": 0,
+  "analytics_tables": 55,
+  "scoring_tables": 12,
+  "gold_redirected_to_silver_v2": false
+}

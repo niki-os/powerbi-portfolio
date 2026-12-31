@@ -1,0 +1,2 @@
+transformation_run_id,schema_version,started_at,completed_at,run_status,tenant_id,source_observation_id,evidence_availability_at,acquired_at,completeness_status,lineage_id
+sv2-30da9d1607830a12,silver-schema-0,2026-12-15 12:00:00.000000Z,2026-09-10 00:00:00.000000Z,complete,kinfield-fictional,obs-89f4f4323ee15de8a057de29bbb8d6cc,2026-09-10 00:00:00.000000Z,2026-09-10 00:00:00.000000Z,complete,aa843d3142a34b37e88733870d37f193be2d09063b6d4e49d135f7422a7b711c

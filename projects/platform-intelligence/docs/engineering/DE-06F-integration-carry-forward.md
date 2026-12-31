@@ -1,6 +1,6 @@
 # DE-06F integration carry-forward
 
-DE-06F has not begun. The following accepted concerns remain open.
+DE-06F resolved the concerns below. Residual acquisition and parser limitations remain explicit.
 
 ## Temporal evidence
 

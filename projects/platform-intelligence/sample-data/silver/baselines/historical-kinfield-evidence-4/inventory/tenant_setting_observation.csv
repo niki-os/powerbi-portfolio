@@ -1,0 +1,1 @@
+tenant_setting_observation_id,setting_name,setting_value,source_availability,tenant_id,source_observation_id,evidence_availability_at,acquired_at,completeness_status,lineage_id,transformation_run_id

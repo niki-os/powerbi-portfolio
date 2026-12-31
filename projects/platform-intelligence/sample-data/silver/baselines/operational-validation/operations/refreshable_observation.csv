@@ -1,0 +1,2 @@
+refreshable_observation_id,model_id,refresh_kind,tenant_id,source_observation_id,evidence_availability_at,acquired_at,completeness_status,lineage_id,transformation_run_id
+4267f2e9baf718a5b829acb8d1e927d9037c13bb3694dde4497210e461961e45,c1111111-1111-4111-8111-111111111111,Dataset,kinfield-fictional,obs-d1f2e980037ae8d6bf5b7ea7124b9c20,2026-12-12 10:00:00.000000Z,2026-12-12 10:00:00.000000Z,complete,6e698167c847964164c1b2582d1b4f03e4846d3472b6cb751500bd944c02fae8,sv2-d42f41bfcb96c03a

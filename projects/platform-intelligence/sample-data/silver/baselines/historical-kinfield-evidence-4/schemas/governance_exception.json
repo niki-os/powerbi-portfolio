@@ -1,0 +1,35 @@
+[
+  {
+    "arrow_type": "utf8",
+    "key_participation": true,
+    "logical_type": "string",
+    "meaning": "Exception identifier.",
+    "missing_value_behavior": "required",
+    "name": "exception_id",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Exception scope.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "exception_scope",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Exception reason.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "exception_reason",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  }
+]

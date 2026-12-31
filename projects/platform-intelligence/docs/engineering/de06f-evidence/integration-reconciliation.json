@@ -1,0 +1,2061 @@
+{
+  "metadata_unresolved": {
+    "unresolved_reference_records": 8,
+    "distinct_unresolved_native_references": 2,
+    "unresolved_reference_observations": 8,
+    "reference_kinds": {
+      "missing_native_identifier": 1,
+      "unresolved": 7
+    },
+    "unresolved_binding_observations": 1,
+    "binding_resolution_status": {
+      "resolved": 48,
+      "unresolved": 1
+    },
+    "unresolved_relationship_edges": 54,
+    "relationship_edge_status": {
+      "resolved": 786,
+      "unresolved": 54
+    },
+    "unresolved_visual_field_references": 0,
+    "visual_field_status": {
+      "resolved": 80
+    },
+    "unresolved_model_relationship_observations": 0,
+    "model_relationship_observations": 39,
+    "unresolved_or_nonparsed_dependency_rows": 111,
+    "dependency_parser_status": {
+      "parsed": 183,
+      "unsupported": 69,
+      "partial": 35,
+      "unresolved": 7
+    },
+    "dependency_kind": {
+      "parsed": 161,
+      "explicit": 43,
+      "unresolved": 76,
+      "dynamic": 14
+    },
+    "shared_unresolved_targets": [
+      "[Year-over-Year Change]"
+    ],
+    "traceable_unresolved_references": true
+  },
+  "historical_unresolved": {
+    "unresolved_reference_records": 1370,
+    "distinct_unresolved_native_references": 1,
+    "unresolved_reference_observations": 1370,
+    "reference_kinds": {
+      "missing_native_identifier": 1370
+    },
+    "unresolved_binding_observations": 1370,
+    "binding_resolution_status": {
+      "unresolved": 1370,
+      "resolved": 1370
+    },
+    "unresolved_relationship_edges": 1370,
+    "relationship_edge_status": {
+      "resolved": 5874,
+      "unresolved": 1370
+    },
+    "unresolved_visual_field_references": 0,
+    "visual_field_status": {},
+    "unresolved_model_relationship_observations": 0,
+    "model_relationship_observations": 0,
+    "unresolved_or_nonparsed_dependency_rows": 0,
+    "dependency_parser_status": {},
+    "dependency_kind": {},
+    "shared_unresolved_targets": [
+      "missing-model-id"
+    ],
+    "traceable_unresolved_references": true
+  },
+  "expression_coverage": {
+    "expression_observations": 248,
+    "canonical_expression_owners": 165,
+    "expression_observation_coverage": {
+      "fully_analyzed_supported_subset": 144,
+      "unsupported": 62,
+      "partially_analyzed": 42
+    },
+    "owning_object_coverage": {
+      "fully_analyzed_supported_subset": 87,
+      "unsupported": 43,
+      "partially_analyzed": 35
+    },
+    "dependency_rows": 294,
+    "parser_outcomes": 44,
+    "parser_outcome_status": {
+      "incomplete": 6,
+      "partial": 18,
+      "unauthorized": 4,
+      "parsed": 9,
+      "failed": 4,
+      "pending": 3
+    },
+    "comprehensive_dax_or_m_parsing": false,
+    "expressions_executed": false
+  },
+  "metadata_coverage": {
+    "attribute_denominator": 97,
+    "mapping_rows": 97,
+    "acquired_or_acquired_if_returned": 84,
+    "implemented_mappings": 83,
+    "independently_validated_mappings": 82,
+    "matrix_rows": 102,
+    "matrix_unique_attributes": 67,
+    "matrix_independently_validated_attributes": 67,
+    "deferred": [
+      "tenant.setting.record",
+      "tenant.domain.id",
+      "tenant.pipeline.id",
+      "report.web_url",
+      "report_visual.conditional_formatting",
+      "semantic_model.refresh.is_refreshable",
+      "perspective.name",
+      "fabric_artifact.notebook.definition",
+      "xmla.calculation_dependency",
+      "report.bookmark.definition",
+      "workspace.git.connection"
+    ],
+    "excluded": [
+      "usage.field.consumed"
+    ],
+    "designed_remaining": [
+      "usage.activity.operation",
+      "usage.refresh.history"
+    ],
+    "implemented_incomplete": [
+      "dependency.upstream_dataset"
+    ],
+    "dax_subset": [
+      "dependency.dax.parsed"
+    ],
+    "rows": [
+      {
+        "attribute": "tenant.capacity.id",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.capacities",
+        "proposed_table": "capacity",
+        "proposed_column": "capacity_id",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "tenant.setting.record",
+        "acquisition_status": "not_implemented",
+        "source": "fabric.tenant_settings",
+        "proposed_table": "tenant_setting_observation",
+        "proposed_column": "setting_name",
+        "standardization_status": "deferred",
+        "phase": "deferred",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": false
+      },
+      {
+        "attribute": "tenant.domain.id",
+        "acquisition_status": "not_implemented",
+        "source": "proposed.fabric.admin_domains",
+        "proposed_table": "workspace_observation",
+        "proposed_column": "domain_id",
+        "standardization_status": "deferred",
+        "phase": "deferred",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": false
+      },
+      {
+        "attribute": "tenant.pipeline.id",
+        "acquisition_status": "not_implemented",
+        "source": "proposed.powerbi.deployment_pipelines",
+        "proposed_table": "artifact",
+        "proposed_column": "artifact_id",
+        "standardization_status": "deferred",
+        "phase": "deferred",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": false
+      },
+      {
+        "attribute": "workspace.id",
+        "acquisition_status": "acquired",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "workspace",
+        "proposed_column": "workspace_id",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "workspace.name",
+        "acquisition_status": "acquired",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "workspace_observation",
+        "proposed_column": "workspace_name",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "workspace.type",
+        "acquisition_status": "acquired",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "workspace_observation",
+        "proposed_column": "workspace_type",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "workspace.state",
+        "acquisition_status": "acquired",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "workspace_observation",
+        "proposed_column": "workspace_state",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "workspace.capacity_id",
+        "acquisition_status": "acquired",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "workspace_observation",
+        "proposed_column": "capacity_id",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "workspace.description",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "workspace_observation",
+        "proposed_column": "workspace_description",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "workspace.domain_id",
+        "acquisition_status": "acquired",
+        "source": "fabric.admin_workspaces",
+        "proposed_table": "workspace_observation",
+        "proposed_column": "domain_id",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "workspace.access.role",
+        "acquisition_status": "acquired",
+        "source": "powerbi.workspace_access",
+        "proposed_table": "workspace_role_assignment",
+        "proposed_column": "workspace_role",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "report.id",
+        "acquisition_status": "acquired",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "report",
+        "proposed_column": "report_id",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "report.name",
+        "acquisition_status": "acquired",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "report_observation",
+        "proposed_column": "report_name",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "report.dataset_id",
+        "acquisition_status": "acquired",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "report_observation",
+        "proposed_column": "dataset_id",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "report.created_datetime",
+        "acquisition_status": "acquired",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "report_observation",
+        "proposed_column": "created_at",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "report.modified_by",
+        "acquisition_status": "acquired",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "report_observation",
+        "proposed_column": "modified_by",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "report.dataset_workspace_id",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "report_observation",
+        "proposed_column": "dataset_workspace_id",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "report.format",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "report_observation",
+        "proposed_column": "report_format",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "report.endorsement",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "report_observation",
+        "proposed_column": "endorsement",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "report.user.access_right",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "artifact_permission_assignment",
+        "proposed_column": "access_right",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "report.web_url",
+        "acquisition_status": "not_implemented",
+        "source": "powerbi.admin_reports",
+        "proposed_table": "report_observation",
+        "proposed_column": "web_url",
+        "standardization_status": "deferred",
+        "phase": "deferred",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": false
+      },
+      {
+        "attribute": "report_page.name",
+        "acquisition_status": "acquired_if_returned",
+        "source": "fabric.report_definition",
+        "proposed_table": "report_page",
+        "proposed_column": "page_name",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "report_page.display_name",
+        "acquisition_status": "acquired_if_returned",
+        "source": "fabric.report_definition",
+        "proposed_table": "report_page_observation",
+        "proposed_column": "page_display_name",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "report_page.order",
+        "acquisition_status": "acquired_if_returned",
+        "source": "fabric.report_definition",
+        "proposed_table": "report_page_observation",
+        "proposed_column": "page_order",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "report_page.hidden",
+        "acquisition_status": "acquired_if_returned",
+        "source": "fabric.report_definition",
+        "proposed_table": "report_page_observation",
+        "proposed_column": "visibility_state",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "report_page.width",
+        "acquisition_status": "acquired_if_returned",
+        "source": "fabric.report_definition",
+        "proposed_table": "report_page_observation",
+        "proposed_column": "page_width",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "report_page.height",
+        "acquisition_status": "acquired_if_returned",
+        "source": "fabric.report_definition",
+        "proposed_table": "report_page_observation",
+        "proposed_column": "page_height",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "report_page.filters",
+        "acquisition_status": "acquired_if_returned",
+        "source": "fabric.report_definition",
+        "proposed_table": "report_filter",
+        "proposed_column": "filter_id",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "report_visual.name",
+        "acquisition_status": "acquired_if_returned",
+        "source": "fabric.report_definition",
+        "proposed_table": "report_visual",
+        "proposed_column": "visual_name",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "report_visual.visual_type",
+        "acquisition_status": "acquired_if_returned",
+        "source": "fabric.report_definition",
+        "proposed_table": "report_visual_observation",
+        "proposed_column": "visual_type",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "report_visual.position",
+        "acquisition_status": "acquired_if_returned",
+        "source": "fabric.report_definition",
+        "proposed_table": "report_visual_observation",
+        "proposed_column": "position_x",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "report_visual.field_bindings",
+        "acquisition_status": "acquired_if_returned",
+        "source": "fabric.report_definition",
+        "proposed_table": "report_visual_field_reference",
+        "proposed_column": "query_ref",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "report_visual.filters",
+        "acquisition_status": "acquired_if_returned",
+        "source": "fabric.report_definition",
+        "proposed_table": "report_filter",
+        "proposed_column": "filter_id",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "report_visual.sort",
+        "acquisition_status": "acquired_if_returned",
+        "source": "fabric.report_definition",
+        "proposed_table": "report_sort",
+        "proposed_column": "sort_id",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "report_visual.conditional_formatting",
+        "acquisition_status": "not_implemented",
+        "source": "proposed.fabric.report_definition",
+        "proposed_table": "report_visual_observation",
+        "proposed_column": "visual_type",
+        "standardization_status": "deferred",
+        "phase": "deferred",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": false
+      },
+      {
+        "attribute": "semantic_model.id",
+        "acquisition_status": "acquired",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "semantic_model",
+        "proposed_column": "model_id",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "semantic_model.name",
+        "acquisition_status": "acquired",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "semantic_model_observation",
+        "proposed_column": "model_name",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "semantic_model.configured_by",
+        "acquisition_status": "acquired",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "semantic_model_observation",
+        "proposed_column": "configured_by",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "semantic_model.target_storage_mode",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "semantic_model_observation",
+        "proposed_column": "target_storage_mode",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "semantic_model.schema_retrieval_error",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "semantic_model_observation",
+        "proposed_column": "schema_retrieval_error",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "semantic_model.refresh.is_refreshable",
+        "acquisition_status": "not_implemented",
+        "source": "powerbi.admin_datasets",
+        "proposed_table": "semantic_model_observation",
+        "proposed_column": "is_refreshable",
+        "standardization_status": "deferred",
+        "phase": "deferred",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": false
+      },
+      {
+        "attribute": "table.name",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "model_table",
+        "proposed_column": "table_name",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "table.is_hidden",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "model_table_observation",
+        "proposed_column": "is_hidden",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "table.source_expression",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "model_expression",
+        "proposed_column": "expression_text",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "column.name",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "model_column",
+        "proposed_column": "column_name",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "column.data_type",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "model_column_observation",
+        "proposed_column": "data_type",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "column.is_hidden",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "model_column_observation",
+        "proposed_column": "is_hidden",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "column.expression",
+        "acquisition_status": "acquired_if_returned",
+        "source": "fabric.semantic_model_definition",
+        "proposed_table": "model_expression",
+        "proposed_column": "expression_text",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "measure.name",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "model_measure",
+        "proposed_column": "measure_name",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "measure.expression",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "model_expression",
+        "proposed_column": "expression_text",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "measure.description",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "model_measure_observation",
+        "proposed_column": "measure_description",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "measure.display_folder",
+        "acquisition_status": "acquired_if_returned",
+        "source": "fabric.semantic_model_definition",
+        "proposed_table": "model_measure_observation",
+        "proposed_column": "display_folder",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "measure.dynamic_format_string",
+        "acquisition_status": "acquired_if_returned",
+        "source": "fabric.semantic_model_definition",
+        "proposed_table": "model_expression",
+        "proposed_column": "expression_text",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "relationship.definition",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "model_relationship",
+        "proposed_column": "relationship_name",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "relationship.from_column",
+        "acquisition_status": "acquired_if_returned",
+        "source": "fabric.semantic_model_definition",
+        "proposed_table": "model_relationship_observation",
+        "proposed_column": "from_column_key",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "calculation_group.name",
+        "acquisition_status": "acquired_if_returned",
+        "source": "fabric.semantic_model_definition",
+        "proposed_table": "model_calculation_group",
+        "proposed_column": "calculation_group_name",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "calculation_item.expression",
+        "acquisition_status": "acquired_if_returned",
+        "source": "fabric.semantic_model_definition",
+        "proposed_table": "model_expression",
+        "proposed_column": "expression_text",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "hierarchy.name",
+        "acquisition_status": "acquired_if_returned",
+        "source": "fabric.semantic_model_definition",
+        "proposed_table": "model_hierarchy",
+        "proposed_column": "hierarchy_name",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "perspective.name",
+        "acquisition_status": "not_implemented",
+        "source": "proposed.fabric.semantic_model_definition",
+        "proposed_table": "model_table",
+        "proposed_column": "table_name",
+        "standardization_status": "deferred",
+        "phase": "deferred",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": false
+      },
+      {
+        "attribute": "named_expression.expression",
+        "acquisition_status": "acquired_if_returned",
+        "source": "fabric.semantic_model_definition",
+        "proposed_table": "model_expression",
+        "proposed_column": "expression_text",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "role.filter_expression",
+        "acquisition_status": "acquired_if_returned",
+        "source": "fabric.semantic_model_definition",
+        "proposed_table": "model_expression",
+        "proposed_column": "expression_text",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "semantic_model.shared_expression",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "model_expression",
+        "proposed_column": "expression_text",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "semantic_model.role.name",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "model_role",
+        "proposed_column": "role_name",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "data_source.connection_details",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "model_data_source",
+        "proposed_column": "connection_details",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "dependency.upstream_dataflow",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "relationship_edge",
+        "proposed_column": "target_reference",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06D",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "dependency.upstream_dataset",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "relationship_edge",
+        "proposed_column": "target_reference",
+        "standardization_status": "standardization_implemented_incomplete",
+        "phase": "DE-06D",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": false
+      },
+      {
+        "attribute": "fabric_artifact.item.id",
+        "acquisition_status": "acquired",
+        "source": "fabric.items",
+        "proposed_table": "artifact",
+        "proposed_column": "artifact_id",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "fabric_artifact.notebook.definition",
+        "acquisition_status": "not_implemented",
+        "source": "proposed.fabric.item_definition",
+        "proposed_table": "artifact",
+        "proposed_column": "artifact_id",
+        "standardization_status": "deferred",
+        "phase": "deferred",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": false
+      },
+      {
+        "attribute": "usage.activity.operation",
+        "acquisition_status": "acquired",
+        "source": "powerbi.activity_events",
+        "proposed_table": "activity_event",
+        "proposed_column": "operation_name",
+        "standardization_status": "standardization_designed",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": false
+      },
+      {
+        "attribute": "usage.field.consumed",
+        "acquisition_status": "not_applicable",
+        "source": "unresolved",
+        "proposed_table": "activity_event",
+        "proposed_column": "operation_name",
+        "standardization_status": "excluded",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": false
+      },
+      {
+        "attribute": "dependency.dax.parsed",
+        "acquisition_status": "not_implemented",
+        "source": "derived.dax_parser",
+        "proposed_table": "expression_dependency",
+        "proposed_column": "target_reference",
+        "standardization_status": "standardization_independently_validated_subset",
+        "phase": "DE-06D",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": false
+      },
+      {
+        "attribute": "xmla.calculation_dependency",
+        "acquisition_status": "not_implemented",
+        "source": "proposed.xmla.semantic_model_metadata",
+        "proposed_table": "expression_dependency",
+        "proposed_column": "target_reference",
+        "standardization_status": "deferred",
+        "phase": "deferred",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": false
+      },
+      {
+        "attribute": "tenant.capacity.sku",
+        "acquisition_status": "acquired",
+        "source": "powerbi.capacities",
+        "proposed_table": "capacity_observation",
+        "proposed_column": "sku_name",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "workspace.is_on_dedicated_capacity",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "workspace_observation",
+        "proposed_column": "is_on_dedicated_capacity",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "workspace.tags",
+        "acquisition_status": "acquired_if_returned",
+        "source": "fabric.admin_workspaces",
+        "proposed_table": "workspace_observation",
+        "proposed_column": "workspace_tags",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "report.report_type",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "report_observation",
+        "proposed_column": "report_type",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "report.sensitivity_label",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "report_observation",
+        "proposed_column": "sensitivity_label",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "report.created_by",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "report_observation",
+        "proposed_column": "created_by",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "report.definition.parts",
+        "acquisition_status": "acquired_if_returned",
+        "source": "fabric.report_definition",
+        "proposed_table": "report_definition_observation",
+        "proposed_column": "definition_format",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "report.bookmark.definition",
+        "acquisition_status": "not_implemented",
+        "source": "proposed.fabric.report_definition",
+        "proposed_table": "report_bookmark",
+        "proposed_column": "bookmark_name",
+        "standardization_status": "deferred",
+        "phase": "deferred",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": false
+      },
+      {
+        "attribute": "semantic_model.description",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "semantic_model_observation",
+        "proposed_column": "model_description",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "semantic_model.schema_may_not_be_up_to_date",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "semantic_model_observation",
+        "proposed_column": "schema_may_not_be_up_to_date",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "semantic_model.definition.parts",
+        "acquisition_status": "acquired_if_returned",
+        "source": "fabric.semantic_model_definition",
+        "proposed_table": "semantic_model_definition_observation",
+        "proposed_column": "definition_format",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "table.description",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "model_table_observation",
+        "proposed_column": "table_description",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "table.partition.mode",
+        "acquisition_status": "acquired_if_returned",
+        "source": "fabric.semantic_model_definition",
+        "proposed_table": "model_partition_observation",
+        "proposed_column": "partition_mode",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "column.format_string",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "model_column_observation",
+        "proposed_column": "format_string",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "column.source_column",
+        "acquisition_status": "acquired_if_returned",
+        "source": "fabric.semantic_model_definition",
+        "proposed_table": "model_column_observation",
+        "proposed_column": "source_column",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "measure.format_string",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "model_measure_observation",
+        "proposed_column": "format_string",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "measure.is_hidden",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "model_measure_observation",
+        "proposed_column": "is_hidden",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "relationship.cardinality",
+        "acquisition_status": "acquired_if_returned",
+        "source": "fabric.semantic_model_definition",
+        "proposed_table": "model_relationship_observation",
+        "proposed_column": "from_cardinality",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "data_source.gateway_id",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "model_data_source",
+        "proposed_column": "gateway_id",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06C",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "dataflow.id",
+        "acquisition_status": "acquired_if_returned",
+        "source": "powerbi.workspace_scanner",
+        "proposed_table": "artifact",
+        "proposed_column": "artifact_id",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "fabric_artifact.lakehouse.inventory",
+        "acquisition_status": "acquired",
+        "source": "fabric.items",
+        "proposed_table": "artifact",
+        "proposed_column": "artifact_id",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      },
+      {
+        "attribute": "workspace.git.connection",
+        "acquisition_status": "not_implemented",
+        "source": "unresolved",
+        "proposed_table": "workspace_observation",
+        "proposed_column": "workspace_name",
+        "standardization_status": "deferred",
+        "phase": "deferred",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": false
+      },
+      {
+        "attribute": "usage.refresh.history",
+        "acquisition_status": "acquired",
+        "source": "powerbi.refresh_history",
+        "proposed_table": "refresh_event",
+        "proposed_column": "refresh_status",
+        "standardization_status": "standardization_designed",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": false,
+        "counted_as_validated": false
+      },
+      {
+        "attribute": "directory.user.id",
+        "acquisition_status": "acquired",
+        "source": "graph.users",
+        "proposed_table": "directory_principal",
+        "proposed_column": "principal_id",
+        "standardization_status": "standardization_independently_validated",
+        "phase": "DE-06B",
+        "independently_validated_in_matrix": true,
+        "counted_as_validated": true
+      }
+    ]
+  },
+  "historical_referential_integrity": {
+    "ok": true,
+    "checks": [
+      {
+        "name": "workspace_observation.workspace",
+        "ok": true,
+        "detail": "workspace observation parent"
+      },
+      {
+        "name": "report.workspace",
+        "ok": true,
+        "detail": "report workspace"
+      },
+      {
+        "name": "binding.report",
+        "ok": true,
+        "detail": "binding report"
+      },
+      {
+        "name": "role.workspace",
+        "ok": true,
+        "detail": "role workspace"
+      },
+      {
+        "name": "attribution.event",
+        "ok": true,
+        "detail": "attribution event"
+      },
+      {
+        "name": "incident.observation",
+        "ok": true,
+        "detail": "incident observation"
+      },
+      {
+        "name": "temporal.observation",
+        "ok": true,
+        "detail": "temporal association"
+      },
+      {
+        "name": "role.principal_or_unresolved",
+        "ok": true,
+        "detail": "unresolved principal keys retained: 0"
+      },
+      {
+        "name": "artifact.identity",
+        "ok": true,
+        "detail": "76"
+      },
+      {
+        "name": "model.identity",
+        "ok": true,
+        "detail": "28"
+      }
+    ],
+    "failed": []
+  },
+  "metadata_referential_integrity": {
+    "ok": true,
+    "checks": [
+      {
+        "name": "workspace_observation.workspace",
+        "ok": true,
+        "detail": "workspace observation parent"
+      },
+      {
+        "name": "report.workspace",
+        "ok": true,
+        "detail": "report workspace"
+      },
+      {
+        "name": "binding.report",
+        "ok": true,
+        "detail": "binding report"
+      },
+      {
+        "name": "role.workspace",
+        "ok": true,
+        "detail": "role workspace"
+      },
+      {
+        "name": "attribution.event",
+        "ok": true,
+        "detail": "attribution event"
+      },
+      {
+        "name": "incident.observation",
+        "ok": true,
+        "detail": "incident observation"
+      },
+      {
+        "name": "temporal.observation",
+        "ok": true,
+        "detail": "temporal association"
+      },
+      {
+        "name": "role.principal_or_unresolved",
+        "ok": true,
+        "detail": "unresolved principal keys retained: 0"
+      },
+      {
+        "name": "artifact.identity",
+        "ok": true,
+        "detail": "25"
+      },
+      {
+        "name": "model.identity",
+        "ok": true,
+        "detail": "9"
+      }
+    ],
+    "failed": []
+  },
+  "legacy_reconciliation": {
+    "comparisons": {
+      "activity_event_identities": {
+        "legacy_population": 19997,
+        "silver_v2_population": 19997,
+        "matching": 19997,
+        "missing_from_v2": 0,
+        "additional_in_v2": 0,
+        "comparable_grain": "native activity event identity",
+        "expected_differences": "Silver v2 canonicalizes recovered August 15 events already present in legacy Silver after recovery. Source canonical events remain 19932 plus recovered rows.",
+        "materiality": "none if native identities match"
+      },
+      "refresh_identities": {
+        "legacy_population": 2881,
+        "silver_v2_population": 2881,
+        "matching": 2881,
+        "missing_from_v2": 0,
+        "additional_in_v2": 0,
+        "comparable_grain": "refresh request identity"
+      },
+      "workspace_identities": {
+        "legacy_population": 24,
+        "silver_v2_population": 24,
+        "matching": 24,
+        "missing_from_v2": 0,
+        "additional_in_v2": 0,
+        "comparable_grain": "workspace native identity"
+      },
+      "report_identities": {
+        "legacy_population": 48,
+        "silver_v2_population": 48,
+        "matching": 48,
+        "missing_from_v2": 0,
+        "additional_in_v2": 0,
+        "comparable_grain": "report native identity"
+      },
+      "model_identities": {
+        "legacy_population": 28,
+        "silver_v2_population": 28,
+        "matching": 28,
+        "missing_from_v2": 0,
+        "additional_in_v2": 0,
+        "comparable_grain": "semantic model native identity"
+      },
+      "row_counts": {
+        "legacy_activity_event": 19997,
+        "v2_activity_event": 19997,
+        "legacy_refresh_attempt": 2881,
+        "v2_refresh_event": 2881,
+        "legacy_workspace_snapshot": 1056,
+        "v2_workspace_observation": 2112,
+        "legacy_access_assignment": 3599,
+        "v2_workspace_role_assignment": 2189,
+        "legacy_license_detail": 792,
+        "v2_user_license_assignment": 528,
+        "legacy_capacity_hour": 24480,
+        "v2_capacity_utilization_observation": 24480,
+        "legacy_gateway_interval": 12432,
+        "v2_gateway_availability_interval": 12432,
+        "legacy_incident": 20,
+        "v2_incident": 20,
+        "v2_incident_observation": 20,
+        "legacy_ownership": 78,
+        "v2_ownership_assignment": 78
+      }
+    },
+    "unexplained": [],
+    "legacy_available": true
+  },
+  "walkthroughs": {
+    "attribution": {
+      "binding_before_event": [
+        "direct_report",
+        "indirect_model"
+      ],
+      "later_evidence_earlier_effective": [
+        "direct_report",
+        "indirect_model"
+      ],
+      "later_evidence_without_effective": [
+        "direct_report",
+        "missing_historical_binding"
+      ],
+      "change_before": [
+        "direct_report",
+        "indirect_model"
+      ],
+      "change_after": [
+        "direct_report",
+        "indirect_model"
+      ],
+      "cross_workspace": [
+        "direct_report",
+        "indirect_model"
+      ],
+      "metadata_unresolved_viewreport": 3
+    },
+    "capacity": {
+      "integration": [
+        {
+          "interval_start_at": "2026-12-10 00:00:00.000000Z",
+          "telemetry_observed": true,
+          "utilization_pct": 0.0,
+          "delayed_operations": 0,
+          "completeness_status": "complete",
+          "throttling_classification": "none_observed",
+          "observation_duration_seconds": 3600,
+          "consumed_capacity_unit_seconds": null
+        },
+        {
+          "interval_start_at": "2026-12-10 01:00:00.000000Z",
+          "telemetry_observed": true,
+          "utilization_pct": 40.0,
+          "delayed_operations": 2,
+          "completeness_status": "complete",
+          "throttling_classification": "throttled",
+          "observation_duration_seconds": 3600,
+          "consumed_capacity_unit_seconds": null
+        },
+        {
+          "interval_start_at": "2026-12-10 02:00:00.000000Z",
+          "telemetry_observed": false,
+          "utilization_pct": null,
+          "delayed_operations": null,
+          "completeness_status": "missing",
+          "throttling_classification": "missing_telemetry",
+          "observation_duration_seconds": 3600,
+          "consumed_capacity_unit_seconds": null
+        }
+      ],
+      "historical_missing": 1,
+      "historical_zero_utilization": 0,
+      "historical_zero_throttling": 24448
+    },
+    "incidents": [
+      {
+        "incident_observation_id": "2b4d81b62171070e8fc46663e72f8b961a25e7cd8171b50b4488497a430a8f71",
+        "incident_id": "INC-INT-1",
+        "native_status": "open",
+        "normalized_status": "open",
+        "severity": 2,
+        "normalized_severity": "high",
+        "opened_at": "2026-12-10 12:00:00.000000Z",
+        "resolved_at": null,
+        "reopened": false,
+        "category": "gateway",
+        "affected_resource_id": "e1111111-1111-4111-8111-111111111111",
+        "impact": "refresh delay",
+        "effective_at": "2026-12-10 12:00:00.000000Z",
+        "duplicate_of": null,
+        "tenant_id": "kinfield-fictional",
+        "source_observation_id": "obs-c46a16e4f8cdb266e25188e70b6a37d1",
+        "evidence_availability_at": "2026-12-10 10:00:00.000000Z",
+        "acquired_at": "2026-12-10 10:00:00.000000Z",
+        "completeness_status": "complete",
+        "lineage_id": "f5228589ddafb087869387c9a19029f98ffae36bb480ae8e39100556019b4085",
+        "transformation_run_id": "sv2-96696f3bfaac4d5e"
+      },
+      {
+        "incident_observation_id": "dd7c2bf40074aae2874ca6e8e150af803811c9b08c8e8745cd3df05ab1a06563",
+        "incident_id": "INC-INT-1",
+        "native_status": "resolved",
+        "normalized_status": "resolved",
+        "severity": 1,
+        "normalized_severity": "critical",
+        "opened_at": "2026-12-10 12:00:00.000000Z",
+        "resolved_at": "2026-12-13 09:00:00.000000Z",
+        "reopened": false,
+        "category": "gateway",
+        "affected_resource_id": "e1111111-1111-4111-8111-111111111111",
+        "impact": "refresh delay",
+        "effective_at": "2026-12-13 09:00:00.000000Z",
+        "duplicate_of": null,
+        "tenant_id": "kinfield-fictional",
+        "source_observation_id": "obs-c0545112a11e2e4911de728086add2cc",
+        "evidence_availability_at": "2026-12-13 10:00:00.000000Z",
+        "acquired_at": "2026-12-13 10:00:00.000000Z",
+        "completeness_status": "complete",
+        "lineage_id": "60de171198fe6abcc63e36741bc6aaa866698133dc6c0045a75423e3817057eb",
+        "transformation_run_id": "sv2-96696f3bfaac4d5e"
+      },
+      {
+        "incident_observation_id": "d2266d813da8f012386d52e1a7fb023460046abbdec079f5ffc0e5cc63e9944d",
+        "incident_id": "INC-INT-1",
+        "native_status": "reopened",
+        "normalized_status": "reopened",
+        "severity": 2,
+        "normalized_severity": "high",
+        "opened_at": "2026-12-10 12:00:00.000000Z",
+        "resolved_at": null,
+        "reopened": true,
+        "category": "gateway",
+        "affected_resource_id": "e1111111-1111-4111-8111-111111111111",
+        "impact": "refresh delay",
+        "effective_at": "2026-12-10 12:00:00.000000Z",
+        "duplicate_of": null,
+        "tenant_id": "kinfield-fictional",
+        "source_observation_id": "obs-da805b2cba3090796e4f08a3a7d46e67",
+        "evidence_availability_at": "2026-12-16 10:00:00.000000Z",
+        "acquired_at": "2026-12-16 10:00:00.000000Z",
+        "completeness_status": "complete",
+        "lineage_id": "f1133d602b1a08e980d42ecb30794376c4fbcb20527f5c2a25f40dcdd23289b6",
+        "transformation_run_id": "sv2-96696f3bfaac4d5e"
+      },
+      {
+        "incident_observation_id": "db42019ffb01e6bf9623a0fde05a966a87961395fdafb9cddc3ae953384d1b10",
+        "incident_id": "INC-INT-2",
+        "native_status": "",
+        "normalized_status": "unknown",
+        "severity": 3,
+        "normalized_severity": "medium",
+        "opened_at": "2026-12-16 08:00:00.000000Z",
+        "resolved_at": null,
+        "reopened": false,
+        "category": "content",
+        "affected_resource_id": null,
+        "impact": "unknown",
+        "effective_at": "2026-12-16 08:00:00.000000Z",
+        "duplicate_of": null,
+        "tenant_id": "kinfield-fictional",
+        "source_observation_id": "obs-da805b2cba3090796e4f08a3a7d46e67",
+        "evidence_availability_at": "2026-12-16 10:00:00.000000Z",
+        "acquired_at": "2026-12-16 10:00:00.000000Z",
+        "completeness_status": "complete",
+        "lineage_id": "f1133d602b1a08e980d42ecb30794376c4fbcb20527f5c2a25f40dcdd23289b6",
+        "transformation_run_id": "sv2-96696f3bfaac4d5e"
+      }
+    ],
+    "licenses": {
+      "integration_assignments": [
+        {
+          "license_assignment_id": "f81c29d91acb34b1391a7b298f2d412d2f29023026aedbf10f17ccc9e7f267d6",
+          "principal_id": "f1111111-1111-4111-8111-111111111111",
+          "sku_id": "6cd5ca0b-6712-9451-4bec-b7f20a95c08c",
+          "sku_part_number": "POWER_BI_PRO",
+          "assignment_state": "Active",
+          "assignment_source": "direct",
+          "assigned_by_group_id": null,
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-7ec7cc2bd7014b4ac015914da67f6756",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z",
+          "acquired_at": "2026-12-10 10:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "637ffa5d10c3263bc06d7e8efc667b02e4ae8f13aa2e2bfb5a4e916755002de8",
+          "transformation_run_id": "sv2-96696f3bfaac4d5e"
+        },
+        {
+          "license_assignment_id": "92d1175f74fbcd5ae94c1726c8a0db3d1e56310faa590e453ff8dc7521531701",
+          "principal_id": "f1111111-1111-4111-8111-111111111111",
+          "sku_id": "6cd5ca0b-6712-9451-4bec-b7f20a95c08c",
+          "sku_part_number": "POWER_BI_PRO",
+          "assignment_state": "Active",
+          "assignment_source": "group",
+          "assigned_by_group_id": "11111111-aaaa-4111-8111-111111111111",
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-7ec7cc2bd7014b4ac015914da67f6756",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z",
+          "acquired_at": "2026-12-10 10:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "637ffa5d10c3263bc06d7e8efc667b02e4ae8f13aa2e2bfb5a4e916755002de8",
+          "transformation_run_id": "sv2-96696f3bfaac4d5e"
+        },
+        {
+          "license_assignment_id": "1828d9a4059b54ef72169a2a0fcfdd4930d3ef44d40d197ae9c409fce5b12aae",
+          "principal_id": "f2222222-2222-4222-8222-222222222222",
+          "sku_id": "6cd5ca0b-6712-9451-4bec-b7f20a95c08c",
+          "sku_part_number": "POWER_BI_PRO",
+          "assignment_state": "error:MutuallyExclusiveViolation",
+          "assignment_source": "direct",
+          "assigned_by_group_id": null,
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-7ec7cc2bd7014b4ac015914da67f6756",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z",
+          "acquired_at": "2026-12-10 10:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "637ffa5d10c3263bc06d7e8efc667b02e4ae8f13aa2e2bfb5a4e916755002de8",
+          "transformation_run_id": "sv2-96696f3bfaac4d5e"
+        },
+        {
+          "license_assignment_id": "27058490c7d090f95f2e6a7d85ae55ef1dfd1d3e850af399f952f1ed9670de6e",
+          "principal_id": "f1111111-1111-4111-8111-111111111111",
+          "sku_id": "6cd5ca0b-6712-9451-4bec-b7f20a95c08c",
+          "sku_part_number": "POWER_BI_PRO",
+          "assignment_state": "Active",
+          "assignment_source": "direct",
+          "assigned_by_group_id": null,
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-b87f6963a4d35d97ef0fe4ae775987d6",
+          "evidence_availability_at": "2026-12-16 10:00:00.000000Z",
+          "acquired_at": "2026-12-16 10:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "5a97a64915a5b7bf14cfdcbdcee9a6c855b608242239b4a8faed995ea2718ec5",
+          "transformation_run_id": "sv2-96696f3bfaac4d5e"
+        }
+      ],
+      "integration_plans": [
+        {
+          "principal_service_plan_id": "3963b916fa093a0c6cce51c125f30924a7ca233c32f6c202c1f00f05e219b0bd",
+          "principal_id": "f1111111-1111-4111-8111-111111111111",
+          "sku_id": "6cd5ca0b-6712-9451-4bec-b7f20a95c08c",
+          "service_plan_id": "8c7d2df8-86f0-4902-b2ed-a0458298f3b3",
+          "service_plan_name": "POWER_BI_STANDARD",
+          "plan_state": "disabled",
+          "assignment_source": "direct",
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-7ec7cc2bd7014b4ac015914da67f6756",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z",
+          "acquired_at": "2026-12-10 10:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "637ffa5d10c3263bc06d7e8efc667b02e4ae8f13aa2e2bfb5a4e916755002de8",
+          "transformation_run_id": "sv2-96696f3bfaac4d5e"
+        },
+        {
+          "principal_service_plan_id": "625e8a6ee992071c6019089b3439075b13b6ec08b61df94407c30dea8ae7502f",
+          "principal_id": "f1111111-1111-4111-8111-111111111111",
+          "sku_id": "6cd5ca0b-6712-9451-4bec-b7f20a95c08c",
+          "service_plan_id": "70d33638-9c74-4d01-bfd3-562de28bd4c4",
+          "service_plan_name": "POWER_BI_PRO",
+          "plan_state": "enabled",
+          "assignment_source": "direct",
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-7ec7cc2bd7014b4ac015914da67f6756",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z",
+          "acquired_at": "2026-12-10 10:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "637ffa5d10c3263bc06d7e8efc667b02e4ae8f13aa2e2bfb5a4e916755002de8",
+          "transformation_run_id": "sv2-96696f3bfaac4d5e"
+        },
+        {
+          "principal_service_plan_id": "d8d45a99022b58ec540f5c08c009660463221056c316f7a68b63064dbf882e05",
+          "principal_id": "f1111111-1111-4111-8111-111111111111",
+          "sku_id": "6cd5ca0b-6712-9451-4bec-b7f20a95c08c",
+          "service_plan_id": "8c7d2df8-86f0-4902-b2ed-a0458298f3b3",
+          "service_plan_name": "POWER_BI_STANDARD",
+          "plan_state": "disabled",
+          "assignment_source": "group",
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-7ec7cc2bd7014b4ac015914da67f6756",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z",
+          "acquired_at": "2026-12-10 10:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "637ffa5d10c3263bc06d7e8efc667b02e4ae8f13aa2e2bfb5a4e916755002de8",
+          "transformation_run_id": "sv2-96696f3bfaac4d5e"
+        },
+        {
+          "principal_service_plan_id": "0de31661e8397dad133e5cad9bc0d8ce77fd793359bb2f6a03899d93b5aab0d5",
+          "principal_id": "f1111111-1111-4111-8111-111111111111",
+          "sku_id": "6cd5ca0b-6712-9451-4bec-b7f20a95c08c",
+          "service_plan_id": "70d33638-9c74-4d01-bfd3-562de28bd4c4",
+          "service_plan_name": "POWER_BI_PRO",
+          "plan_state": "enabled",
+          "assignment_source": "group",
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-7ec7cc2bd7014b4ac015914da67f6756",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z",
+          "acquired_at": "2026-12-10 10:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "637ffa5d10c3263bc06d7e8efc667b02e4ae8f13aa2e2bfb5a4e916755002de8",
+          "transformation_run_id": "sv2-96696f3bfaac4d5e"
+        },
+        {
+          "principal_service_plan_id": "5fa0661c077c5542e0495a138f274902aa7d5b7edfabee086e6376129c3cb68a",
+          "principal_id": "f2222222-2222-4222-8222-222222222222",
+          "sku_id": "6cd5ca0b-6712-9451-4bec-b7f20a95c08c",
+          "service_plan_id": "70d33638-9c74-4d01-bfd3-562de28bd4c4",
+          "service_plan_name": "POWER_BI_PRO",
+          "plan_state": "unknown",
+          "assignment_source": "direct",
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-7ec7cc2bd7014b4ac015914da67f6756",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z",
+          "acquired_at": "2026-12-10 10:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "637ffa5d10c3263bc06d7e8efc667b02e4ae8f13aa2e2bfb5a4e916755002de8",
+          "transformation_run_id": "sv2-96696f3bfaac4d5e"
+        },
+        {
+          "principal_service_plan_id": "e7e2e89ca5d13bfe3af43c582d6836202beda02834ffd9199bc04736498f0fdc",
+          "principal_id": "f2222222-2222-4222-8222-222222222222",
+          "sku_id": "6cd5ca0b-6712-9451-4bec-b7f20a95c08c",
+          "service_plan_id": "8c7d2df8-86f0-4902-b2ed-a0458298f3b3",
+          "service_plan_name": "POWER_BI_STANDARD",
+          "plan_state": "unknown",
+          "assignment_source": "direct",
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-7ec7cc2bd7014b4ac015914da67f6756",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z",
+          "acquired_at": "2026-12-10 10:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "637ffa5d10c3263bc06d7e8efc667b02e4ae8f13aa2e2bfb5a4e916755002de8",
+          "transformation_run_id": "sv2-96696f3bfaac4d5e"
+        },
+        {
+          "principal_service_plan_id": "4b7fc2740955cd6d22b4ce8ef5451f5cb23cba2cc95cc6a69aae0a99d744b080",
+          "principal_id": "f1111111-1111-4111-8111-111111111111",
+          "sku_id": "6cd5ca0b-6712-9451-4bec-b7f20a95c08c",
+          "service_plan_id": "70d33638-9c74-4d01-bfd3-562de28bd4c4",
+          "service_plan_name": "POWER_BI_PRO",
+          "plan_state": "enabled",
+          "assignment_source": "direct",
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-b87f6963a4d35d97ef0fe4ae775987d6",
+          "evidence_availability_at": "2026-12-16 10:00:00.000000Z",
+          "acquired_at": "2026-12-16 10:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "5a97a64915a5b7bf14cfdcbdcee9a6c855b608242239b4a8faed995ea2718ec5",
+          "transformation_run_id": "sv2-96696f3bfaac4d5e"
+        },
+        {
+          "principal_service_plan_id": "d7c5e430471494455d196954b6a538b210a615917286e849483f83f1998ca7aa",
+          "principal_id": "f1111111-1111-4111-8111-111111111111",
+          "sku_id": "6cd5ca0b-6712-9451-4bec-b7f20a95c08c",
+          "service_plan_id": "8c7d2df8-86f0-4902-b2ed-a0458298f3b3",
+          "service_plan_name": "POWER_BI_STANDARD",
+          "plan_state": "enabled",
+          "assignment_source": "direct",
+          "tenant_id": "kinfield-fictional",
+          "source_observation_id": "obs-b87f6963a4d35d97ef0fe4ae775987d6",
+          "evidence_availability_at": "2026-12-16 10:00:00.000000Z",
+          "acquired_at": "2026-12-16 10:00:00.000000Z",
+          "completeness_status": "complete",
+          "lineage_id": "5a97a64915a5b7bf14cfdcbdcee9a6c855b608242239b4a8faed995ea2718ec5",
+          "transformation_run_id": "sv2-96696f3bfaac4d5e"
+        }
+      ],
+      "historical_assignment_sources": [
+        "legacy_license_details"
+      ],
+      "historical_plan_states": {
+        "unknown": 528
+      }
+    },
+    "temporal_sample": [
+      {
+        "temporal_evidence_id": "6bc84d1a16a18d92db3996ffebb3cf9e5084922e83d35ca4b79bd49bb1622e43",
+        "source_id": "fabric.admin_workspaces",
+        "source_observation_time": "2026-12-10 10:00:00.000000Z",
+        "source_modified_at": null,
+        "snapshot_time": null,
+        "effective_start_at": null,
+        "effective_end_at": null,
+        "event_at": null,
+        "interval_start_at": null,
+        "interval_end_at": null,
+        "timing_version": "silver-timing-2",
+        "authoritative": true,
+        "tenant_id": "kinfield-fictional",
+        "source_observation_id": "obs-06292c858f0a574b86c7016a32881376",
+        "evidence_availability_at": "2026-12-10 10:00:00.000000Z",
+        "acquired_at": "2026-12-10 10:00:00.000000Z",
+        "completeness_status": "complete",
+        "lineage_id": "548320c0c15bf506aed03103b7949e537724ab8c5804ddd988987438ab48a635",
+        "transformation_run_id": "sv2-96696f3bfaac4d5e"
+      },
+      {
+        "temporal_evidence_id": "73974706a34720e9d795cbe74a0688ceef5419f7ba55590430093759a162d71f",
+        "source_id": "graph.groups",
+        "source_observation_time": "2026-12-10 10:00:00.000000Z",
+        "source_modified_at": null,
+        "snapshot_time": null,
+        "effective_start_at": null,
+        "effective_end_at": null,
+        "event_at": null,
+        "interval_start_at": null,
+        "interval_end_at": null,
+        "timing_version": "silver-timing-2",
+        "authoritative": true,
+        "tenant_id": "kinfield-fictional",
+        "source_observation_id": "obs-49b15455bdb063b98efdcf5ec7777308",
+        "evidence_availability_at": "2026-12-10 10:00:00.000000Z",
+        "acquired_at": "2026-12-10 10:00:00.000000Z",
+        "completeness_status": "complete",
+        "lineage_id": "d9a986dc240e9e6d982e078a29decfbda01930e7e647263fc43ab871edfc9040",
+        "transformation_run_id": "sv2-96696f3bfaac4d5e"
+      },
+      {
+        "temporal_evidence_id": "193a43f48f2b51802631f2cbafdc018ae7bd54e9ef191d7cab78bd52365db816",
+        "source_id": "graph.user_license_assignments",
+        "source_observation_time": "2026-12-10 10:00:00.000000Z",
+        "source_modified_at": null,
+        "snapshot_time": null,
+        "effective_start_at": null,
+        "effective_end_at": null,
+        "event_at": null,
+        "interval_start_at": null,
+        "interval_end_at": null,
+        "timing_version": "silver-timing-2",
+        "authoritative": true,
+        "tenant_id": "kinfield-fictional",
+        "source_observation_id": "obs-7ec7cc2bd7014b4ac015914da67f6756",
+        "evidence_availability_at": "2026-12-10 10:00:00.000000Z",
+        "acquired_at": "2026-12-10 10:00:00.000000Z",
+        "completeness_status": "complete",
+        "lineage_id": "637ffa5d10c3263bc06d7e8efc667b02e4ae8f13aa2e2bfb5a4e916755002de8",
+        "transformation_run_id": "sv2-96696f3bfaac4d5e"
+      }
+    ]
+  },
+  "sql_examples": {
+    "temporal_evidence": {
+      "sql": "SELECT source_id, source_observation_time, evidence_availability_at, authoritative FROM temporal_evidence LIMIT 5",
+      "rows": [
+        {
+          "source_id": "fabric.admin_workspaces",
+          "source_observation_time": "2026-12-10 10:00:00.000000Z",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z",
+          "authoritative": true
+        },
+        {
+          "source_id": "graph.groups",
+          "source_observation_time": "2026-12-10 10:00:00.000000Z",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z",
+          "authoritative": true
+        },
+        {
+          "source_id": "graph.user_license_assignments",
+          "source_observation_time": "2026-12-10 10:00:00.000000Z",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z",
+          "authoritative": true
+        },
+        {
+          "source_id": "graph.users",
+          "source_observation_time": "2026-12-10 10:00:00.000000Z",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z",
+          "authoritative": true
+        },
+        {
+          "source_id": "supplementary.incidents",
+          "source_observation_time": "2026-12-10 10:00:00.000000Z",
+          "evidence_availability_at": "2026-12-10 10:00:00.000000Z",
+          "authoritative": true
+        }
+      ]
+    },
+    "incident_history": {
+      "sql": "SELECT incident_id, native_status, normalized_status, severity, reopened FROM incident_history",
+      "rows": [
+        {
+          "incident_id": "INC-INT-1",
+          "native_status": "open",
+          "normalized_status": "open",
+          "severity": 2,
+          "reopened": false
+        },
+        {
+          "incident_id": "INC-INT-1",
+          "native_status": "resolved",
+          "normalized_status": "resolved",
+          "severity": 1,
+          "reopened": false
+        },
+        {
+          "incident_id": "INC-INT-1",
+          "native_status": "reopened",
+          "normalized_status": "reopened",
+          "severity": 2,
+          "reopened": true
+        },
+        {
+          "incident_id": "INC-INT-2",
+          "native_status": "",
+          "normalized_status": "unknown",
+          "severity": 3,
+          "reopened": false
+        }
+      ]
+    },
+    "capacity_semantics": {
+      "sql": "SELECT telemetry_observed, utilization_pct, delayed_operations, completeness_status FROM capacity_measurement_semantics",
+      "rows": [
+        {
+          "telemetry_observed": true,
+          "utilization_pct": 0.0,
+          "delayed_operations": 0,
+          "completeness_status": "complete"
+        },
+        {
+          "telemetry_observed": true,
+          "utilization_pct": 40.0,
+          "delayed_operations": 2,
+          "completeness_status": "complete"
+        },
+        {
+          "telemetry_observed": false,
+          "utilization_pct": null,
+          "delayed_operations": null,
+          "completeness_status": "missing"
+        }
+      ]
+    },
+    "service_plans": {
+      "sql": "SELECT principal_id, sku_id, service_plan_id, plan_state, assignment_source FROM principal_service_plans",
+      "rows": [
+        {
+          "principal_id": "f1111111-1111-4111-8111-111111111111",
+          "sku_id": "6cd5ca0b-6712-9451-4bec-b7f20a95c08c",
+          "service_plan_id": "8c7d2df8-86f0-4902-b2ed-a0458298f3b3",
+          "plan_state": "disabled",
+          "assignment_source": "direct"
+        },
+        {
+          "principal_id": "f1111111-1111-4111-8111-111111111111",
+          "sku_id": "6cd5ca0b-6712-9451-4bec-b7f20a95c08c",
+          "service_plan_id": "70d33638-9c74-4d01-bfd3-562de28bd4c4",
+          "plan_state": "enabled",
+          "assignment_source": "direct"
+        },
+        {
+          "principal_id": "f1111111-1111-4111-8111-111111111111",
+          "sku_id": "6cd5ca0b-6712-9451-4bec-b7f20a95c08c",
+          "service_plan_id": "8c7d2df8-86f0-4902-b2ed-a0458298f3b3",
+          "plan_state": "disabled",
+          "assignment_source": "group"
+        },
+        {
+          "principal_id": "f1111111-1111-4111-8111-111111111111",
+          "sku_id": "6cd5ca0b-6712-9451-4bec-b7f20a95c08c",
+          "service_plan_id": "70d33638-9c74-4d01-bfd3-562de28bd4c4",
+          "plan_state": "enabled",
+          "assignment_source": "group"
+        },
+        {
+          "principal_id": "f2222222-2222-4222-8222-222222222222",
+          "sku_id": "6cd5ca0b-6712-9451-4bec-b7f20a95c08c",
+          "service_plan_id": "70d33638-9c74-4d01-bfd3-562de28bd4c4",
+          "plan_state": "unknown",
+          "assignment_source": "direct"
+        },
+        {
+          "principal_id": "f2222222-2222-4222-8222-222222222222",
+          "sku_id": "6cd5ca0b-6712-9451-4bec-b7f20a95c08c",
+          "service_plan_id": "8c7d2df8-86f0-4902-b2ed-a0458298f3b3",
+          "plan_state": "unknown",
+          "assignment_source": "direct"
+        },
+        {
+          "principal_id": "f1111111-1111-4111-8111-111111111111",
+          "sku_id": "6cd5ca0b-6712-9451-4bec-b7f20a95c08c",
+          "service_plan_id": "70d33638-9c74-4d01-bfd3-562de28bd4c4",
+          "plan_state": "enabled",
+          "assignment_source": "direct"
+        },
+        {
+          "principal_id": "f1111111-1111-4111-8111-111111111111",
+          "sku_id": "6cd5ca0b-6712-9451-4bec-b7f20a95c08c",
+          "service_plan_id": "8c7d2df8-86f0-4902-b2ed-a0458298f3b3",
+          "plan_state": "enabled",
+          "assignment_source": "direct"
+        }
+      ]
+    },
+    "legacy_compatibility": {
+      "sql": "SELECT legacy_table, silver_v2_table, compatibility_classification FROM legacy_compatibility LIMIT 5",
+      "rows": [
+        {
+          "legacy_table": "workspace_snapshot",
+          "silver_v2_table": "workspace",
+          "compatibility_classification": "Direct equivalent"
+        },
+        {
+          "legacy_table": "workspace_snapshot",
+          "silver_v2_table": "workspace_observation",
+          "compatibility_classification": "Equivalent with historical context"
+        },
+        {
+          "legacy_table": "report_snapshot",
+          "silver_v2_table": "report",
+          "compatibility_classification": "Direct equivalent"
+        },
+        {
+          "legacy_table": "report_snapshot",
+          "silver_v2_table": "report_model_binding",
+          "compatibility_classification": "Equivalent after relationship resolution"
+        },
+        {
+          "legacy_table": "model_snapshot",
+          "silver_v2_table": "semantic_model",
+          "compatibility_classification": "Direct equivalent"
+        }
+      ]
+    },
+    "historical_attribution": {
+      "sql": "SELECT attribution_kind, COUNT(*) AS n FROM historical_activity_attribution GROUP BY 1",
+      "rows": [
+        {
+          "attribution_kind": "indirect_model",
+          "n": 6
+        },
+        {
+          "attribution_kind": "missing_historical_binding",
+          "n": 1
+        },
+        {
+          "attribution_kind": "direct_report",
+          "n": 7
+        }
+      ]
+    },
+    "historical_activity": {
+      "sql": "SELECT COUNT(*) AS n FROM canonical_activity_events",
+      "rows": [
+        {
+          "n": 19997
+        }
+      ]
+    },
+    "historical_missing_capacity": {
+      "sql": "SELECT COUNT(*) AS n FROM capacity_utilization_observation WHERE telemetry_observed IS FALSE",
+      "rows": [
+        {
+          "n": 1
+        }
+      ]
+    },
+    "historical_access": {
+      "sql": "SELECT COUNT(*) AS n FROM workspace_role_assignment",
+      "rows": [
+        {
+          "n": 2189
+        }
+      ]
+    }
+  },
+  "historical_attribution_kinds": {
+    "direct_report": 19992,
+    "indirect_model": 19196,
+    "conflicting_historical_binding": 336,
+    "missing_historical_binding": 420,
+    "direct_model": 5
+  },
+  "historical_completeness": {
+    "complete": 18754,
+    "pending": 44,
+    "partial": 129,
+    "missing": 3,
+    "unavailable": 1,
+    "unknown": 44,
+    "unsupported": 792,
+    "complete_empty": 498,
+    "resolved": 215,
+    "duplicate_extraction": 22617,
+    "not_evaluated": 76,
+    "unresolved_reference": 44
+  },
+  "compat_rows": 36
+}

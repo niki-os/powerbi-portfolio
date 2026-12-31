@@ -1,5 +1,14 @@
 {
-  "contract_status": "approved_de06b",
+  "contract_status": "approved_de06f",
+  "phase_corrections": [
+    {
+      "breaking": false,
+      "from_phase": "DE-06F",
+      "reason": "DE-06B requires reusable quality infrastructure and published quality records. Grain and columns are unchanged.",
+      "table_name": "data_quality_issue",
+      "to_phase": "DE-06B"
+    }
+  ],
   "phases": {
     "activity_attribution": "DE-06E",
     "activity_classification": "DE-06E",
@@ -32,8 +41,10 @@
     "governance_policy": "DE-06E",
     "group_membership_observation": "DE-06B",
     "incident": "DE-06E",
+    "incident_observation": "DE-06F",
     "legacy_silver_compat_map": "DE-06F",
     "license_expenditure": "DE-06E",
+    "license_service_plan": "DE-06F",
     "license_sku": "DE-06E",
     "model_calculation_group": "DE-06C",
     "model_calculation_item": "DE-06C",
@@ -53,8 +64,10 @@
     "model_table": "DE-06C",
     "model_table_observation": "DE-06C",
     "model_table_permission": "DE-06C",
+    "observation_temporal_evidence": "DE-06F",
     "ownership_assignment": "DE-06E",
     "parser_outcome": "DE-06C",
+    "principal_service_plan_observation": "DE-06F",
     "quarantine_record": "DE-06E",
     "refresh_event": "DE-06E",
     "refreshable_observation": "DE-06E",
@@ -86,14 +99,5 @@
     "workspace_capacity_assignment": "DE-06D",
     "workspace_observation": "DE-06B",
     "workspace_role_assignment": "DE-06B"
-  },
-  "phase_corrections": [
-    {
-      "table_name": "data_quality_issue",
-      "from_phase": "DE-06F",
-      "to_phase": "DE-06B",
-      "reason": "DE-06B requires reusable quality infrastructure and published quality records. Grain and columns are unchanged.",
-      "breaking": false
-    }
-  ]
+  }
 }

@@ -1,0 +1,134 @@
+[
+  {
+    "arrow_type": "utf8",
+    "key_participation": true,
+    "logical_type": "string",
+    "meaning": "Classification key.",
+    "missing_value_behavior": "required",
+    "name": "classification_id",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": true,
+    "logical_type": "string",
+    "meaning": "Activity event key.",
+    "missing_value_behavior": "required",
+    "name": "activity_event_id",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Taxonomy version.",
+    "missing_value_behavior": "required",
+    "name": "taxonomy_version",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Activity category.",
+    "missing_value_behavior": "required",
+    "name": "activity_category",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "classified or unclassified.",
+    "missing_value_behavior": "required",
+    "name": "classification_status",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Fictional or enterprise tenant identifier.",
+    "missing_value_behavior": "required",
+    "name": "tenant_id",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Bronze observation identifier.",
+    "missing_value_behavior": "required",
+    "name": "source_observation_id",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "timestamp[us, UTC]",
+    "key_participation": false,
+    "logical_type": "timestamp_utc",
+    "meaning": "When the evidence became available.",
+    "missing_value_behavior": "required",
+    "name": "evidence_availability_at",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": "UTC"
+  },
+  {
+    "arrow_type": "timestamp[us, UTC]",
+    "key_participation": false,
+    "logical_type": "timestamp_utc",
+    "meaning": "Acquisition completion time when recorded.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "acquired_at",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": "UTC"
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Observation completeness.",
+    "missing_value_behavior": "required",
+    "name": "completeness_status",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Evidence lineage identifier.",
+    "missing_value_behavior": "required",
+    "name": "lineage_id",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Silver transformation run identifier.",
+    "missing_value_behavior": "required",
+    "name": "transformation_run_id",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  }
+]

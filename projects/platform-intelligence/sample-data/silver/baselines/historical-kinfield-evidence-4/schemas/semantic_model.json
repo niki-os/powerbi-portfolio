@@ -1,0 +1,46 @@
+[
+  {
+    "arrow_type": "utf8",
+    "key_participation": true,
+    "logical_type": "string",
+    "meaning": "Deterministic model key.",
+    "missing_value_behavior": "required",
+    "name": "model_key",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": true,
+    "logical_type": "string",
+    "meaning": "Artifact key.",
+    "missing_value_behavior": "required",
+    "name": "artifact_key",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": true,
+    "logical_type": "string",
+    "meaning": "Tenant identifier.",
+    "missing_value_behavior": "required",
+    "name": "tenant_id",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": true,
+    "logical_type": "string",
+    "meaning": "Source model identifier.",
+    "missing_value_behavior": "required",
+    "name": "model_id",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  }
+]

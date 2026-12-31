@@ -1,0 +1,46 @@
+[
+  {
+    "arrow_type": "utf8",
+    "key_participation": true,
+    "logical_type": "string",
+    "meaning": "Deterministic artifact key.",
+    "missing_value_behavior": "required",
+    "name": "artifact_key",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": true,
+    "logical_type": "string",
+    "meaning": "Tenant identifier.",
+    "missing_value_behavior": "required",
+    "name": "tenant_id",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": true,
+    "logical_type": "string",
+    "meaning": "Source artifact identifier.",
+    "missing_value_behavior": "required",
+    "name": "artifact_id",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": true,
+    "logical_type": "string",
+    "meaning": "Artifact type.",
+    "missing_value_behavior": "required",
+    "name": "artifact_type",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  }
+]

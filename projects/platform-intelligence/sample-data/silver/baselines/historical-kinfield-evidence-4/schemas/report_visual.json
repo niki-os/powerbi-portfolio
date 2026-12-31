@@ -1,0 +1,35 @@
+[
+  {
+    "arrow_type": "utf8",
+    "key_participation": true,
+    "logical_type": "string",
+    "meaning": "Parent-scoped visual key.",
+    "missing_value_behavior": "required",
+    "name": "visual_key",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": true,
+    "logical_type": "string",
+    "meaning": "Page key.",
+    "missing_value_behavior": "required",
+    "name": "page_key",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": true,
+    "logical_type": "string",
+    "meaning": "Definition visual name.",
+    "missing_value_behavior": "required",
+    "name": "visual_name",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  }
+]

@@ -1,0 +1,2 @@
+policy_id,policy_version,policy_document
+ops-policy-1,ops-policy-1,"{""max_direct_users"": 10, ""policy_id"": ""ops-policy-1"", ""version"": ""ops-policy-1""}"

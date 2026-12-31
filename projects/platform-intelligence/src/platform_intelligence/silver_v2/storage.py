@@ -95,7 +95,8 @@ def write_observation_timing(path: Path, observations: list[dict]) -> dict:
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     return {
         "path": "timing/observation_timing.parquet",
-        "timing_version": "silver-timing-1",
+        "timing_version": "silver-timing-2",
+        "authoritative_table": "observation_temporal_evidence",
         "row_count": table.num_rows,
         "sha256": digest,
         "columns": table.column_names,

@@ -1,0 +1,2 @@
+license_expenditure_id,period_start,sku_part_number,amount,currency_code,tenant_id,source_observation_id,evidence_availability_at,acquired_at,completeness_status,lineage_id,transformation_run_id
+710ddfec237fa39b33e8af0c2075fe1dad3462bcf75c8a673955b269c39bfee4,2026-12-01,POWER_BI_PRO,20.00,USD,kinfield-fictional,obs-1ee6f1a177b57ac1bb1d5eec858a314c,2026-12-10 10:00:00.000000Z,2026-12-10 10:00:00.000000Z,complete,6e1d6d482de2b1f314135be2f74ba8d3ea9b1aa85241ae43d38833dec434b223,sv2-d42f41bfcb96c03a

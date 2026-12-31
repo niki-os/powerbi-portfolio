@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+import re
+
 from platform_intelligence.silver_v2.extract import artifact_type, graph_member_type, records, scanner_result, values, workspace_tags
 from platform_intelligence.silver_v2.history import completeness_of, envelope
 from platform_intelligence.silver_v2.identity import entity_key, lineage_key, observation_key
 from platform_intelligence.silver_v2.quality import issue
 from platform_intelligence.silver_v2.identity_resolution import reconcile_structural_identity
 from platform_intelligence.silver_v2.lineage import DE06D_TABLES, apply_lineage
+from platform_intelligence.silver_v2.finalization import DE06F_TABLES, apply_finalization
 from platform_intelligence.silver_v2.operational import DE06E_TABLES, apply_operational
 from platform_intelligence.silver_v2.structural import DE06C_TABLES, consume_definition, consume_scanner_structure
 
@@ -18,6 +21,16 @@ def _origin(observation: dict) -> str:
 
 def _payload_id(observation: dict) -> str | None:
     return (observation.get("response") or {}).get("payload_id")
+
+
+GROUP_RE = re.compile(r"/groups/([0-9a-fA-F-]{36})")
+
+
+def _workspace_id_from_request(observation: dict) -> str | None:
+    request = observation.get("request") or {}
+    text = str(request.get("sanitized_url") or request.get("destination") or "")
+    match = GROUP_RE.search(text)
+    return match.group(1) if match else None
 
 
 class Builder:
@@ -51,6 +64,7 @@ class Builder:
                 *DE06C_TABLES,
                 *DE06D_TABLES,
                 *DE06E_TABLES,
+                *DE06F_TABLES,
             ]
         }
         self.seen = {name: set() for name in self.tables}
@@ -61,6 +75,7 @@ class Builder:
         self.membership_groups_observed: set[str] = set()
         self.observation_by_id: dict[str, dict] = {}
         self.definition_bindings: dict = {}
+        self.binding_effective: dict = {}
         self.shared_expression_names: dict = {}
         self.shared_expression_owners: dict = {}
 
@@ -228,6 +243,13 @@ class Builder:
             return
         self.observe_artifact(observation, report_id, "Report", workspace_id, report.get("name") or report.get("displayName"))
         report_key = entity_key(self.context.tenant_id, "report", report_id)
+        effective_start = report.get("datasetEffectiveStart") or report.get("effective_start_at")
+        effective_end = report.get("datasetEffectiveEnd") or report.get("effective_end_at")
+        if effective_start or effective_end:
+            self.binding_effective[(report_key, observation["observation_id"])] = {
+                "effective_start_at": effective_start,
+                "effective_end_at": effective_end,
+            }
         workspace_key = self.ensure_workspace(workspace_id) if workspace_id else None
         lineage_id = self.lineage_for(observation)
         env = envelope(observation, self.context.run_id, lineage_id)
@@ -360,6 +382,7 @@ class Builder:
         reconcile_structural_identity(self)
         apply_lineage(self)
         apply_operational(self)
+        apply_finalization(self)
         self.finalize_quality()
         first = self.selected[0]["observation"] if self.selected else None
         available = ((first or {}).get("timing") or {}).get("evidence_availability_time") or self.context.cutoff or "2026-12-15T12:00:00Z"
@@ -604,7 +627,7 @@ class Builder:
                 self.observe_model(observation, model, model.get("workspaceId"))
             return
         if source_id == "powerbi.workspace_access":
-            workspace_id = observation.get("resource_id") or observation.get("workspace_id")
+            workspace_id = observation.get("resource_id") or observation.get("workspace_id") or _workspace_id_from_request(observation)
             if not workspace_id:
                 return
             rows = values(payload)

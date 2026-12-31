@@ -7,6 +7,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+from platform_intelligence.silver_v2 import PARSER_VERSION, TIMING_VERSION
 from platform_intelligence.silver_v2.context import TransformContext
 from platform_intelligence.silver_v2.contracts import implemented_tables, load_contracts
 from platform_intelligence.silver_v2.evidence import DE06B_SOURCES, DEFINITION_SOURCES, EvidenceError, select_evidence
@@ -22,7 +23,7 @@ IMPLEMENTED = None
 
 
 def implemented_silver_tables(contracts: dict) -> list[str]:
-    tables = implemented_tables(contracts, ("DE-06B", "DE-06C", "DE-06D", "DE-06E"))
+    tables = implemented_tables(contracts, ("DE-06B", "DE-06C", "DE-06D", "DE-06E", "DE-06F"))
     if "data_quality_issue" not in tables:
         tables.append("data_quality_issue")
     return tables
@@ -76,6 +77,8 @@ def transform(context: TransformContext) -> dict:
         transform_version=context.transform_version,
         identity_version=context.identity_version,
         authority_version=context.authority_version,
+        timing_version=TIMING_VERSION,
+        parser_version=PARSER_VERSION,
     ):
         context.mode = "full"
     selected = select_evidence(context.bronze_runtime, context.cutoff)
@@ -147,6 +150,8 @@ def transform(context: TransformContext) -> dict:
             "transform_version": context.transform_version,
             "identity_version": context.identity_version,
             "authority_version": context.authority_version,
+            "timing_version": TIMING_VERSION,
+            "parser_version": PARSER_VERSION,
             "processed_observation_ids": [item["observation"]["observation_id"] for item in selected["observations"]],
             "output_manifest": str((current / "manifest.json").as_posix()),
             "completed_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

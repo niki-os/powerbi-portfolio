@@ -75,7 +75,7 @@ DE-06B implemented inventory, identity, and access attributes. DE-06C implemente
 | `dependency.upstream_dataset` | acquired_if_returned | `powerbi.workspace_scanner` | `relationship_edge` | `target_reference` | standardization_implemented_incomplete | DE-06D |
 | `fabric_artifact.item.id` | acquired | `fabric.items` | `artifact` | `artifact_id` | standardization_independently_validated | DE-06B |
 | `fabric_artifact.notebook.definition` | not_implemented | `proposed.fabric.item_definition` | `artifact` | `artifact_id` | deferred | deferred |
-| `usage.activity.operation` | acquired | `powerbi.activity_events` | `activity_event` | `operation_name` | standardization_designed | DE-06B |
+| `usage.activity.operation` | acquired | `powerbi.activity_events` | `activity_event` | `operation_name` | standardization_independently_validated | DE-06E |
 | `usage.field.consumed` | not_applicable | `unresolved` | `activity_event` | `operation_name` | excluded | DE-06B |
 | `dependency.dax.parsed` | not_implemented | `derived.dax_parser` | `expression_dependency` | `target_reference` | standardization_independently_validated_subset | DE-06D |
 | `xmla.calculation_dependency` | not_implemented | `proposed.xmla.semantic_model_metadata` | `expression_dependency` | `target_reference` | deferred | deferred |
@@ -101,13 +101,14 @@ DE-06B implemented inventory, identity, and access attributes. DE-06C implemente
 | `dataflow.id` | acquired_if_returned | `powerbi.workspace_scanner` | `artifact` | `artifact_id` | standardization_independently_validated | DE-06B |
 | `fabric_artifact.lakehouse.inventory` | acquired | `fabric.items` | `artifact` | `artifact_id` | standardization_independently_validated | DE-06B |
 | `workspace.git.connection` | not_implemented | `unresolved` | `workspace_observation` | `workspace_name` | deferred | deferred |
-| `usage.refresh.history` | acquired | `powerbi.refresh_history` | `refresh_event` | `refresh_status` | standardization_designed | DE-06B |
+| `usage.refresh.history` | acquired | `powerbi.refresh_history` | `refresh_event` | `refresh_status` | standardization_independently_validated | DE-06E |
 | `directory.user.id` | acquired | `graph.users` | `directory_principal` | `principal_id` | standardization_independently_validated | DE-06B |
 
-- Standardization designed remaining: 2
+- Standardization designed remaining: 0
 - Deferred: 11
 - Excluded: 1
-- Standardization implemented: 83
-- Standardization independently validated: 81 plus a documented DAX subset
+- Standardization implemented: 85
+- Standardization independently validated: 83 plus a documented DAX subset
+- `usage.activity.operation` and `usage.refresh.history` were implemented in DE-06E and independently validated against Bronze activity and refresh identities in DE-06F
 - `dependency.upstream_dataset` is implemented as an edge type when Scanner returns the relationship; the metadata baseline produced upstream dataflow edges and no upstream dataset edges
 - `dependency.dax.parsed` remains unacquired as a source attribute; Silver derives a documented static subset

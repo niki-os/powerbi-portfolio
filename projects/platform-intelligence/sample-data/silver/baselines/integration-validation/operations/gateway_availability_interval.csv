@@ -1,0 +1,1 @@
+gateway_interval_id,gateway_id,interval_start_at,availability_state,interval_end_at,tenant_id,source_observation_id,evidence_availability_at,acquired_at,completeness_status,lineage_id,transformation_run_id

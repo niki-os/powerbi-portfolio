@@ -170,6 +170,26 @@
       "from_table": "evidence_lineage",
       "to_table": "transformation_run",
       "type": "lineage_run"
+    },
+    {
+      "from_table": "observation_temporal_evidence",
+      "to_table": "evidence_lineage",
+      "type": "observation_temporal_evidence"
+    },
+    {
+      "from_table": "incident_observation",
+      "to_table": "incident",
+      "type": "incident_history"
+    },
+    {
+      "from_table": "license_service_plan",
+      "to_table": "license_sku",
+      "type": "sku_service_plan"
+    },
+    {
+      "from_table": "principal_service_plan_observation",
+      "to_table": "user_license_assignment",
+      "type": "principal_service_plan"
     }
   ]
 }

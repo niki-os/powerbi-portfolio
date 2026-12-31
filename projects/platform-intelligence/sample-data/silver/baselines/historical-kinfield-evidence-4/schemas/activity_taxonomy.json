@@ -1,0 +1,57 @@
+[
+  {
+    "arrow_type": "utf8",
+    "key_participation": true,
+    "logical_type": "string",
+    "meaning": "Taxonomy rule key.",
+    "missing_value_behavior": "required",
+    "name": "taxonomy_rule_id",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Taxonomy version.",
+    "missing_value_behavior": "required",
+    "name": "taxonomy_version",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Operation identifier.",
+    "missing_value_behavior": "required",
+    "name": "operation_name",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Activity category.",
+    "missing_value_behavior": "required",
+    "name": "activity_category",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Attribution rule.",
+    "missing_value_behavior": "required",
+    "name": "item_attribution",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  }
+]

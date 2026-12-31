@@ -108,6 +108,8 @@ def consume_definition(builder, observation: dict, payload: object) -> None:
                 builder.definition_bindings[(report_key, observation["observation_id"])] = {
                     "model_id": parsed["report"].get("dataset_id"),
                     "source_observation_id": observation["observation_id"],
+                    "effective_start_at": parsed["report"].get("effective_start_at") or parsed["report"].get("datasetEffectiveStart"),
+                    "effective_end_at": parsed["report"].get("effective_end_at") or parsed["report"].get("datasetEffectiveEnd"),
                 }
                 builder.definition_bindings[report_key] = builder.definition_bindings[(report_key, observation["observation_id"])]
         return

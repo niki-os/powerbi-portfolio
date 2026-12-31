@@ -1,0 +1,3 @@
+incident_id,severity,category,opened_at,tenant_id,source_observation_id,evidence_availability_at,acquired_at,completeness_status,lineage_id,transformation_run_id
+INC-INT-1,2,gateway,2026-12-10 12:00:00.000000Z,kinfield-fictional,obs-da805b2cba3090796e4f08a3a7d46e67,2026-12-16 10:00:00.000000Z,2026-12-16 10:00:00.000000Z,complete,f1133d602b1a08e980d42ecb30794376c4fbcb20527f5c2a25f40dcdd23289b6,sv2-96696f3bfaac4d5e
+INC-INT-2,3,content,2026-12-16 08:00:00.000000Z,kinfield-fictional,obs-da805b2cba3090796e4f08a3a7d46e67,2026-12-16 10:00:00.000000Z,2026-12-16 10:00:00.000000Z,complete,f1133d602b1a08e980d42ecb30794376c4fbcb20527f5c2a25f40dcdd23289b6,sv2-96696f3bfaac4d5e

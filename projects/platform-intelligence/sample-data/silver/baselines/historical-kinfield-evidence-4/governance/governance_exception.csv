@@ -1,0 +1,10 @@
+exception_id,exception_scope,exception_reason
+EX-001,ddc69fa9-69f5-5208-9c79-912ac6e5a3f6,Standing access exception
+EX-002,42dec3dc-4278-5875-a608-561e450da361,Standing structure exception
+EX-003,6e875467-6c6d-5587-bd88-4a48c94567c9,Approved personal share
+EX-004,e269a061-9662-5bca-b7ed-0b0b31ce7aa2,Single-report exception
+EX-005,0d173a62-121b-51c5-95d5-4bd9dcd73ed9,Either placement allowed
+EX-006,7ba399b7-ccbf-5108-93eb-a564095418b9,Future approval after remediation
+EX-007,106ff32d-b2a9-54a9-aee3-aa86da05d57a,Expired finance exception
+EX-008,2cfebf5f-db1f-56d1-a8ef-fcadfe71f1da,Revoked tag exception
+EX-009,7ba399b7-ccbf-5108-93eb-a564095418b9,Approval after the July violation

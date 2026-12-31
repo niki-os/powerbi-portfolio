@@ -6,7 +6,7 @@
     "authority_version": "silver-authority-2",
     "baseline_id": "kinfield-metadata-acquisition-1",
     "cutoff": null,
-    "elapsed_seconds": 3.813,
+    "elapsed_seconds": 3.925,
     "identity_version": "silver-identity-3",
     "microsoft_endpoints_contacted": false,
     "mode": "full",
@@ -18,7 +18,7 @@
     "parsed_reuse": 0,
     "payloads_read": 87,
     "publication_eligible": true,
-    "run_id": "sv2-6616577c216ef2d1",
+    "run_id": "sv2-5c1e38c324e43090",
     "run_status": "complete",
     "schema_version": "silver-schema-0",
     "tables": {
@@ -39,7 +39,7 @@
         ],
         "path": "activity_attribution.parquet",
         "row_count": 9,
-        "sha256": "56baf2188aa1c69615b54f1eda1f57251a7f76278e1fa0d7bbc0adf80c27f868"
+        "sha256": "aaa578b5928952cd69991638fd62698c9b542f9ea347a1752226a9c7c8013327"
       },
       "activity_classification": {
         "columns": [
@@ -58,7 +58,7 @@
         ],
         "path": "activity_classification.parquet",
         "row_count": 6,
-        "sha256": "774f57dad2ac4dcd27db1e7d4b209ebb5b4234e2b4219e5159bf80178448f5fe"
+        "sha256": "22350e74dc094376173af95c7a2fb8ee3617e8af0a56b0f515c014a5aa81b5b6"
       },
       "activity_coverage_period": {
         "columns": [
@@ -76,7 +76,7 @@
         ],
         "path": "activity_coverage_period.parquet",
         "row_count": 1,
-        "sha256": "7b53ad525eace05b4fd3a3c9182f7dae44b5d9e6522719c1ee7a571f5ed46bfa"
+        "sha256": "68e3e40d93225d045cdf95a098a168a37a5551c04b567a8da9ea6546172c78ba"
       },
       "activity_event": {
         "columns": [
@@ -98,7 +98,7 @@
         ],
         "path": "activity_event.parquet",
         "row_count": 6,
-        "sha256": "70cbc2a20d432eee097f8fd1dca9b63bff7892936e053806795361ebaa062811"
+        "sha256": "3ea5954245290ef67ae232626213f703894cf39b34d81fb996556cf151bff7ef"
       },
       "activity_taxonomy": {
         "columns": [
@@ -159,7 +159,7 @@
         ],
         "path": "artifact_observation.parquet",
         "row_count": 81,
-        "sha256": "622d48565541ab232495acc375ecf8dbe72e457c13618d17f619dbde94bde148"
+        "sha256": "1600be044e7740721c3311d63135812bf796fa591c34f9c023cffd46239b511a"
       },
       "artifact_permission_assignment": {
         "columns": [
@@ -178,7 +178,7 @@
         ],
         "path": "artifact_permission_assignment.parquet",
         "row_count": 57,
-        "sha256": "62a02ca8003ee276389737c990b53359f81077f7dc7e5097a6bf47bfe66d10e7"
+        "sha256": "35588e48c491779ab37e696b3b5d90d783191c172d05923a7d4b134e764b1c81"
       },
       "capacity": {
         "columns": [
@@ -207,7 +207,7 @@
         ],
         "path": "capacity_expenditure.parquet",
         "row_count": 1,
-        "sha256": "61133917a5b0a429d0e5cc0d10834ac85a8baaf52c1ce810dc8c3a060ab98f4e"
+        "sha256": "509a0edf54957ec702a87c858bd1a1510164e33b03904c781eac29136a74166b"
       },
       "capacity_observation": {
         "columns": [
@@ -227,7 +227,7 @@
         ],
         "path": "capacity_observation.parquet",
         "row_count": 1,
-        "sha256": "d1eacf07217b3bd7a1a3f9a2a935076cb0b8b4f9977df73faeaebc39526d1db3"
+        "sha256": "b59ee3d05c991083728e7b98db90220c89065bce9f64425d6a227b0323652f86"
       },
       "capacity_utilization_observation": {
         "columns": [
@@ -237,6 +237,22 @@
           "eligible_operations",
           "delayed_operations",
           "rejected_operations",
+          "interval_end_at",
+          "observation_duration_seconds",
+          "provisioned_minutes",
+          "observed_minutes",
+          "utilization_pct",
+          "utilization_unit",
+          "interactive_operations",
+          "background_operations",
+          "normal_operations",
+          "telemetry_observed",
+          "sku_name",
+          "provisioned_capacity_units",
+          "consumed_capacity_unit_seconds",
+          "provisioned_capacity_unit_seconds",
+          "measurement_origin",
+          "throttling_classification",
           "tenant_id",
           "source_observation_id",
           "evidence_availability_at",
@@ -247,7 +263,7 @@
         ],
         "path": "capacity_utilization_observation.parquet",
         "row_count": 1,
-        "sha256": "0e141eda67466dd5c1568fe7ea2255d32ebaa5d032d165753c06c45b80b1042d"
+        "sha256": "62df4d4d3f0ad38384f534cdc17ae6b6b08aaa3380eed3cc754f7151900eecbe"
       },
       "completeness_record": {
         "columns": [
@@ -263,8 +279,8 @@
           "transformation_run_id"
         ],
         "path": "completeness_record.parquet",
-        "row_count": 273,
-        "sha256": "3067b8b4d003d737ce42428bbcea475efa20a00608b3c413d9f0615d6902e236"
+        "row_count": 274,
+        "sha256": "ea06c4c6b99b1f16505170b5f236ca3e8d9e6e1ba23603e37b23c888025323a2"
       },
       "content_lifecycle_observation": {
         "columns": [
@@ -281,7 +297,7 @@
         ],
         "path": "content_lifecycle_observation.parquet",
         "row_count": 1,
-        "sha256": "efdff896ab9308d1b6ee56ba8e75a2cd1b9fc3ce87ba2593fafb8a6c4e168305"
+        "sha256": "18e460f1e499605661e8ec6374c4efd2426a4c5ba12c2b2025effe0eede39af3"
       },
       "data_quality_issue": {
         "columns": [
@@ -300,7 +316,7 @@
         ],
         "path": "data_quality_issue.parquet",
         "row_count": 24,
-        "sha256": "bed41f22b4a6077c9409aa6d4bfd7242af8c501cbdf120af45e9f8a460c9988a"
+        "sha256": "5bd16afcf773617d2de6bd0dad8daea5ba79766038a6572f835e7a822ed06f6a"
       },
       "directory_principal": {
         "columns": [
@@ -331,7 +347,7 @@
         ],
         "path": "directory_principal_observation.parquet",
         "row_count": 7,
-        "sha256": "e12469e5373cc78e362ef2eec186a12d371375a2fd70769df2394be97838eb7e"
+        "sha256": "b57f44a7290c2195797106f6e37c27744498991d5c97c1b96398f4092a7934c2"
       },
       "employment_status_observation": {
         "columns": [
@@ -367,7 +383,7 @@
         ],
         "path": "evidence_lineage.parquet",
         "row_count": 122,
-        "sha256": "1ea270e3c0ef9687110cde858081719015196cf55acefc144511b72c504b7bcf"
+        "sha256": "b59eb91fd4ef652803704fce714179a0db80ce06b263f9c512b0526933058ff6"
       },
       "expression_dependency": {
         "columns": [
@@ -386,7 +402,7 @@
         ],
         "path": "expression_dependency.parquet",
         "row_count": 294,
-        "sha256": "537bd1ecb13cc56d6c732c7c864c6dc0ce8cf144de3e24a378865b1c6379f6de"
+        "sha256": "663d73dde27bbc4c361c55ed5bca22169392a6c9d8d1622915147c3353c00787"
       },
       "freshness_requirement": {
         "columns": [
@@ -424,6 +440,7 @@
           "gateway_id",
           "interval_start_at",
           "availability_state",
+          "interval_end_at",
           "tenant_id",
           "source_observation_id",
           "evidence_availability_at",
@@ -434,7 +451,7 @@
         ],
         "path": "gateway_availability_interval.parquet",
         "row_count": 1,
-        "sha256": "e69c9bdfd8b3911ac678e480341e02b1e409bf7342c7e4ac82e1ec11e667eaa0"
+        "sha256": "1680b7486914a8246fba60e898b342b5d9368250cd80ec1e634e6be056198472"
       },
       "gateway_observation": {
         "columns": [
@@ -491,7 +508,7 @@
         ],
         "path": "group_membership_observation.parquet",
         "row_count": 8,
-        "sha256": "1828adcd80eb5e7773d5d1f6e3385f2f01bf95d9f8b565eb9183515aaca79151"
+        "sha256": "363f4547f83bfe1e8e6ed642b7b93fb96acf8462965bd4e06a4d5d3ee518bd73"
       },
       "incident": {
         "columns": [
@@ -509,7 +526,59 @@
         ],
         "path": "incident.parquet",
         "row_count": 1,
-        "sha256": "608d069dc135fa5552006bea9e17cecba899a9db95f966bd28d19c483329da05"
+        "sha256": "8d5f620689fca28a878cf0ca60dbca7bf362b0b166857a1d47143222abb9730b"
+      },
+      "incident_observation": {
+        "columns": [
+          "incident_observation_id",
+          "incident_id",
+          "native_status",
+          "normalized_status",
+          "severity",
+          "normalized_severity",
+          "opened_at",
+          "resolved_at",
+          "reopened",
+          "category",
+          "affected_resource_id",
+          "impact",
+          "effective_at",
+          "duplicate_of",
+          "tenant_id",
+          "source_observation_id",
+          "evidence_availability_at",
+          "acquired_at",
+          "completeness_status",
+          "lineage_id",
+          "transformation_run_id"
+        ],
+        "path": "incident_observation.parquet",
+        "row_count": 1,
+        "sha256": "e841295d3d6a89eafcd068377a57444ab1f2706938f2cf1a21b2e77be2ecf436"
+      },
+      "legacy_silver_compat_map": {
+        "columns": [
+          "compat_map_id",
+          "legacy_table",
+          "legacy_attribute",
+          "legacy_grain",
+          "silver_v2_table",
+          "silver_v2_attribute",
+          "silver_v2_grain",
+          "required_relationship",
+          "required_historical_context",
+          "required_filter",
+          "required_transformation",
+          "completeness_semantics",
+          "compatibility_classification",
+          "semantic_difference",
+          "validation_status",
+          "proposed_table",
+          "mapping_status"
+        ],
+        "path": "legacy_silver_compat_map.parquet",
+        "row_count": 36,
+        "sha256": "c19bc2ae4f93314b093e1b1bdb35e334284140203fee7785376df7144090f8c5"
       },
       "license_expenditure": {
         "columns": [
@@ -528,17 +597,40 @@
         ],
         "path": "license_expenditure.parquet",
         "row_count": 1,
-        "sha256": "f38978307e8f6236457550f570af830f1d9109d135bf60970410258ffe8b1392"
+        "sha256": "2dbe75af91dc54a87d992a88f1fba9c2a07228add8790365eeb4959a2b347700"
+      },
+      "license_service_plan": {
+        "columns": [
+          "service_plan_observation_id",
+          "sku_id",
+          "service_plan_id",
+          "service_plan_name",
+          "provisioning_status",
+          "applies_to",
+          "tenant_id",
+          "source_observation_id",
+          "evidence_availability_at",
+          "acquired_at",
+          "completeness_status",
+          "lineage_id",
+          "transformation_run_id"
+        ],
+        "path": "license_service_plan.parquet",
+        "row_count": 0,
+        "sha256": "84868ea53ea51734cd51e21f5dbcfc86db52a4a6ec9cd5c70cd5535addc0b645"
       },
       "license_sku": {
         "columns": [
           "sku_observation_id",
           "sku_id",
-          "sku_part_number"
+          "sku_part_number",
+          "capability_status",
+          "consumed_units",
+          "enabled_units"
         ],
         "path": "license_sku.parquet",
         "row_count": 1,
-        "sha256": "56a5837df53f74e70eb980ea279a87b08fba4d59fa0da17f6189e232692285c4"
+        "sha256": "95a82be132a5741d3098cf38a333faeedabb49d73c284599ead7623d9ff962fd"
       },
       "model_calculation_group": {
         "columns": [
@@ -567,7 +659,7 @@
         ],
         "path": "model_calculation_item.parquet",
         "row_count": 35,
-        "sha256": "6b0cded5fd3be88debab0f6441257bcf8017c7213fb3a328e6665b151fa7a9fa"
+        "sha256": "97acc456ef5271f33027586f515e15b3769ae44a01d1470392536d75bc982483"
       },
       "model_column": {
         "columns": [
@@ -598,7 +690,7 @@
         ],
         "path": "model_column_observation.parquet",
         "row_count": 193,
-        "sha256": "1a60044273dfb681a0e906b5cddc91b4e0ffe907b213d720a0cb9d40161b3aa4"
+        "sha256": "15c86f6bc04d1c34b36323d2b5624ab5b6314b48565a0d4f526da2f710437e09"
       },
       "model_column_permission": {
         "columns": [
@@ -617,7 +709,7 @@
         ],
         "path": "model_column_permission.parquet",
         "row_count": 16,
-        "sha256": "b31f8a6fbcc5865e4bce8f13a74b5b0b9869757df44709483422763c77137249"
+        "sha256": "1e43a532b67e6080a3525c2e6299bd6d48204106fae1352c02e0f7f1fae53454"
       },
       "model_data_source": {
         "columns": [
@@ -636,7 +728,7 @@
         "path": "restricted/model_data_source.parquet",
         "restricted": true,
         "row_count": 74,
-        "sha256": "2b2c66ae8208603643bab978329ffbd1e0bcc762cdb919b92838ff0a3e929c30"
+        "sha256": "02b4adea028b1f6d323fb6964a8ac34a9648391226724e2f989c1736ad48b3bb"
       },
       "model_expression": {
         "columns": [
@@ -656,7 +748,7 @@
         "path": "restricted/model_expression.parquet",
         "restricted": true,
         "row_count": 248,
-        "sha256": "94258186fab42316cbcd5d8723f0d7622759260e2f04dec46da0630b14159a2d"
+        "sha256": "59f018be3ea181fc8f4416260fbd1070b58d13268477769972cd40a8f0078ab0"
       },
       "model_hierarchy": {
         "columns": [
@@ -673,7 +765,7 @@
         ],
         "path": "model_hierarchy.parquet",
         "row_count": 7,
-        "sha256": "44769b8bd37fcff0f8bad0b16f23d93d061e6e07246b5d2c23ab7cfdc67464aa"
+        "sha256": "c78af2d9752fbc15ff6c045fa703ce59feee2c169dded51ffb8eea48e5416ca4"
       },
       "model_measure": {
         "columns": [
@@ -704,7 +796,7 @@
         ],
         "path": "model_measure_observation.parquet",
         "row_count": 87,
-        "sha256": "66177909e89079742e920702f4ee89a9ae55a0d1591abe1e6c7036421ec76280"
+        "sha256": "d0682cfb8984b4524d6ac9278b65a8f51af1eb6ce712f3a5717b9b05ff3efd80"
       },
       "model_partition": {
         "columns": [
@@ -732,7 +824,7 @@
         ],
         "path": "model_partition_observation.parquet",
         "row_count": 59,
-        "sha256": "e91622abea1c016e28c0074cbe513fea0cd1f2af6f12b6b6dfc93f47ed9923fa"
+        "sha256": "5eec7580afd00b63d18f487a946a8e71ad9030b92d3743c91918a9c669a55d8a"
       },
       "model_relationship": {
         "columns": [
@@ -749,7 +841,7 @@
         ],
         "path": "model_relationship.parquet",
         "row_count": 21,
-        "sha256": "ea0352d6a3394e158af6d4948ed3649c0c445869ff368f51cfd8b7e4b824ed17"
+        "sha256": "a61cdafb8bc963e5298797ab3a95dc1ab5148cfee9e1bb51d6a833f3e18d21f8"
       },
       "model_relationship_observation": {
         "columns": [
@@ -771,7 +863,7 @@
         ],
         "path": "model_relationship_observation.parquet",
         "row_count": 39,
-        "sha256": "620082aad6893ad106d4c3b2c780fc45e1ca9f6b442718fb07847cd59390c1aa"
+        "sha256": "76b79f1c2453f669e355e33ee83dfac41c9649b11afdf17b22991e3b11d1f0fd"
       },
       "model_role": {
         "columns": [
@@ -789,7 +881,7 @@
         ],
         "path": "model_role.parquet",
         "row_count": 24,
-        "sha256": "aa7c3c1bd1e3a55a6c0ecf3e5a70c512984ef6488f7a12255f1dbc3cdea80deb"
+        "sha256": "7459f5a69793ab09335f205c316be7b90b5c16ba8cf8ec761148cefa6959ce32"
       },
       "model_table": {
         "columns": [
@@ -818,7 +910,7 @@
         ],
         "path": "model_table_observation.parquet",
         "row_count": 72,
-        "sha256": "bc70165380455bf455e7199b89ac515057e793c3c87a05fe5978ed742aff888d"
+        "sha256": "37be620bcdec775bee8a840370c7ccd686d7bf8ea09885b7e448a97062549076"
       },
       "model_table_permission": {
         "columns": [
@@ -836,7 +928,33 @@
         ],
         "path": "model_table_permission.parquet",
         "row_count": 40,
-        "sha256": "1ee58995ca3dbd0e86dca3a8ea4e654a1a1233135ee32d2d2b3b7a83d8c9ecc9"
+        "sha256": "4c5bd8c0bddc4e8b24fa2a5cf2e9405bdf8eba7b1c73b0da01b7e4a1c86116c7"
+      },
+      "observation_temporal_evidence": {
+        "columns": [
+          "temporal_evidence_id",
+          "source_id",
+          "source_observation_time",
+          "source_modified_at",
+          "snapshot_time",
+          "effective_start_at",
+          "effective_end_at",
+          "event_at",
+          "interval_start_at",
+          "interval_end_at",
+          "timing_version",
+          "authoritative",
+          "tenant_id",
+          "source_observation_id",
+          "evidence_availability_at",
+          "acquired_at",
+          "completeness_status",
+          "lineage_id",
+          "transformation_run_id"
+        ],
+        "path": "observation_temporal_evidence.parquet",
+        "row_count": 122,
+        "sha256": "36314c7fbca45fc28835ab5d05e89e409cddb354c6ed598204d549da01482be3"
       },
       "ownership_assignment": {
         "columns": [
@@ -854,7 +972,7 @@
         ],
         "path": "ownership_assignment.parquet",
         "row_count": 1,
-        "sha256": "320ff294fb79a07499a97aee670aab6e09c66e20b2cc9bc8ec0a8afc9e85334f"
+        "sha256": "9cb87cd08033ff76ca6715d2d37bf263aa3409aa6f16ee55b2419b1b6e886d92"
       },
       "parser_outcome": {
         "columns": [
@@ -873,7 +991,28 @@
         ],
         "path": "parser_outcome.parquet",
         "row_count": 44,
-        "sha256": "08579f846bbd8665d4b581ab770b7c5532bcb6d3985c519834bbeabfa9aad63b"
+        "sha256": "73e9d40ac1b3e5591d73b547f80f671b018b02d811fbc0b228dd8060a6ce90cf"
+      },
+      "principal_service_plan_observation": {
+        "columns": [
+          "principal_service_plan_id",
+          "principal_id",
+          "sku_id",
+          "service_plan_id",
+          "service_plan_name",
+          "plan_state",
+          "assignment_source",
+          "tenant_id",
+          "source_observation_id",
+          "evidence_availability_at",
+          "acquired_at",
+          "completeness_status",
+          "lineage_id",
+          "transformation_run_id"
+        ],
+        "path": "principal_service_plan_observation.parquet",
+        "row_count": 3,
+        "sha256": "74cd577d313eb17b1ce195d152c88ca5e97a22a25ed4250b45b263274a37f925"
       },
       "quarantine_record": {
         "columns": [
@@ -912,7 +1051,7 @@
         ],
         "path": "refresh_event.parquet",
         "row_count": 6,
-        "sha256": "dcbd672c7129f261afaaca61896f2d14d2ac68267c8732c02578b6adcf73a667"
+        "sha256": "f1e8bce8988fa79ea9ccda254f40b8bff9a69e3582ae2a003b66f29da149d131"
       },
       "refreshable_observation": {
         "columns": [
@@ -929,7 +1068,7 @@
         ],
         "path": "refreshable_observation.parquet",
         "row_count": 9,
-        "sha256": "342219dbfe5b30c29c768a56faff288ef8a4a549467cfd2e8402fbe28df2ab49"
+        "sha256": "f5e90ac9f888f0d03afb7150f100f949a8f70b2c8dc955a6c07755deea405684"
       },
       "relationship_edge": {
         "columns": [
@@ -951,7 +1090,7 @@
         ],
         "path": "relationship_edge.parquet",
         "row_count": 840,
-        "sha256": "e802dda6e72ac5ec7891503945db473ac028822c2eed9bed0eaea65472be42e9"
+        "sha256": "62910dfbd8fb76074840ded1b9fda414e27cb4a98cdf71df1a42a8970d068c6a"
       },
       "report": {
         "columns": [
@@ -999,7 +1138,7 @@
         ],
         "path": "report_definition_observation.parquet",
         "row_count": 15,
-        "sha256": "6e06479f55b1165775770c90707fd4327639293480357f3fd5145ab14fdfd7aa"
+        "sha256": "9f858f3426f2b472b060ec814225da1fb1f7c4a0a7da8cd875fdc0323299051e"
       },
       "report_filter": {
         "columns": [
@@ -1017,7 +1156,7 @@
         ],
         "path": "report_filter.parquet",
         "row_count": 96,
-        "sha256": "c399ee946caeb745e716d32ed7f85a612ceea5735190208a2a35b48e0e0e9310"
+        "sha256": "e43aaa694ed77746afdc76f859919d3fec8d255e850ca323224315a0ae8e0d85"
       },
       "report_model_binding": {
         "columns": [
@@ -1029,6 +1168,8 @@
           "binding_evidence_type",
           "resolution_status",
           "is_cross_workspace",
+          "effective_start_at",
+          "effective_end_at",
           "tenant_id",
           "source_observation_id",
           "evidence_availability_at",
@@ -1039,7 +1180,7 @@
         ],
         "path": "report_model_binding.parquet",
         "row_count": 49,
-        "sha256": "13f22c8e6373b224fcc26436bafb5419605188ce2c384b96243ea5cb64c2cb76"
+        "sha256": "d76d64e43501ab67169fb71dcf76e2fae009db67836c5c3239d6f3b99436dc71"
       },
       "report_observation": {
         "columns": [
@@ -1067,7 +1208,7 @@
         ],
         "path": "report_observation.parquet",
         "row_count": 40,
-        "sha256": "9194169f227e01950dbea10872b8567480f47e3996161c6182d6300ab386ee42"
+        "sha256": "dc595c7189567221e72d528ba1360ff8536c82145dbef0946838eb9bbfa9fd1c"
       },
       "report_page": {
         "columns": [
@@ -1098,7 +1239,7 @@
         ],
         "path": "report_page_observation.parquet",
         "row_count": 41,
-        "sha256": "7d25a33dcfb714c1cef187ad162a4cf1c685ecd683b203418ce346d844eb0324"
+        "sha256": "eca00b4304b2c0f81cce485bb93640a9f3fb249499ba79c032bf67aafd1c635e"
       },
       "report_sort": {
         "columns": [
@@ -1115,7 +1256,7 @@
         ],
         "path": "report_sort.parquet",
         "row_count": 48,
-        "sha256": "0583030dbdd9fdcf6cec8688388d929e6e69be77e44be6b9d595459892b9dc22"
+        "sha256": "8e681cffe8b016b1c15445fcf0d6d0edc3bab052f1875da5888aec41941a701c"
       },
       "report_visual": {
         "columns": [
@@ -1147,7 +1288,7 @@
         ],
         "path": "report_visual_field_reference.parquet",
         "row_count": 80,
-        "sha256": "6b81ffe3f88b42c83784a833b7c3ca382152df9ff638d8f8989b0a684382ec73"
+        "sha256": "9e420af24c027edbebe38be4ddf96caac78536ac22643d6b9678b1d3658c2625"
       },
       "report_visual_observation": {
         "columns": [
@@ -1168,7 +1309,7 @@
         ],
         "path": "report_visual_observation.parquet",
         "row_count": 49,
-        "sha256": "68f3f77dcc85873f3d40089074ecea6d3718e86d423b71711ec713789c4370c1"
+        "sha256": "e4aededf626e57e86b30d648e48c66d995a294321ba39eb2cfc6db2cc67ca4fe"
       },
       "semantic_model": {
         "columns": [
@@ -1199,7 +1340,7 @@
         "path": "restricted/semantic_model_definition_observation.parquet",
         "restricted": true,
         "row_count": 29,
-        "sha256": "b5cbf514bc3668c4aef40ff595b18c35dad4066a94a96fef349c1e4eb94092ea"
+        "sha256": "4d9aadebf10ba2cfa2e067dca836f3a8fc9dc2e1fb45aa4427cfa29993339100"
       },
       "semantic_model_observation": {
         "columns": [
@@ -1223,7 +1364,7 @@
         ],
         "path": "semantic_model_observation.parquet",
         "row_count": 37,
-        "sha256": "9966c93b53297e23d525d7eca3012a855c827a31ac508cc7fe808468ffc56d25"
+        "sha256": "beef5cc0b2292ae9a3322724a551a36a88bd24d2aa460bd26d00d1f3063b7ae0"
       },
       "source_conflict": {
         "columns": [
@@ -1242,7 +1383,7 @@
         ],
         "path": "source_conflict.parquet",
         "row_count": 2,
-        "sha256": "1e150564f7a3e83160fde84722ef726cc558aa3ce268ca4e9abfe31950e1acc3"
+        "sha256": "68d5d9e5bd0c85a760d2ad246462e0a02fc7c8950b9e948f1de53b58e03edc8f"
       },
       "tenant": {
         "columns": [
@@ -1269,7 +1410,7 @@
         ],
         "path": "tenant_setting_observation.parquet",
         "row_count": 6,
-        "sha256": "dce31b3a78e674fd235fd7f006f5cf78bb219d86ac057aa76654027f50d8f05e"
+        "sha256": "caa6ca109551c80dac3c3a1f9046a2a1edd278c1e56e26f6b99fb7f8cacebba6"
       },
       "transformation_run": {
         "columns": [
@@ -1287,7 +1428,7 @@
         ],
         "path": "transformation_run.parquet",
         "row_count": 1,
-        "sha256": "6d2d986da1030da7bc8ad003876a2b7814ba6897b06f03d95a72835428b82092"
+        "sha256": "0d00fcbae3c3e511bae746fdc63378e6d2afb4643a0ef787ae1dd832aacbfa2c"
       },
       "unresolved_principal": {
         "columns": [
@@ -1304,7 +1445,7 @@
         ],
         "path": "unresolved_principal.parquet",
         "row_count": 1,
-        "sha256": "a4b16946614d0a5df0fb4aaab87e4bff95bec04986580ee9baca11428e5ccccc"
+        "sha256": "1b3eb47550ba78a60b877460f2f399024d2f48bb88ca889e7b3755f302a44d9f"
       },
       "unresolved_reference": {
         "columns": [
@@ -1322,7 +1463,7 @@
         ],
         "path": "unresolved_reference.parquet",
         "row_count": 8,
-        "sha256": "b181e3c737ccbcfbea2293570528aa0fbb255fb3bdbfc55929db9438b98abd7a"
+        "sha256": "ef1906c4d9f6f23358c306ff6764430a95f5684af724bddb03f371edaa0b3573"
       },
       "user_license_assignment": {
         "columns": [
@@ -1332,6 +1473,7 @@
           "sku_part_number",
           "assignment_state",
           "assignment_source",
+          "assigned_by_group_id",
           "tenant_id",
           "source_observation_id",
           "evidence_availability_at",
@@ -1342,7 +1484,7 @@
         ],
         "path": "user_license_assignment.parquet",
         "row_count": 3,
-        "sha256": "492e6fc2c30ae6df0b7c2b1308069a8dde50979de7b58f231732d877a81c1ea0"
+        "sha256": "3c4979e36ffe7a7663743333bc66e518329d721c8b3e510461b6ea2eb48ea550"
       },
       "workload_requirement": {
         "columns": [
@@ -1380,7 +1522,7 @@
         ],
         "path": "workspace_capacity_assignment.parquet",
         "row_count": 9,
-        "sha256": "a25c006c7550d1b49d558e7523dd8914dafeeb6454bde53823acaaa58e047e64"
+        "sha256": "bc10eb75b1d22a66ca8c1baa4c64eacace3521e937d58369cba4fd7939ac80cd"
       },
       "workspace_observation": {
         "columns": [
@@ -1405,7 +1547,7 @@
         ],
         "path": "workspace_observation.parquet",
         "row_count": 9,
-        "sha256": "e6426cac57e39d4497fd9dc7680ed75466dab409e255f666113591d053a6c4e0"
+        "sha256": "e6159053d9c372a1515a0a57d4bd8fefa0313bce8295e1510daecffd45164cd6"
       },
       "workspace_role_assignment": {
         "columns": [
@@ -1425,10 +1567,11 @@
         ],
         "path": "workspace_role_assignment.parquet",
         "row_count": 16,
-        "sha256": "bfa80e02d84ed65ac656fcf96d12b5098d95e16d121a1535477c41212afc7891"
+        "sha256": "39ed12dfa045ff5156d2d30f670fc384860e2bcb0a1136c25520726c035f0818"
       }
     },
     "timing": {
+      "authoritative_table": "observation_temporal_evidence",
       "columns": [
         "source_observation_id",
         "source_observation_time",
@@ -1440,31 +1583,31 @@
       "row_count": 122,
       "sha256": "dc4f285f01e53d722b899c19d496dbf2d52ebf8121d634ce253fbb32576c52a9",
       "source": "BronzeEvidenceReader observation timing",
-      "timing_version": "silver-timing-1"
+      "timing_version": "silver-timing-2"
     },
-    "transform_version": "silver-v2-de06e-1",
+    "transform_version": "silver-v2-de06f-1",
     "unique_payloads": 87
   },
   "tables": {
     "activity_attribution": {
       "csv": "activity/activity_attribution.csv",
       "rows": 9,
-      "sha256": "557ea5e762dd45997ee7b95a91f411c371e7aeabdf38eebd72bb10b6dcd67707"
+      "sha256": "4a4afea762eee874c4a76427f4c433934bf6dea076b87930d9c00b1aa3418898"
     },
     "activity_classification": {
       "csv": "activity/activity_classification.csv",
       "rows": 6,
-      "sha256": "62c050178388e1fce53e08a85b74a077cf916add364b3e1c8a31c712bb5d6ec1"
+      "sha256": "35732a0662522595af2dfd49c2e7825a8c1ed2641667f0ffb5e0a6c609e1c0a2"
     },
     "activity_coverage_period": {
       "csv": "activity/activity_coverage_period.csv",
       "rows": 1,
-      "sha256": "806c8a5a529be9f397c660e3ef681bf6f77a08f12ccc1e4339fa214c06b47ee1"
+      "sha256": "17e409484055193e5baa7e18e3be08a257e4ce0e9a6addce3708ddfea543f15a"
     },
     "activity_event": {
       "csv": "activity/activity_event.csv",
       "rows": 6,
-      "sha256": "1c631f850de889cafc7492953c42deec3901310c904b949ef5acbd30dff421d4"
+      "sha256": "044eeb715a473a228b1bf1ef3a9ef73ca3d6c16e4a7c20c779c5afa1e369d3ab"
     },
     "activity_taxonomy": {
       "csv": "activity/activity_taxonomy.csv",
@@ -1489,12 +1632,12 @@
     "artifact_observation": {
       "csv": "inventory/artifact_observation.csv",
       "rows": 81,
-      "sha256": "1479f4f0f5d10d344e625a383cfbf8644cf1ed0f51c15bc0b8232fe18163c9fe"
+      "sha256": "72c41b68817fbb684a249e2ba727ee5c08ed26eb75c64809c73967d6cefd9c35"
     },
     "artifact_permission_assignment": {
       "csv": "access/artifact_permission_assignment.csv",
       "rows": 57,
-      "sha256": "94c126d707b771dcbfc1b1c899095119cc8ab3f438aebde8a57b78ad0beba487"
+      "sha256": "1dd6498cc981fed0a8689fe3d6bdefe395d553004a42dcd8bac6dfb8baaeb268"
     },
     "capacity": {
       "csv": "inventory/capacity.csv",
@@ -1504,32 +1647,32 @@
     "capacity_expenditure": {
       "csv": "capacity/capacity_expenditure.csv",
       "rows": 1,
-      "sha256": "b7a823ad519571e3c981a312ead708300c99be3db291467ac2f147094bbff5dd"
+      "sha256": "d9a4381f87454b3e001a454f6e3c5a541348d2e29897f38c18a67cb77a45ffcd"
     },
     "capacity_observation": {
       "csv": "inventory/capacity_observation.csv",
       "rows": 1,
-      "sha256": "6e6b3cf403ba7b32f30fff916706f5b187d262dd0ce439b22ab68908656f7c2d"
+      "sha256": "6b941869b81d828ea5e592d71c7dbae2f20e25e4fa2a1a414f7018688d94c9ff"
     },
     "capacity_utilization_observation": {
       "csv": "capacity/capacity_utilization_observation.csv",
       "rows": 1,
-      "sha256": "bcb99520398313b4d0cdee0f5d5562870029200452d0ad4cc986492edda79ffe"
+      "sha256": "384bfe623f4ce47f8fe4746a0dae2fd312f38e096bad32c39696ecd6fdf95258"
     },
     "completeness_record": {
       "csv": "quality/completeness_record.csv",
-      "rows": 273,
-      "sha256": "e3eb092be06aff9283653249b83413ab6d2f34e04a87ad72ca4bf1ed08dadbdc"
+      "rows": 274,
+      "sha256": "c4f651fceea8f0217b068028041cb2d9eb12b6aec92ddb62169d84f1b8680a21"
     },
     "content_lifecycle_observation": {
       "csv": "governance/content_lifecycle_observation.csv",
       "rows": 1,
-      "sha256": "dfb0f2bc2ced2ca3ac29a77c3c3f8b41960eb9ff57f8a102ea4fc18e612130bb"
+      "sha256": "494e237501318173ddb87e6613d2def46a77b4e69b1ec67c9cb88197de5a3e9e"
     },
     "data_quality_issue": {
       "csv": "quality/data_quality_issue.csv",
       "rows": 24,
-      "sha256": "f237c852cdef7ccda72331347373efef474ea9af39bf0b3215be6e207d602fcf"
+      "sha256": "1889aa6374bc786a092ed10777d4ed9f2e2f43a80a03b07f72fdacf71245485d"
     },
     "directory_principal": {
       "csv": "identity/directory_principal.csv",
@@ -1539,7 +1682,7 @@
     "directory_principal_observation": {
       "csv": "identity/directory_principal_observation.csv",
       "rows": 7,
-      "sha256": "594b8425bd866f8768b934551aa7382b14b6560dcf72a9e20663f344862dcc81"
+      "sha256": "0f25afbb5432b3364a3e61008dff1c8e68db48afb9ed6674e7c7f265637279b6"
     },
     "employment_status_observation": {
       "csv": "identity/employment_status_observation.csv",
@@ -1549,12 +1692,12 @@
     "evidence_lineage": {
       "csv": "quality/evidence_lineage.csv",
       "rows": 122,
-      "sha256": "932de09ac68ff222c2f0322498c394290f6d75adfc24e2911f2c734a1850cc56"
+      "sha256": "7b79bae3e20fa6491d89bb986fd3bfef8ad45f7e62f6eb5e992f5438a3354068"
     },
     "expression_dependency": {
       "csv": "relationships/expression_dependency.csv",
       "rows": 294,
-      "sha256": "fb70535443491a8da6fca19d4c24af1dfccdc4289814360bb3fa9647dcde7fe9"
+      "sha256": "e486e0d18f88d7ad6bf896b0d930615e390fa9420b844c25f2b302f14bde4301"
     },
     "freshness_requirement": {
       "csv": "governance/freshness_requirement.csv",
@@ -1574,7 +1717,7 @@
     "gateway_availability_interval": {
       "csv": "operations/gateway_availability_interval.csv",
       "rows": 1,
-      "sha256": "b3fa5d23cf60e8ba815d20caed8c8581d480cb4e05af91ece5c3bd02524f6737"
+      "sha256": "d120ad8bc02db47dcd3fe26e5e8d1f15a814159ae5a6c8dc45a2d82aec754985"
     },
     "gateway_observation": {
       "csv": "operations/gateway_observation.csv",
@@ -1594,22 +1737,37 @@
     "group_membership_observation": {
       "csv": "identity/group_membership_observation.csv",
       "rows": 8,
-      "sha256": "4248a4d95b8099ac947f67d76c4fdb86ff0714ab81533952366b72fc532a5a7e"
+      "sha256": "07fc8f06565594be420f38d7471b15da9870302e75d360bd92e2db021aa380e5"
     },
     "incident": {
       "csv": "governance/incident.csv",
       "rows": 1,
-      "sha256": "2ffd6d5425cdee2c4daf2616ee9d7d7985f4f9ea82e00300e88e11a3c3971247"
+      "sha256": "5999ec9454901c68aee6b220c5aa3f127ae46f48d22ed9d80fae4271a959b8d3"
+    },
+    "incident_observation": {
+      "csv": "governance/incident_observation.csv",
+      "rows": 1,
+      "sha256": "4bd1c8bb17227bd5a93e14544a29ae48fd8b198c8dbed0c1bdf3db5121563644"
+    },
+    "legacy_silver_compat_map": {
+      "csv": "quality/legacy_silver_compat_map.csv",
+      "rows": 36,
+      "sha256": "00f36a4e66d88de8355e08c56644ea03c72be2ceb98d830cbb96fe287076c8d9"
     },
     "license_expenditure": {
       "csv": "licensing/license_expenditure.csv",
       "rows": 1,
-      "sha256": "4f8c4dbc6500a078b71907d367ace81953f1a031e445b0ab2d31386b8d7af650"
+      "sha256": "e6cbfd8806511e7ea22f70c4f25eb8af13611c988a6ab3c97c5df9d9b0b29b70"
+    },
+    "license_service_plan": {
+      "csv": "licensing/license_service_plan.csv",
+      "rows": 0,
+      "sha256": "e1ca6da4333fb1886ea446fd962fdb9a0fa6d70f8bc9034e717f59fba46e8fb0"
     },
     "license_sku": {
       "csv": "licensing/license_sku.csv",
       "rows": 1,
-      "sha256": "d983b2d6932a4d2b76fe415a7526f5bc3a9867f34b417148f4ed1c6c5cdc7022"
+      "sha256": "defde87db32ba05f6d1e278efbea20c23ece978696063fc32b2e8eae12ef37f9"
     },
     "model_calculation_group": {
       "csv": "model_structure/model_calculation_group.csv",
@@ -1619,7 +1777,7 @@
     "model_calculation_item": {
       "csv": "model_structure/model_calculation_item.csv",
       "rows": 35,
-      "sha256": "9c8678508ebfa8f22b162930e3f6e58e8c07dc3232a60231bd3dc31db4eb7691"
+      "sha256": "5c5b307435f47559260124b3df8931c3db5add5b6e43d93dc84f80ea29332570"
     },
     "model_column": {
       "csv": "model_structure/model_column.csv",
@@ -1629,17 +1787,17 @@
     "model_column_observation": {
       "csv": "model_structure/model_column_observation.csv",
       "rows": 193,
-      "sha256": "84ad9fc50cff93733b7b3371f8c6fff2aba8461ed609a8765cede119ed4fbbb7"
+      "sha256": "61a37c7c52edabf39c43265e2eeb23452c6138be72659e1310ef9cd981066c28"
     },
     "model_column_permission": {
       "csv": "model_structure/model_column_permission.csv",
       "rows": 16,
-      "sha256": "63d79fb8a8568f9563ac18c030cc16054ed448d358298d4b0b85946f70519cb8"
+      "sha256": "29861d7bbd99f8b22bd57c08901d2d0f8ae4fb7798b6790ea980e97e06fe4945"
     },
     "model_hierarchy": {
       "csv": "model_structure/model_hierarchy.csv",
       "rows": 7,
-      "sha256": "2ee3b52dbb8ca4eaf08560aad36ca32b52a9bd8267c5ec6f56c7f7975773401f"
+      "sha256": "1ada3ba1bde96a8cdfb126c6b0bf96bd564cf794b14f844431118d66867f5274"
     },
     "model_measure": {
       "csv": "model_structure/model_measure.csv",
@@ -1649,7 +1807,7 @@
     "model_measure_observation": {
       "csv": "model_structure/model_measure_observation.csv",
       "rows": 87,
-      "sha256": "c6d7c8c977a919431ca2db11e173184a525cec48ad0e7dc506d3a7981c459ec6"
+      "sha256": "4d2af400fec725dfaf959d4807d13e3194c1875633577d0e9a8a10068df1965c"
     },
     "model_partition": {
       "csv": "model_structure/model_partition.csv",
@@ -1659,22 +1817,22 @@
     "model_partition_observation": {
       "csv": "model_structure/model_partition_observation.csv",
       "rows": 59,
-      "sha256": "852efa663032a05f6cbc7193b00e77530da25dded5d88101e0e7d5cc15ce1fd8"
+      "sha256": "6fb370f2880ed3724214533bbaee9a0fd4f5ea237c37e393fd7651aad21a20a5"
     },
     "model_relationship": {
       "csv": "model_structure/model_relationship.csv",
       "rows": 21,
-      "sha256": "f64b2cdc032ee0f6f066b7675316d6dd745860edfb7d08f6f8ead6a960bc0775"
+      "sha256": "dc1a66259c00fd42f9feec2990f293aca6cf6736c2e14851980912e588c7551a"
     },
     "model_relationship_observation": {
       "csv": "model_structure/model_relationship_observation.csv",
       "rows": 39,
-      "sha256": "eb9afff0246451c8bb8c08a70d125ff96547ad1ca9eee9003811b9344485aec2"
+      "sha256": "61ded3f38c47c54af1e3d9bfe7cd6d1f93a30ab7fd95bc669c730cbb90e1b948"
     },
     "model_role": {
       "csv": "model_structure/model_role.csv",
       "rows": 24,
-      "sha256": "996099b3a0360883b7f4b5d4130b33d3634f81fced3e218262f96b19577cfc82"
+      "sha256": "4e5e305af653b2804d28603ac63468c89db4bef19b05008b7ac29f21662c3207"
     },
     "model_table": {
       "csv": "model_structure/model_table.csv",
@@ -1684,22 +1842,32 @@
     "model_table_observation": {
       "csv": "model_structure/model_table_observation.csv",
       "rows": 72,
-      "sha256": "ba51148d0ef2e0de657bdbf7a7ea4d528a4758afc61413b9a9a0b6682c2193cd"
+      "sha256": "24b3301c7a5100e24efd18043363b323618883849c4ea829939bd5497984471d"
     },
     "model_table_permission": {
       "csv": "model_structure/model_table_permission.csv",
       "rows": 40,
-      "sha256": "399197d424e75dc1fc9eab8e3fe73797c0f18ac6ff37004cd7cb9a92d628db76"
+      "sha256": "b133bcdf4a9f0da7eff6e7fd345b3c109b2f868cad42095b2bed536b936d6b36"
+    },
+    "observation_temporal_evidence": {
+      "csv": "quality/observation_temporal_evidence.csv",
+      "rows": 122,
+      "sha256": "a966608f9330d666d2b6a17e4ab1fe0a26c7003ba09fdddffa3e2c237cac333c"
     },
     "ownership_assignment": {
       "csv": "access/ownership_assignment.csv",
       "rows": 1,
-      "sha256": "6914c208fdd93d322c02f75f6551133e4f9354f95ae5a66268fa4b16ce31bd5a"
+      "sha256": "93caf078f9cec420545a97a9bd9cf3b745beeba8c2c0f67b55c22e4e3d7171bb"
     },
     "parser_outcome": {
       "csv": "quality/parser_outcome.csv",
       "rows": 44,
-      "sha256": "bc351766f4d4b9cafc4e8406fa534025ba148616b96f477360cf58393a1fd4b7"
+      "sha256": "21bf5b12ad7ea3af725cc1572f18d5cdab5ccc9b134f518c38bb2ffa77c9e8d9"
+    },
+    "principal_service_plan_observation": {
+      "csv": "licensing/principal_service_plan_observation.csv",
+      "rows": 3,
+      "sha256": "995437f5488b67dea7c578f2f0669fdfe4a3c29d7811d7203faf5c403ff5887c"
     },
     "quarantine_record": {
       "csv": "quality/quarantine_record.csv",
@@ -1709,17 +1877,17 @@
     "refresh_event": {
       "csv": "operations/refresh_event.csv",
       "rows": 6,
-      "sha256": "af6f2ec29fdf9f9dc05bf03766dee5bdfdd88ea146817480532cb31fa71a2865"
+      "sha256": "a13fab716289c8d8c139f63d1386a85223476476255582440929121778320b87"
     },
     "refreshable_observation": {
       "csv": "operations/refreshable_observation.csv",
       "rows": 9,
-      "sha256": "17532eb77a730a782947bbd2746bce38ef7a9d9b7ef176f15c84a2cfc5941667"
+      "sha256": "963e9046135d1473411907cea97f4c32302d1e9c9339a2cd45aec9a5aa8fee0e"
     },
     "relationship_edge": {
       "csv": "relationships/relationship_edge.csv",
       "rows": 840,
-      "sha256": "5e5a8d036e02a399391eb0b04ba71c8a89544efa9cce4ad59cfe2e75c1f1285f"
+      "sha256": "9233a959da1c127ad3dbc43ac5a744836e5fad72c5e9efea55d2031107912cd3"
     },
     "report": {
       "csv": "report_structure/report.csv",
@@ -1734,22 +1902,22 @@
     "report_definition_observation": {
       "csv": "report_structure/report_definition_observation.csv",
       "rows": 15,
-      "sha256": "91062968bf6346d75d7711e3e0d2627a1c1d0afb6f87a7434267bc1d1761d305"
+      "sha256": "aeaefac4581e8732bbf9d16af3b179ba806e24b6088403ab891ab72a792290d8"
     },
     "report_filter": {
       "csv": "report_structure/report_filter.csv",
       "rows": 96,
-      "sha256": "f1384053abd78aec7ee34b4f1473f9e753920a0e1256ce5871b5c206df21a23a"
+      "sha256": "698cb1e93808ba4aa1895be8b1a7415db5c9d8653b5ecc9a9aaef04ee90cc790"
     },
     "report_model_binding": {
       "csv": "relationships/report_model_binding.csv",
       "rows": 49,
-      "sha256": "b12d3a1261661f92d11097ae4022280664c312aa35b3cf6574ae736bce8e6821"
+      "sha256": "184567c689664af32de7bfa9d5b89eb9ef2486d5385cd1571f884511fd50f727"
     },
     "report_observation": {
       "csv": "report_structure/report_observation.csv",
       "rows": 40,
-      "sha256": "c6833fbbb43c1b4e9c3f225ba1b97ad262d62761ae7e046687e353fd9be9b265"
+      "sha256": "d6fc615f383f58489c1900b0d15b69cc804d7592f96b5c03c22b50a38f48a949"
     },
     "report_page": {
       "csv": "report_structure/report_page.csv",
@@ -1759,12 +1927,12 @@
     "report_page_observation": {
       "csv": "report_structure/report_page_observation.csv",
       "rows": 41,
-      "sha256": "ee36c33d89e4ae23c4c6185a4cb0affdc67ac9af02743d5f8e3c4dc1cb200958"
+      "sha256": "21b2c1625c5e1df8d20bb5137301f9d85c6155ef15a991cdcdd7b16e3cd90c7c"
     },
     "report_sort": {
       "csv": "report_structure/report_sort.csv",
       "rows": 48,
-      "sha256": "fe9ae63441b8be5b4b1a27d637534bff5a9a3423f42887198f5212bd0e82c96d"
+      "sha256": "3b7e7d6da32f2dfab07423120f62867e9a719d05eff4bb1565c06fe800c512ed"
     },
     "report_visual": {
       "csv": "report_structure/report_visual.csv",
@@ -1774,12 +1942,12 @@
     "report_visual_field_reference": {
       "csv": "report_structure/report_visual_field_reference.csv",
       "rows": 80,
-      "sha256": "14634106b053438b01b93e7e16adf4b625bbd850719462478ca6c9a55cfa7ba3"
+      "sha256": "50461b63405607b4faff0763f0f8081227d579ad6cafde62117bf1ed2c9681ec"
     },
     "report_visual_observation": {
       "csv": "report_structure/report_visual_observation.csv",
       "rows": 49,
-      "sha256": "2eef04630e656d38b4e12aac524cb4dc31d45b449e2b299c256683697736ded0"
+      "sha256": "1f8db62643c02b06d7cc0226ad53cc6b3d37b5ab947d79fc3c3542ffc424fee8"
     },
     "semantic_model": {
       "csv": "model_structure/semantic_model.csv",
@@ -1789,12 +1957,12 @@
     "semantic_model_observation": {
       "csv": "model_structure/semantic_model_observation.csv",
       "rows": 37,
-      "sha256": "0975e49e95d0bbc115bb9fc078b05fce6d76089623f32d32f43ced0c21fb90bc"
+      "sha256": "198351ff05efb6ddbd199cd31549627026e318ef33ff7be1758da7b605e15c36"
     },
     "source_conflict": {
       "csv": "quality/source_conflict.csv",
       "rows": 2,
-      "sha256": "9c8ee9651aa4fbb39fd56b7f44a5b64399f1d5bdb4965f845f5194f0a25cbba7"
+      "sha256": "2dd83e49daed88a463c097a6c2add489c6911eedefdcbe3e7dc10256b0db8802"
     },
     "tenant": {
       "csv": "inventory/tenant.csv",
@@ -1804,27 +1972,27 @@
     "tenant_setting_observation": {
       "csv": "inventory/tenant_setting_observation.csv",
       "rows": 6,
-      "sha256": "f77fd80baf972b3043a55fe2f179a4433b313c5b0896d631111cd9ca6e812153"
+      "sha256": "35abe88030b6a57c20961b78da280aa00c797498074b096bfef4dbb94abd9d2e"
     },
     "transformation_run": {
       "csv": "quality/transformation_run.csv",
       "rows": 1,
-      "sha256": "c09d60b562a1cdf17feeb3c8d464d80a480d093e9f392f7647969ab5a9c60b82"
+      "sha256": "197bca81252e5dc4edabd718528fdb250ffe0a769029f8296f4379b8a2fd7753"
     },
     "unresolved_principal": {
       "csv": "identity/unresolved_principal.csv",
       "rows": 1,
-      "sha256": "fbb6967040accc758fd9465b425f25149fb882ed342ed1daf9e26168ab78e5c9"
+      "sha256": "1cc6a30011db4682720f53f0a43ae10ecb8a8c71fec437b26a68b8516d1ed932"
     },
     "unresolved_reference": {
       "csv": "relationships/unresolved_reference.csv",
       "rows": 8,
-      "sha256": "9c7eed607012982b69af9ab83cd62e9d723f466434c2e8602a99a2bac593a475"
+      "sha256": "b49f35e0b84305ceb425f9d09ca94fdf6a1ed39d3a5488c55fb3082e0b72ba57"
     },
     "user_license_assignment": {
       "csv": "licensing/user_license_assignment.csv",
       "rows": 3,
-      "sha256": "c4e8d03398dab7a88eda6d6b8f7c317a7baccd8cf15b63997dcee77067a3da82"
+      "sha256": "4d0c7f96f19f704f1dc705490f0de01e59c763744589f70e470d3cd0ef25a080"
     },
     "workload_requirement": {
       "csv": "licensing/workload_requirement.csv",
@@ -1839,18 +2007,18 @@
     "workspace_capacity_assignment": {
       "csv": "relationships/workspace_capacity_assignment.csv",
       "rows": 9,
-      "sha256": "15c876ca4cf39d482e36035fb2b1a2ee05bc94ccfc51dd3ed9b5e3233310c2f0"
+      "sha256": "2b0c64b2549ab58c0cf7e34c97251301cf75308d7698f804d863ffefaee1b85e"
     },
     "workspace_observation": {
       "csv": "inventory/workspace_observation.csv",
       "rows": 9,
-      "sha256": "25ab5abb69bbc7514b30f16aff12aedea55a7b57225b8d82f0dd1e881fa2afdf"
+      "sha256": "c05ec22bf72ce6169ec9d4d2ad833f38d3eec959d0fa3ddeef406577e67d8538"
     },
     "workspace_role_assignment": {
       "csv": "access/workspace_role_assignment.csv",
       "rows": 16,
-      "sha256": "654c1f404fdd8368e4c0f73f3983282872560b3bd934eb68200338fc4db2071c"
+      "sha256": "520b4aee735bb4317e880ecd87c42bdd0f4c9c93df6b1b25079d5ceb5ab74591"
     }
   },
-  "transform_version": "silver-v2-de06e-1"
+  "transform_version": "silver-v2-de06f-1"
 }

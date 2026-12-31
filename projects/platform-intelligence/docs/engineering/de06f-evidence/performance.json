@@ -1,0 +1,23 @@
+{
+  "environment": "local Windows worktree; fictional evidence only",
+  "metadata_observations": 122,
+  "operational_observations": 47,
+  "historical_observations": 5133,
+  "metadata_payloads_read": 87,
+  "historical_payloads_read": 1407,
+  "historical_unique_payloads": 1407,
+  "metadata_transform_seconds": 3.925,
+  "operational_transform_seconds": 1.688,
+  "historical_transform_seconds": 49.307,
+  "historical_query_seconds": 17.1652,
+  "historical_runtime_bytes": 21571635,
+  "historical_restricted_bytes": 7179,
+  "publication_bytes": 5828368,
+  "incremental_ok": true,
+  "limitations": "These measurements are local demonstration-scale timings, not enterprise-scale claims. Stage-level timings beyond total transformation and one DuckDB query were not separately instrumented.",
+  "de10_concerns": [
+    "Historical transformation remains dominated by observation enumeration and operational row construction.",
+    "Publication sampling of large historical tables is slower than metadata publication.",
+    "DuckDB view construction over the full historical population should be remeasured in DE-10."
+  ]
+}

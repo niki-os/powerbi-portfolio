@@ -1,0 +1,45 @@
+{
+  "ok": true,
+  "results": {
+    "metadata": {
+      "tables": 89,
+      "restricted": [
+        "model_data_source",
+        "model_expression",
+        "semantic_model_definition_observation"
+      ],
+      "missing_csv": [],
+      "baseline": "kinfield-metadata-acquisition-1"
+    },
+    "historical": {
+      "tables": 89,
+      "restricted": [
+        "model_data_source",
+        "model_expression",
+        "semantic_model_definition_observation"
+      ],
+      "missing_csv": [],
+      "baseline": "kinfield-evidence-4"
+    },
+    "operational": {
+      "tables": 89,
+      "restricted": [
+        "model_data_source",
+        "model_expression",
+        "semantic_model_definition_observation"
+      ],
+      "missing_csv": [],
+      "baseline": "kinfield-silver-operational-validation-1"
+    },
+    "integration": {
+      "tables": 89,
+      "restricted": [
+        "model_data_source",
+        "model_expression",
+        "semantic_model_definition_observation"
+      ],
+      "missing_csv": [],
+      "baseline": "kinfield-silver-integration-validation-1"
+    }
+  }
+}

@@ -396,6 +396,18 @@ These decisions were approved by the project owner for DE-06. They do not implem
 | D-06E-01 | DE-06D is accepted because the owner issued DE-06E | Recorded |
 | D-06E-02 | Retain the formalized `silver-timing-1` sidecar through DE-06E. Catalog inclusion remains DE-06F | Recorded |
 
+## DE-06F recorded decisions
+
+| Identifier | Decision | Status |
+| --- | --- | --- |
+| D-06F-00 | DE-06E is accepted because the owner issued DE-06F | Recorded |
+| D-06F-01 | Promote temporal evidence from the durable timing sidecar into a first-class relational Silver contract | Approved. Implemented as `observation_temporal_evidence` |
+| D-06F-02 | Introduce a dedicated incident observation structure. Do not use completeness records as storage for incident business attributes | Approved. Implemented as `incident_observation` |
+| D-06F-03 | Verify and extend capacity telemetry contracts to preserve measurements necessary for reusable operational and FinOps analytics | Approved. Implemented |
+| D-06F-04 | Standardize supported service plan entitlement and disabled-plan evidence | Approved. Implemented |
+| D-06F-05 | Validate effective time independently from observation time and evidence availability time | Approved. Implemented |
+| D-06F-06 | The original 85-table catalog is a design baseline. Justified schema extensions and table additions for the approved directions are authorized | Approved. Catalog is now 89 tables |
+
 ## Remaining decisions requiring later approval
 
 1. Whether `assignedLicenses` is sufficient for the approved workload-to-license KPI, or whether the KPI evidence wording must change. ADR-26 defers that analytical decision to DE-07.

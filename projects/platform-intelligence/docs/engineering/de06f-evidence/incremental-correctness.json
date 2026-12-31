@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "mismatches": [],
+  "interrupted_recovery": true,
+  "state_advanced_after_fault": false,
+  "repeated_unchanged_reuse": true
+}

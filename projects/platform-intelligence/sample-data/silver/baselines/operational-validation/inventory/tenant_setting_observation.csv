@@ -1,0 +1,2 @@
+tenant_setting_observation_id,setting_name,setting_value,source_availability,tenant_id,source_observation_id,evidence_availability_at,acquired_at,completeness_status,lineage_id,transformation_run_id
+ce7707e6a0ccd13509678a76621cd48a7e4a1c98f91c2a9a12068b5f3b0efe07,Service principals can use Fabric APIs,true,acquired,kinfield-fictional,obs-871e99fd610b93a5c13e7d5bd1107c05,2026-12-10 10:00:00.000000Z,2026-12-10 10:00:00.000000Z,complete,8c4e22566d77d55ee1a656b3b4490751ee9942a74334a8e935c0d8fbff83ce06,sv2-d42f41bfcb96c03a

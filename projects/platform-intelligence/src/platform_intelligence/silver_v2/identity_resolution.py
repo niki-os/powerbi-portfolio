@@ -5,6 +5,11 @@ from __future__ import annotations
 from platform_intelligence.silver_v2.identity import observation_key, structural_object_key, subartifact_key
 
 
+def source_observation_time(observation: dict | None) -> str | None:
+    timing = (observation or {}).get("timing") or {}
+    return timing.get("source_observation_time")
+
+
 def source_time(observation: dict | None) -> str | None:
     timing = (observation or {}).get("timing") or {}
     return timing.get("source_observation_time") or timing.get("evidence_availability_time")

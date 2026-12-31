@@ -1,0 +1,1 @@
+partition_observation_id,partition_key,partition_mode,has_expression,tenant_id,source_observation_id,evidence_availability_at,acquired_at,completeness_status,lineage_id,transformation_run_id

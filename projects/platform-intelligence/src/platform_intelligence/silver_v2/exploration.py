@@ -439,6 +439,23 @@ VIEWS = {
         FROM capacity_expenditure
     """,
     "incident_state": "SELECT * FROM incident",
+    "incident_history": "SELECT * FROM incident_observation",
+    "temporal_evidence": "SELECT * FROM observation_temporal_evidence",
+    "license_service_plans": "SELECT * FROM license_service_plan",
+    "principal_service_plans": "SELECT * FROM principal_service_plan_observation",
+    "legacy_compatibility": "SELECT * FROM legacy_silver_compat_map",
+    "capacity_measurement_semantics": """
+        SELECT capacity_id, interval_start_at, telemetry_observed, utilization_pct, delayed_operations, rejected_operations, completeness_status, throttling_classification, measurement_origin
+        FROM capacity_utilization_observation
+    """,
+    "historical_incident_open": """
+        SELECT incident_id, native_status, normalized_status, severity, opened_at, resolved_at, reopened, evidence_availability_at
+        FROM incident_observation
+    """,
+    "historical_capacity_measurements": """
+        SELECT capacity_id, interval_start_at, telemetry_observed, utilization_pct, delayed_operations, rejected_operations, completeness_status, measurement_origin
+        FROM capacity_utilization_observation
+    """,
     "ownership_evidence": "SELECT * FROM ownership_assignment",
     "employment_evidence": "SELECT * FROM employment_status_observation",
     "policy_exception_evidence": """

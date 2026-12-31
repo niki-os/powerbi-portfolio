@@ -1,0 +1,35 @@
+[
+  {
+    "arrow_type": "utf8",
+    "key_participation": true,
+    "logical_type": "string",
+    "meaning": "Requirement key.",
+    "missing_value_behavior": "required",
+    "name": "workload_requirement_id",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Workload identifier.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "workload_id",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Required SKU.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "required_sku",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  }
+]

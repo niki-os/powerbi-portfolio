@@ -1,0 +1,24 @@
+[
+  {
+    "arrow_type": "utf8",
+    "key_participation": true,
+    "logical_type": "string",
+    "meaning": "Approved admin key.",
+    "missing_value_behavior": "required",
+    "name": "approved_admin_id",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Approved principal identifier.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "principal_id",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  }
+]

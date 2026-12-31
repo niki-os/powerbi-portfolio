@@ -31,5 +31,38 @@
     "nullable": true,
     "sensitivity": "operational",
     "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Source-reported SKU capability status.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "capability_status",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "int64",
+    "key_participation": false,
+    "logical_type": "integer",
+    "meaning": "Source-reported consumed units.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "consumed_units",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "int64",
+    "key_participation": false,
+    "logical_type": "integer",
+    "meaning": "Source-reported enabled prepaid units.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "enabled_units",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
   }
 ]

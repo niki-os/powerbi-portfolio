@@ -1,5 +1,5 @@
 {
-  "contract_status": "approved_de06b",
+  "contract_status": "approved_de06f",
   "tables": {
     "activity_attribution": {
       "foreign_keys": [
@@ -463,11 +463,22 @@
         "incident_id"
       ]
     },
+    "incident_observation": {
+      "foreign_keys": [],
+      "natural_key": [
+        "incident_id",
+        "source_observation_id"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "incident_observation_id"
+      ]
+    },
     "legacy_silver_compat_map": {
       "foreign_keys": [],
       "natural_key": [
         "legacy_table",
-        "proposed_table"
+        "legacy_attribute"
       ],
       "parent_keys": [],
       "primary_key": [
@@ -483,6 +494,18 @@
       "parent_keys": [],
       "primary_key": [
         "license_expenditure_id"
+      ]
+    },
+    "license_service_plan": {
+      "foreign_keys": [],
+      "natural_key": [
+        "sku_id",
+        "service_plan_id",
+        "source_observation_id"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "service_plan_observation_id"
       ]
     },
     "license_sku": {
@@ -838,6 +861,16 @@
         "table_permission_id"
       ]
     },
+    "observation_temporal_evidence": {
+      "foreign_keys": [],
+      "natural_key": [
+        "source_observation_id"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "temporal_evidence_id"
+      ]
+    },
     "ownership_assignment": {
       "foreign_keys": [],
       "natural_key": [
@@ -861,6 +894,19 @@
       "parent_keys": [],
       "primary_key": [
         "parser_outcome_id"
+      ]
+    },
+    "principal_service_plan_observation": {
+      "foreign_keys": [],
+      "natural_key": [
+        "principal_id",
+        "sku_id",
+        "service_plan_id",
+        "source_observation_id"
+      ],
+      "parent_keys": [],
+      "primary_key": [
+        "principal_service_plan_id"
       ]
     },
     "quarantine_record": {
