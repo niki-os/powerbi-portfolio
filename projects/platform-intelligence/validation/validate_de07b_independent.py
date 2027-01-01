@@ -15,7 +15,7 @@ from platform_intelligence.gold_v2.io import read_parquet_rows
 
 PROJECT = Path(__file__).resolve().parents[1]
 SILVER = PROJECT / "runtime" / "de07a1-replay-silver" / "kinfield-evidence-4" / "silver-schema-0" / "current" / "tables"
-GOLD = PROJECT / "runtime" / "de07b-gold-v2" / "kinfield-evidence-4" / "gold-schema-0" / "current" / "tables"
+GOLD = PROJECT / "runtime" / "de07b1-gold-v2" / "kinfield-evidence-4" / "gold-schema-0" / "current" / "tables"
 TOLERANCE = 1e-12
 REPLAY_DAY = "2026-12-16"
 
@@ -54,7 +54,45 @@ def observed_at(row: dict, temporal: dict) -> str | None:
     return evidence.get("source_observation_time") or evidence.get("snapshot_time") or evidence.get("event_at") or row.get("source_observation_time")
 
 
-def latest(rows, temporal, identity, assessment: date, cutoff: str, prefer_source: str | None = None) -> dict:
+SELECTION_CONTRACT = json.loads((PROJECT / "config" / "contracts" / "gold" / "historical-attribute-selection.json").read_text(encoding="utf-8"))
+SKIP_FIELDS = {
+    "source_observation_id",
+    "evidence_availability_at",
+    "completeness_status",
+    "lineage_id",
+    "transformation_run_id",
+    "tenant_id",
+    "acquired_at",
+    "source_id",
+}
+
+
+def source_of(row: dict, temporal: dict) -> str | None:
+    return row.get("source_id") or (temporal.get(row.get("source_observation_id") or "") or {}).get("source_id")
+
+
+def expresses(source_id: str | None, observation_table: str | None, field: str) -> bool:
+    if not source_id or not observation_table:
+        return True
+    source_map = (SELECTION_CONTRACT.get("observation_tables") or {}).get(observation_table) or {}
+    if source_id not in source_map:
+        return True
+    return field in set(source_map.get(source_id) or [])
+
+
+def preference_for(source_id: str | None, observation_table: str | None, field: str, prefer_source: str | None) -> int:
+    preferred = (SELECTION_CONTRACT.get("preferred_sources") or {}).get(f"{observation_table}.{field}")
+    if preferred and source_id in preferred:
+        return len(preferred) - preferred.index(source_id)
+    table_preferred = (SELECTION_CONTRACT.get("preferred_sources") or {}).get(observation_table or "")
+    if table_preferred and source_id in table_preferred:
+        return len(table_preferred) - table_preferred.index(source_id)
+    if prefer_source and source_id == prefer_source:
+        return 1
+    return 0
+
+
+def latest(rows, temporal, identity, assessment: date, cutoff: str, prefer_source: str | None = None, observation_table: str | None = None) -> dict:
     chosen: dict[str, list] = {}
     for row in rows:
         key = row.get(identity)
@@ -67,16 +105,45 @@ def latest(rows, temporal, identity, assessment: date, cutoff: str, prefer_sourc
         observed_day = day(observed)
         if observed_day and observed_day > assessment:
             continue
-        preference = 1 if prefer_source and row.get("source_id") == prefer_source else 0
+        source_id = source_of(row, temporal)
+        preference = 1 if prefer_source and source_id == prefer_source else 0
         chosen.setdefault(key, []).append((norm(observed) or "", preference, row))
     selected = {}
     for key, candidates in chosen.items():
         ordered = sorted(candidates, key=lambda item: (item[0], item[1], str(item[2].get("source_observation_id") or "")), reverse=True)
         merged = dict(ordered[0][2])
-        for _stamp, _preference, row in ordered[1:]:
-            for field, value in row.items():
-                if merged.get(field) in {None, ""} and value not in {None, ""}:
-                    merged[field] = value
+        latest_stamp = ordered[0][0]
+        for field in list(merged):
+            if field in SKIP_FIELDS or field == identity:
+                continue
+            relevant = []
+            for stamp, _preference, row in ordered:
+                source_id = source_of(row, temporal)
+                value = row.get(field)
+                source_expresses = expresses(source_id, observation_table, field)
+                if value not in {None, ""} or value == "" or source_expresses:
+                    relevant.append((stamp, preference_for(source_id, observation_table, field, prefer_source), row, source_expresses))
+            if not relevant:
+                merged[field] = None
+                continue
+            relevant.sort(key=lambda item: (item[0], item[1], str(item[2].get("source_observation_id") or "")), reverse=True)
+            chosen_stamp, _pref, chosen_row, source_expresses = relevant[0]
+            chosen_value = chosen_row.get(field)
+            completeness = chosen_row.get("completeness_status") or (temporal.get(chosen_row.get("source_observation_id") or "") or {}).get("completeness_status") or "unknown"
+            if chosen_value not in {None, ""} or chosen_value == "":
+                merged[field] = chosen_value
+                continue
+            if completeness in {"complete", "complete_empty"} and source_expresses:
+                merged[field] = None
+                continue
+            carried = None
+            if completeness == "partial":
+                for _stamp, _pref, row, _expresses in relevant[1:]:
+                    if row.get(field) not in {None, ""}:
+                        carried = row.get(field)
+                        break
+            merged[field] = carried
+            _ = (latest_stamp, chosen_stamp)
         selected[key] = merged
     return selected
 
@@ -118,10 +185,10 @@ def main() -> int:
         assessment = date.fromisoformat(run["assessment_date"])
         version = run["assessment_version"]
         cutoff = run["evidence_cutoff"]
-        workspaces = latest(tables["workspace_observation"], temporal, "workspace_key", assessment, cutoff, "fabric.admin_workspaces")
-        reports = latest(tables["report_observation"], temporal, "report_key", assessment, cutoff)
-        models = latest(tables["semantic_model_observation"], temporal, "model_key", assessment, cutoff)
-        principals = latest(tables["directory_principal_observation"], temporal, "principal_key", assessment, cutoff)
+        workspaces = latest(tables["workspace_observation"], temporal, "workspace_key", assessment, cutoff, "fabric.admin_workspaces", "workspace_observation")
+        reports = latest(tables["report_observation"], temporal, "report_key", assessment, cutoff, observation_table="report_observation")
+        models = latest(tables["semantic_model_observation"], temporal, "model_key", assessment, cutoff, observation_table="semantic_model_observation")
+        principals = latest(tables["directory_principal_observation"], temporal, "principal_key", assessment, cutoff, observation_table="directory_principal_observation")
         principal_ids = {row["principal_key"]: row for row in tables["directory_principal"]}
         shared = set()
         personal = set()
@@ -242,7 +309,22 @@ def main() -> int:
             if eligible(available, observed, cutoff):
                 freshness[row["model_id"]] = row
         refresh_by_model = {}
+        truncated_models = set()
         as_of = f"{assessment.isoformat()}T23:59:59Z"
+        model_native_ids = {row["model_id"] for row in tables["semantic_model"]}
+        latest_refresh_completeness = {}
+        for row in tables.get("completeness_record") or []:
+            if row.get("scope_kind") != "resource" or row.get("scope_key") not in model_native_ids:
+                continue
+            observed = observed_at(row, temporal)
+            available = row.get("evidence_availability_at") or (temporal.get(row.get("source_observation_id") or "") or {}).get("evidence_availability_at")
+            if not eligible(available, observed, cutoff):
+                continue
+            stamp = str(observed or available or "")
+            current = latest_refresh_completeness.get(row["scope_key"])
+            if current is None or stamp >= current[0]:
+                latest_refresh_completeness[row["scope_key"]] = (stamp, row.get("completeness_status"))
+        truncated_models = {model_id for model_id, (_stamp, status) in latest_refresh_completeness.items() if status in {"truncated", "partial", "incomplete"}}
         for row in tables["refresh_event"]:
             ended = row.get("ended_at") or row.get("started_at")
             if not eligible(row.get("evidence_availability_at"), ended, cutoff):
@@ -250,6 +332,8 @@ def main() -> int:
             ended_text = norm(ended)
             if ended_text and ended_text[:10] > assessment.isoformat():
                 continue
+            if row.get("completeness_status") in {"truncated", "partial", "incomplete"}:
+                truncated_models.add(row["model_id"])
             refresh_by_model.setdefault(row["model_id"], []).append(row)
         stale_num = stale_den = stale_unknown = 0
         stale_entities = {"numerator": set(), "denominator": set()}
@@ -260,7 +344,7 @@ def main() -> int:
             threshold = None if not req else req.get("required_freshness_hours")
             if dependent is False:
                 continue
-            if req is None or dependent is None or threshold is None or not events_r:
+            if model_id in truncated_models or req is None or dependent is None or threshold is None or not events_r:
                 stale_unknown += 1
                 continue
             successes = [row for row in events_r if row.get("refresh_status") == "Completed" and row.get("ended_at")]
@@ -326,30 +410,44 @@ def main() -> int:
         orphan_status = "insufficient" if orphan_unknown else ("not_applicable" if orphan_den == 0 else "available")
         orphan_actual = None if orphan_status != "available" else ratio(orphan_num, orphan_den)
 
-        latest_access = {}
         access_rows = []
+        assessment_stamps = {}
         for row in tables["workspace_role_assignment"]:
             observed = observed_at(row, temporal)
             available = row.get("evidence_availability_at") or (temporal.get(row.get("source_observation_id") or "") or {}).get("evidence_availability_at")
             if not eligible(available, observed, cutoff):
                 continue
             observed_day = day(observed)
-            if observed_day and observed_day > assessment:
+            if observed_day != assessment:
                 continue
             workspace_id = workspace_ids.get(row.get("workspace_key"))
-            stamp = str(observed or "")
-            if workspace_id not in latest_access or stamp > latest_access[workspace_id]:
-                latest_access[workspace_id] = stamp
+            source_id = row.get("source_id") or (temporal.get(row.get("source_observation_id") or "") or {}).get("source_id")
+            preference = 1 if source_id == "powerbi.workspace_access" else 0
+            current = assessment_stamps.get(workspace_id)
+            stamp = (str(observed or ""), preference)
+            if current is None or stamp > current:
+                assessment_stamps[workspace_id] = stamp
         for row in tables["workspace_role_assignment"]:
             observed = observed_at(row, temporal)
             available = row.get("evidence_availability_at") or (temporal.get(row.get("source_observation_id") or "") or {}).get("evidence_availability_at")
             workspace_id = workspace_ids.get(row.get("workspace_key"))
-            if latest_access.get(workspace_id) != str(observed or ""):
+            source_id = row.get("source_id") or (temporal.get(row.get("source_observation_id") or "") or {}).get("source_id")
+            preference = 1 if source_id == "powerbi.workspace_access" else 0
+            if assessment_stamps.get(workspace_id) != (str(observed or ""), preference):
                 continue
             if not eligible(available, observed, cutoff):
                 continue
             access_rows.append(row)
         access_present = {workspace_ids.get(row.get("workspace_key")) for row in access_rows}
+        for row in tables.get("completeness_record") or []:
+            if row.get("scope_kind") != "resource" or row.get("completeness_status") != "complete_empty":
+                continue
+            observed = observed_at(row, temporal)
+            available = row.get("evidence_availability_at") or (temporal.get(row.get("source_observation_id") or "") or {}).get("evidence_availability_at")
+            if not eligible(available, observed, cutoff):
+                continue
+            if day(observed) == assessment:
+                access_present.add(row.get("scope_key"))
 
         def exception_applies(workspace_id, exception_type):
             for row in tables["governance_exception"]:
@@ -497,7 +595,7 @@ def main() -> int:
                 bad += 1
                 compliance_entities["numerator"].add(workspace_id)
         compliance_status = "insufficient" if compliance_unknown else ("not_applicable" if compliance_den == 0 else "available")
-        compliance_actual = None if compliance_status != "available" else ratio(bad, compliance_den)
+        compliance_actual = None if compliance_status == "not_applicable" else ratio(bad, compliance_den)
 
         approved = {
             (row.get("workspace_id"), row.get("principal_id"))
@@ -537,7 +635,7 @@ def main() -> int:
                 sprawl += 1
                 elevated_entities["numerator"].add(workspace_id)
         elevated_status = "insufficient" if elevated_unknown else ("not_applicable" if elevated_den == 0 else "available")
-        elevated_actual = None if elevated_status != "available" else ratio(sprawl, elevated_den)
+        elevated_actual = None if elevated_status == "not_applicable" else ratio(sprawl, elevated_den)
 
         independent = {
             "unused_content_rate": (unused_num, unused_den, unused_actual, unused_status, unused_entities),
@@ -609,7 +707,7 @@ def main() -> int:
         "failures": failures,
         "method": "Independently authored Silver v2 historical selection and KPI evaluation. Gold v2 transform modules were not imported.",
     }
-    destination = PROJECT / "runtime" / "de07b-independent-validation.json"
+    destination = PROJECT / "runtime" / "de07b1-independent-validation.json"
     destination.write_text(json.dumps(payload, indent=2, default=str) + "\n", encoding="utf-8")
     print(json.dumps({"ok": payload["ok"], "result_count": payload["result_count"], "failure_count": payload["failure_count"]}, indent=2))
     if failures:

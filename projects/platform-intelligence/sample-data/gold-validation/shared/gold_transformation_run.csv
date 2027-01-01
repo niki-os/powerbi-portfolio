@@ -1,0 +1,2 @@
+gold_run_id,schema_version,transform_version,analytical_contract_version,business_rule_version,silver_schema_version,silver_transform_version,attribution_rule_version,baseline_id,mode,started_at,completed_at,run_status,assessment_count
+gv2-dba7a15b8e32c6b9,gold-schema-0,gold-v2-de07b1-1,gold-analytical-de07b1-1,kinfield-gold-rules-de07b1-1,silver-schema-0,silver-v2-de07a1-1,silver-attribution-de07a1-1,kinfield-gold-inventory-governance-validation-1,full,2027-01-01T19:14:40Z,2027-01-01T19:14:41Z,succeeded,4

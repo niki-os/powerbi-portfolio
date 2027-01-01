@@ -9,7 +9,7 @@ class QualityError(RuntimeError):
     pass
 
 
-def validate_tables(tables: dict[str, list[dict]]) -> dict:
+def validate_tables(tables: dict[str, list[dict]], expected_assessments: int | None = 8, expected_kpis: int | None = 56, require_august_pair: bool = True) -> dict:
     failures = []
     keys = {
         "gold_assessment_context": "assessment_key",
@@ -56,11 +56,11 @@ def validate_tables(tables: dict[str, list[dict]]) -> dict:
             if len(values) != len(set(values)):
                 failures.append(f"{name} primary key is not unique")
     assessments = {row["assessment_key"] for row in tables.get("gold_assessment_context") or []}
-    if len(assessments) != 8:
-        failures.append(f"expected 8 assessment identities, found {len(assessments)}")
+    if expected_assessments is not None and len(assessments) != expected_assessments:
+        failures.append(f"expected {expected_assessments} assessment identities, found {len(assessments)}")
     kpis = tables.get("fact_assessment_kpi") or []
-    if len(kpis) != 56:
-        failures.append(f"expected 56 KPI dispositions, found {len(kpis)}")
+    if expected_kpis is not None and len(kpis) != expected_kpis:
+        failures.append(f"expected {expected_kpis} KPI dispositions, found {len(kpis)}")
     for row in kpis:
         if row.get("assessment_key") not in assessments:
             failures.append("KPI assessment key is not in assessment context")
@@ -73,10 +73,11 @@ def validate_tables(tables: dict[str, list[dict]]) -> dict:
         if row.get("actual_value") is not None and denominator in {0, 0.0}:
             failures.append(f"{row.get('kpi_id')} reported an actual with a zero denominator")
             break
-    originals = [row for row in tables.get("gold_assessment_context") or [] if row.get("assessment_date") == "2026-08-31" and not row.get("is_restated")]
-    restated = [row for row in tables.get("gold_assessment_context") or [] if row.get("assessment_date") == "2026-08-31" and row.get("is_restated")]
-    if len(originals) != 1 or len(restated) != 1:
-        failures.append("original and restated August assessments are not both present")
+    if require_august_pair:
+        originals = [row for row in tables.get("gold_assessment_context") or [] if row.get("assessment_date") == "2026-08-31" and not row.get("is_restated")]
+        restated = [row for row in tables.get("gold_assessment_context") or [] if row.get("assessment_date") == "2026-08-31" and row.get("is_restated")]
+        if len(originals) != 1 or len(restated) != 1:
+            failures.append("original and restated August assessments are not both present")
     isolated = {"gold_date", "gold_transformation_run", "gold_business_rule_version"}
     for name in IMPLEMENTED_TABLES + IMPLEMENTED_VIEWS:
         if name in isolated:

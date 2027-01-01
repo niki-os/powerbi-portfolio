@@ -1,2 +1,2 @@
 rule_version_id,policy_version,unused_definition_version,taxonomy_version,attribution_rule_version,analytical_contract_version,unused_observation_days,access_missing_limit,max_direct_users,required_workspace_tag
-kinfield-gold-rules-de07b-1,kinfield-policy-1,kinfield-unused-2,kinfield-activity-ops-1,silver-attribution-de07a1-1,gold-analytical-de07b-1,90,0.1,8,Kinfield-Governed
+kinfield-gold-rules-de07b1-1,kinfield-policy-1,kinfield-unused-2,kinfield-activity-ops-1,silver-attribution-de07a1-1,gold-analytical-de07b1-1,90,0.1,8,Kinfield-Governed

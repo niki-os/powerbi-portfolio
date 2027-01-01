@@ -18,13 +18,19 @@ from platform_intelligence.gold_v2 import (
 )
 from platform_intelligence.gold_v2.identity import assessment_key, gold_key
 from platform_intelligence.gold_v2.selection import (
+    COMPLETE_STATUSES,
+    FALLBACK_ACCESS_SOURCE,
+    PREFERRED_ACCESS_SOURCE,
+    coverage_complete,
     effective_on,
     eligible_rows,
     event_in_period,
     evidence_eligible,
     hours_between,
     latest_as_of,
+    observation_age_days,
     observation_time,
+    provenance_json,
 )
 from platform_intelligence.gold_v2.timeutil import date_text, end_of_day, parse_date, parse_timestamp
 
@@ -85,6 +91,35 @@ def _tag_present(tags, required: str) -> bool | None:
     except (ValueError, SyntaxError):
         return required in text
     return False
+
+
+def _provenance_fields(row: dict) -> dict:
+    provenance = row.get("_attribute_provenance") or {}
+    carried = any(item.get("carried_forward") for item in provenance.values())
+    statuses = {item.get("confirmation_status") for item in provenance.values()}
+    if statuses and statuses <= {"confirmed", "confirmed_null"}:
+        confirmation = "confirmed"
+    elif carried:
+        confirmation = "last_known"
+    elif "unknown" in statuses:
+        confirmation = "unknown"
+    else:
+        confirmation = "last_known" if provenance else "unknown"
+    reasons = sorted({item.get("selection_reason") for item in provenance.values() if item.get("selection_reason")})
+    return {
+        "selection_reason": ",".join(reasons) if reasons else "latest_eligible_observation",
+        "attribute_carried_forward": carried,
+        "attribute_confirmation_status": confirmation,
+        "attribute_provenance": provenance_json(provenance),
+    }
+
+
+def _source_id(row: dict, temporal_row: dict | None) -> str | None:
+    return row.get("source_id") or (temporal_row or {}).get("source_id")
+
+
+def _completeness(row: dict, temporal_row: dict | None) -> str:
+    return str(row.get("completeness_status") or (temporal_row or {}).get("completeness_status") or "unknown")
 
 
 def _bucket(days: int | None) -> str | None:
@@ -261,18 +296,24 @@ def build_tables(silver: dict, config: dict, baseline: str, run_id: str) -> dict
             assessment,
             cutoff,
             prefer_source="fabric.admin_workspaces",
+            observation_table="workspace_observation",
         )
-        reports_as_of = latest_as_of(tables["report_observation"], temporal, "report_key", assessment, cutoff)
-        models_as_of = latest_as_of(tables["semantic_model_observation"], temporal, "model_key", assessment, cutoff)
-        principals_as_of = latest_as_of(tables["directory_principal_observation"], temporal, "principal_key", assessment, cutoff)
-        capacities_as_of = latest_as_of(tables["capacity_observation"], temporal, "capacity_key", assessment, cutoff)
-        gateways_as_of = latest_as_of(tables["gateway_observation"], temporal, "gateway_key", assessment, cutoff)
+        reports_as_of = latest_as_of(tables["report_observation"], temporal, "report_key", assessment, cutoff, observation_table="report_observation")
+        models_as_of = latest_as_of(tables["semantic_model_observation"], temporal, "model_key", assessment, cutoff, observation_table="semantic_model_observation")
+        principals_as_of = latest_as_of(tables["directory_principal_observation"], temporal, "principal_key", assessment, cutoff, observation_table="directory_principal_observation")
+        capacities_as_of = latest_as_of(tables["capacity_observation"], temporal, "capacity_key", assessment, cutoff, observation_table="capacity_observation")
+        gateways_as_of = latest_as_of(tables["gateway_observation"], temporal, "gateway_key", assessment, cutoff, observation_table="gateway_observation")
 
         workspace_dim = {}
         for key, row in workspaces_as_of.items():
             workspace_id = workspace_ids.get(key) or row.get("workspace_id")
             temporal_row = temporal.get(row.get("source_observation_id") or "")
-            classification = "personal" if row.get("workspace_type") == "Personal" else "shared"
+            if row.get("workspace_type") in {None, ""}:
+                classification = "unknown"
+            elif row.get("workspace_type") == "Personal":
+                classification = "personal"
+            else:
+                classification = "shared"
             if row.get("workspace_state") == "Deleted":
                 classification = "deleted"
             dim = {
@@ -292,6 +333,7 @@ def build_tables(silver: dict, config: dict, baseline: str, run_id: str) -> dict
                 "evidence_availability_at": row.get("evidence_availability_at"),
                 "evidence_status": "available",
                 "source_authority": "workspace_observation",
+                **_provenance_fields(row),
             }
             out["dim_workspace_as_of"].append(dim)
             workspace_dim[workspace_id] = dim
@@ -313,6 +355,7 @@ def build_tables(silver: dict, config: dict, baseline: str, run_id: str) -> dict
                 "source_observation_id": row.get("source_observation_id"),
                 "source_observation_time": observation_time(row, temporal_row),
                 "evidence_status": "available" if report_id else "insufficient",
+                **_provenance_fields(row),
             }
             out["dim_content_as_of"].append(dim)
             if report_id:
@@ -335,6 +378,7 @@ def build_tables(silver: dict, config: dict, baseline: str, run_id: str) -> dict
                 "source_observation_id": row.get("source_observation_id"),
                 "source_observation_time": observation_time(row, temporal_row),
                 "evidence_status": "available" if model_id else "insufficient",
+                **_provenance_fields(row),
             }
             out["dim_semantic_model_as_of"].append(dim)
             if model_id:
@@ -355,6 +399,7 @@ def build_tables(silver: dict, config: dict, baseline: str, run_id: str) -> dict
                 "account_enabled": row.get("account_enabled"),
                 "source_observation_id": row.get("source_observation_id"),
                 "evidence_status": "available" if principal_id else "insufficient",
+                **_provenance_fields(row),
             }
             out["dim_principal_as_of"].append(dim)
             if principal_id:
@@ -372,6 +417,7 @@ def build_tables(silver: dict, config: dict, baseline: str, run_id: str) -> dict
                     "sku_name": row.get("sku_name"),
                     "capacity_state": row.get("capacity_state"),
                     "evidence_status": "available",
+                    **_provenance_fields(row),
                 }
             )
         for key, row in gateways_as_of.items():
@@ -385,6 +431,7 @@ def build_tables(silver: dict, config: dict, baseline: str, run_id: str) -> dict
                     "gateway_name": row.get("gateway_name"),
                     "gateway_status": row.get("gateway_status"),
                     "evidence_status": "available",
+                    **_provenance_fields(row),
                 }
             )
 
@@ -423,7 +470,6 @@ def build_tables(silver: dict, config: dict, baseline: str, run_id: str) -> dict
         for model_id, dim in model_dim.items():
             content_items.append(("semantic_model", model_id, dim.get("workspace_id"), dim.get("model_name")))
 
-        coverage_ok_90 = True
         window_start = assessment - timedelta(days=unused_days - 1)
         coverage_by_day = {}
         for row in coverage_rows:
@@ -434,13 +480,7 @@ def build_tables(silver: dict, config: dict, baseline: str, run_id: str) -> dict
             if not evidence_eligible(available, observed, cutoff):
                 continue
             coverage_by_day[day] = row
-        cursor = window_start
-        while cursor <= assessment:
-            row = coverage_by_day.get(cursor.isoformat())
-            if not row or row.get("coverage_status") not in {"complete", "complete_empty"}:
-                coverage_ok_90 = False
-                break
-            cursor += timedelta(days=1)
+        coverage_ok_90 = coverage_complete(coverage_by_day, window_start, assessment)
 
         eligible_events = []
         for event in tables["activity_event"]:
@@ -578,6 +618,29 @@ def build_tables(silver: dict, config: dict, baseline: str, run_id: str) -> dict
             unused_eligible = False
             reason = None
             inact_status = "available"
+            last_day = parse_date(last) if last else None
+            coverage_after = False
+            reference_kind = "unknown"
+            if last_day:
+                coverage_after = coverage_complete(coverage_by_day, last_day, assessment)
+                reference_kind = "last_qualifying_consumption"
+                if coverage_after and not unresolved:
+                    inactivity_days = (assessment - last_day).days
+                    evidence_class_inact = "exact"
+                    bucket = _bucket(inactivity_days)
+                else:
+                    lower_bound = (assessment - last_day).days
+                    evidence_class_inact = "bounded"
+            elif created_day is not None:
+                coverage_after = coverage_complete(coverage_by_day, created_day, assessment)
+                if coverage_after and not unresolved:
+                    inactivity_days = age
+                    evidence_class_inact = "exact"
+                    bucket = _bucket(inactivity_days)
+                    reference_kind = "creation"
+                else:
+                    evidence_class_inact = "unknown"
+                    reference_kind = "unknown_creation_or_coverage"
             if not historically_eligible:
                 usage = "outside_scope" if exclusion == "historically_deleted" else "insufficient_evidence"
                 reason = exclusion
@@ -593,53 +656,22 @@ def build_tables(silver: dict, config: dict, baseline: str, run_id: str) -> dict
             elif age is not None and age < unused_days:
                 usage = "new_content"
                 reason = "new_content"
-                if last:
-                    last_day = parse_date(last)
-                    inactivity_days = (assessment - last_day).days if last_day else None
-                    evidence_class_inact = "exact"
-                    bucket = _bucket(inactivity_days)
-                elif coverage_ok_90:
-                    inactivity_days = age
-                    evidence_class_inact = "exact"
-                    bucket = _bucket(inactivity_days)
-                else:
-                    evidence_class_inact = "unknown"
-                    inact_status = "incomplete"
             elif not coverage_ok_90:
                 usage = "insufficient_evidence"
                 reason = "incomplete_activity_window"
                 inact_status = "insufficient"
-                if last:
-                    last_day = parse_date(last)
-                    lower_bound = (assessment - last_day).days if last_day else None
-                    evidence_class_inact = "bounded"
-                else:
-                    evidence_class_inact = "unknown"
             elif unresolved and not last:
                 usage = "insufficient_evidence"
                 reason = "unresolved_attribution"
                 inact_status = "insufficient"
-                evidence_class_inact = "unknown"
             else:
                 unused_eligible = True
                 if last:
-                    last_day = parse_date(last)
-                    inactivity_days = (assessment - last_day).days if last_day else None
-                    evidence_class_inact = "exact"
-                    bucket = _bucket(inactivity_days)
-                    unused_flag = inactivity_days is not None and inactivity_days >= unused_days
-                    # Official unused KPI: no qualifying consumption in the 90-day window, not merely inactivity age.
-                    window_used = False
-                    last_day = parse_date(last)
-                    if last_day and window_start <= last_day <= assessment:
-                        window_used = True
+                    window_used = bool(last_day and window_start <= last_day <= assessment)
                     unused_flag = not window_used
                     usage = "eligible_unused" if unused_flag else "eligible_used"
                     reason = "no_qualifying_consumption" if unused_flag else "qualifying_consumption"
                 else:
-                    inactivity_days = age
-                    evidence_class_inact = "exact"
-                    bucket = _bucket(inactivity_days)
                     unused_flag = True
                     usage = "eligible_unused"
                     reason = "no_qualifying_consumption"
@@ -655,11 +687,13 @@ def build_tables(silver: dict, config: dict, baseline: str, run_id: str) -> dict
                 "activity_coverage_start": window_start.isoformat(),
                 "activity_coverage_end": assessment.isoformat(),
                 "coverage_complete_90d": coverage_ok_90,
+                "coverage_complete_after_consumption": coverage_after,
                 "unresolved_attribution_exposure": unresolved,
                 "inactivity_days": inactivity_days,
                 "inactivity_lower_bound_days": lower_bound,
                 "inactivity_evidence_classification": evidence_class_inact,
                 "inactivity_bucket": bucket if evidence_class_inact == "exact" else None,
+                "inactivity_reference_kind": reference_kind,
                 "usage_classification": usage,
                 "unused_90d_flag": unused_flag,
                 "unused_kpi_eligible": unused_eligible,
@@ -798,10 +832,8 @@ def build_tables(silver: dict, config: dict, baseline: str, run_id: str) -> dict
                         row["no_active_employee_owner"] = summary["no_active_employee_owner"]
             ownership_summary[artifact_id] = {**summary, "item_type": item_type, "workspace_id": workspace_id, "eligible": eligible}
 
-        access_as_of = latest_as_of(tables["workspace_role_assignment"], temporal, "role_assignment_id", assessment, cutoff)
-        # Role assignment ids are unique per observation; select latest snapshot per workspace instead.
-        access_by_workspace_obs: dict[str, list[dict]] = {}
-        latest_access_time: dict[str, str] = {}
+        access_groups: dict[tuple, list[dict]] = {}
+        access_meta: dict[tuple, dict] = {}
         for row in tables["workspace_role_assignment"]:
             temporal_row = temporal.get(row.get("source_observation_id") or "")
             observed = observation_time(row, temporal_row)
@@ -811,38 +843,94 @@ def build_tables(silver: dict, config: dict, baseline: str, run_id: str) -> dict
                 continue
             workspace_id = workspace_ids.get(row.get("workspace_key"))
             stamp = str(observed or "")
-            current = latest_access_time.get(workspace_id)
-            if current is None or stamp > current:
-                latest_access_time[workspace_id] = stamp
-        access_present = set()
-        access_rows_selected = []
-        for row in tables["workspace_role_assignment"]:
+            source_id = _source_id(row, temporal_row) or PREFERRED_ACCESS_SOURCE
+            key = (workspace_id, stamp, source_id)
+            access_groups.setdefault(key, []).append(row)
+            access_meta[key] = {
+                "observed": observed,
+                "source_id": source_id,
+                "completeness": _completeness(row, temporal_row),
+                "available": row.get("evidence_availability_at") or (temporal_row or {}).get("evidence_availability_at"),
+                "observation_id": row.get("source_observation_id"),
+            }
+        completeness_by_workspace: dict[str, list[dict]] = {}
+        for row in tables.get("completeness_record") or []:
+            if row.get("scope_kind") not in {"resource", "relationship"}:
+                continue
             temporal_row = temporal.get(row.get("source_observation_id") or "")
             observed = observation_time(row, temporal_row)
-            workspace_id = workspace_ids.get(row.get("workspace_key"))
-            if latest_access_time.get(workspace_id) != str(observed or ""):
-                continue
             if not evidence_eligible(row.get("evidence_availability_at"), observed, cutoff):
                 continue
-            access_present.add(workspace_id)
-            fact = {
-                **common,
-                "access_fact_id": gold_key(ctx["assessment_key"], row.get("role_assignment_id")),
-                "workspace_id": workspace_id,
-                "principal_id": row.get("principal_id"),
-                "principal_type": row.get("principal_type"),
-                "workspace_role": row.get("workspace_role"),
-                "assignment_type": "workspace_role",
-                "direct_assignment": row.get("principal_type") == "User",
-                "source_observation_id": row.get("source_observation_id"),
-                "source_observation_time": observed,
-                "assignment_completeness": row.get("completeness_status") or "complete",
-                "evidence_status": "available",
+            if observed and parse_date(observed) and parse_date(observed) > assessment:
+                continue
+            completeness_by_workspace.setdefault(row.get("scope_key"), []).append({**row, "_observed": observed, "_source_id": _source_id(row, temporal_row)})
+
+        def _pick_collection(workspace_id: str, require_assessment_date: bool) -> dict | None:
+            candidates = []
+            for (ws, stamp, source_id), rows in access_groups.items():
+                if ws != workspace_id:
+                    continue
+                observed_day = parse_date(stamp)
+                if require_assessment_date and observed_day != assessment:
+                    continue
+                preference = 2 if source_id == PREFERRED_ACCESS_SOURCE else (1 if source_id == FALLBACK_ACCESS_SOURCE else 0)
+                candidates.append((stamp, preference, source_id, rows, access_meta[(ws, stamp, source_id)]))
+            empty_candidates = []
+            for item in completeness_by_workspace.get(workspace_id) or []:
+                observed_day = parse_date(item.get("_observed"))
+                if require_assessment_date and observed_day != assessment:
+                    continue
+                if item.get("completeness_status") not in {"complete_empty", "unauthorized", "failed", "missing", "partial"}:
+                    continue
+                preference = 2 if item.get("_source_id") == PREFERRED_ACCESS_SOURCE else 1
+                empty_candidates.append((str(item.get("_observed") or ""), preference, item))
+            if not candidates and not empty_candidates:
+                return None
+            if candidates:
+                chosen = sorted(candidates, key=lambda item: (item[0], item[1], item[2]), reverse=True)[0]
+                return {
+                    "kind": "assignments",
+                    "rows": chosen[3],
+                    "observed": chosen[4]["observed"],
+                    "source_id": chosen[2],
+                    "completeness": chosen[4]["completeness"],
+                    "available": chosen[4]["available"],
+                    "observation_id": chosen[4]["observation_id"],
+                }
+            chosen_empty = sorted(empty_candidates, key=lambda item: (item[0], item[1]), reverse=True)[0][2]
+            return {
+                "kind": "empty_or_unavailable",
+                "rows": [],
+                "observed": chosen_empty.get("_observed"),
+                "source_id": chosen_empty.get("_source_id"),
+                "completeness": chosen_empty.get("completeness_status"),
+                "available": chosen_empty.get("evidence_availability_at"),
+                "observation_id": chosen_empty.get("source_observation_id"),
             }
-            access_rows_selected.append(fact)
-            out["fact_workspace_access_state"].append(fact)
+
+        access_present = set()
+        access_rows_selected = []
+        last_known_by_ws = {}
+        confirmed_by_ws = {}
         for workspace_id, dim in workspace_dim.items():
-            if workspace_id not in access_present:
+            last_known = _pick_collection(workspace_id, False)
+            confirmed = _pick_collection(workspace_id, True)
+            last_known_by_ws[workspace_id] = last_known
+            confirmed_by_ws[workspace_id] = confirmed
+            confirmed_complete = bool(
+                confirmed
+                and confirmed.get("completeness") in COMPLETE_STATUSES
+                and confirmed.get("kind") in {"assignments", "empty_or_unavailable"}
+                and confirmed.get("completeness") != "partial"
+            )
+            if confirmed_complete and confirmed.get("completeness") in COMPLETE_STATUSES:
+                access_present.add(workspace_id)
+            collections = []
+            if last_known:
+                collections.append(("last_known", last_known, False, confirmed_complete and last_known.get("observation_id") == (confirmed or {}).get("observation_id")))
+            if confirmed and (not last_known or confirmed.get("observation_id") != last_known.get("observation_id")):
+                collections.append(("assessment_confirmed", confirmed, True, True))
+            if not collections:
                 out["fact_workspace_access_state"].append(
                     {
                         **common,
@@ -857,8 +945,116 @@ def build_tables(silver: dict, config: dict, baseline: str, run_id: str) -> dict
                         "source_observation_time": None,
                         "assignment_completeness": "missing",
                         "evidence_status": "unavailable",
+                        "assessment_timestamp": ctx["assessment_date"],
+                        "evidence_availability_at": None,
+                        "effective_start": None,
+                        "effective_end": None,
+                        "observation_age_days": None,
+                        "last_known_state": False,
+                        "assessment_confirmed_state": False,
+                        "assessment_evidence_status": "missing",
+                        "assessment_eligibility": False,
+                        "selection_reason": "no_eligible_access_observation",
+                        "completeness_status": "missing",
+                        "evidence_insufficiency_reason": "missing_access_extract",
                     }
                 )
+                continue
+            if last_known and not confirmed_complete:
+                out["fact_workspace_access_state"].append(
+                    {
+                        **common,
+                        "access_fact_id": gold_key(ctx["assessment_key"], workspace_id, "unconfirmed_assessment_access"),
+                        "workspace_id": workspace_id,
+                        "principal_id": None,
+                        "principal_type": None,
+                        "workspace_role": None,
+                        "assignment_type": "missing_assessment_extract",
+                        "direct_assignment": False,
+                        "source_observation_id": None if not confirmed else confirmed.get("observation_id"),
+                        "source_observation_time": None if not last_known else last_known.get("observed"),
+                        "assignment_completeness": "missing",
+                        "evidence_status": "unavailable",
+                        "assessment_timestamp": ctx["assessment_date"],
+                        "evidence_availability_at": None if not last_known else last_known.get("available"),
+                        "effective_start": None,
+                        "effective_end": None,
+                        "observation_age_days": observation_age_days(None if not last_known else last_known.get("observed"), assessment),
+                        "last_known_state": True,
+                        "assessment_confirmed_state": False,
+                        "assessment_evidence_status": "unconfirmed",
+                        "assessment_eligibility": False,
+                        "selection_reason": "last_known_observation_does_not_confirm_assessment_state",
+                        "completeness_status": None if not last_known else last_known.get("completeness"),
+                        "evidence_insufficiency_reason": "missing_assessment_date_access_extract",
+                    }
+                )
+            for role_name, collection, is_confirmed_collection, also_confirmed in collections:
+                rows = collection.get("rows") or []
+                confirmed_flag = bool(confirmed_complete and (is_confirmed_collection or also_confirmed or collection.get("observation_id") == (confirmed or {}).get("observation_id")))
+                if not rows:
+                    fact = {
+                        **common,
+                        "access_fact_id": gold_key(ctx["assessment_key"], workspace_id, role_name, collection.get("observation_id") or "empty"),
+                        "workspace_id": workspace_id,
+                        "principal_id": None,
+                        "principal_type": None,
+                        "workspace_role": None,
+                        "assignment_type": "complete_empty" if collection.get("completeness") == "complete_empty" else collection.get("completeness") or "unavailable",
+                        "direct_assignment": False,
+                        "source_observation_id": collection.get("observation_id"),
+                        "source_observation_time": collection.get("observed"),
+                        "assignment_completeness": collection.get("completeness"),
+                        "evidence_status": "available" if collection.get("completeness") == "complete_empty" else "unavailable",
+                        "assessment_timestamp": ctx["assessment_date"],
+                        "evidence_availability_at": collection.get("available"),
+                        "effective_start": None,
+                        "effective_end": None,
+                        "observation_age_days": observation_age_days(collection.get("observed"), assessment),
+                        "last_known_state": role_name == "last_known" or collection.get("observation_id") == (last_known or {}).get("observation_id"),
+                        "assessment_confirmed_state": confirmed_flag,
+                        "assessment_evidence_status": "confirmed" if confirmed_flag else "unconfirmed",
+                        "assessment_eligibility": confirmed_flag,
+                        "selection_reason": "assessment_date_complete_empty" if collection.get("completeness") == "complete_empty" and confirmed_flag else "last_known_or_unavailable_collection",
+                        "completeness_status": collection.get("completeness"),
+                        "evidence_insufficiency_reason": None if confirmed_flag else "assessment_access_not_confirmed",
+                    }
+                    out["fact_workspace_access_state"].append(fact)
+                    if confirmed_flag:
+                        access_rows_selected.append(fact)
+                    continue
+                for row in rows:
+                    temporal_row = temporal.get(row.get("source_observation_id") or "")
+                    observed = observation_time(row, temporal_row)
+                    fact = {
+                        **common,
+                        "access_fact_id": gold_key(ctx["assessment_key"], row.get("role_assignment_id"), role_name),
+                        "workspace_id": workspace_id,
+                        "principal_id": row.get("principal_id"),
+                        "principal_type": row.get("principal_type"),
+                        "workspace_role": row.get("workspace_role"),
+                        "assignment_type": "workspace_role",
+                        "direct_assignment": row.get("principal_type") == "User",
+                        "source_observation_id": row.get("source_observation_id"),
+                        "source_observation_time": observed,
+                        "assignment_completeness": row.get("completeness_status") or collection.get("completeness") or "complete",
+                        "evidence_status": "available",
+                        "assessment_timestamp": ctx["assessment_date"],
+                        "evidence_availability_at": row.get("evidence_availability_at") or collection.get("available"),
+                        "effective_start": None,
+                        "effective_end": None,
+                        "observation_age_days": observation_age_days(observed, assessment),
+                        "last_known_state": collection.get("observation_id") == (last_known or {}).get("observation_id"),
+                        "assessment_confirmed_state": confirmed_flag,
+                        "assessment_evidence_status": "confirmed" if confirmed_flag else "last_known_unconfirmed",
+                        "assessment_eligibility": confirmed_flag,
+                        "selection_reason": "assessment_date_complete_snapshot" if confirmed_flag else "latest_eligible_observation_last_known",
+                        "completeness_status": collection.get("completeness"),
+                        "evidence_insufficiency_reason": None if confirmed_flag else "missing_assessment_date_access_extract",
+                    }
+                    out["fact_workspace_access_state"].append(fact)
+                    if confirmed_flag:
+                        access_rows_selected.append(fact)
 
         permission_rows = []
         permission_items = set()
@@ -895,6 +1091,8 @@ def build_tables(silver: dict, config: dict, baseline: str, run_id: str) -> dict
                         artifact_id = model.get("model_id")
                         break
             workspace_id = row.get("workspace_id") or workspace_ids.get(row.get("workspace_id"))
+            observed_day = parse_date(observed)
+            confirmed_permission = bool(observed_day == assessment and (row.get("completeness_status") in COMPLETE_STATUSES or row.get("observation_kind") == "empty"))
             fact = {
                 **common,
                 "permission_fact_id": gold_key(ctx["assessment_key"], row.get("permission_assignment_id")),
@@ -907,6 +1105,12 @@ def build_tables(silver: dict, config: dict, baseline: str, run_id: str) -> dict
                 "effective_to": date_text(row.get("effective_to")),
                 "evidence_status": "complete_empty" if row.get("observation_kind") == "empty" else "available",
                 "source_observation_id": row.get("source_observation_id"),
+                "source_observation_time": observed,
+                "last_known_state": True,
+                "assessment_confirmed_state": confirmed_permission,
+                "assessment_evidence_status": "confirmed" if confirmed_permission else "last_known",
+                "selection_reason": "effective_dated_permission_last_known" if not confirmed_permission else "assessment_date_permission_observation",
+                "completeness_status": row.get("completeness_status") or "complete",
             }
             permission_rows.append(fact)
             out["fact_item_permission_state"].append(fact)
@@ -961,14 +1165,32 @@ def build_tables(silver: dict, config: dict, baseline: str, run_id: str) -> dict
             )
 
         approved_admins = []
+        registry_observations = []
         for row in tables["approved_external_admin"]:
             temporal_row = temporal.get(row.get("source_observation_id") or "")
             observed = observation_time(row, temporal_row)
             if not evidence_eligible(row.get("evidence_availability_at"), observed, cutoff):
                 continue
+            registry_observations.append((str(observed or ""), _completeness(row, temporal_row), row))
             if not effective_on(row.get("effective_from"), row.get("effective_to"), assessment):
                 continue
             approved_admins.append(row)
+        registry_complete = False
+        registry_records = []
+        for row in tables.get("completeness_record") or []:
+            if row.get("scope_key") != "supplementary.approved_external_admins":
+                continue
+            temporal_row = temporal.get(row.get("source_observation_id") or "")
+            observed = observation_time(row, temporal_row)
+            if not evidence_eligible(row.get("evidence_availability_at"), observed, cutoff):
+                continue
+            registry_records.append((str(observed or row.get("evidence_availability_at") or ""), row))
+        if registry_records:
+            latest_record = sorted(registry_records, key=lambda item: item[0], reverse=True)[0][1]
+            registry_complete = latest_record.get("completeness_status") in COMPLETE_STATUSES
+        elif registry_observations:
+            latest_registry = sorted(registry_observations, key=lambda item: item[0], reverse=True)[0]
+            registry_complete = latest_registry[1] in COMPLETE_STATUSES
 
         freshness_reqs = {}
         for row in tables["freshness_requirement"]:
@@ -994,6 +1216,26 @@ def build_tables(silver: dict, config: dict, baseline: str, run_id: str) -> dict
             )
 
         refresh_by_model: dict[str, list[dict]] = {}
+        truncated_models: set[str] = set()
+        refresh_completeness: dict[str, tuple[str, str]] = {}
+        model_native_ids = {row["model_id"] for row in tables["semantic_model"]}
+        for row in tables.get("completeness_record") or []:
+            if row.get("scope_kind") != "resource":
+                continue
+            temporal_row = temporal.get(row.get("source_observation_id") or "")
+            observed = observation_time(row, temporal_row)
+            if not evidence_eligible(row.get("evidence_availability_at"), observed, cutoff):
+                continue
+            model_id = row.get("scope_key")
+            if not model_id or model_id not in model_native_ids:
+                continue
+            stamp = str(observed or row.get("evidence_availability_at") or "")
+            current = refresh_completeness.get(model_id)
+            if current is None or stamp >= current[0]:
+                refresh_completeness[model_id] = (stamp, str(row.get("completeness_status") or "unknown"))
+        for model_id, (_stamp, status) in refresh_completeness.items():
+            if status in {"truncated", "partial", "incomplete"}:
+                truncated_models.add(model_id)
         for row in tables["refresh_event"]:
             temporal_row = temporal.get(row.get("source_observation_id") or "")
             observed = row.get("ended_at") or row.get("started_at") or observation_time(row, temporal_row)
@@ -1002,6 +1244,8 @@ def build_tables(silver: dict, config: dict, baseline: str, run_id: str) -> dict
             ended = parse_timestamp(row.get("ended_at") or row.get("started_at"))
             if ended and ended > as_of:
                 continue
+            if row.get("completeness_status") in {"truncated", "partial", "incomplete"}:
+                truncated_models.add(row["model_id"])
             refresh_by_model.setdefault(row["model_id"], []).append(row)
 
         bindings_as_of = []
@@ -1049,6 +1293,10 @@ def build_tables(silver: dict, config: dict, baseline: str, run_id: str) -> dict
             elif dependent is False:
                 classification = "refresh_not_required"
                 reason = "not_refresh_dependent"
+            elif model_id in truncated_models:
+                classification = "truncated_refresh_history"
+                status = "insufficient"
+                reason = "truncated_refresh_history"
             elif not events:
                 classification = "missing_refresh_history"
                 status = "insufficient"
@@ -1190,6 +1438,7 @@ def build_tables(silver: dict, config: dict, baseline: str, run_id: str) -> dict
         # Workspace governance
         shared_workspaces = [dim for dim in workspace_dim.values() if dim["workspace_classification"] == "shared"]
         personal_workspaces = [dim for dim in workspace_dim.values() if dim["workspace_classification"] == "personal"]
+        unknown_workspaces = [dim for dim in workspace_dim.values() if dim["workspace_classification"] == "unknown"]
 
         violating = eligible = excluded = unknown = 0
         missing_access_shared = 0
@@ -1230,7 +1479,9 @@ def build_tables(silver: dict, config: dict, baseline: str, run_id: str) -> dict
             kpi_results.append(_kpi(common, "individual_access_policy_violation_rate", "available", _ratio(violating, eligible), violating, eligible, eligible, excluded, unknown, _ratio(eligible, eligible + unknown) or 0.0, True, f"max_direct_users={max_direct}"))
 
         shared_count = eligible = excluded = unknown = 0
-        if not personal_workspaces:
+        if unknown_workspaces and not personal_workspaces:
+            kpi_results.append(_kpi(common, "personal_workspace_sharing_rate", "insufficient", None, 0, 0, 0, 0, len(unknown_workspaces), 0.0, False, "unknown_personal_workspace_population"))
+        elif not personal_workspaces:
             kpi_results.append(_kpi(common, "personal_workspace_sharing_rate", "not_applicable", None, 0, 0, 0, 0, 0, 1.0, False, "no_personal_workspaces"))
         else:
             for dim in personal_workspaces:
@@ -1364,6 +1615,10 @@ def build_tables(silver: dict, config: dict, baseline: str, run_id: str) -> dict
                         authorization = "unknown_authorization"
                         unknown_approval = True
                         approval_status = registry.get("approval_status")
+                    elif not registry_complete:
+                        authorization = "unknown_authorization"
+                        unknown_approval = True
+                        approval_status = None
                     else:
                         authorization = "confirmed_unauthorized"
                         approval_status = None
@@ -1389,7 +1644,7 @@ def build_tables(silver: dict, config: dict, baseline: str, run_id: str) -> dict
                         external_facts_written.add(fact_id)
                     if authorization == "confirmed_unauthorized":
                         unnecessary += 1
-                        add_contrib("elevated_access_sprawl", admin.get("principal_id"), "principal", "diagnostic", "unapproved_guest_admin")
+                        add_contrib("elevated_access_sprawl", f"{workspace_id}:{admin.get('principal_id')}", "principal", "diagnostic", "unapproved_guest_admin")
                     elif authorization == "unknown_authorization":
                         unknown_approval = True
                 elif principal and principal.get("user_type") == "Member":
@@ -1510,6 +1765,10 @@ def build_tables(silver: dict, config: dict, baseline: str, run_id: str) -> dict
                     "content_age_days": row["content_age_days"],
                     "last_qualifying_consumption_at": row["last_qualifying_consumption_at"],
                     "inactivity_days": row["inactivity_days"],
+                    "inactivity_lower_bound_days": row.get("inactivity_lower_bound_days"),
+                    "inactivity_evidence_classification": row.get("inactivity_evidence_classification"),
+                    "coverage_complete_90d": row.get("coverage_complete_90d"),
+                    "coverage_complete_after_consumption": row.get("coverage_complete_after_consumption"),
                     "usage_classification": row["usage_classification"],
                     "unused_kpi_eligible": row["unused_kpi_eligible"],
                     "unused_90d_flag": row["unused_90d_flag"],
@@ -1546,6 +1805,10 @@ def build_tables(silver: dict, config: dict, baseline: str, run_id: str) -> dict
                     "direct_assignment": row["direct_assignment"],
                     "assignment_completeness": row["assignment_completeness"],
                     "evidence_status": row["evidence_status"],
+                    "last_known_state": row.get("last_known_state"),
+                    "assessment_confirmed_state": row.get("assessment_confirmed_state"),
+                    "assessment_eligibility": row.get("assessment_eligibility"),
+                    "selection_reason": row.get("selection_reason"),
                 }
             )
         for row in exception_facts:

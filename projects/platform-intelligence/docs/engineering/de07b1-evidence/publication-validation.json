@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "historical": {
+    "ok": true,
+    "failures": [],
+    "kpi_rows": 56,
+    "gold_run_id": "gv2-aaf235276ef07a09",
+    "baseline_id": "kinfield-evidence-4",
+    "candidate_status": "parallel_gold_v2_migration_candidate"
+  },
+  "fixture": {
+    "ok": true,
+    "failures": [],
+    "kpi_rows": 28,
+    "gold_run_id": "gv2-dba7a15b8e32c6b9",
+    "baseline_id": "kinfield-gold-inventory-governance-validation-1",
+    "candidate_status": "parallel_gold_v2_migration_candidate"
+  },
+  "summary": "Published historical and fixture Gold samples match their manifests and remain labeled parallel migration candidates."
+}

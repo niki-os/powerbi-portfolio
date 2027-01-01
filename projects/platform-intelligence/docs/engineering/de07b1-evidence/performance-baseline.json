@@ -1,0 +1,65 @@
+{
+  "silver_input": {
+    "files": 86,
+    "bytes": 11047196,
+    "rows": 205000
+  },
+  "gold_output": {
+    "files": 30,
+    "bytes": 10178367,
+    "rows": 212045
+  },
+  "historical_assessment_count": 8,
+  "canonical_activity_events": 19997,
+  "gold_attribution_rows": 204676,
+  "transformation_seconds": 26.982,
+  "gold_output_rows": {
+    "dim_capacity_as_of": 32,
+    "dim_content_as_of": 277,
+    "dim_gateway_as_of": 16,
+    "dim_principal_as_of": 144,
+    "dim_semantic_model_as_of": 193,
+    "dim_workspace_as_of": 192,
+    "fact_activity_attribution": 204676,
+    "fact_approved_external_admin": 11,
+    "fact_assessment_kpi": 56,
+    "fact_content_inactivity": 470,
+    "fact_content_lifecycle": 470,
+    "fact_evidence_sufficiency": 56,
+    "fact_freshness_requirement": 224,
+    "fact_governance_exception": 72,
+    "fact_item_permission_state": 333,
+    "fact_kpi_contribution": 1553,
+    "fact_model_refresh_state": 193,
+    "fact_ownership_state": 470,
+    "fact_workspace_access_state": 404,
+    "fact_workspace_governance_classification": 186,
+    "gold_assessment_context": 8,
+    "gold_business_rule_version": 1,
+    "gold_date": 259,
+    "gold_transformation_run": 1,
+    "vw_content_inactivity_distribution": 40,
+    "vw_governance_exceptions": 72,
+    "vw_orphaned_content": 470,
+    "vw_stale_models_and_reports": 292,
+    "vw_unused_content_investigation": 470,
+    "vw_workspace_access": 404
+  },
+  "duckdb_attribution_count_seconds": 0.463,
+  "incremental": {
+    "initial_full_seconds": 31.583,
+    "unchanged_incremental_seconds": 10.046,
+    "changed_attribute_seconds": 23.702,
+    "changed_access_seconds": 36.166
+  },
+  "peak_memory": {
+    "status": "not_measured",
+    "reason": "GetProcessMemoryInfo returned false"
+  },
+  "attribution_to_event_ratio": 10.235,
+  "notes": [
+    "Local demonstration timings are not enterprise capacity claims.",
+    "Attribution row count reflects assessment-specific materialization of Silver attribution grain.",
+    "DE-10 remains the dedicated scale and storage-design phase."
+  ]
+}

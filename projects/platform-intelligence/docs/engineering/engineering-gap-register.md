@@ -1102,6 +1102,28 @@ Carry-forward gaps remain open and are assigned as follows:
 | Restricted metadata controls | DE-11 |
 | Incomplete structural parser coverage | DE-11 |
 
+## DE-07B.1 notes
+
+DE-07B.1 completed targeted validation and contract hardening of the existing Gold v2 foundation. Official assessments remain on legacy Gold. No new authoritative baseline was promoted.
+
+Closed where independently demonstrated:
+
+- Historical access selection now requires assessment-date confirmed evidence for official KPI eligibility.
+- Last-known access state is retained separately from assessment-confirmed access state.
+- KPI contract discrepancies for 36-hour daily freshness, eight-day weekly freshness, and more-than-five-user access were reconciled to the verified Kinfield contracts without changing thresholds.
+- Historical attribute backfilling is source-aware. Complete later collections do not resurrect removed assignments.
+- Exact inactivity is independent from official unused-content eligibility.
+- The 13 previously partially validated DE-07B scenarios and the empty personal-workspace scenario were executed against isolated fictional evidence and passed.
+- Repository verification established DE-07B commit `401af2c00caf04ee07040912df2cbf83defbb7c6` as the DE-07B.1 starting implementation baseline.
+
+Remain deferred, not closed:
+
+- Attribution storage amplification and historical query performance remain DE-10 investigations.
+- Historical `fabric.items` payloads omit `workspaceId` and `datasetId`. Gold uses source-aware selection rather than a Silver redesign.
+- Silver `workspace_role_assignment` does not preserve assignment effective dates. Older complete snapshots remain last-known unless an assessment-date extract confirms state.
+
+Remain open: remaining unresolved `ExportReport` model attribution, unverified non-`ViewReport` identifier semantics, historical employment observation limitations, missing CU-seconds, historical service plan limitations, incomplete structural parser coverage, changed contract-version validation, invalid manifest recovery, corrupt Bronze payload handling, intermittent Scanner resume failure, enterprise-scale performance, Spark and Delta adaptation, enterprise security controls, and legacy dual-write retirement.
+
 ## DE-07B notes
 
 DE-07B implemented the shared Gold v2 foundation, Inventory Hygiene, Governance & Security, and candidate KPI dispositions. Official assessments remain on legacy Gold. No new authoritative baseline was promoted.

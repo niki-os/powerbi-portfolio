@@ -1,0 +1,2020 @@
+{
+  "ok": true,
+  "passed": 49,
+  "failed": 0,
+  "results": [
+    {
+      "scenario_id": "V01",
+      "business_purpose": "Historically renamed entity",
+      "expected_result": {
+        "workspace_id": "a1000000-0000-4000-8000-000000000002",
+        "workspace_name": "Renamed Workspace"
+      },
+      "actual_result": {
+        "workspace_id": "a1000000-0000-4000-8000-000000000002",
+        "workspace_name": "Renamed Workspace"
+      },
+      "assertions_executed": [
+        "stable identity",
+        "selected renamed value"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "V02",
+      "business_purpose": "Missing temporal evidence",
+      "expected_result": {
+        "created_at": null
+      },
+      "actual_result": {
+        "created_at": null,
+        "created_at_evidence": "unknown_creation"
+      },
+      "assertions_executed": [
+        "creation timestamp absent"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "V03",
+      "business_purpose": "Unknown creation timestamp",
+      "expected_result": {
+        "usage_classification": "insufficient_evidence"
+      },
+      "actual_result": {
+        "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+        "assessment_date": "2026-12-15",
+        "assessment_version": "kinfield-gold-validation-1",
+        "evidence_cutoff": "2026-12-16T00:00:00Z",
+        "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+        "rule_version_id": "kinfield-gold-rules-de07b1-1",
+        "analytical_contract_version": "gold-analytical-de07b1-1",
+        "gold_run_id": "gv2-dba7a15b8e32c6b9",
+        "inactivity_fact_id": "51539d721099ecee9242fcc1ca7132f04eb35f8d9d17a42a426380ee2858ae10",
+        "artifact_id": "b1000000-0000-4000-8000-000000000002",
+        "item_type": "report",
+        "workspace_id": "a1000000-0000-4000-8000-000000000001",
+        "created_at": null,
+        "content_age_days": null,
+        "last_qualifying_consumption_at": null,
+        "activity_coverage_start": "2026-09-17",
+        "activity_coverage_end": "2026-12-15",
+        "coverage_complete_90d": false,
+        "coverage_complete_after_consumption": false,
+        "unresolved_attribution_exposure": false,
+        "inactivity_days": null,
+        "inactivity_lower_bound_days": null,
+        "inactivity_evidence_classification": "unknown",
+        "inactivity_bucket": null,
+        "inactivity_reference_kind": "unknown",
+        "usage_classification": "insufficient_evidence",
+        "unused_90d_flag": null,
+        "unused_kpi_eligible": false,
+        "evidence_status": "insufficient",
+        "reason_code": "missing_lifecycle_evidence"
+      },
+      "assertions_executed": [
+        "unknown creation withheld from unused KPI"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "V04",
+      "business_purpose": "Missing refresh history",
+      "expected_result": {
+        "freshness_classification": "missing_refresh_history",
+        "evidence_status": "insufficient"
+      },
+      "actual_result": {
+        "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+        "assessment_date": "2026-12-15",
+        "assessment_version": "kinfield-gold-validation-1",
+        "evidence_cutoff": "2026-12-16T00:00:00Z",
+        "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+        "rule_version_id": "kinfield-gold-rules-de07b1-1",
+        "analytical_contract_version": "gold-analytical-de07b1-1",
+        "gold_run_id": "gv2-dba7a15b8e32c6b9",
+        "refresh_state_id": "b74c47213ff1f4168c9c82b61978a722b79573a81835a6d712447aa8bd710a4c",
+        "model_id": "c1000000-0000-4000-8000-000000000002",
+        "workspace_id": "a1000000-0000-4000-8000-000000000001",
+        "refresh_dependent": true,
+        "required_freshness_hours": 24,
+        "last_successful_refresh_at": null,
+        "latest_refresh_attempt_at": null,
+        "latest_refresh_status": null,
+        "hours_since_success": null,
+        "hours_beyond_threshold": null,
+        "freshness_classification": "missing_refresh_history",
+        "associated_report_count": 0,
+        "evidence_status": "insufficient",
+        "reason_code": "missing_refresh_history"
+      },
+      "assertions_executed": [
+        "missing history not treated as fresh"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "V05",
+      "business_purpose": "Truncated refresh history",
+      "expected_result": {
+        "freshness_classification": "truncated_refresh_history",
+        "evidence_status": "insufficient"
+      },
+      "actual_result": {
+        "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+        "assessment_date": "2026-12-15",
+        "assessment_version": "kinfield-gold-validation-1",
+        "evidence_cutoff": "2026-12-16T00:00:00Z",
+        "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+        "rule_version_id": "kinfield-gold-rules-de07b1-1",
+        "analytical_contract_version": "gold-analytical-de07b1-1",
+        "gold_run_id": "gv2-dba7a15b8e32c6b9",
+        "refresh_state_id": "00f500d8318d071211788026fdb3a97570d0fb47c83278054374afe5f273e32b",
+        "model_id": "c1000000-0000-4000-8000-000000000003",
+        "workspace_id": "a1000000-0000-4000-8000-000000000001",
+        "refresh_dependent": true,
+        "required_freshness_hours": 24,
+        "last_successful_refresh_at": "2026-12-01 01:10:00.000000Z",
+        "latest_refresh_attempt_at": "2026-12-01 01:10:00.000000Z",
+        "latest_refresh_status": "Completed",
+        "hours_since_success": null,
+        "hours_beyond_threshold": null,
+        "freshness_classification": "truncated_refresh_history",
+        "associated_report_count": 0,
+        "evidence_status": "insufficient",
+        "reason_code": "truncated_refresh_history"
+      },
+      "assertions_executed": [
+        "truncated history is not confirmed fresh or stale"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "V06",
+      "business_purpose": "Unknown refresh dependency",
+      "expected_result": {
+        "freshness_classification": "unknown_freshness_requirement"
+      },
+      "actual_result": {
+        "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+        "assessment_date": "2026-12-15",
+        "assessment_version": "kinfield-gold-validation-1",
+        "evidence_cutoff": "2026-12-16T00:00:00Z",
+        "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+        "rule_version_id": "kinfield-gold-rules-de07b1-1",
+        "analytical_contract_version": "gold-analytical-de07b1-1",
+        "gold_run_id": "gv2-dba7a15b8e32c6b9",
+        "refresh_state_id": "0c10e53369a6e81631b5ee7334f294236442cfd18c8b375e5b5e0a5e5565e2a9",
+        "model_id": "c1000000-0000-4000-8000-000000000004",
+        "workspace_id": "a1000000-0000-4000-8000-000000000001",
+        "refresh_dependent": null,
+        "required_freshness_hours": 24,
+        "last_successful_refresh_at": null,
+        "latest_refresh_attempt_at": null,
+        "latest_refresh_status": null,
+        "hours_since_success": null,
+        "hours_beyond_threshold": null,
+        "freshness_classification": "unknown_freshness_requirement",
+        "associated_report_count": 0,
+        "evidence_status": "insufficient",
+        "reason_code": "unknown_freshness_requirement"
+      },
+      "assertions_executed": [
+        "unknown dependency not excluded as non-refresh-dependent"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "V07",
+      "business_purpose": "Multiple owners",
+      "expected_result": {
+        "owner_count_at_least": 2
+      },
+      "actual_result": {
+        "rows": 2,
+        "owners": [
+          "f1000000-0000-4000-8000-000000000001",
+          "f1000000-0000-4000-8000-000000000020"
+        ]
+      },
+      "assertions_executed": [
+        "two owner assignments retained"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "V08",
+      "business_purpose": "Missing ownership evidence",
+      "expected_result": {
+        "unknown_ownership": true
+      },
+      "actual_result": [
+        {
+          "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+          "assessment_date": "2026-12-15",
+          "assessment_version": "kinfield-gold-validation-1",
+          "evidence_cutoff": "2026-12-16T00:00:00Z",
+          "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+          "rule_version_id": "kinfield-gold-rules-de07b1-1",
+          "analytical_contract_version": "gold-analytical-de07b1-1",
+          "gold_run_id": "gv2-dba7a15b8e32c6b9",
+          "ownership_fact_id": "1b334771faf80ca63130e5b9efd887cf36b3ebc8f06ad4be708ec67de338bfbd",
+          "artifact_id": "b1000000-0000-4000-8000-000000000010",
+          "item_type": "report",
+          "workspace_id": "a1000000-0000-4000-8000-000000000001",
+          "owner_principal_id": null,
+          "owner_kind": null,
+          "owner_status": null,
+          "ownership_role": null,
+          "effective_from": null,
+          "effective_to": null,
+          "approval_status": null,
+          "ownership_classification": "unknown_ownership",
+          "official_valid_owner": false,
+          "confirmed_orphaned": false,
+          "unknown_ownership": true,
+          "no_active_employee_owner": true,
+          "approved_non_person_owner": false,
+          "evidence_status": "insufficient",
+          "source_authority": "supplementary.ownership_registry",
+          "source_observation_id": null
+        }
+      ],
+      "assertions_executed": [
+        "missing registry is unknown, not confirmed orphaned"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "V09",
+      "business_purpose": "Unknown ownership status",
+      "expected_result": {
+        "unknown_ownership": true
+      },
+      "actual_result": [
+        {
+          "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+          "assessment_date": "2026-12-15",
+          "assessment_version": "kinfield-gold-validation-1",
+          "evidence_cutoff": "2026-12-16T00:00:00Z",
+          "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+          "rule_version_id": "kinfield-gold-rules-de07b1-1",
+          "analytical_contract_version": "gold-analytical-de07b1-1",
+          "gold_run_id": "gv2-dba7a15b8e32c6b9",
+          "ownership_fact_id": "6ad6acdbeac312a7c41faeb9650f3e0ad0d9b3710b51a7ec620400160ea74146",
+          "artifact_id": "b1000000-0000-4000-8000-000000000011",
+          "item_type": "report",
+          "workspace_id": "a1000000-0000-4000-8000-000000000001",
+          "owner_principal_id": "f1000000-0000-4000-8000-000000000003",
+          "owner_kind": "user",
+          "owner_status": "unknown",
+          "ownership_role": "user",
+          "effective_from": "2026-06-01",
+          "effective_to": null,
+          "approval_status": null,
+          "ownership_classification": "unknown_ownership",
+          "official_valid_owner": false,
+          "confirmed_orphaned": false,
+          "unknown_ownership": true,
+          "no_active_employee_owner": true,
+          "approved_non_person_owner": false,
+          "evidence_status": "available",
+          "source_authority": "supplementary.ownership_registry",
+          "source_observation_id": "obs-5dde385cae4450e09e26dfcef82dcb6d"
+        }
+      ],
+      "assertions_executed": [
+        "unknown owner_status is not confirmed orphaned"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "V10",
+      "business_purpose": "Individual access threshold boundary",
+      "expected_result": {
+        "five": 5,
+        "seven": 7,
+        "eight": 8,
+        "nine": 9,
+        "threshold": 8,
+        "exception_applicable": true,
+        "duplicate_directs": 2,
+        "admin_excluded": true,
+        "group_excluded": true
+      },
+      "actual_result": {
+        "five": 5,
+        "seven": 7,
+        "eight": 8,
+        "nine": 9,
+        "exception": true,
+        "dup": 2,
+        "group_rows": 1,
+        "admin_rows": 1,
+        "admin_excluded": true,
+        "group_excluded": true
+      },
+      "assertions_executed": [
+        "exactly five",
+        "one below eight",
+        "exactly eight",
+        "one above eight",
+        "approved exception",
+        "duplicate assignments",
+        "administrator exclusion",
+        "group exclusion"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "V11",
+      "business_purpose": "Unknown exception approval",
+      "expected_result": {
+        "applicable": false,
+        "applicability_reason": "unknown_approval_status"
+      },
+      "actual_result": {
+        "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+        "assessment_date": "2026-12-15",
+        "assessment_version": "kinfield-gold-validation-1",
+        "evidence_cutoff": "2026-12-16T00:00:00Z",
+        "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+        "rule_version_id": "kinfield-gold-rules-de07b1-1",
+        "analytical_contract_version": "gold-analytical-de07b1-1",
+        "gold_run_id": "gv2-dba7a15b8e32c6b9",
+        "exception_fact_id": "85ad7dd55c14760d250d44ae66e50e220e0e35864a3e232204e4257821753882",
+        "exception_id": "ex-unknown",
+        "exception_type": "direct_user_limit",
+        "policy_id": "gold-validation-policy",
+        "workspace_id": "a1000000-0000-4000-8000-000000000014",
+        "principal_id": null,
+        "artifact_id": null,
+        "approval_status": "unknown",
+        "effective_from": "2026-12-01",
+        "effective_to": null,
+        "applicable": false,
+        "applicability_reason": "unknown_approval_status",
+        "source_authority": "supplementary.governance_exceptions",
+        "evidence_status": "incomplete"
+      },
+      "assertions_executed": [
+        "unknown approval does not apply"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "V12",
+      "business_purpose": "Missing administrator evidence",
+      "expected_result": {
+        "assessment_eligibility": false,
+        "contribution_role": "unknown"
+      },
+      "actual_result": {
+        "access": [
+          {
+            "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+            "assessment_date": "2026-12-15",
+            "assessment_version": "kinfield-gold-validation-1",
+            "evidence_cutoff": "2026-12-16T00:00:00Z",
+            "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+            "rule_version_id": "kinfield-gold-rules-de07b1-1",
+            "analytical_contract_version": "gold-analytical-de07b1-1",
+            "gold_run_id": "gv2-dba7a15b8e32c6b9",
+            "access_fact_id": "5b30f5faaf24ab640872bf3c725d7df99e5816b5f6c2cbd2103a82569e7580b0",
+            "workspace_id": "a1000000-0000-4000-8000-000000000005",
+            "principal_id": null,
+            "principal_type": null,
+            "workspace_role": null,
+            "assignment_type": "missing_assessment_extract",
+            "direct_assignment": false,
+            "source_observation_id": null,
+            "source_observation_time": "2026-12-14 23:59:59.000000Z",
+            "assignment_completeness": "missing",
+            "evidence_status": "unavailable",
+            "assessment_timestamp": "2026-12-15",
+            "evidence_availability_at": "2026-12-14 23:59:59.000000Z",
+            "effective_start": null,
+            "effective_end": null,
+            "observation_age_days": 1,
+            "last_known_state": true,
+            "assessment_confirmed_state": false,
+            "assessment_evidence_status": "unconfirmed",
+            "assessment_eligibility": false,
+            "selection_reason": "last_known_observation_does_not_confirm_assessment_state",
+            "completeness_status": "complete",
+            "evidence_insufficiency_reason": "missing_assessment_date_access_extract"
+          },
+          {
+            "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+            "assessment_date": "2026-12-15",
+            "assessment_version": "kinfield-gold-validation-1",
+            "evidence_cutoff": "2026-12-16T00:00:00Z",
+            "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+            "rule_version_id": "kinfield-gold-rules-de07b1-1",
+            "analytical_contract_version": "gold-analytical-de07b1-1",
+            "gold_run_id": "gv2-dba7a15b8e32c6b9",
+            "access_fact_id": "a1f0301ad1faeb2f59fd3abf327b5624d8a8467a784f65ff2ee2939d3a1d2db2",
+            "workspace_id": "a1000000-0000-4000-8000-000000000005",
+            "principal_id": "f1000000-0000-4000-8000-000000000001",
+            "principal_type": "User",
+            "workspace_role": "Admin",
+            "assignment_type": "workspace_role",
+            "direct_assignment": true,
+            "source_observation_id": "obs-c21f79fc38ee0537efd31a43b0689f1c",
+            "source_observation_time": "2026-12-14 23:59:59.000000Z",
+            "assignment_completeness": "complete",
+            "evidence_status": "available",
+            "assessment_timestamp": "2026-12-15",
+            "evidence_availability_at": "2026-12-14 23:59:59.000000Z",
+            "effective_start": null,
+            "effective_end": null,
+            "observation_age_days": 1,
+            "last_known_state": true,
+            "assessment_confirmed_state": false,
+            "assessment_evidence_status": "last_known_unconfirmed",
+            "assessment_eligibility": false,
+            "selection_reason": "latest_eligible_observation_last_known",
+            "completeness_status": "complete",
+            "evidence_insufficiency_reason": "missing_assessment_date_access_extract"
+          }
+        ],
+        "contrib": {
+          "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+          "assessment_date": "2026-12-15",
+          "assessment_version": "kinfield-gold-validation-1",
+          "evidence_cutoff": "2026-12-16T00:00:00Z",
+          "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+          "rule_version_id": "kinfield-gold-rules-de07b1-1",
+          "analytical_contract_version": "gold-analytical-de07b1-1",
+          "gold_run_id": "gv2-dba7a15b8e32c6b9",
+          "contribution_id": "77b03593f3c6e4fd84a01a0957c0ce533c1dccfe850e258a8d05cff620bf8475",
+          "kpi_id": "non_compliant_workspace_rate",
+          "entity_id": "a1000000-0000-4000-8000-000000000005",
+          "entity_type": "workspace",
+          "contribution_role": "unknown",
+          "reason_code": "missing_structure_evidence"
+        }
+      },
+      "assertions_executed": [
+        "missing assessment extract is not confirmed absent administrator"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "V13",
+      "business_purpose": "Unknown administrator approval status",
+      "expected_result": {
+        "authorization_classification": "unknown_authorization"
+      },
+      "actual_result": [
+        {
+          "assessment_key": "2026-12-12|kinfield-gold-validation-1",
+          "assessment_date": "2026-12-12",
+          "assessment_version": "kinfield-gold-validation-1",
+          "evidence_cutoff": "2026-12-13T00:00:00Z",
+          "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+          "rule_version_id": "kinfield-gold-rules-de07b1-1",
+          "analytical_contract_version": "gold-analytical-de07b1-1",
+          "gold_run_id": "gv2-dba7a15b8e32c6b9",
+          "admin_fact_id": "f101c9ffb6502fe2206f0853459759a420fe1ee19d2fdda909bc888ce2a70930",
+          "principal_id": "f1000000-0000-4000-8000-000000000099",
+          "workspace_id": "a1000000-0000-4000-8000-000000000021",
+          "guest_or_external": true,
+          "governed_production_workspace": true,
+          "historical_admin_assignment": true,
+          "approval_status": null,
+          "authorization_classification": "unknown_authorization",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence_status": "incomplete",
+          "source_authority": "supplementary.approved_external_admins"
+        }
+      ],
+      "assertions_executed": [
+        "incomplete registry is not confirmed unauthorized"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "P01",
+      "business_purpose": "Confirmed empty personal workspace population",
+      "expected_result": {
+        "evidence_status": "not_applicable",
+        "actual_value": null,
+        "reason_codes": "no_personal_workspaces"
+      },
+      "actual_result": {
+        "assessment_key": "2026-12-08|kinfield-gold-validation-1",
+        "assessment_date": "2026-12-08",
+        "assessment_version": "kinfield-gold-validation-1",
+        "evidence_cutoff": "2026-12-09T00:00:00Z",
+        "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+        "rule_version_id": "kinfield-gold-rules-de07b1-1",
+        "analytical_contract_version": "gold-analytical-de07b1-1",
+        "gold_run_id": "gv2-dba7a15b8e32c6b9",
+        "assessment_kpi_id": "885359b0e0a9f34774302d839f343fea2a62d262e8ec3b1a75febbccab75eb4f",
+        "kpi_id": "personal_workspace_sharing_rate",
+        "numerator": 0,
+        "denominator": 0,
+        "actual_value": null,
+        "unit": "ratio",
+        "evidence_status": "not_applicable",
+        "official_eligible": false,
+        "candidate_disposition": "parallel_gold_v2_migration_candidate",
+        "reason_codes": "no_personal_workspaces",
+        "eligible_population": 0,
+        "excluded_population": 0,
+        "unknown_population": 0,
+        "evidence_coverage": 1.0
+      },
+      "assertions_executed": [
+        "zero personal workspaces",
+        "not numeric zero",
+        "not applicable"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "P02",
+      "business_purpose": "Unknown personal workspace population",
+      "expected_result": {
+        "evidence_status": "insufficient"
+      },
+      "actual_result": {
+        "assessment_key": "2026-12-12|kinfield-gold-validation-1",
+        "assessment_date": "2026-12-12",
+        "assessment_version": "kinfield-gold-validation-1",
+        "evidence_cutoff": "2026-12-13T00:00:00Z",
+        "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+        "rule_version_id": "kinfield-gold-rules-de07b1-1",
+        "analytical_contract_version": "gold-analytical-de07b1-1",
+        "gold_run_id": "gv2-dba7a15b8e32c6b9",
+        "assessment_kpi_id": "d6b61d42d3dc49f24e29117d3f1afe62f9b1f5395c3266866b0ad01923545bfd",
+        "kpi_id": "personal_workspace_sharing_rate",
+        "numerator": 0,
+        "denominator": 0,
+        "actual_value": null,
+        "unit": "ratio",
+        "evidence_status": "insufficient",
+        "official_eligible": false,
+        "candidate_disposition": "parallel_gold_v2_migration_candidate",
+        "reason_codes": "unknown_personal_workspace_population",
+        "eligible_population": 0,
+        "excluded_population": 0,
+        "unknown_population": 1,
+        "evidence_coverage": 0.0
+      },
+      "assertions_executed": [
+        "incomplete inventory is not confirmed empty"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "A01",
+      "business_purpose": "Complete assessment-date access snapshot",
+      "expected_result": {
+        "assessment_eligibility": true
+      },
+      "actual_result": [
+        {
+          "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+          "assessment_date": "2026-12-15",
+          "assessment_version": "kinfield-gold-validation-1",
+          "evidence_cutoff": "2026-12-16T00:00:00Z",
+          "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+          "rule_version_id": "kinfield-gold-rules-de07b1-1",
+          "analytical_contract_version": "gold-analytical-de07b1-1",
+          "gold_run_id": "gv2-dba7a15b8e32c6b9",
+          "access_fact_id": "f78ad53154ff0a08198a9c6f429a1b59fa854b4e54509ca05a2496f514ce02ef",
+          "workspace_id": "a1000000-0000-4000-8000-000000000001",
+          "principal_id": "f1000000-0000-4000-8000-000000000001",
+          "principal_type": "User",
+          "workspace_role": "Admin",
+          "assignment_type": "workspace_role",
+          "direct_assignment": true,
+          "source_observation_id": "obs-a2b069f857f31aca363f05561bcdf45d",
+          "source_observation_time": "2026-12-15 23:59:59.000000Z",
+          "assignment_completeness": "complete",
+          "evidence_status": "available",
+          "assessment_timestamp": "2026-12-15",
+          "evidence_availability_at": "2026-12-15 23:59:59.000000Z",
+          "effective_start": null,
+          "effective_end": null,
+          "observation_age_days": 0,
+          "last_known_state": true,
+          "assessment_confirmed_state": true,
+          "assessment_evidence_status": "confirmed",
+          "assessment_eligibility": true,
+          "selection_reason": "assessment_date_complete_snapshot",
+          "completeness_status": "complete",
+          "evidence_insufficiency_reason": null
+        },
+        {
+          "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+          "assessment_date": "2026-12-15",
+          "assessment_version": "kinfield-gold-validation-1",
+          "evidence_cutoff": "2026-12-16T00:00:00Z",
+          "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+          "rule_version_id": "kinfield-gold-rules-de07b1-1",
+          "analytical_contract_version": "gold-analytical-de07b1-1",
+          "gold_run_id": "gv2-dba7a15b8e32c6b9",
+          "access_fact_id": "9af834b0c0149507df931ed255a244b7ae6562ed274dd71104f733e9c4f78522",
+          "workspace_id": "a1000000-0000-4000-8000-000000000001",
+          "principal_id": "f1000000-0000-4000-8000-000000000002",
+          "principal_type": "User",
+          "workspace_role": "Viewer",
+          "assignment_type": "workspace_role",
+          "direct_assignment": true,
+          "source_observation_id": "obs-a2b069f857f31aca363f05561bcdf45d",
+          "source_observation_time": "2026-12-15 23:59:59.000000Z",
+          "assignment_completeness": "complete",
+          "evidence_status": "available",
+          "assessment_timestamp": "2026-12-15",
+          "evidence_availability_at": "2026-12-15 23:59:59.000000Z",
+          "effective_start": null,
+          "effective_end": null,
+          "observation_age_days": 0,
+          "last_known_state": true,
+          "assessment_confirmed_state": true,
+          "assessment_evidence_status": "confirmed",
+          "assessment_eligibility": true,
+          "selection_reason": "assessment_date_complete_snapshot",
+          "completeness_status": "complete",
+          "evidence_insufficiency_reason": null
+        }
+      ],
+      "assertions_executed": [
+        "assessment-date complete snapshot"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "A02",
+      "business_purpose": "Older complete snapshot with missing assessment evidence",
+      "expected_result": {
+        "last_known": true,
+        "confirmed": false
+      },
+      "actual_result": [
+        {
+          "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+          "assessment_date": "2026-12-15",
+          "assessment_version": "kinfield-gold-validation-1",
+          "evidence_cutoff": "2026-12-16T00:00:00Z",
+          "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+          "rule_version_id": "kinfield-gold-rules-de07b1-1",
+          "analytical_contract_version": "gold-analytical-de07b1-1",
+          "gold_run_id": "gv2-dba7a15b8e32c6b9",
+          "access_fact_id": "5b30f5faaf24ab640872bf3c725d7df99e5816b5f6c2cbd2103a82569e7580b0",
+          "workspace_id": "a1000000-0000-4000-8000-000000000005",
+          "principal_id": null,
+          "principal_type": null,
+          "workspace_role": null,
+          "assignment_type": "missing_assessment_extract",
+          "direct_assignment": false,
+          "source_observation_id": null,
+          "source_observation_time": "2026-12-14 23:59:59.000000Z",
+          "assignment_completeness": "missing",
+          "evidence_status": "unavailable",
+          "assessment_timestamp": "2026-12-15",
+          "evidence_availability_at": "2026-12-14 23:59:59.000000Z",
+          "effective_start": null,
+          "effective_end": null,
+          "observation_age_days": 1,
+          "last_known_state": true,
+          "assessment_confirmed_state": false,
+          "assessment_evidence_status": "unconfirmed",
+          "assessment_eligibility": false,
+          "selection_reason": "last_known_observation_does_not_confirm_assessment_state",
+          "completeness_status": "complete",
+          "evidence_insufficiency_reason": "missing_assessment_date_access_extract"
+        },
+        {
+          "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+          "assessment_date": "2026-12-15",
+          "assessment_version": "kinfield-gold-validation-1",
+          "evidence_cutoff": "2026-12-16T00:00:00Z",
+          "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+          "rule_version_id": "kinfield-gold-rules-de07b1-1",
+          "analytical_contract_version": "gold-analytical-de07b1-1",
+          "gold_run_id": "gv2-dba7a15b8e32c6b9",
+          "access_fact_id": "a1f0301ad1faeb2f59fd3abf327b5624d8a8467a784f65ff2ee2939d3a1d2db2",
+          "workspace_id": "a1000000-0000-4000-8000-000000000005",
+          "principal_id": "f1000000-0000-4000-8000-000000000001",
+          "principal_type": "User",
+          "workspace_role": "Admin",
+          "assignment_type": "workspace_role",
+          "direct_assignment": true,
+          "source_observation_id": "obs-c21f79fc38ee0537efd31a43b0689f1c",
+          "source_observation_time": "2026-12-14 23:59:59.000000Z",
+          "assignment_completeness": "complete",
+          "evidence_status": "available",
+          "assessment_timestamp": "2026-12-15",
+          "evidence_availability_at": "2026-12-14 23:59:59.000000Z",
+          "effective_start": null,
+          "effective_end": null,
+          "observation_age_days": 1,
+          "last_known_state": true,
+          "assessment_confirmed_state": false,
+          "assessment_evidence_status": "last_known_unconfirmed",
+          "assessment_eligibility": false,
+          "selection_reason": "latest_eligible_observation_last_known",
+          "completeness_status": "complete",
+          "evidence_insufficiency_reason": "missing_assessment_date_access_extract"
+        },
+        {
+          "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+          "assessment_date": "2026-12-15",
+          "assessment_version": "kinfield-gold-validation-1",
+          "evidence_cutoff": "2026-12-16T00:00:00Z",
+          "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+          "rule_version_id": "kinfield-gold-rules-de07b1-1",
+          "analytical_contract_version": "gold-analytical-de07b1-1",
+          "gold_run_id": "gv2-dba7a15b8e32c6b9",
+          "access_fact_id": "592db1162d4b562c6affdc81eb0026fb59e8ec275865ab9001070ed56e9f6cff",
+          "workspace_id": "a1000000-0000-4000-8000-000000000005",
+          "principal_id": "f1000000-0000-4000-8000-000000000002",
+          "principal_type": "User",
+          "workspace_role": "Viewer",
+          "assignment_type": "workspace_role",
+          "direct_assignment": true,
+          "source_observation_id": "obs-c21f79fc38ee0537efd31a43b0689f1c",
+          "source_observation_time": "2026-12-14 23:59:59.000000Z",
+          "assignment_completeness": "complete",
+          "evidence_status": "available",
+          "assessment_timestamp": "2026-12-15",
+          "evidence_availability_at": "2026-12-14 23:59:59.000000Z",
+          "effective_start": null,
+          "effective_end": null,
+          "observation_age_days": 1,
+          "last_known_state": true,
+          "assessment_confirmed_state": false,
+          "assessment_evidence_status": "last_known_unconfirmed",
+          "assessment_eligibility": false,
+          "selection_reason": "latest_eligible_observation_last_known",
+          "completeness_status": "complete",
+          "evidence_insufficiency_reason": "missing_assessment_date_access_extract"
+        }
+      ],
+      "assertions_executed": [
+        "last-known retained",
+        "not assessment-confirmed"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "A06",
+      "business_purpose": "Complete empty access collection",
+      "expected_result": {
+        "assignment_type": "complete_empty"
+      },
+      "actual_result": [
+        {
+          "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+          "assessment_date": "2026-12-15",
+          "assessment_version": "kinfield-gold-validation-1",
+          "evidence_cutoff": "2026-12-16T00:00:00Z",
+          "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+          "rule_version_id": "kinfield-gold-rules-de07b1-1",
+          "analytical_contract_version": "gold-analytical-de07b1-1",
+          "gold_run_id": "gv2-dba7a15b8e32c6b9",
+          "access_fact_id": "37576801da7aaf83f8c3957b480d8ad84fcec55408411ed952431160703c9cfb",
+          "workspace_id": "a1000000-0000-4000-8000-000000000006",
+          "principal_id": null,
+          "principal_type": null,
+          "workspace_role": null,
+          "assignment_type": "complete_empty",
+          "direct_assignment": false,
+          "source_observation_id": "obs-53e5b66025d4afc65bd0f0c0aaa870f8",
+          "source_observation_time": "2026-12-15 23:59:59.000000Z",
+          "assignment_completeness": "complete_empty",
+          "evidence_status": "available",
+          "assessment_timestamp": "2026-12-15",
+          "evidence_availability_at": "2026-12-15 23:59:59.000000Z",
+          "effective_start": null,
+          "effective_end": null,
+          "observation_age_days": 0,
+          "last_known_state": true,
+          "assessment_confirmed_state": true,
+          "assessment_evidence_status": "confirmed",
+          "assessment_eligibility": true,
+          "selection_reason": "assessment_date_complete_empty",
+          "completeness_status": "complete_empty",
+          "evidence_insufficiency_reason": null
+        }
+      ],
+      "assertions_executed": [
+        "complete empty is not missing"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "A07",
+      "business_purpose": "Incomplete access collection",
+      "expected_result": {
+        "assessment_eligibility": false
+      },
+      "actual_result": [
+        {
+          "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+          "assessment_date": "2026-12-15",
+          "assessment_version": "kinfield-gold-validation-1",
+          "evidence_cutoff": "2026-12-16T00:00:00Z",
+          "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+          "rule_version_id": "kinfield-gold-rules-de07b1-1",
+          "analytical_contract_version": "gold-analytical-de07b1-1",
+          "gold_run_id": "gv2-dba7a15b8e32c6b9",
+          "access_fact_id": "554c02b4f7ab933771b99f336630f43ef97a6a53d51ed935888240073f1f9f84",
+          "workspace_id": "a1000000-0000-4000-8000-000000000007",
+          "principal_id": null,
+          "principal_type": null,
+          "workspace_role": null,
+          "assignment_type": "missing_assessment_extract",
+          "direct_assignment": false,
+          "source_observation_id": "obs-a5a33f787621ae3a7789e7257a9c9d22",
+          "source_observation_time": "2026-12-15 23:59:59.000000Z",
+          "assignment_completeness": "missing",
+          "evidence_status": "unavailable",
+          "assessment_timestamp": "2026-12-15",
+          "evidence_availability_at": "2026-12-15 23:59:59.000000Z",
+          "effective_start": null,
+          "effective_end": null,
+          "observation_age_days": 0,
+          "last_known_state": true,
+          "assessment_confirmed_state": false,
+          "assessment_evidence_status": "unconfirmed",
+          "assessment_eligibility": false,
+          "selection_reason": "last_known_observation_does_not_confirm_assessment_state",
+          "completeness_status": "partial",
+          "evidence_insufficiency_reason": "missing_assessment_date_access_extract"
+        },
+        {
+          "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+          "assessment_date": "2026-12-15",
+          "assessment_version": "kinfield-gold-validation-1",
+          "evidence_cutoff": "2026-12-16T00:00:00Z",
+          "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+          "rule_version_id": "kinfield-gold-rules-de07b1-1",
+          "analytical_contract_version": "gold-analytical-de07b1-1",
+          "gold_run_id": "gv2-dba7a15b8e32c6b9",
+          "access_fact_id": "d6cf3a1319303a587af4a6e360f22502e4d8a2d1fe2ec448f4bcedda03cc3121",
+          "workspace_id": "a1000000-0000-4000-8000-000000000007",
+          "principal_id": "f1000000-0000-4000-8000-000000000001",
+          "principal_type": "User",
+          "workspace_role": "Admin",
+          "assignment_type": "workspace_role",
+          "direct_assignment": true,
+          "source_observation_id": "obs-a5a33f787621ae3a7789e7257a9c9d22",
+          "source_observation_time": "2026-12-15 23:59:59.000000Z",
+          "assignment_completeness": "partial",
+          "evidence_status": "available",
+          "assessment_timestamp": "2026-12-15",
+          "evidence_availability_at": "2026-12-15 23:59:59.000000Z",
+          "effective_start": null,
+          "effective_end": null,
+          "observation_age_days": 0,
+          "last_known_state": true,
+          "assessment_confirmed_state": false,
+          "assessment_evidence_status": "last_known_unconfirmed",
+          "assessment_eligibility": false,
+          "selection_reason": "latest_eligible_observation_last_known",
+          "completeness_status": "partial",
+          "evidence_insufficiency_reason": "missing_assessment_date_access_extract"
+        }
+      ],
+      "assertions_executed": [
+        "partial collection not official"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "A08",
+      "business_purpose": "Unauthorized access extraction",
+      "expected_result": {
+        "assessment_eligibility": false
+      },
+      "actual_result": [
+        {
+          "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+          "assessment_date": "2026-12-15",
+          "assessment_version": "kinfield-gold-validation-1",
+          "evidence_cutoff": "2026-12-16T00:00:00Z",
+          "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+          "rule_version_id": "kinfield-gold-rules-de07b1-1",
+          "analytical_contract_version": "gold-analytical-de07b1-1",
+          "gold_run_id": "gv2-dba7a15b8e32c6b9",
+          "access_fact_id": "db431ad17fd814527962216adea21cbf6f09a9c5be1e5e7894313b4e1b64c858",
+          "workspace_id": "a1000000-0000-4000-8000-000000000008",
+          "principal_id": null,
+          "principal_type": null,
+          "workspace_role": null,
+          "assignment_type": "missing_extract",
+          "direct_assignment": false,
+          "source_observation_id": null,
+          "source_observation_time": null,
+          "assignment_completeness": "missing",
+          "evidence_status": "unavailable",
+          "assessment_timestamp": "2026-12-15",
+          "evidence_availability_at": null,
+          "effective_start": null,
+          "effective_end": null,
+          "observation_age_days": null,
+          "last_known_state": false,
+          "assessment_confirmed_state": false,
+          "assessment_evidence_status": "missing",
+          "assessment_eligibility": false,
+          "selection_reason": "no_eligible_access_observation",
+          "completeness_status": "missing",
+          "evidence_insufficiency_reason": "missing_access_extract"
+        }
+      ],
+      "assertions_executed": [
+        "unauthorized is not zero assignments"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "A04",
+      "business_purpose": "Assignment removed before assessment",
+      "expected_result": {
+        "direct_users": 1
+      },
+      "actual_result": {
+        "direct_users": 1
+      },
+      "assertions_executed": [
+        "later complete collection does not resurrect removed member"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "A05",
+      "business_purpose": "Assignment added after assessment",
+      "expected_result": {
+        "direct_users": 1
+      },
+      "actual_result": {
+        "direct_users": 1
+      },
+      "assertions_executed": [
+        "later assignment excluded from assessment"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "A11",
+      "business_purpose": "Expired exception",
+      "expected_result": {
+        "applicable": false
+      },
+      "actual_result": {
+        "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+        "assessment_date": "2026-12-15",
+        "assessment_version": "kinfield-gold-validation-1",
+        "evidence_cutoff": "2026-12-16T00:00:00Z",
+        "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+        "rule_version_id": "kinfield-gold-rules-de07b1-1",
+        "analytical_contract_version": "gold-analytical-de07b1-1",
+        "gold_run_id": "gv2-dba7a15b8e32c6b9",
+        "exception_fact_id": "6a6f20b573b8b7cfd16d5e314c5c7a3576d137e9a5cd69fd727e2a824bdf9179",
+        "exception_id": "ex-expired",
+        "exception_type": "direct_user_limit",
+        "policy_id": "gold-validation-policy",
+        "workspace_id": "a1000000-0000-4000-8000-000000000013",
+        "principal_id": null,
+        "artifact_id": null,
+        "approval_status": "approved",
+        "effective_from": "2026-11-01",
+        "effective_to": "2026-11-30",
+        "applicable": false,
+        "applicability_reason": "outside_effective_period",
+        "source_authority": "supplementary.governance_exceptions",
+        "evidence_status": "available"
+      },
+      "assertions_executed": [
+        "expired exception does not apply"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "A13",
+      "business_purpose": "Workspace-scoped administrator approval",
+      "expected_result": {
+        "authorization_classification": "confirmed_authorized"
+      },
+      "actual_result": [
+        {
+          "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+          "assessment_date": "2026-12-15",
+          "assessment_version": "kinfield-gold-validation-1",
+          "evidence_cutoff": "2026-12-16T00:00:00Z",
+          "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+          "rule_version_id": "kinfield-gold-rules-de07b1-1",
+          "analytical_contract_version": "gold-analytical-de07b1-1",
+          "gold_run_id": "gv2-dba7a15b8e32c6b9",
+          "admin_fact_id": "1344373313f661a00616efda4a76e43698e988516a0dd59fd21bff94bc221c5d",
+          "principal_id": "f1000000-0000-4000-8000-000000000099",
+          "workspace_id": "a1000000-0000-4000-8000-000000000019",
+          "guest_or_external": true,
+          "governed_production_workspace": true,
+          "historical_admin_assignment": true,
+          "approval_status": "approved",
+          "authorization_classification": "confirmed_authorized",
+          "effective_from": "2026-12-01",
+          "effective_to": null,
+          "evidence_status": "available",
+          "source_authority": "supplementary.approved_external_admins"
+        }
+      ],
+      "assertions_executed": [
+        "scoped approval"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "A14",
+      "business_purpose": "Complete approval registry with confirmed absence",
+      "expected_result": {
+        "authorization_classification": "confirmed_unauthorized"
+      },
+      "actual_result": [
+        {
+          "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+          "assessment_date": "2026-12-15",
+          "assessment_version": "kinfield-gold-validation-1",
+          "evidence_cutoff": "2026-12-16T00:00:00Z",
+          "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+          "rule_version_id": "kinfield-gold-rules-de07b1-1",
+          "analytical_contract_version": "gold-analytical-de07b1-1",
+          "gold_run_id": "gv2-dba7a15b8e32c6b9",
+          "admin_fact_id": "3cd58bd185806cb7b06696b6d4d64c11586d1f2dd58d376b591e93e27f4a371a",
+          "principal_id": "f1000000-0000-4000-8000-000000000099",
+          "workspace_id": "a1000000-0000-4000-8000-000000000020",
+          "guest_or_external": true,
+          "governed_production_workspace": true,
+          "historical_admin_assignment": true,
+          "approval_status": null,
+          "authorization_classification": "confirmed_unauthorized",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence_status": "available",
+          "source_authority": "supplementary.approved_external_admins"
+        }
+      ],
+      "assertions_executed": [
+        "complete registry absence"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "A15",
+      "business_purpose": "Incomplete approval registry with unknown authorization",
+      "expected_result": {
+        "authorization_classification": "unknown_authorization"
+      },
+      "actual_result": [
+        {
+          "assessment_key": "2026-12-12|kinfield-gold-validation-1",
+          "assessment_date": "2026-12-12",
+          "assessment_version": "kinfield-gold-validation-1",
+          "evidence_cutoff": "2026-12-13T00:00:00Z",
+          "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+          "rule_version_id": "kinfield-gold-rules-de07b1-1",
+          "analytical_contract_version": "gold-analytical-de07b1-1",
+          "gold_run_id": "gv2-dba7a15b8e32c6b9",
+          "admin_fact_id": "f101c9ffb6502fe2206f0853459759a420fe1ee19d2fdda909bc888ce2a70930",
+          "principal_id": "f1000000-0000-4000-8000-000000000099",
+          "workspace_id": "a1000000-0000-4000-8000-000000000021",
+          "guest_or_external": true,
+          "governed_production_workspace": true,
+          "historical_admin_assignment": true,
+          "approval_status": null,
+          "authorization_classification": "unknown_authorization",
+          "effective_from": null,
+          "effective_to": null,
+          "evidence_status": "incomplete",
+          "source_authority": "supplementary.approved_external_admins"
+        }
+      ],
+      "assertions_executed": [
+        "incomplete registry"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "H08",
+      "business_purpose": "Two distinct entities with the same name",
+      "expected_result": {
+        "distinct_ids": true
+      },
+      "actual_result": {
+        "a": "a1000000-0000-4000-8000-000000000003",
+        "b": "a1000000-0000-4000-8000-000000000004",
+        "name": "Shared Display Name"
+      },
+      "assertions_executed": [
+        "identity not merged by name"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "H02",
+      "business_purpose": "Explicitly cleared attribute",
+      "expected_result": {
+        "selected_description": "",
+        "selection_reason": "explicitly_cleared"
+      },
+      "actual_result": {
+        "name": null,
+        "description_provenance": {
+          "carried_forward": false,
+          "confirmation_status": "confirmed",
+          "evidence_availability_at": "2026-12-15 23:59:59.000000Z",
+          "selection_reason": "explicitly_cleared",
+          "source_authority": "fabric.admin_workspaces",
+          "source_observation_id": "obs-d2df3a928984835bef05bc555f31c004",
+          "source_observation_time": "2026-12-15 23:59:59.000000Z",
+          "value": ""
+        },
+        "name_provenance": {
+          "carried_forward": false,
+          "confirmation_status": "confirmed_null",
+          "evidence_availability_at": "2026-12-15 23:59:59.000000Z",
+          "selection_reason": "complete_observation_null",
+          "source_authority": "fabric.admin_workspaces",
+          "source_observation_id": "obs-d2df3a928984835bef05bc555f31c004",
+          "source_observation_time": "2026-12-15 23:59:59.000000Z",
+          "value": null
+        }
+      },
+      "assertions_executed": [
+        "cleared description remains empty in provenance",
+        "cleared value is not backfilled",
+        "Silver coalesces empty displayName to null"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "H01",
+      "business_purpose": "Later partial observation omits previously known attribute",
+      "expected_result": {
+        "workspace_name": "Partial Attribute Workspace",
+        "carried_forward": true
+      },
+      "actual_result": {
+        "workspace_name": "Partial Attribute Workspace",
+        "provenance": {
+          "carried_forward": true,
+          "confirmation_status": "last_known",
+          "evidence_availability_at": "2026-12-08 23:59:59.000000Z",
+          "selection_reason": "partial_observation_last_known",
+          "source_authority": "fabric.admin_workspaces",
+          "source_observation_id": "obs-bfd185363a95bfbc7e161ee935f10646",
+          "source_observation_time": "2026-12-08 23:59:59.000000Z",
+          "value": "Partial Attribute Workspace"
+        }
+      },
+      "assertions_executed": [
+        "partial omission retains last-known name"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "H04",
+      "business_purpose": "Attribute becomes unknown",
+      "expected_result": {
+        "workspace_classification": "unknown"
+      },
+      "actual_result": {
+        "classification": "unknown",
+        "type_provenance": {
+          "carried_forward": false,
+          "confirmation_status": "unknown",
+          "evidence_availability_at": "2026-12-12 23:59:59.000000Z",
+          "selection_reason": "unknown_or_unavailable",
+          "source_authority": "fabric.admin_workspaces",
+          "source_observation_id": "obs-f08e4b2e01d2d7eb79d4758705e0dbf7",
+          "source_observation_time": "2026-12-12 23:59:59.000000Z",
+          "value": null
+        }
+      },
+      "assertions_executed": [
+        "unknown type is not classified shared"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "H03",
+      "business_purpose": "Complete observation explicit null",
+      "expected_result": {
+        "selected_description": null,
+        "selection_reason": "complete_observation_null"
+      },
+      "actual_result": {
+        "provenance": {
+          "carried_forward": false,
+          "confirmation_status": "confirmed_null",
+          "evidence_availability_at": "2026-12-15 23:59:59.000000Z",
+          "selection_reason": "complete_observation_null",
+          "source_authority": "fabric.admin_workspaces",
+          "source_observation_id": "obs-d2df3a928984835bef05bc555f31c004",
+          "source_observation_time": "2026-12-15 23:59:59.000000Z",
+          "value": null
+        }
+      },
+      "assertions_executed": [
+        "complete null is not backfilled"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "A03",
+      "business_purpose": "Authoritative effective-dated assignment covering the assessment",
+      "expected_result": {
+        "silver_assignment_effective_dates": false,
+        "selection": "assessment-date complete snapshot"
+      },
+      "actual_result": {
+        "columns": [
+          "acquired_at",
+          "completeness_status",
+          "evidence_availability_at",
+          "lineage_id",
+          "principal_id",
+          "principal_key",
+          "principal_type",
+          "role_assignment_id",
+          "source_observation_id",
+          "tenant_id",
+          "transformation_run_id",
+          "workspace_key",
+          "workspace_role"
+        ],
+        "stale_confirmed": false
+      },
+      "assertions_executed": [
+        "Silver workspace_role_assignment has no effective_from/effective_to",
+        "older complete snapshot is not treated as confirmed merely because no later removal exists"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "A10",
+      "business_purpose": "Original versus restated evidence cutoff",
+      "expected_result": {
+        "original_cutoff": "2026-12-16T00:00:00Z",
+        "restated_cutoff": "2026-12-18T00:00:00Z"
+      },
+      "actual_result": {
+        "original": "2026-12-16T00:00:00Z",
+        "restated": "2026-12-18T00:00:00Z"
+      },
+      "assertions_executed": [
+        "cutoffs remain distinct"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "A09",
+      "business_purpose": "Late-arriving older observation does not rewrite assessment-date access",
+      "expected_result": {
+        "direct_users": 1
+      },
+      "actual_result": {
+        "direct_users": 1
+      },
+      "assertions_executed": [
+        "later availability of a post-assessment assignment remains excluded"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "H06",
+      "business_purpose": "Partial collection cannot establish removal",
+      "expected_result": {
+        "assessment_eligibility": false
+      },
+      "actual_result": [
+        {
+          "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+          "assessment_date": "2026-12-15",
+          "assessment_version": "kinfield-gold-validation-1",
+          "evidence_cutoff": "2026-12-16T00:00:00Z",
+          "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+          "rule_version_id": "kinfield-gold-rules-de07b1-1",
+          "analytical_contract_version": "gold-analytical-de07b1-1",
+          "gold_run_id": "gv2-dba7a15b8e32c6b9",
+          "access_fact_id": "554c02b4f7ab933771b99f336630f43ef97a6a53d51ed935888240073f1f9f84",
+          "workspace_id": "a1000000-0000-4000-8000-000000000007",
+          "principal_id": null,
+          "principal_type": null,
+          "workspace_role": null,
+          "assignment_type": "missing_assessment_extract",
+          "direct_assignment": false,
+          "source_observation_id": "obs-a5a33f787621ae3a7789e7257a9c9d22",
+          "source_observation_time": "2026-12-15 23:59:59.000000Z",
+          "assignment_completeness": "missing",
+          "evidence_status": "unavailable",
+          "assessment_timestamp": "2026-12-15",
+          "evidence_availability_at": "2026-12-15 23:59:59.000000Z",
+          "effective_start": null,
+          "effective_end": null,
+          "observation_age_days": 0,
+          "last_known_state": true,
+          "assessment_confirmed_state": false,
+          "assessment_evidence_status": "unconfirmed",
+          "assessment_eligibility": false,
+          "selection_reason": "last_known_observation_does_not_confirm_assessment_state",
+          "completeness_status": "partial",
+          "evidence_insufficiency_reason": "missing_assessment_date_access_extract"
+        },
+        {
+          "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+          "assessment_date": "2026-12-15",
+          "assessment_version": "kinfield-gold-validation-1",
+          "evidence_cutoff": "2026-12-16T00:00:00Z",
+          "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+          "rule_version_id": "kinfield-gold-rules-de07b1-1",
+          "analytical_contract_version": "gold-analytical-de07b1-1",
+          "gold_run_id": "gv2-dba7a15b8e32c6b9",
+          "access_fact_id": "d6cf3a1319303a587af4a6e360f22502e4d8a2d1fe2ec448f4bcedda03cc3121",
+          "workspace_id": "a1000000-0000-4000-8000-000000000007",
+          "principal_id": "f1000000-0000-4000-8000-000000000001",
+          "principal_type": "User",
+          "workspace_role": "Admin",
+          "assignment_type": "workspace_role",
+          "direct_assignment": true,
+          "source_observation_id": "obs-a5a33f787621ae3a7789e7257a9c9d22",
+          "source_observation_time": "2026-12-15 23:59:59.000000Z",
+          "assignment_completeness": "partial",
+          "evidence_status": "available",
+          "assessment_timestamp": "2026-12-15",
+          "evidence_availability_at": "2026-12-15 23:59:59.000000Z",
+          "effective_start": null,
+          "effective_end": null,
+          "observation_age_days": 0,
+          "last_known_state": true,
+          "assessment_confirmed_state": false,
+          "assessment_evidence_status": "last_known_unconfirmed",
+          "assessment_eligibility": false,
+          "selection_reason": "latest_eligible_observation_last_known",
+          "completeness_status": "partial",
+          "evidence_insufficiency_reason": "missing_assessment_date_access_extract"
+        }
+      ],
+      "assertions_executed": [
+        "partial access collection is not official removal evidence"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "H10",
+      "business_purpose": "Conflicting source authority prefers Fabric workspace evidence",
+      "expected_result": {
+        "workspace_name": "Renamed Workspace"
+      },
+      "actual_result": {
+        "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+        "assessment_date": "2026-12-15",
+        "assessment_version": "kinfield-gold-validation-1",
+        "evidence_cutoff": "2026-12-16T00:00:00Z",
+        "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+        "rule_version_id": "kinfield-gold-rules-de07b1-1",
+        "analytical_contract_version": "gold-analytical-de07b1-1",
+        "gold_run_id": "gv2-dba7a15b8e32c6b9",
+        "workspace_as_of_id": "674e34d97000125e178b3fbee1d36986ca5c1f43c3029f9f56952d55c489fdb5",
+        "workspace_id": "a1000000-0000-4000-8000-000000000002",
+        "workspace_key": "a6fcce50cea45971ec5de2a08b50384ff4dbf90f9ca9894f08eb002f2e2e5acc",
+        "workspace_name": "Renamed Workspace",
+        "workspace_type": "Workspace",
+        "workspace_state": "Active",
+        "workspace_classification": "shared",
+        "capacity_id": "e1000000-0000-4000-8000-000000000001",
+        "workspace_tags": "Kinfield-Governed",
+        "required_tag_present": true,
+        "source_observation_id": "obs-d2df3a928984835bef05bc555f31c004",
+        "source_observation_time": "2026-12-15 23:59:59.000000Z",
+        "evidence_availability_at": "2026-12-15 23:59:59.000000Z",
+        "evidence_status": "available",
+        "source_authority": "workspace_observation",
+        "selection_reason": "complete_observation_null,latest_observed_value",
+        "attribute_carried_forward": false,
+        "attribute_confirmation_status": "confirmed",
+        "attribute_provenance": "{\"capacity_id\": {\"carried_forward\": false, \"confirmation_status\": \"confirmed\", \"evidence_availability_at\": \"2026-12-15 23:59:59.000000Z\", \"selection_reason\": \"latest_observed_value\", \"source_authority\": \"fabric.admin_workspaces\", \"source_observation_id\": \"obs-d2df3a928984835bef05bc555f31c004\", \"source_observation_time\": \"2026-12-15 23:59:59.000000Z\", \"value\": \"e1000000-0000-4000-8000-000000000001\"}, \"domain_id\": {\"carried_forward\": false, \"confirmation_status\": \"confirmed_null\", \"evidence_availability_at\": \"2026-12-15 23:59:59.000000Z\", \"selection_reason\": \"complete_observation_null\", \"source_authority\": \"fabric.admin_workspaces\", \"source_observation_id\": \"obs-d2df3a928984835bef05bc555f31c004\", \"source_observation_time\": \"2026-12-15 23:59:59.000000Z\", \"value\": null}, \"is_on_dedicated_capacity\": {\"carried_forward\": false, \"confirmation_status\": \"confirmed_null\", \"evidence_availability_at\": \"2026-12-15 23:59:59.000000Z\", \"selection_reason\": \"complete_observation_null\", \"source_authority\": \"fabric.admin_workspaces\", \"source_observation_id\": \"obs-d2df3a928984835bef05bc555f31c004\", \"source_observation_time\": \"2026-12-15 23:59:59.000000Z\", \"value\": null}, \"workspace_description\": {\"carried_forward\": false, \"confirmation_status\": \"confirmed\", \"evidence_availability_at\": \"2026-12-15 23:59:59.000000Z\", \"selection_reason\": \"latest_observed_value\", \"source_authority\": \"fabric.admin_workspaces\", \"source_observation_id\": \"obs-d2df3a928984835bef05bc555f31c004\", \"source_observation_time\": \"2026-12-15 23:59:59.000000Z\", \"value\": \"validation\"}, \"workspace_key\": {\"carried_forward\": false, \"confirmation_status\": \"confirmed\", \"evidence_availability_at\": \"2026-12-15 23:59:59.000000Z\", \"selection_reason\": \"latest_observed_value\", \"source_authority\": \"fabric.admin_workspaces\", \"source_observation_id\": \"obs-d2df3a928984835bef05bc555f31c004\", \"source_observation_time\": \"2026-12-15 23:59:59.000000Z\", \"value\": \"a6fcce50cea45971ec5de2a08b50384ff4dbf90f9ca9894f08eb002f2e2e5acc\"}, \"workspace_name\": {\"carried_forward\": false, \"confirmation_status\": \"confirmed\", \"evidence_availability_at\": \"2026-12-15 23:59:59.000000Z\", \"selection_reason\": \"latest_observed_value\", \"source_authority\": \"fabric.admin_workspaces\", \"source_observation_id\": \"obs-d2df3a928984835bef05bc555f31c004\", \"source_observation_time\": \"2026-12-15 23:59:59.000000Z\", \"value\": \"Renamed Workspace\"}, \"workspace_observation_id\": {\"carried_forward\": false, \"confirmation_status\": \"confirmed\", \"evidence_availability_at\": \"2026-12-15 23:59:59.000000Z\", \"selection_reason\": \"latest_observed_value\", \"source_authority\": \"fabric.admin_workspaces\", \"source_observation_id\": \"obs-d2df3a928984835bef05bc555f31c004\", \"source_observation_time\": \"2026-12-15 23:59:59.000000Z\", \"value\": \"69ac6f88df7fe809c37ed67973657c4d9b99847d5de10a14036baed5c02bc4dc\"}, \"workspace_state\": {\"carried_forward\": false, \"confirmation_status\": \"confirmed\", \"evidence_availability_at\": \"2026-12-15 23:59:59.000000Z\", \"selection_reason\": \"latest_observed_value\", \"source_authority\": \"fabric.admin_workspaces\", \"source_observation_id\": \"obs-d2df3a928984835bef05bc555f31c004\", \"source_observation_time\": \"2026-12-15 23:59:59.000000Z\", \"value\": \"Active\"}, \"workspace_tags\": {\"carried_forward\": false, \"confirmation_status\": \"confirmed\", \"evidence_availability_at\": \"2026-12-15 23:59:59.000000Z\", \"selection_reason\": \"latest_observed_value\", \"source_authority\": \"fabric.admin_workspaces\", \"source_observation_id\": \"obs-d2df3a928984835bef05bc555f31c004\", \"source_observation_time\": \"2026-12-15 23:59:59.000000Z\", \"value\": \"Kinfield-Governed\"}, \"workspace_type\": {\"carried_forward\": false, \"confirmation_status\": \"confirmed\", \"evidence_availability_at\": \"2026-12-15 23:59:59.000000Z\", \"selection_reason\": \"latest_observed_value\", \"source_authority\": \"fabric.admin_workspaces\", \"source_observation_id\": \"obs-d2df3a928984835bef05bc555f31c004\", \"source_observation_time\": \"2026-12-15 23:59:59.000000Z\", \"value\": \"Workspace\"}}"
+      },
+      "assertions_executed": [
+        "stable identity",
+        "Fabric assessment-date name selected"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "H11",
+      "business_purpose": "Observation missing required temporal evidence",
+      "expected_result": {
+        "created_at": null
+      },
+      "actual_result": {
+        "lifecycle": [
+          {
+            "lifecycle_observation_id": "10391f67928324c583e53b2edfa2af0448cf9708a56da1dc5fc6fe5750d60ada",
+            "artifact_id": "b1000000-0000-4000-8000-000000000002",
+            "lifecycle_state": "active",
+            "artifact_type": "report",
+            "workspace_id": "a1000000-0000-4000-8000-000000000001",
+            "created_at": null,
+            "deleted_at": null,
+            "effective_from": "2026-06-01",
+            "effective_to": null,
+            "source_observed_at": null,
+            "source_classification": null,
+            "source_authority": "supplementary.content_lifecycle",
+            "tenant_id": "kinfield-fictional",
+            "source_observation_id": "obs-c8d7ba0632b29d32c903d8f523f837d6",
+            "evidence_availability_at": "2026-12-15 23:59:59.000000Z",
+            "acquired_at": "2026-12-15 23:59:59.000000Z",
+            "completeness_status": "complete",
+            "lineage_id": "aa5a43277b3b176966f87c5fc7002eb9622110581f2ee235418a9bc6eb8fe840",
+            "transformation_run_id": "sv2-421ddf409c5aa867"
+          }
+        ],
+        "gold_created_at": null
+      },
+      "assertions_executed": [
+        "missing creation timestamp remains unknown"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "H09",
+      "business_purpose": "Late-arriving older observation",
+      "expected_result": {
+        "workspace_name_not": "Late Older Name"
+      },
+      "actual_result": {
+        "assessment_key": "2026-12-15|kinfield-gold-validation-1-restated",
+        "assessment_date": "2026-12-15",
+        "assessment_version": "kinfield-gold-validation-1-restated",
+        "evidence_cutoff": "2026-12-18T00:00:00Z",
+        "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+        "rule_version_id": "kinfield-gold-rules-de07b1-1",
+        "analytical_contract_version": "gold-analytical-de07b1-1",
+        "gold_run_id": "gv2-dba7a15b8e32c6b9",
+        "workspace_as_of_id": "402f1bec844c6f96c37c30057297d8e0af6b93aa2211a6e4158066c5b13c1b37",
+        "workspace_id": "a1000000-0000-4000-8000-000000000002",
+        "workspace_key": "a6fcce50cea45971ec5de2a08b50384ff4dbf90f9ca9894f08eb002f2e2e5acc",
+        "workspace_name": "Renamed Workspace",
+        "workspace_type": "Workspace",
+        "workspace_state": "Active",
+        "workspace_classification": "shared",
+        "capacity_id": "e1000000-0000-4000-8000-000000000001",
+        "workspace_tags": "Kinfield-Governed",
+        "required_tag_present": true,
+        "source_observation_id": "obs-d2df3a928984835bef05bc555f31c004",
+        "source_observation_time": "2026-12-15 23:59:59.000000Z",
+        "evidence_availability_at": "2026-12-15 23:59:59.000000Z",
+        "evidence_status": "available",
+        "source_authority": "workspace_observation",
+        "selection_reason": "complete_observation_null,latest_observed_value",
+        "attribute_carried_forward": false,
+        "attribute_confirmation_status": "confirmed",
+        "attribute_provenance": "{\"capacity_id\": {\"carried_forward\": false, \"confirmation_status\": \"confirmed\", \"evidence_availability_at\": \"2026-12-15 23:59:59.000000Z\", \"selection_reason\": \"latest_observed_value\", \"source_authority\": \"fabric.admin_workspaces\", \"source_observation_id\": \"obs-d2df3a928984835bef05bc555f31c004\", \"source_observation_time\": \"2026-12-15 23:59:59.000000Z\", \"value\": \"e1000000-0000-4000-8000-000000000001\"}, \"domain_id\": {\"carried_forward\": false, \"confirmation_status\": \"confirmed_null\", \"evidence_availability_at\": \"2026-12-15 23:59:59.000000Z\", \"selection_reason\": \"complete_observation_null\", \"source_authority\": \"fabric.admin_workspaces\", \"source_observation_id\": \"obs-d2df3a928984835bef05bc555f31c004\", \"source_observation_time\": \"2026-12-15 23:59:59.000000Z\", \"value\": null}, \"is_on_dedicated_capacity\": {\"carried_forward\": false, \"confirmation_status\": \"confirmed_null\", \"evidence_availability_at\": \"2026-12-15 23:59:59.000000Z\", \"selection_reason\": \"complete_observation_null\", \"source_authority\": \"fabric.admin_workspaces\", \"source_observation_id\": \"obs-d2df3a928984835bef05bc555f31c004\", \"source_observation_time\": \"2026-12-15 23:59:59.000000Z\", \"value\": null}, \"workspace_description\": {\"carried_forward\": false, \"confirmation_status\": \"confirmed\", \"evidence_availability_at\": \"2026-12-15 23:59:59.000000Z\", \"selection_reason\": \"latest_observed_value\", \"source_authority\": \"fabric.admin_workspaces\", \"source_observation_id\": \"obs-d2df3a928984835bef05bc555f31c004\", \"source_observation_time\": \"2026-12-15 23:59:59.000000Z\", \"value\": \"validation\"}, \"workspace_key\": {\"carried_forward\": false, \"confirmation_status\": \"confirmed\", \"evidence_availability_at\": \"2026-12-15 23:59:59.000000Z\", \"selection_reason\": \"latest_observed_value\", \"source_authority\": \"fabric.admin_workspaces\", \"source_observation_id\": \"obs-d2df3a928984835bef05bc555f31c004\", \"source_observation_time\": \"2026-12-15 23:59:59.000000Z\", \"value\": \"a6fcce50cea45971ec5de2a08b50384ff4dbf90f9ca9894f08eb002f2e2e5acc\"}, \"workspace_name\": {\"carried_forward\": false, \"confirmation_status\": \"confirmed\", \"evidence_availability_at\": \"2026-12-15 23:59:59.000000Z\", \"selection_reason\": \"latest_observed_value\", \"source_authority\": \"fabric.admin_workspaces\", \"source_observation_id\": \"obs-d2df3a928984835bef05bc555f31c004\", \"source_observation_time\": \"2026-12-15 23:59:59.000000Z\", \"value\": \"Renamed Workspace\"}, \"workspace_observation_id\": {\"carried_forward\": false, \"confirmation_status\": \"confirmed\", \"evidence_availability_at\": \"2026-12-15 23:59:59.000000Z\", \"selection_reason\": \"latest_observed_value\", \"source_authority\": \"fabric.admin_workspaces\", \"source_observation_id\": \"obs-d2df3a928984835bef05bc555f31c004\", \"source_observation_time\": \"2026-12-15 23:59:59.000000Z\", \"value\": \"69ac6f88df7fe809c37ed67973657c4d9b99847d5de10a14036baed5c02bc4dc\"}, \"workspace_state\": {\"carried_forward\": false, \"confirmation_status\": \"confirmed\", \"evidence_availability_at\": \"2026-12-15 23:59:59.000000Z\", \"selection_reason\": \"latest_observed_value\", \"source_authority\": \"fabric.admin_workspaces\", \"source_observation_id\": \"obs-d2df3a928984835bef05bc555f31c004\", \"source_observation_time\": \"2026-12-15 23:59:59.000000Z\", \"value\": \"Active\"}, \"workspace_tags\": {\"carried_forward\": false, \"confirmation_status\": \"confirmed\", \"evidence_availability_at\": \"2026-12-15 23:59:59.000000Z\", \"selection_reason\": \"latest_observed_value\", \"source_authority\": \"fabric.admin_workspaces\", \"source_observation_id\": \"obs-d2df3a928984835bef05bc555f31c004\", \"source_observation_time\": \"2026-12-15 23:59:59.000000Z\", \"value\": \"Kinfield-Governed\"}, \"workspace_type\": {\"carried_forward\": false, \"confirmation_status\": \"confirmed\", \"evidence_availability_at\": \"2026-12-15 23:59:59.000000Z\", \"selection_reason\": \"latest_observed_value\", \"source_authority\": \"fabric.admin_workspaces\", \"source_observation_id\": \"obs-d2df3a928984835bef05bc555f31c004\", \"source_observation_time\": \"2026-12-15 23:59:59.000000Z\", \"value\": \"Workspace\"}}"
+      },
+      "assertions_executed": [
+        "later arrival does not supersede newer assessment-date name"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "I01",
+      "business_purpose": "Exact inactivity despite earlier coverage gap",
+      "expected_result": {
+        "classification": "exact",
+        "inactivity_days": 0
+      },
+      "actual_result": {
+        "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+        "assessment_date": "2026-12-15",
+        "assessment_version": "kinfield-gold-validation-1",
+        "evidence_cutoff": "2026-12-16T00:00:00Z",
+        "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+        "rule_version_id": "kinfield-gold-rules-de07b1-1",
+        "analytical_contract_version": "gold-analytical-de07b1-1",
+        "gold_run_id": "gv2-dba7a15b8e32c6b9",
+        "inactivity_fact_id": "f2d43714cf0950bea2067bf2eac1835fe1814dbeda5e1f66ee1f1ef453d87dea",
+        "artifact_id": "b1000000-0000-4000-8000-000000000003",
+        "item_type": "report",
+        "workspace_id": "a1000000-0000-4000-8000-000000000001",
+        "created_at": "2026-06-01 00:00:00.000000Z",
+        "content_age_days": 197,
+        "last_qualifying_consumption_at": "2026-12-15 08:55:00.000000Z",
+        "activity_coverage_start": "2026-09-17",
+        "activity_coverage_end": "2026-12-15",
+        "coverage_complete_90d": false,
+        "coverage_complete_after_consumption": true,
+        "unresolved_attribution_exposure": false,
+        "inactivity_days": 0,
+        "inactivity_lower_bound_days": null,
+        "inactivity_evidence_classification": "exact",
+        "inactivity_bucket": "le_30",
+        "inactivity_reference_kind": "last_qualifying_consumption",
+        "usage_classification": "insufficient_evidence",
+        "unused_90d_flag": null,
+        "unused_kpi_eligible": false,
+        "evidence_status": "insufficient",
+        "reason_code": "incomplete_activity_window"
+      },
+      "assertions_executed": [
+        "gap before known consumption"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "I02",
+      "business_purpose": "Bounded inactivity after subsequent coverage gap",
+      "expected_result": {
+        "classification": "bounded"
+      },
+      "actual_result": {
+        "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+        "assessment_date": "2026-12-15",
+        "assessment_version": "kinfield-gold-validation-1",
+        "evidence_cutoff": "2026-12-16T00:00:00Z",
+        "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+        "rule_version_id": "kinfield-gold-rules-de07b1-1",
+        "analytical_contract_version": "gold-analytical-de07b1-1",
+        "gold_run_id": "gv2-dba7a15b8e32c6b9",
+        "inactivity_fact_id": "870c01015a7c635bb21ddbd2e4608943ffc6c19e7d31113ab18998fd0a7a9e7d",
+        "artifact_id": "b1000000-0000-4000-8000-000000000004",
+        "item_type": "report",
+        "workspace_id": "a1000000-0000-4000-8000-000000000001",
+        "created_at": "2026-06-01 00:00:00.000000Z",
+        "content_age_days": 197,
+        "last_qualifying_consumption_at": "2026-12-10 08:00:00.000000Z",
+        "activity_coverage_start": "2026-09-17",
+        "activity_coverage_end": "2026-12-15",
+        "coverage_complete_90d": false,
+        "coverage_complete_after_consumption": false,
+        "unresolved_attribution_exposure": false,
+        "inactivity_days": null,
+        "inactivity_lower_bound_days": 5,
+        "inactivity_evidence_classification": "bounded",
+        "inactivity_bucket": null,
+        "inactivity_reference_kind": "last_qualifying_consumption",
+        "usage_classification": "insufficient_evidence",
+        "unused_90d_flag": null,
+        "unused_kpi_eligible": false,
+        "evidence_status": "insufficient",
+        "reason_code": "incomplete_activity_window"
+      },
+      "assertions_executed": [
+        "gap after known consumption"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "I03",
+      "business_purpose": "Known consumption on assessment date",
+      "expected_result": {
+        "inactivity_days": 0
+      },
+      "actual_result": {
+        "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+        "assessment_date": "2026-12-15",
+        "assessment_version": "kinfield-gold-validation-1",
+        "evidence_cutoff": "2026-12-16T00:00:00Z",
+        "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+        "rule_version_id": "kinfield-gold-rules-de07b1-1",
+        "analytical_contract_version": "gold-analytical-de07b1-1",
+        "gold_run_id": "gv2-dba7a15b8e32c6b9",
+        "inactivity_fact_id": "bd9513fab9dc49ae449342787ead365fb91b2ace1f4c752989fde21cff32931d",
+        "artifact_id": "b1000000-0000-4000-8000-000000000005",
+        "item_type": "report",
+        "workspace_id": "a1000000-0000-4000-8000-000000000001",
+        "created_at": "2026-06-01 00:00:00.000000Z",
+        "content_age_days": 197,
+        "last_qualifying_consumption_at": "2026-12-15 09:00:00.000000Z",
+        "activity_coverage_start": "2026-09-17",
+        "activity_coverage_end": "2026-12-15",
+        "coverage_complete_90d": false,
+        "coverage_complete_after_consumption": true,
+        "unresolved_attribution_exposure": false,
+        "inactivity_days": 0,
+        "inactivity_lower_bound_days": null,
+        "inactivity_evidence_classification": "exact",
+        "inactivity_bucket": "le_30",
+        "inactivity_reference_kind": "last_qualifying_consumption",
+        "usage_classification": "insufficient_evidence",
+        "unused_90d_flag": null,
+        "unused_kpi_eligible": false,
+        "evidence_status": "insufficient",
+        "reason_code": "incomplete_activity_window"
+      },
+      "assertions_executed": [
+        "assessment-date consumption"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "I05",
+      "business_purpose": "No observed consumption with complete lifetime coverage",
+      "expected_result": {
+        "classification": "exact"
+      },
+      "actual_result": {
+        "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+        "assessment_date": "2026-12-15",
+        "assessment_version": "kinfield-gold-validation-1",
+        "evidence_cutoff": "2026-12-16T00:00:00Z",
+        "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+        "rule_version_id": "kinfield-gold-rules-de07b1-1",
+        "analytical_contract_version": "gold-analytical-de07b1-1",
+        "gold_run_id": "gv2-dba7a15b8e32c6b9",
+        "inactivity_fact_id": "71d81d8376068c9bba39f08debbda3662f64f1e365ee14e8ef5425694335b6fb",
+        "artifact_id": "b1000000-0000-4000-8000-000000000014",
+        "item_type": "report",
+        "workspace_id": "a1000000-0000-4000-8000-000000000001",
+        "created_at": "2026-12-13 00:00:00.000000Z",
+        "content_age_days": 2,
+        "last_qualifying_consumption_at": null,
+        "activity_coverage_start": "2026-09-17",
+        "activity_coverage_end": "2026-12-15",
+        "coverage_complete_90d": false,
+        "coverage_complete_after_consumption": true,
+        "unresolved_attribution_exposure": false,
+        "inactivity_days": 2,
+        "inactivity_lower_bound_days": null,
+        "inactivity_evidence_classification": "exact",
+        "inactivity_bucket": "le_30",
+        "inactivity_reference_kind": "creation",
+        "usage_classification": "new_content",
+        "unused_90d_flag": null,
+        "unused_kpi_eligible": false,
+        "evidence_status": "available",
+        "reason_code": "new_content"
+      },
+      "assertions_executed": [
+        "creation reference with complete coverage"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "I05b",
+      "business_purpose": "No observed consumption without complete lifetime coverage",
+      "expected_result": {
+        "classification": "unknown"
+      },
+      "actual_result": {
+        "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+        "assessment_date": "2026-12-15",
+        "assessment_version": "kinfield-gold-validation-1",
+        "evidence_cutoff": "2026-12-16T00:00:00Z",
+        "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+        "rule_version_id": "kinfield-gold-rules-de07b1-1",
+        "analytical_contract_version": "gold-analytical-de07b1-1",
+        "gold_run_id": "gv2-dba7a15b8e32c6b9",
+        "inactivity_fact_id": "0b5c68b64fc738daf2dbf1b053c884454681506b020205a18bf9341cb8f18390",
+        "artifact_id": "b1000000-0000-4000-8000-000000000006",
+        "item_type": "report",
+        "workspace_id": "a1000000-0000-4000-8000-000000000001",
+        "created_at": "2026-06-01 00:00:00.000000Z",
+        "content_age_days": 197,
+        "last_qualifying_consumption_at": null,
+        "activity_coverage_start": "2026-09-17",
+        "activity_coverage_end": "2026-12-15",
+        "coverage_complete_90d": false,
+        "coverage_complete_after_consumption": false,
+        "unresolved_attribution_exposure": false,
+        "inactivity_days": null,
+        "inactivity_lower_bound_days": null,
+        "inactivity_evidence_classification": "unknown",
+        "inactivity_bucket": null,
+        "inactivity_reference_kind": "unknown_creation_or_coverage",
+        "usage_classification": "insufficient_evidence",
+        "unused_90d_flag": null,
+        "unused_kpi_eligible": false,
+        "evidence_status": "insufficient",
+        "reason_code": "incomplete_activity_window"
+      },
+      "assertions_executed": [
+        "creation without complete lifetime coverage"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "I06",
+      "business_purpose": "No observed consumption with limited lifetime coverage",
+      "expected_result": {
+        "classification": "unknown"
+      },
+      "actual_result": {
+        "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+        "assessment_date": "2026-12-15",
+        "assessment_version": "kinfield-gold-validation-1",
+        "evidence_cutoff": "2026-12-16T00:00:00Z",
+        "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+        "rule_version_id": "kinfield-gold-rules-de07b1-1",
+        "analytical_contract_version": "gold-analytical-de07b1-1",
+        "gold_run_id": "gv2-dba7a15b8e32c6b9",
+        "inactivity_fact_id": "3a7fa88055e269a12d57d899a4a15cee97e48c1c21cd68d1cdf490b9d6e36856",
+        "artifact_id": "b1000000-0000-4000-8000-000000000007",
+        "item_type": "report",
+        "workspace_id": "a1000000-0000-4000-8000-000000000001",
+        "created_at": "2026-11-20 00:00:00.000000Z",
+        "content_age_days": 25,
+        "last_qualifying_consumption_at": null,
+        "activity_coverage_start": "2026-09-17",
+        "activity_coverage_end": "2026-12-15",
+        "coverage_complete_90d": false,
+        "coverage_complete_after_consumption": false,
+        "unresolved_attribution_exposure": false,
+        "inactivity_days": null,
+        "inactivity_lower_bound_days": null,
+        "inactivity_evidence_classification": "unknown",
+        "inactivity_bucket": null,
+        "inactivity_reference_kind": "unknown_creation_or_coverage",
+        "usage_classification": "new_content",
+        "unused_90d_flag": null,
+        "unused_kpi_eligible": false,
+        "evidence_status": "available",
+        "reason_code": "new_content"
+      },
+      "assertions_executed": [
+        "limited lifetime coverage"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "I09",
+      "business_purpose": "Exact inactivity with insufficient official KPI coverage",
+      "expected_result": {
+        "classification": "exact",
+        "unused_kpi_eligible": false
+      },
+      "actual_result": {
+        "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+        "assessment_date": "2026-12-15",
+        "assessment_version": "kinfield-gold-validation-1",
+        "evidence_cutoff": "2026-12-16T00:00:00Z",
+        "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+        "rule_version_id": "kinfield-gold-rules-de07b1-1",
+        "analytical_contract_version": "gold-analytical-de07b1-1",
+        "gold_run_id": "gv2-dba7a15b8e32c6b9",
+        "inactivity_fact_id": "f2d43714cf0950bea2067bf2eac1835fe1814dbeda5e1f66ee1f1ef453d87dea",
+        "artifact_id": "b1000000-0000-4000-8000-000000000003",
+        "item_type": "report",
+        "workspace_id": "a1000000-0000-4000-8000-000000000001",
+        "created_at": "2026-06-01 00:00:00.000000Z",
+        "content_age_days": 197,
+        "last_qualifying_consumption_at": "2026-12-15 08:55:00.000000Z",
+        "activity_coverage_start": "2026-09-17",
+        "activity_coverage_end": "2026-12-15",
+        "coverage_complete_90d": false,
+        "coverage_complete_after_consumption": true,
+        "unresolved_attribution_exposure": false,
+        "inactivity_days": 0,
+        "inactivity_lower_bound_days": null,
+        "inactivity_evidence_classification": "exact",
+        "inactivity_bucket": "le_30",
+        "inactivity_reference_kind": "last_qualifying_consumption",
+        "usage_classification": "insufficient_evidence",
+        "unused_90d_flag": null,
+        "unused_kpi_eligible": false,
+        "evidence_status": "insufficient",
+        "reason_code": "incomplete_activity_window"
+      },
+      "assertions_executed": [
+        "exact inactivity remains independently gated from unused KPI"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "I10",
+      "business_purpose": "Exact 90-day KPI eligibility boundary",
+      "expected_result": {
+        "content_age_days": 90,
+        "unused_kpi_eligible": false
+      },
+      "actual_result": {
+        "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+        "assessment_date": "2026-12-15",
+        "assessment_version": "kinfield-gold-validation-1",
+        "evidence_cutoff": "2026-12-16T00:00:00Z",
+        "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+        "rule_version_id": "kinfield-gold-rules-de07b1-1",
+        "analytical_contract_version": "gold-analytical-de07b1-1",
+        "gold_run_id": "gv2-dba7a15b8e32c6b9",
+        "inactivity_fact_id": "c11e0a94067a795aee93b9932d9b7dd2174629bc3cbf9903b6b7229ca027d1fe",
+        "artifact_id": "b1000000-0000-4000-8000-000000000008",
+        "item_type": "report",
+        "workspace_id": "a1000000-0000-4000-8000-000000000001",
+        "created_at": "2026-09-16 00:00:00.000000Z",
+        "content_age_days": 90,
+        "last_qualifying_consumption_at": null,
+        "activity_coverage_start": "2026-09-17",
+        "activity_coverage_end": "2026-12-15",
+        "coverage_complete_90d": false,
+        "coverage_complete_after_consumption": false,
+        "unresolved_attribution_exposure": false,
+        "inactivity_days": null,
+        "inactivity_lower_bound_days": null,
+        "inactivity_evidence_classification": "unknown",
+        "inactivity_bucket": null,
+        "inactivity_reference_kind": "unknown_creation_or_coverage",
+        "usage_classification": "insufficient_evidence",
+        "unused_90d_flag": null,
+        "unused_kpi_eligible": false,
+        "evidence_status": "insufficient",
+        "reason_code": "incomplete_activity_window"
+      },
+      "assertions_executed": [
+        "age exactly 90",
+        "incomplete coverage keeps unused ineligible"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "I08",
+      "business_purpose": "Unresolved model attribution is not confirmed non-consumption",
+      "expected_result": {
+        "unresolved_attribution_exposure": true,
+        "unused_kpi_eligible": false
+      },
+      "actual_result": {
+        "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+        "assessment_date": "2026-12-15",
+        "assessment_version": "kinfield-gold-validation-1",
+        "evidence_cutoff": "2026-12-16T00:00:00Z",
+        "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+        "rule_version_id": "kinfield-gold-rules-de07b1-1",
+        "analytical_contract_version": "gold-analytical-de07b1-1",
+        "gold_run_id": "gv2-dba7a15b8e32c6b9",
+        "inactivity_fact_id": "720e97518ba3495d5ee6ce6c34ccb8132e8a0b450a93b6a5e7ea751060a0e0e5",
+        "artifact_id": "b1000000-0000-4000-8000-000000000013",
+        "item_type": "report",
+        "workspace_id": "a1000000-0000-4000-8000-000000000001",
+        "created_at": "2026-06-01 00:00:00.000000Z",
+        "content_age_days": 197,
+        "last_qualifying_consumption_at": "2026-12-15 10:00:00.000000Z",
+        "activity_coverage_start": "2026-09-17",
+        "activity_coverage_end": "2026-12-15",
+        "coverage_complete_90d": false,
+        "coverage_complete_after_consumption": true,
+        "unresolved_attribution_exposure": true,
+        "inactivity_days": null,
+        "inactivity_lower_bound_days": 0,
+        "inactivity_evidence_classification": "bounded",
+        "inactivity_bucket": null,
+        "inactivity_reference_kind": "last_qualifying_consumption",
+        "usage_classification": "insufficient_evidence",
+        "unused_90d_flag": null,
+        "unused_kpi_eligible": false,
+        "evidence_status": "insufficient",
+        "reason_code": "incomplete_activity_window"
+      },
+      "assertions_executed": [
+        "unresolved attribution is not confirmed unused"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "I03b",
+      "business_purpose": "Known consumption on assessment date is exact inactivity",
+      "expected_result": {
+        "classification": "exact",
+        "inactivity_days": 0
+      },
+      "actual_result": {
+        "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+        "assessment_date": "2026-12-15",
+        "assessment_version": "kinfield-gold-validation-1",
+        "evidence_cutoff": "2026-12-16T00:00:00Z",
+        "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+        "rule_version_id": "kinfield-gold-rules-de07b1-1",
+        "analytical_contract_version": "gold-analytical-de07b1-1",
+        "gold_run_id": "gv2-dba7a15b8e32c6b9",
+        "inactivity_fact_id": "bd9513fab9dc49ae449342787ead365fb91b2ace1f4c752989fde21cff32931d",
+        "artifact_id": "b1000000-0000-4000-8000-000000000005",
+        "item_type": "report",
+        "workspace_id": "a1000000-0000-4000-8000-000000000001",
+        "created_at": "2026-06-01 00:00:00.000000Z",
+        "content_age_days": 197,
+        "last_qualifying_consumption_at": "2026-12-15 09:00:00.000000Z",
+        "activity_coverage_start": "2026-09-17",
+        "activity_coverage_end": "2026-12-15",
+        "coverage_complete_90d": false,
+        "coverage_complete_after_consumption": true,
+        "unresolved_attribution_exposure": false,
+        "inactivity_days": 0,
+        "inactivity_lower_bound_days": null,
+        "inactivity_evidence_classification": "exact",
+        "inactivity_bucket": "le_30",
+        "inactivity_reference_kind": "last_qualifying_consumption",
+        "usage_classification": "insufficient_evidence",
+        "unused_90d_flag": null,
+        "unused_kpi_eligible": false,
+        "evidence_status": "insufficient",
+        "reason_code": "incomplete_activity_window"
+      },
+      "assertions_executed": [
+        "assessment-date consumption establishes exact inactivity"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    },
+    {
+      "scenario_id": "I04",
+      "business_purpose": "Complete coverage after known consumption",
+      "expected_result": {
+        "classification": "exact"
+      },
+      "actual_result": {
+        "assessment_key": "2026-12-15|kinfield-gold-validation-1",
+        "assessment_date": "2026-12-15",
+        "assessment_version": "kinfield-gold-validation-1",
+        "evidence_cutoff": "2026-12-16T00:00:00Z",
+        "evidence_baseline": "kinfield-gold-inventory-governance-validation-1",
+        "rule_version_id": "kinfield-gold-rules-de07b1-1",
+        "analytical_contract_version": "gold-analytical-de07b1-1",
+        "gold_run_id": "gv2-dba7a15b8e32c6b9",
+        "inactivity_fact_id": "bd9513fab9dc49ae449342787ead365fb91b2ace1f4c752989fde21cff32931d",
+        "artifact_id": "b1000000-0000-4000-8000-000000000005",
+        "item_type": "report",
+        "workspace_id": "a1000000-0000-4000-8000-000000000001",
+        "created_at": "2026-06-01 00:00:00.000000Z",
+        "content_age_days": 197,
+        "last_qualifying_consumption_at": "2026-12-15 09:00:00.000000Z",
+        "activity_coverage_start": "2026-09-17",
+        "activity_coverage_end": "2026-12-15",
+        "coverage_complete_90d": false,
+        "coverage_complete_after_consumption": true,
+        "unresolved_attribution_exposure": false,
+        "inactivity_days": 0,
+        "inactivity_lower_bound_days": null,
+        "inactivity_evidence_classification": "exact",
+        "inactivity_bucket": "le_30",
+        "inactivity_reference_kind": "last_qualifying_consumption",
+        "usage_classification": "insufficient_evidence",
+        "unused_90d_flag": null,
+        "unused_kpi_eligible": false,
+        "evidence_status": "insufficient",
+        "reason_code": "incomplete_activity_window"
+      },
+      "assertions_executed": [
+        "coverage after known consumption supports exact inactivity"
+      ],
+      "execution_status": "Passed",
+      "failure_details": null
+    }
+  ],
+  "silver_workspace_count": 26,
+  "method": "Independent fixture expectations authored from generation constants. Gold transform modules were not imported."
+}

@@ -4,6 +4,8 @@ Contract status: approved definitions preserved. DE-07B calculated candidate Gol
 
 Machine-readable metrics: `config/contracts/gold/metric-contracts.json`.
 
+Implemented DE-07B KPI references: `config/contracts/gold/implemented-kpi-contracts.json`. Threshold values remain in `config/analytics.json`, Silver governance policy, and per-model freshness requirements. Earlier prompt wording of 36-hour daily freshness, eight-day weekly freshness, and more than five direct users is superseded.
+
 December 15 legacy actuals below are the current authoritative Gold results. They are comparison baselines, not DE-07A replacements.
 
 ## Shared rules

@@ -1,4 +1,4 @@
--- Gold v2 DE-07B exploration examples.
+-- Gold v2 DE-07B.1 exploration examples.
 -- Candidate analytical outputs. These are not replacement official assessments.
 
 -- 1. Historical inventory by workspace and artifact type
@@ -111,11 +111,16 @@ SELECT assessment_date, assessment_version, kpi_id, numerator, denominator, actu
 FROM fact_assessment_kpi
 ORDER BY assessment_date, assessment_version, kpi_id;
 
--- 18. Legacy-to-v2 analytical differences are recorded in the reconciliation matrix.
--- August governance populations differ because Gold v2 selects the 24 August access observation
--- when the 31 August extract is absent.
-SELECT assessment_date, assessment_version, kpi_id, numerator, denominator, actual_value, evidence_status
+-- 18. August governance KPI dispositions after last-known versus assessment-confirmed selection.
+-- Official eligibility requires the assessment-date access extract. Last-known 24 August facts remain diagnostic.
+SELECT assessment_date, assessment_version, kpi_id, numerator, denominator, actual_value, evidence_status, official_eligible
 FROM fact_assessment_kpi
 WHERE assessment_date = '2026-08-31'
   AND kpi_id IN ('individual_access_policy_violation_rate', 'non_compliant_workspace_rate', 'elevated_access_sprawl')
 ORDER BY assessment_version, kpi_id;
+
+-- 19. Last-known versus assessment-confirmed access for the August workspace with a missing 31 August extract
+SELECT assessment_version, assignment_type, last_known_state, assessment_confirmed_state, assessment_eligibility, observation_age_days, selection_reason
+FROM fact_workspace_access_state
+WHERE assessment_date = '2026-08-31' AND workspace_id = '7ba399b7-ccbf-5108-93eb-a564095418b9'
+ORDER BY assessment_version, assignment_type, principal_id;

@@ -447,10 +447,25 @@ DE-07A originally used D-07A-02 for architecture submission and D-07A-03 for tar
 
 The seven previously approved DE-07A decisions remain in force.
 
+## DE-07B.1 recorded decisions
+
+| Identifier | Decision | Status |
+| --- | --- | --- |
+| D-07B.1-01 | Conditionally accept DE-07B, subject to targeted validation | Approved |
+| D-07B.1-02 | Accept the implementation of 24 Gold tables rather than the original 19 assigned to DE-07B | Approved |
+| D-07B.1-03 | Authorize DE-07B.1 and require execution of all outstanding validation scenarios using isolated fictional evidence | Approved |
+| D-07B.1-04 | Require explicit distinction between last-known access state and assessment-confirmed access state | Approved |
+| D-07B.1-05 | Reconcile KPI contract discrepancies without changing official thresholds or historical definitions | Approved |
+| D-07B.1-06 | Validate historical attribute backfilling and separate inactivity evidence from official KPI eligibility | Approved |
+| D-07B.1-07 | Carry attribution storage amplification and historical query performance into DE-10 | Approved |
+| D-07B.1-08 | Preserve the authoritative historical baseline and defer DE-07C until DE-07B.1 is accepted | Approved |
+
+All previous DE-07A, DE-07A.1, and DE-07B architectural approvals remain in force.
+
 ## Remaining decisions requiring later approval
 
 1. Whether tenant-state ingestion evidence may become a later official analytical baseline after DE-05 through DE-07 validation.
 2. Whether Option B should later change official entitlement evaluation using service plan evidence.
-3. Owner acceptance of DE-07B before DE-07C begins.
+3. Owner acceptance of DE-07B.1 before DE-07C begins.
 
 The six DE-01 unresolved decisions are closed by ADR-15 through ADR-20. Decisions 7 through 10 are closed by ADR-21 through ADR-24. Decisions 11 through 13 are closed by ADR-26 through ADR-28.

@@ -266,6 +266,7 @@ def main(argv: list[str] | None = None) -> int:
     transform_gold.add_argument("--mode", default="full", choices=["full", "incremental"])
     transform_gold.add_argument("--output", help="Gold v2 output directory. Defaults to <runtime>/gold-v2.")
     transform_gold.add_argument("--fault", help="Optional injected fault point for recovery tests.")
+    transform_gold.add_argument("--config", help="Optional analytics configuration path. Defaults to config/analytics.json.")
     inspect_gold = sub.add_parser("inspect-gold-v2", help="Inspect Gold v2 transformation status and tables.")
     inspect_gold.add_argument("--baseline", default="kinfield-evidence-4")
     inspect_gold.add_argument("--output", help="Gold v2 output directory. Defaults to <runtime>/gold-v2.")
@@ -670,6 +671,7 @@ def _handle_gold_v2_command(args, root: Path, runtime: Path) -> int:
                 baseline,
                 mode=getattr(args, "mode", "full"),
                 fault=getattr(args, "fault", None),
+                config_path=None if not getattr(args, "config", None) else Path(args.config),
             )
         except Exception as exc:
             print(f"Gold v2 transformation failed: {exc}", file=sys.stderr)

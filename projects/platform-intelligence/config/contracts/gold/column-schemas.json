@@ -1,17 +1,8 @@
 {
-  "contract_status": "de07b_partially_implemented",
-  "implementation_note": "DE-07B implemented columns for the shared foundation, Inventory Hygiene, Governance & Security, candidate KPI outputs, and assigned views. Remaining tables stay proposed.",
+  "contract_status": "de07b1_implemented_foundation",
+  "implementation_note": "DE-07B.1 records implemented columns for the shared foundation, Inventory Hygiene, Governance & Security, candidate KPI outputs, and assigned views, including last-known versus assessment-confirmed access, attribute provenance, and inactivity independence. Remaining tables stay proposed.",
   "tables": {
     "gold_assessment_context": [
-      {
-        "name": "assessment_key",
-        "logical_type": "string",
-        "meaning": "Primary key.",
-        "nullable": false,
-        "key_participation": true,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
       {
         "name": "assessment_key",
         "logical_type": "string",
@@ -40,6 +31,24 @@
         "missing_value_behavior": "required"
       },
       {
+        "name": "measurement_period_start",
+        "logical_type": "string",
+        "meaning": "measurement period start",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "measurement_period_end",
+        "logical_type": "string",
+        "meaning": "measurement period end",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
         "name": "evidence_cutoff",
         "logical_type": "timestamp",
         "meaning": "Evidence availability cutoff.",
@@ -56,6 +65,33 @@
         "key_participation": false,
         "unit": null,
         "missing_value_behavior": "required"
+      },
+      {
+        "name": "restatement_identity",
+        "logical_type": "string",
+        "meaning": "restatement identity",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "is_restated",
+        "logical_type": "boolean",
+        "meaning": "Whether this identity is a restatement.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "partial_period",
+        "logical_type": "string",
+        "meaning": "partial period",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
       },
       {
         "name": "rule_version_id",
@@ -76,6 +112,51 @@
         "missing_value_behavior": "required"
       },
       {
+        "name": "gold_schema_version",
+        "logical_type": "string",
+        "meaning": "gold schema version",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "silver_schema_version",
+        "logical_type": "string",
+        "meaning": "silver schema version",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "silver_transform_version",
+        "logical_type": "string",
+        "meaning": "silver transform version",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "attribution_rule_version",
+        "logical_type": "string",
+        "meaning": "attribution rule version",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "taxonomy_version",
+        "logical_type": "string",
+        "meaning": "taxonomy version",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
         "name": "gold_run_id",
         "logical_type": "string",
         "meaning": "Transformation execution identity.",
@@ -88,51 +169,6 @@
         "name": "evidence_status",
         "logical_type": "string",
         "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "observation_start",
-        "logical_type": "date",
-        "meaning": "Measurement period start.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "observation_end",
-        "logical_type": "date",
-        "meaning": "Measurement period end.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "is_restated",
-        "logical_type": "boolean",
-        "meaning": "Whether this identity is a restatement.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "supersedes",
-        "logical_type": "string",
-        "meaning": "Prior assessment version superseded by a restatement.",
-        "nullable": true,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "null_with_evidence_status"
-      },
-      {
-        "name": "is_partial_month",
-        "logical_type": "boolean",
-        "meaning": "Partial-month assessment flag.",
         "nullable": false,
         "key_participation": false,
         "unit": null,
@@ -148,6 +184,51 @@
         "key_participation": true,
         "unit": null,
         "missing_value_behavior": "required"
+      },
+      {
+        "name": "calendar_date",
+        "logical_type": "string",
+        "meaning": "calendar date",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "year",
+        "logical_type": "string",
+        "meaning": "year",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "month",
+        "logical_type": "string",
+        "meaning": "month",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "day",
+        "logical_type": "string",
+        "meaning": "day",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "iso_week",
+        "logical_type": "string",
+        "meaning": "iso week",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
       }
     ],
     "gold_transformation_run": [
@@ -159,6 +240,123 @@
         "key_participation": true,
         "unit": null,
         "missing_value_behavior": "required"
+      },
+      {
+        "name": "schema_version",
+        "logical_type": "string",
+        "meaning": "schema version",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "transform_version",
+        "logical_type": "string",
+        "meaning": "transform version",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "analytical contract version",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "business_rule_version",
+        "logical_type": "string",
+        "meaning": "business rule version",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "silver_schema_version",
+        "logical_type": "string",
+        "meaning": "silver schema version",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "silver_transform_version",
+        "logical_type": "string",
+        "meaning": "silver transform version",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "attribution_rule_version",
+        "logical_type": "string",
+        "meaning": "attribution rule version",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "baseline_id",
+        "logical_type": "string",
+        "meaning": "baseline id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "mode",
+        "logical_type": "string",
+        "meaning": "mode",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "started_at",
+        "logical_type": "string",
+        "meaning": "started at",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "completed_at",
+        "logical_type": "string",
+        "meaning": "completed at",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "run_status",
+        "logical_type": "string",
+        "meaning": "run status",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "assessment_count",
+        "logical_type": "string",
+        "meaning": "assessment count",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
       }
     ],
     "gold_business_rule_version": [
@@ -170,9 +368,162 @@
         "key_participation": true,
         "unit": null,
         "missing_value_behavior": "required"
+      },
+      {
+        "name": "policy_version",
+        "logical_type": "string",
+        "meaning": "policy version",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "unused_definition_version",
+        "logical_type": "string",
+        "meaning": "unused definition version",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "taxonomy_version",
+        "logical_type": "string",
+        "meaning": "taxonomy version",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "attribution_rule_version",
+        "logical_type": "string",
+        "meaning": "attribution rule version",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "analytical contract version",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "unused_observation_days",
+        "logical_type": "string",
+        "meaning": "unused observation days",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "access_missing_limit",
+        "logical_type": "string",
+        "meaning": "access missing limit",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "max_direct_users",
+        "logical_type": "string",
+        "meaning": "max direct users",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "required_workspace_tag",
+        "logical_type": "string",
+        "meaning": "required workspace tag",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
       }
     ],
     "dim_workspace_as_of": [
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
       {
         "name": "workspace_as_of_id",
         "logical_type": "string",
@@ -183,6 +534,170 @@
         "missing_value_behavior": "required"
       },
       {
+        "name": "workspace_id",
+        "logical_type": "string",
+        "meaning": "workspace id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "workspace_key",
+        "logical_type": "string",
+        "meaning": "workspace key",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "workspace_name",
+        "logical_type": "string",
+        "meaning": "workspace name",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "workspace_type",
+        "logical_type": "string",
+        "meaning": "workspace type",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "workspace_state",
+        "logical_type": "string",
+        "meaning": "workspace state",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "workspace_classification",
+        "logical_type": "string",
+        "meaning": "workspace classification",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "capacity_id",
+        "logical_type": "string",
+        "meaning": "capacity id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "workspace_tags",
+        "logical_type": "string",
+        "meaning": "workspace tags",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "required_tag_present",
+        "logical_type": "string",
+        "meaning": "required tag present",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "source_observation_id",
+        "logical_type": "string",
+        "meaning": "source observation id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "source_observation_time",
+        "logical_type": "string",
+        "meaning": "source observation time",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "evidence_availability_at",
+        "logical_type": "string",
+        "meaning": "evidence availability at",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "source_authority",
+        "logical_type": "string",
+        "meaning": "source authority",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "selection_reason",
+        "logical_type": "string",
+        "meaning": "selection reason",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "attribute_carried_forward",
+        "logical_type": "string",
+        "meaning": "attribute carried forward",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "attribute_confirmation_status",
+        "logical_type": "string",
+        "meaning": "attribute confirmation status",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "attribute_provenance",
+        "logical_type": "string",
+        "meaning": "attribute provenance",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      }
+    ],
+    "dim_content_as_of": [
+      {
         "name": "assessment_key",
         "logical_type": "string",
         "meaning": "Assessment date and version identity.",
@@ -254,17 +769,6 @@
         "unit": null,
         "missing_value_behavior": "required"
       },
-      {
-        "name": "evidence_status",
-        "logical_type": "string",
-        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      }
-    ],
-    "dim_content_as_of": [
       {
         "name": "content_as_of_id",
         "logical_type": "string",
@@ -275,6 +779,125 @@
         "missing_value_behavior": "required"
       },
       {
+        "name": "report_id",
+        "logical_type": "string",
+        "meaning": "report id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "report_key",
+        "logical_type": "string",
+        "meaning": "report key",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "report_name",
+        "logical_type": "string",
+        "meaning": "report name",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "workspace_id",
+        "logical_type": "string",
+        "meaning": "workspace id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "dataset_id",
+        "logical_type": "string",
+        "meaning": "dataset id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "dataset_workspace_id",
+        "logical_type": "string",
+        "meaning": "dataset workspace id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "source_observation_id",
+        "logical_type": "string",
+        "meaning": "source observation id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "source_observation_time",
+        "logical_type": "string",
+        "meaning": "source observation time",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "selection_reason",
+        "logical_type": "string",
+        "meaning": "selection reason",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "attribute_carried_forward",
+        "logical_type": "string",
+        "meaning": "attribute carried forward",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "attribute_confirmation_status",
+        "logical_type": "string",
+        "meaning": "attribute confirmation status",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "attribute_provenance",
+        "logical_type": "string",
+        "meaning": "attribute provenance",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      }
+    ],
+    "dim_semantic_model_as_of": [
+      {
         "name": "assessment_key",
         "logical_type": "string",
         "meaning": "Assessment date and version identity.",
@@ -346,17 +969,6 @@
         "unit": null,
         "missing_value_behavior": "required"
       },
-      {
-        "name": "evidence_status",
-        "logical_type": "string",
-        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      }
-    ],
-    "dim_semantic_model_as_of": [
       {
         "name": "model_as_of_id",
         "logical_type": "string",
@@ -367,6 +979,125 @@
         "missing_value_behavior": "required"
       },
       {
+        "name": "model_id",
+        "logical_type": "string",
+        "meaning": "model id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "model_key",
+        "logical_type": "string",
+        "meaning": "model key",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "model_name",
+        "logical_type": "string",
+        "meaning": "model name",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "workspace_id",
+        "logical_type": "string",
+        "meaning": "workspace id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "is_refreshable",
+        "logical_type": "string",
+        "meaning": "is refreshable",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "target_storage_mode",
+        "logical_type": "string",
+        "meaning": "target storage mode",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "source_observation_id",
+        "logical_type": "string",
+        "meaning": "source observation id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "source_observation_time",
+        "logical_type": "string",
+        "meaning": "source observation time",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "selection_reason",
+        "logical_type": "string",
+        "meaning": "selection reason",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "attribute_carried_forward",
+        "logical_type": "string",
+        "meaning": "attribute carried forward",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "attribute_confirmation_status",
+        "logical_type": "string",
+        "meaning": "attribute confirmation status",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "attribute_provenance",
+        "logical_type": "string",
+        "meaning": "attribute provenance",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      }
+    ],
+    "dim_principal_as_of": [
+      {
         "name": "assessment_key",
         "logical_type": "string",
         "meaning": "Assessment date and version identity.",
@@ -438,17 +1169,6 @@
         "unit": null,
         "missing_value_behavior": "required"
       },
-      {
-        "name": "evidence_status",
-        "logical_type": "string",
-        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      }
-    ],
-    "dim_principal_as_of": [
       {
         "name": "principal_as_of_id",
         "logical_type": "string",
@@ -459,6 +1179,116 @@
         "missing_value_behavior": "required"
       },
       {
+        "name": "principal_id",
+        "logical_type": "string",
+        "meaning": "principal id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "principal_key",
+        "logical_type": "string",
+        "meaning": "principal key",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "principal_type",
+        "logical_type": "string",
+        "meaning": "principal type",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "display_name",
+        "logical_type": "string",
+        "meaning": "display name",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "user_type",
+        "logical_type": "string",
+        "meaning": "user type",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "account_enabled",
+        "logical_type": "string",
+        "meaning": "account enabled",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "source_observation_id",
+        "logical_type": "string",
+        "meaning": "source observation id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "selection_reason",
+        "logical_type": "string",
+        "meaning": "selection reason",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "attribute_carried_forward",
+        "logical_type": "string",
+        "meaning": "attribute carried forward",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "attribute_confirmation_status",
+        "logical_type": "string",
+        "meaning": "attribute confirmation status",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "attribute_provenance",
+        "logical_type": "string",
+        "meaning": "attribute provenance",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      }
+    ],
+    "dim_capacity_as_of": [
+      {
         "name": "assessment_key",
         "logical_type": "string",
         "meaning": "Assessment date and version identity.",
@@ -530,17 +1360,6 @@
         "unit": null,
         "missing_value_behavior": "required"
       },
-      {
-        "name": "evidence_status",
-        "logical_type": "string",
-        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      }
-    ],
-    "dim_capacity_as_of": [
       {
         "name": "capacity_as_of_id",
         "logical_type": "string",
@@ -551,6 +1370,98 @@
         "missing_value_behavior": "required"
       },
       {
+        "name": "capacity_id",
+        "logical_type": "string",
+        "meaning": "capacity id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "capacity_key",
+        "logical_type": "string",
+        "meaning": "capacity key",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "capacity_name",
+        "logical_type": "string",
+        "meaning": "capacity name",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "sku_name",
+        "logical_type": "string",
+        "meaning": "sku name",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "capacity_state",
+        "logical_type": "string",
+        "meaning": "capacity state",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "selection_reason",
+        "logical_type": "string",
+        "meaning": "selection reason",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "attribute_carried_forward",
+        "logical_type": "string",
+        "meaning": "attribute carried forward",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "attribute_confirmation_status",
+        "logical_type": "string",
+        "meaning": "attribute confirmation status",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "attribute_provenance",
+        "logical_type": "string",
+        "meaning": "attribute provenance",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      }
+    ],
+    "dim_gateway_as_of": [
+      {
         "name": "assessment_key",
         "logical_type": "string",
         "meaning": "Assessment date and version identity.",
@@ -622,17 +1533,6 @@
         "unit": null,
         "missing_value_behavior": "required"
       },
-      {
-        "name": "evidence_status",
-        "logical_type": "string",
-        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      }
-    ],
-    "dim_gateway_as_of": [
       {
         "name": "gateway_as_of_id",
         "logical_type": "string",
@@ -643,6 +1543,89 @@
         "missing_value_behavior": "required"
       },
       {
+        "name": "gateway_id",
+        "logical_type": "string",
+        "meaning": "gateway id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "gateway_key",
+        "logical_type": "string",
+        "meaning": "gateway key",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "gateway_name",
+        "logical_type": "string",
+        "meaning": "gateway name",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "gateway_status",
+        "logical_type": "string",
+        "meaning": "gateway status",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "selection_reason",
+        "logical_type": "string",
+        "meaning": "selection reason",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "attribute_carried_forward",
+        "logical_type": "string",
+        "meaning": "attribute carried forward",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "attribute_confirmation_status",
+        "logical_type": "string",
+        "meaning": "attribute confirmation status",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "attribute_provenance",
+        "logical_type": "string",
+        "meaning": "attribute provenance",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      }
+    ],
+    "fact_content_lifecycle": [
+      {
         "name": "assessment_key",
         "logical_type": "string",
         "meaning": "Assessment date and version identity.",
@@ -714,17 +1697,6 @@
         "unit": null,
         "missing_value_behavior": "required"
       },
-      {
-        "name": "evidence_status",
-        "logical_type": "string",
-        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      }
-    ],
-    "fact_content_lifecycle": [
       {
         "name": "lifecycle_fact_id",
         "logical_type": "string",
@@ -735,6 +1707,161 @@
         "missing_value_behavior": "required"
       },
       {
+        "name": "artifact_id",
+        "logical_type": "string",
+        "meaning": "artifact id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "artifact_type",
+        "logical_type": "string",
+        "meaning": "artifact type",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "workspace_id",
+        "logical_type": "string",
+        "meaning": "workspace id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "workspace_classification",
+        "logical_type": "string",
+        "meaning": "workspace classification",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "created_at",
+        "logical_type": "string",
+        "meaning": "created at",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "created_at_evidence",
+        "logical_type": "string",
+        "meaning": "created at evidence",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "deleted_at",
+        "logical_type": "string",
+        "meaning": "deleted at",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "lifecycle_status",
+        "logical_type": "string",
+        "meaning": "lifecycle status",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "lifecycle_evidence_class",
+        "logical_type": "string",
+        "meaning": "lifecycle evidence class",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "content_age_days",
+        "logical_type": "string",
+        "meaning": "content age days",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "historically_eligible",
+        "logical_type": "string",
+        "meaning": "historically eligible",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "usage_eligible",
+        "logical_type": "string",
+        "meaning": "usage eligible",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "ownership_eligible",
+        "logical_type": "string",
+        "meaning": "ownership eligible",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "exclusion_reason",
+        "logical_type": "string",
+        "meaning": "exclusion reason",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "source_authority",
+        "logical_type": "string",
+        "meaning": "source authority",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "source_observation_id",
+        "logical_type": "string",
+        "meaning": "source observation id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      }
+    ],
+    "fact_content_inactivity": [
+      {
         "name": "assessment_key",
         "logical_type": "string",
         "meaning": "Assessment date and version identity.",
@@ -806,104 +1933,12 @@
         "unit": null,
         "missing_value_behavior": "required"
       },
-      {
-        "name": "evidence_status",
-        "logical_type": "string",
-        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      }
-    ],
-    "fact_content_inactivity": [
       {
         "name": "inactivity_fact_id",
         "logical_type": "string",
         "meaning": "Primary key.",
         "nullable": false,
         "key_participation": true,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "assessment_key",
-        "logical_type": "string",
-        "meaning": "Assessment date and version identity.",
-        "nullable": false,
-        "key_participation": true,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "assessment_date",
-        "logical_type": "date",
-        "meaning": "Business as-of date.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "assessment_version",
-        "logical_type": "string",
-        "meaning": "Original or restated assessment version.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "evidence_cutoff",
-        "logical_type": "timestamp",
-        "meaning": "Evidence availability cutoff.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "evidence_baseline",
-        "logical_type": "string",
-        "meaning": "Authoritative evidence generation version.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "rule_version_id",
-        "logical_type": "string",
-        "meaning": "Business rule version.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "analytical_contract_version",
-        "logical_type": "string",
-        "meaning": "Gold analytical contract version.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "gold_run_id",
-        "logical_type": "string",
-        "meaning": "Transformation execution identity.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "evidence_status",
-        "logical_type": "string",
-        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
-        "nullable": false,
-        "key_participation": false,
         "unit": null,
         "missing_value_behavior": "required"
       },
@@ -926,6 +1961,15 @@
         "missing_value_behavior": "required"
       },
       {
+        "name": "workspace_id",
+        "logical_type": "string",
+        "meaning": "workspace id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
         "name": "created_at",
         "logical_type": "timestamp",
         "meaning": "Lifecycle creation timestamp.",
@@ -935,13 +1979,13 @@
         "missing_value_behavior": "null_with_evidence_status"
       },
       {
-        "name": "age_days",
-        "logical_type": "int",
-        "meaning": "Age in days at assessment date.",
+        "name": "content_age_days",
+        "logical_type": "string",
+        "meaning": "content age days",
         "nullable": true,
         "key_participation": false,
-        "unit": "days",
-        "missing_value_behavior": "null_with_evidence_status"
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
       },
       {
         "name": "last_qualifying_consumption_at",
@@ -953,6 +1997,51 @@
         "missing_value_behavior": "null_with_evidence_status"
       },
       {
+        "name": "activity_coverage_start",
+        "logical_type": "string",
+        "meaning": "activity coverage start",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "activity_coverage_end",
+        "logical_type": "string",
+        "meaning": "activity coverage end",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "coverage_complete_90d",
+        "logical_type": "string",
+        "meaning": "coverage complete 90d",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "coverage_complete_after_consumption",
+        "logical_type": "string",
+        "meaning": "coverage complete after consumption",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "unresolved_attribution_exposure",
+        "logical_type": "string",
+        "meaning": "unresolved attribution exposure",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
         "name": "inactivity_days",
         "logical_type": "int",
         "meaning": "Days since last qualifying consumption.",
@@ -960,6 +2049,51 @@
         "key_participation": false,
         "unit": "days",
         "missing_value_behavior": "null_with_evidence_status"
+      },
+      {
+        "name": "inactivity_lower_bound_days",
+        "logical_type": "string",
+        "meaning": "inactivity lower bound days",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "inactivity_evidence_classification",
+        "logical_type": "string",
+        "meaning": "inactivity evidence classification",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "inactivity_bucket",
+        "logical_type": "string",
+        "meaning": "inactivity bucket",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "inactivity_reference_kind",
+        "logical_type": "string",
+        "meaning": "inactivity reference kind",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "usage_classification",
+        "logical_type": "string",
+        "meaning": "usage classification",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
       },
       {
         "name": "unused_90d_flag",
@@ -971,16 +2105,106 @@
         "missing_value_behavior": "null_with_evidence_status"
       },
       {
-        "name": "attribution_completeness",
+        "name": "unused_kpi_eligible",
         "logical_type": "string",
-        "meaning": "Whether model attribution is complete for this item.",
+        "meaning": "unused kpi eligible",
         "nullable": true,
         "key_participation": false,
         "unit": null,
-        "missing_value_behavior": "null_with_evidence_status"
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "reason_code",
+        "logical_type": "string",
+        "meaning": "reason code",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
       }
     ],
     "fact_activity_attribution": [
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
       {
         "name": "attribution_fact_id",
         "logical_type": "string",
@@ -991,6 +2215,152 @@
         "missing_value_behavior": "required"
       },
       {
+        "name": "activity_event_id",
+        "logical_type": "string",
+        "meaning": "activity event id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "event_at",
+        "logical_type": "string",
+        "meaning": "event at",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "operation_name",
+        "logical_type": "string",
+        "meaning": "operation name",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "activity_category",
+        "logical_type": "string",
+        "meaning": "activity category",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "target_artifact_id",
+        "logical_type": "string",
+        "meaning": "target artifact id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "attribution_kind",
+        "logical_type": "string",
+        "meaning": "attribution kind",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "attribution_method",
+        "logical_type": "string",
+        "meaning": "attribution method",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "resolution_status",
+        "logical_type": "string",
+        "meaning": "resolution status",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "counts_as_consumption",
+        "logical_type": "string",
+        "meaning": "counts as consumption",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "consumption_eligible",
+        "logical_type": "string",
+        "meaning": "consumption eligible",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "unresolved_reason",
+        "logical_type": "string",
+        "meaning": "unresolved reason",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "conflict_status",
+        "logical_type": "string",
+        "meaning": "conflict status",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "attribution_rule_version",
+        "logical_type": "string",
+        "meaning": "attribution rule version",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "taxonomy_version",
+        "logical_type": "string",
+        "meaning": "taxonomy version",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "source_observation_id",
+        "logical_type": "string",
+        "meaning": "source observation id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "evidence_availability_at",
+        "logical_type": "string",
+        "meaning": "evidence availability at",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      }
+    ],
+    "fact_ownership_state": [
+      {
         "name": "assessment_key",
         "logical_type": "string",
         "meaning": "Assessment date and version identity.",
@@ -1062,104 +2432,12 @@
         "unit": null,
         "missing_value_behavior": "required"
       },
-      {
-        "name": "evidence_status",
-        "logical_type": "string",
-        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      }
-    ],
-    "fact_ownership_state": [
       {
         "name": "ownership_fact_id",
         "logical_type": "string",
         "meaning": "Primary key.",
         "nullable": false,
         "key_participation": true,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "assessment_key",
-        "logical_type": "string",
-        "meaning": "Assessment date and version identity.",
-        "nullable": false,
-        "key_participation": true,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "assessment_date",
-        "logical_type": "date",
-        "meaning": "Business as-of date.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "assessment_version",
-        "logical_type": "string",
-        "meaning": "Original or restated assessment version.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "evidence_cutoff",
-        "logical_type": "timestamp",
-        "meaning": "Evidence availability cutoff.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "evidence_baseline",
-        "logical_type": "string",
-        "meaning": "Authoritative evidence generation version.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "rule_version_id",
-        "logical_type": "string",
-        "meaning": "Business rule version.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "analytical_contract_version",
-        "logical_type": "string",
-        "meaning": "Gold analytical contract version.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "gold_run_id",
-        "logical_type": "string",
-        "meaning": "Transformation execution identity.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "evidence_status",
-        "logical_type": "string",
-        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
-        "nullable": false,
-        "key_participation": false,
         "unit": null,
         "missing_value_behavior": "required"
       },
@@ -1171,6 +2449,24 @@
         "key_participation": false,
         "unit": null,
         "missing_value_behavior": "required"
+      },
+      {
+        "name": "item_type",
+        "logical_type": "string",
+        "meaning": "item type",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "workspace_id",
+        "logical_type": "string",
+        "meaning": "workspace id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
       },
       {
         "name": "owner_principal_id",
@@ -1200,6 +2496,15 @@
         "missing_value_behavior": "null_with_evidence_status"
       },
       {
+        "name": "ownership_role",
+        "logical_type": "string",
+        "meaning": "ownership role",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
         "name": "effective_from",
         "logical_type": "date",
         "meaning": "Ownership effective start.",
@@ -1216,9 +2521,171 @@
         "key_participation": false,
         "unit": null,
         "missing_value_behavior": "null_with_evidence_status"
+      },
+      {
+        "name": "approval_status",
+        "logical_type": "string",
+        "meaning": "approval status",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "ownership_classification",
+        "logical_type": "string",
+        "meaning": "ownership classification",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "official_valid_owner",
+        "logical_type": "string",
+        "meaning": "official valid owner",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "confirmed_orphaned",
+        "logical_type": "string",
+        "meaning": "confirmed orphaned",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "unknown_ownership",
+        "logical_type": "string",
+        "meaning": "unknown ownership",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "no_active_employee_owner",
+        "logical_type": "string",
+        "meaning": "no active employee owner",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "approved_non_person_owner",
+        "logical_type": "string",
+        "meaning": "approved non person owner",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "source_authority",
+        "logical_type": "string",
+        "meaning": "source authority",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "source_observation_id",
+        "logical_type": "string",
+        "meaning": "source observation id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
       }
     ],
     "fact_workspace_access_state": [
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
       {
         "name": "access_fact_id",
         "logical_type": "string",
@@ -1229,6 +2696,206 @@
         "missing_value_behavior": "required"
       },
       {
+        "name": "workspace_id",
+        "logical_type": "string",
+        "meaning": "workspace id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "principal_id",
+        "logical_type": "string",
+        "meaning": "principal id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "principal_type",
+        "logical_type": "string",
+        "meaning": "principal type",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "workspace_role",
+        "logical_type": "string",
+        "meaning": "workspace role",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "assignment_type",
+        "logical_type": "string",
+        "meaning": "assignment type",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "direct_assignment",
+        "logical_type": "string",
+        "meaning": "direct assignment",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "source_observation_id",
+        "logical_type": "string",
+        "meaning": "source observation id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "source_observation_time",
+        "logical_type": "string",
+        "meaning": "source observation time",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "assignment_completeness",
+        "logical_type": "string",
+        "meaning": "assignment completeness",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_timestamp",
+        "logical_type": "string",
+        "meaning": "assessment timestamp",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "evidence_availability_at",
+        "logical_type": "string",
+        "meaning": "evidence availability at",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "effective_start",
+        "logical_type": "string",
+        "meaning": "effective start",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "effective_end",
+        "logical_type": "string",
+        "meaning": "effective end",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "observation_age_days",
+        "logical_type": "string",
+        "meaning": "observation age days",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "last_known_state",
+        "logical_type": "string",
+        "meaning": "last known state",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "assessment_confirmed_state",
+        "logical_type": "string",
+        "meaning": "assessment confirmed state",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "assessment_evidence_status",
+        "logical_type": "string",
+        "meaning": "assessment evidence status",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "assessment_eligibility",
+        "logical_type": "string",
+        "meaning": "assessment eligibility",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "selection_reason",
+        "logical_type": "string",
+        "meaning": "selection reason",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "completeness_status",
+        "logical_type": "string",
+        "meaning": "completeness status",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "evidence_insufficiency_reason",
+        "logical_type": "string",
+        "meaning": "evidence insufficiency reason",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      }
+    ],
+    "fact_item_permission_state": [
+      {
         "name": "assessment_key",
         "logical_type": "string",
         "meaning": "Assessment date and version identity.",
@@ -1300,17 +2967,6 @@
         "unit": null,
         "missing_value_behavior": "required"
       },
-      {
-        "name": "evidence_status",
-        "logical_type": "string",
-        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      }
-    ],
-    "fact_item_permission_state": [
       {
         "name": "permission_fact_id",
         "logical_type": "string",
@@ -1321,6 +2977,143 @@
         "missing_value_behavior": "required"
       },
       {
+        "name": "artifact_id",
+        "logical_type": "string",
+        "meaning": "artifact id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "workspace_id",
+        "logical_type": "string",
+        "meaning": "workspace id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "principal_id",
+        "logical_type": "string",
+        "meaning": "principal id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "access_right",
+        "logical_type": "string",
+        "meaning": "access right",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "observation_kind",
+        "logical_type": "string",
+        "meaning": "observation kind",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "effective_from",
+        "logical_type": "string",
+        "meaning": "effective from",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "effective_to",
+        "logical_type": "string",
+        "meaning": "effective to",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "source_observation_id",
+        "logical_type": "string",
+        "meaning": "source observation id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "source_observation_time",
+        "logical_type": "string",
+        "meaning": "source observation time",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "last_known_state",
+        "logical_type": "string",
+        "meaning": "last known state",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "assessment_confirmed_state",
+        "logical_type": "string",
+        "meaning": "assessment confirmed state",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "assessment_evidence_status",
+        "logical_type": "string",
+        "meaning": "assessment evidence status",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "selection_reason",
+        "logical_type": "string",
+        "meaning": "selection reason",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "completeness_status",
+        "logical_type": "string",
+        "meaning": "completeness status",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      }
+    ],
+    "fact_governance_exception": [
+      {
         "name": "assessment_key",
         "logical_type": "string",
         "meaning": "Assessment date and version identity.",
@@ -1392,17 +3185,6 @@
         "unit": null,
         "missing_value_behavior": "required"
       },
-      {
-        "name": "evidence_status",
-        "logical_type": "string",
-        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      }
-    ],
-    "fact_governance_exception": [
       {
         "name": "exception_fact_id",
         "logical_type": "string",
@@ -1413,76 +3195,112 @@
         "missing_value_behavior": "required"
       },
       {
-        "name": "assessment_key",
+        "name": "exception_id",
         "logical_type": "string",
-        "meaning": "Assessment date and version identity.",
-        "nullable": false,
+        "meaning": "exception id",
+        "nullable": true,
         "key_participation": true,
         "unit": null,
-        "missing_value_behavior": "required"
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
       },
       {
-        "name": "assessment_date",
-        "logical_type": "date",
-        "meaning": "Business as-of date.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "assessment_version",
+        "name": "exception_type",
         "logical_type": "string",
-        "meaning": "Original or restated assessment version.",
-        "nullable": false,
+        "meaning": "exception type",
+        "nullable": true,
         "key_participation": false,
         "unit": null,
-        "missing_value_behavior": "required"
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
       },
       {
-        "name": "evidence_cutoff",
-        "logical_type": "timestamp",
-        "meaning": "Evidence availability cutoff.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "evidence_baseline",
+        "name": "policy_id",
         "logical_type": "string",
-        "meaning": "Authoritative evidence generation version.",
-        "nullable": false,
-        "key_participation": false,
+        "meaning": "policy id",
+        "nullable": true,
+        "key_participation": true,
         "unit": null,
-        "missing_value_behavior": "required"
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
       },
       {
-        "name": "rule_version_id",
+        "name": "workspace_id",
         "logical_type": "string",
-        "meaning": "Business rule version.",
-        "nullable": false,
-        "key_participation": false,
+        "meaning": "workspace id",
+        "nullable": true,
+        "key_participation": true,
         "unit": null,
-        "missing_value_behavior": "required"
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
       },
       {
-        "name": "analytical_contract_version",
+        "name": "principal_id",
         "logical_type": "string",
-        "meaning": "Gold analytical contract version.",
-        "nullable": false,
-        "key_participation": false,
+        "meaning": "principal id",
+        "nullable": true,
+        "key_participation": true,
         "unit": null,
-        "missing_value_behavior": "required"
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
       },
       {
-        "name": "gold_run_id",
+        "name": "artifact_id",
         "logical_type": "string",
-        "meaning": "Transformation execution identity.",
-        "nullable": false,
+        "meaning": "artifact id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "approval_status",
+        "logical_type": "string",
+        "meaning": "approval status",
+        "nullable": true,
         "key_participation": false,
         "unit": null,
-        "missing_value_behavior": "required"
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "effective_from",
+        "logical_type": "string",
+        "meaning": "effective from",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "effective_to",
+        "logical_type": "string",
+        "meaning": "effective to",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "applicable",
+        "logical_type": "string",
+        "meaning": "applicable",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "applicability_reason",
+        "logical_type": "string",
+        "meaning": "applicability reason",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "source_authority",
+        "logical_type": "string",
+        "meaning": "source authority",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
       },
       {
         "name": "evidence_status",
@@ -1496,15 +3314,6 @@
     ],
     "fact_approved_external_admin": [
       {
-        "name": "admin_fact_id",
-        "logical_type": "string",
-        "meaning": "Primary key.",
-        "nullable": false,
-        "key_participation": true,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
         "name": "assessment_key",
         "logical_type": "string",
         "meaning": "Assessment date and version identity.",
@@ -1577,6 +3386,96 @@
         "missing_value_behavior": "required"
       },
       {
+        "name": "admin_fact_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "principal_id",
+        "logical_type": "string",
+        "meaning": "principal id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "workspace_id",
+        "logical_type": "string",
+        "meaning": "workspace id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "guest_or_external",
+        "logical_type": "string",
+        "meaning": "guest or external",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "governed_production_workspace",
+        "logical_type": "string",
+        "meaning": "governed production workspace",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "historical_admin_assignment",
+        "logical_type": "string",
+        "meaning": "historical admin assignment",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "approval_status",
+        "logical_type": "string",
+        "meaning": "approval status",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "authorization_classification",
+        "logical_type": "string",
+        "meaning": "authorization classification",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "effective_from",
+        "logical_type": "string",
+        "meaning": "effective from",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "effective_to",
+        "logical_type": "string",
+        "meaning": "effective to",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
         "name": "evidence_status",
         "logical_type": "string",
         "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
@@ -1584,9 +3483,90 @@
         "key_participation": false,
         "unit": null,
         "missing_value_behavior": "required"
+      },
+      {
+        "name": "source_authority",
+        "logical_type": "string",
+        "meaning": "source authority",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
       }
     ],
     "fact_workspace_governance_classification": [
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
       {
         "name": "governance_class_id",
         "logical_type": "string",
@@ -1597,76 +3577,121 @@
         "missing_value_behavior": "required"
       },
       {
-        "name": "assessment_key",
+        "name": "workspace_id",
         "logical_type": "string",
-        "meaning": "Assessment date and version identity.",
-        "nullable": false,
+        "meaning": "workspace id",
+        "nullable": true,
         "key_participation": true,
         "unit": null,
-        "missing_value_behavior": "required"
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
       },
       {
-        "name": "assessment_date",
-        "logical_type": "date",
-        "meaning": "Business as-of date.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "assessment_version",
+        "name": "workspace_classification",
         "logical_type": "string",
-        "meaning": "Original or restated assessment version.",
-        "nullable": false,
+        "meaning": "workspace classification",
+        "nullable": true,
         "key_participation": false,
         "unit": null,
-        "missing_value_behavior": "required"
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
       },
       {
-        "name": "evidence_cutoff",
-        "logical_type": "timestamp",
-        "meaning": "Evidence availability cutoff.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "evidence_baseline",
+        "name": "direct_non_admin_user_count",
         "logical_type": "string",
-        "meaning": "Authoritative evidence generation version.",
-        "nullable": false,
+        "meaning": "direct non admin user count",
+        "nullable": true,
         "key_participation": false,
         "unit": null,
-        "missing_value_behavior": "required"
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
       },
       {
-        "name": "rule_version_id",
+        "name": "individual_access_violation",
         "logical_type": "string",
-        "meaning": "Business rule version.",
-        "nullable": false,
+        "meaning": "individual access violation",
+        "nullable": true,
         "key_participation": false,
         "unit": null,
-        "missing_value_behavior": "required"
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
       },
       {
-        "name": "analytical_contract_version",
+        "name": "personal_workspace_shared",
         "logical_type": "string",
-        "meaning": "Gold analytical contract version.",
-        "nullable": false,
+        "meaning": "personal workspace shared",
+        "nullable": true,
         "key_participation": false,
         "unit": null,
-        "missing_value_behavior": "required"
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
       },
       {
-        "name": "gold_run_id",
+        "name": "missing_enabled_admin",
         "logical_type": "string",
-        "meaning": "Transformation execution identity.",
-        "nullable": false,
+        "meaning": "missing enabled admin",
+        "nullable": true,
         "key_participation": false,
         "unit": null,
-        "missing_value_behavior": "required"
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "missing_required_tag",
+        "logical_type": "string",
+        "meaning": "missing required tag",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "compliance_reasons",
+        "logical_type": "string",
+        "meaning": "compliance reasons",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "elevated_access_violation",
+        "logical_type": "string",
+        "meaning": "elevated access violation",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "unknown_approval_status",
+        "logical_type": "string",
+        "meaning": "unknown approval status",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "access_evidence_status",
+        "logical_type": "string",
+        "meaning": "access evidence status",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "permission_evidence_status",
+        "logical_type": "string",
+        "meaning": "permission evidence status",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "tag_evidence_status",
+        "logical_type": "string",
+        "meaning": "tag evidence status",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
       },
       {
         "name": "evidence_status",
@@ -1680,15 +3705,6 @@
     ],
     "fact_freshness_requirement": [
       {
-        "name": "freshness_req_id",
-        "logical_type": "string",
-        "meaning": "Primary key.",
-        "nullable": false,
-        "key_participation": true,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
         "name": "assessment_key",
         "logical_type": "string",
         "meaning": "Assessment date and version identity.",
@@ -1761,6 +3777,60 @@
         "missing_value_behavior": "required"
       },
       {
+        "name": "freshness_req_id",
+        "logical_type": "string",
+        "meaning": "Primary key.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "model_id",
+        "logical_type": "string",
+        "meaning": "model id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "refresh_dependent",
+        "logical_type": "string",
+        "meaning": "refresh dependent",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "freshness_class",
+        "logical_type": "string",
+        "meaning": "freshness class",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "required_freshness_hours",
+        "logical_type": "string",
+        "meaning": "required freshness hours",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "duration_threshold_minutes",
+        "logical_type": "string",
+        "meaning": "duration threshold minutes",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
         "name": "evidence_status",
         "logical_type": "string",
         "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
@@ -1768,9 +3838,90 @@
         "key_participation": false,
         "unit": null,
         "missing_value_behavior": "required"
+      },
+      {
+        "name": "source_authority",
+        "logical_type": "string",
+        "meaning": "source authority",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
       }
     ],
     "fact_model_refresh_state": [
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
       {
         "name": "refresh_state_id",
         "logical_type": "string",
@@ -1781,76 +3932,103 @@
         "missing_value_behavior": "required"
       },
       {
-        "name": "assessment_key",
+        "name": "model_id",
         "logical_type": "string",
-        "meaning": "Assessment date and version identity.",
-        "nullable": false,
+        "meaning": "model id",
+        "nullable": true,
         "key_participation": true,
         "unit": null,
-        "missing_value_behavior": "required"
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
       },
       {
-        "name": "assessment_date",
-        "logical_type": "date",
-        "meaning": "Business as-of date.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "assessment_version",
+        "name": "workspace_id",
         "logical_type": "string",
-        "meaning": "Original or restated assessment version.",
-        "nullable": false,
-        "key_participation": false,
+        "meaning": "workspace id",
+        "nullable": true,
+        "key_participation": true,
         "unit": null,
-        "missing_value_behavior": "required"
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
       },
       {
-        "name": "evidence_cutoff",
-        "logical_type": "timestamp",
-        "meaning": "Evidence availability cutoff.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "evidence_baseline",
+        "name": "refresh_dependent",
         "logical_type": "string",
-        "meaning": "Authoritative evidence generation version.",
-        "nullable": false,
+        "meaning": "refresh dependent",
+        "nullable": true,
         "key_participation": false,
         "unit": null,
-        "missing_value_behavior": "required"
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
       },
       {
-        "name": "rule_version_id",
+        "name": "required_freshness_hours",
         "logical_type": "string",
-        "meaning": "Business rule version.",
-        "nullable": false,
+        "meaning": "required freshness hours",
+        "nullable": true,
         "key_participation": false,
         "unit": null,
-        "missing_value_behavior": "required"
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
       },
       {
-        "name": "analytical_contract_version",
+        "name": "last_successful_refresh_at",
         "logical_type": "string",
-        "meaning": "Gold analytical contract version.",
-        "nullable": false,
+        "meaning": "last successful refresh at",
+        "nullable": true,
         "key_participation": false,
         "unit": null,
-        "missing_value_behavior": "required"
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
       },
       {
-        "name": "gold_run_id",
+        "name": "latest_refresh_attempt_at",
         "logical_type": "string",
-        "meaning": "Transformation execution identity.",
-        "nullable": false,
+        "meaning": "latest refresh attempt at",
+        "nullable": true,
         "key_participation": false,
         "unit": null,
-        "missing_value_behavior": "required"
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "latest_refresh_status",
+        "logical_type": "string",
+        "meaning": "latest refresh status",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "hours_since_success",
+        "logical_type": "string",
+        "meaning": "hours since success",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "hours_beyond_threshold",
+        "logical_type": "string",
+        "meaning": "hours beyond threshold",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "freshness_classification",
+        "logical_type": "string",
+        "meaning": "freshness classification",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "associated_report_count",
+        "logical_type": "string",
+        "meaning": "associated report count",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
       },
       {
         "name": "evidence_status",
@@ -1860,6 +4038,15 @@
         "key_participation": false,
         "unit": null,
         "missing_value_behavior": "required"
+      },
+      {
+        "name": "reason_code",
+        "logical_type": "string",
+        "meaning": "reason code",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
       }
     ],
     "fact_refresh_event": [
@@ -3462,6 +5649,78 @@
     ],
     "fact_evidence_sufficiency": [
       {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "Assessment date and version identity.",
+        "nullable": false,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "date",
+        "meaning": "Business as-of date.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "Original or restated assessment version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "timestamp",
+        "meaning": "Evidence availability cutoff.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "Authoritative evidence generation version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "Business rule version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "Gold analytical contract version.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "Transformation execution identity.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
         "name": "sufficiency_id",
         "logical_type": "string",
         "meaning": "Primary key.",
@@ -3471,6 +5730,116 @@
         "missing_value_behavior": "required"
       },
       {
+        "name": "result_kind",
+        "logical_type": "string",
+        "meaning": "result kind",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "result_id",
+        "logical_type": "string",
+        "meaning": "result id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "numerator_evidence",
+        "logical_type": "string",
+        "meaning": "numerator evidence",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "denominator_evidence",
+        "logical_type": "string",
+        "meaning": "denominator evidence",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "population_eligibility",
+        "logical_type": "string",
+        "meaning": "population eligibility",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "source_completeness",
+        "logical_type": "string",
+        "meaning": "source completeness",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "temporal_coverage",
+        "logical_type": "string",
+        "meaning": "temporal coverage",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "unresolved_attribution",
+        "logical_type": "string",
+        "meaning": "unresolved attribution",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "missing_classifications",
+        "logical_type": "string",
+        "meaning": "missing classifications",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "applicable_exceptions",
+        "logical_type": "string",
+        "meaning": "applicable exceptions",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "nullable": false,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "required"
+      },
+      {
+        "name": "reason_codes",
+        "logical_type": "string",
+        "meaning": "reason codes",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      }
+    ],
+    "fact_assessment_kpi": [
+      {
         "name": "assessment_key",
         "logical_type": "string",
         "meaning": "Assessment date and version identity.",
@@ -3542,104 +5911,12 @@
         "unit": null,
         "missing_value_behavior": "required"
       },
-      {
-        "name": "evidence_status",
-        "logical_type": "string",
-        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      }
-    ],
-    "fact_assessment_kpi": [
       {
         "name": "assessment_kpi_id",
         "logical_type": "string",
         "meaning": "Primary key.",
         "nullable": false,
         "key_participation": true,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "assessment_key",
-        "logical_type": "string",
-        "meaning": "Assessment date and version identity.",
-        "nullable": false,
-        "key_participation": true,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "assessment_date",
-        "logical_type": "date",
-        "meaning": "Business as-of date.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "assessment_version",
-        "logical_type": "string",
-        "meaning": "Original or restated assessment version.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "evidence_cutoff",
-        "logical_type": "timestamp",
-        "meaning": "Evidence availability cutoff.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "evidence_baseline",
-        "logical_type": "string",
-        "meaning": "Authoritative evidence generation version.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "rule_version_id",
-        "logical_type": "string",
-        "meaning": "Business rule version.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "analytical_contract_version",
-        "logical_type": "string",
-        "meaning": "Gold analytical contract version.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "gold_run_id",
-        "logical_type": "string",
-        "meaning": "Transformation execution identity.",
-        "nullable": false,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "required"
-      },
-      {
-        "name": "evidence_status",
-        "logical_type": "string",
-        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
-        "nullable": false,
-        "key_participation": false,
         "unit": null,
         "missing_value_behavior": "required"
       },
@@ -3651,15 +5928,6 @@
         "key_participation": false,
         "unit": null,
         "missing_value_behavior": "required"
-      },
-      {
-        "name": "actual_value",
-        "logical_type": "decimal",
-        "meaning": "KPI actual. Null when undefined or insufficient.",
-        "nullable": true,
-        "key_participation": false,
-        "unit": null,
-        "missing_value_behavior": "null_with_evidence_status"
       },
       {
         "name": "numerator",
@@ -3680,6 +5948,15 @@
         "missing_value_behavior": "null_with_evidence_status"
       },
       {
+        "name": "actual_value",
+        "logical_type": "decimal",
+        "meaning": "KPI actual. Null when undefined or insufficient.",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "null_with_evidence_status"
+      },
+      {
         "name": "unit",
         "logical_type": "string",
         "meaning": "KPI unit.",
@@ -3687,18 +5964,81 @@
         "key_participation": false,
         "unit": null,
         "missing_value_behavior": "required"
-      }
-    ],
-    "fact_kpi_contribution": [
+      },
       {
-        "name": "contribution_id",
+        "name": "evidence_status",
         "logical_type": "string",
-        "meaning": "Primary key.",
+        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
         "nullable": false,
-        "key_participation": true,
+        "key_participation": false,
         "unit": null,
         "missing_value_behavior": "required"
       },
+      {
+        "name": "official_eligible",
+        "logical_type": "string",
+        "meaning": "official eligible",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "candidate_disposition",
+        "logical_type": "string",
+        "meaning": "candidate disposition",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "reason_codes",
+        "logical_type": "string",
+        "meaning": "reason codes",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "eligible_population",
+        "logical_type": "string",
+        "meaning": "eligible population",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "excluded_population",
+        "logical_type": "string",
+        "meaning": "excluded population",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "unknown_population",
+        "logical_type": "string",
+        "meaning": "unknown population",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "evidence_coverage",
+        "logical_type": "string",
+        "meaning": "evidence coverage",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      }
+    ],
+    "fact_kpi_contribution": [
       {
         "name": "assessment_key",
         "logical_type": "string",
@@ -3772,13 +6112,58 @@
         "missing_value_behavior": "required"
       },
       {
-        "name": "evidence_status",
+        "name": "contribution_id",
         "logical_type": "string",
-        "meaning": "Available, incomplete, insufficient, unavailable, not applicable, observed zero, or undefined.",
+        "meaning": "Primary key.",
         "nullable": false,
-        "key_participation": false,
+        "key_participation": true,
         "unit": null,
         "missing_value_behavior": "required"
+      },
+      {
+        "name": "kpi_id",
+        "logical_type": "string",
+        "meaning": "kpi id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "entity_id",
+        "logical_type": "string",
+        "meaning": "entity id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "entity_type",
+        "logical_type": "string",
+        "meaning": "entity type",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "contribution_role",
+        "logical_type": "string",
+        "meaning": "contribution role",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "reason_code",
+        "logical_type": "string",
+        "meaning": "reason code",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
       }
     ],
     "fact_assessment_evidence_coverage": [
@@ -3871,6 +6256,990 @@
         "key_participation": false,
         "unit": null,
         "missing_value_behavior": "required"
+      }
+    ],
+    "vw_content_inactivity_distribution": [
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "assessment key",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "string",
+        "meaning": "assessment date",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "assessment version",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "string",
+        "meaning": "evidence cutoff",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "evidence baseline",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "rule version id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "analytical contract version",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "gold run id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "inactivity_bucket",
+        "logical_type": "string",
+        "meaning": "inactivity bucket",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "inactivity_evidence_classification",
+        "logical_type": "string",
+        "meaning": "inactivity evidence classification",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "item_count",
+        "logical_type": "string",
+        "meaning": "item count",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      }
+    ],
+    "vw_unused_content_investigation": [
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "assessment key",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "string",
+        "meaning": "assessment date",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "assessment version",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "string",
+        "meaning": "evidence cutoff",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "evidence baseline",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "rule version id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "analytical contract version",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "gold run id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "artifact_id",
+        "logical_type": "string",
+        "meaning": "artifact id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "item_type",
+        "logical_type": "string",
+        "meaning": "item type",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "workspace_id",
+        "logical_type": "string",
+        "meaning": "workspace id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "content_age_days",
+        "logical_type": "string",
+        "meaning": "content age days",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "last_qualifying_consumption_at",
+        "logical_type": "string",
+        "meaning": "last qualifying consumption at",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "inactivity_days",
+        "logical_type": "string",
+        "meaning": "inactivity days",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "inactivity_lower_bound_days",
+        "logical_type": "string",
+        "meaning": "inactivity lower bound days",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "inactivity_evidence_classification",
+        "logical_type": "string",
+        "meaning": "inactivity evidence classification",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "coverage_complete_90d",
+        "logical_type": "string",
+        "meaning": "coverage complete 90d",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "coverage_complete_after_consumption",
+        "logical_type": "string",
+        "meaning": "coverage complete after consumption",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "usage_classification",
+        "logical_type": "string",
+        "meaning": "usage classification",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "unused_kpi_eligible",
+        "logical_type": "string",
+        "meaning": "unused kpi eligible",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "unused_90d_flag",
+        "logical_type": "string",
+        "meaning": "unused 90d flag",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "reason_code",
+        "logical_type": "string",
+        "meaning": "reason code",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "evidence status",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      }
+    ],
+    "vw_orphaned_content": [
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "assessment key",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "string",
+        "meaning": "assessment date",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "assessment version",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "string",
+        "meaning": "evidence cutoff",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "evidence baseline",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "rule version id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "analytical contract version",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "gold run id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "artifact_id",
+        "logical_type": "string",
+        "meaning": "artifact id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "item_type",
+        "logical_type": "string",
+        "meaning": "item type",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "workspace_id",
+        "logical_type": "string",
+        "meaning": "workspace id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "ownership_classification",
+        "logical_type": "string",
+        "meaning": "ownership classification",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "confirmed_orphaned",
+        "logical_type": "string",
+        "meaning": "confirmed orphaned",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "unknown_ownership",
+        "logical_type": "string",
+        "meaning": "unknown ownership",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "no_active_employee_owner",
+        "logical_type": "string",
+        "meaning": "no active employee owner",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "approved_non_person_owner",
+        "logical_type": "string",
+        "meaning": "approved non person owner",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "owner_count",
+        "logical_type": "string",
+        "meaning": "owner count",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "evidence status",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      }
+    ],
+    "vw_workspace_access": [
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "assessment key",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "string",
+        "meaning": "assessment date",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "assessment version",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "string",
+        "meaning": "evidence cutoff",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "evidence baseline",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "rule version id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "analytical contract version",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "gold run id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "workspace_id",
+        "logical_type": "string",
+        "meaning": "workspace id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "principal_id",
+        "logical_type": "string",
+        "meaning": "principal id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "principal_type",
+        "logical_type": "string",
+        "meaning": "principal type",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "workspace_role",
+        "logical_type": "string",
+        "meaning": "workspace role",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "direct_assignment",
+        "logical_type": "string",
+        "meaning": "direct assignment",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "assignment_completeness",
+        "logical_type": "string",
+        "meaning": "assignment completeness",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "evidence status",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "last_known_state",
+        "logical_type": "string",
+        "meaning": "last known state",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "assessment_confirmed_state",
+        "logical_type": "string",
+        "meaning": "assessment confirmed state",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "assessment_eligibility",
+        "logical_type": "string",
+        "meaning": "assessment eligibility",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "selection_reason",
+        "logical_type": "string",
+        "meaning": "selection reason",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      }
+    ],
+    "vw_governance_exceptions": [
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "assessment key",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "string",
+        "meaning": "assessment date",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "assessment version",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "string",
+        "meaning": "evidence cutoff",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "evidence baseline",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "rule version id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "analytical contract version",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "gold run id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "exception_id",
+        "logical_type": "string",
+        "meaning": "exception id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "exception_type",
+        "logical_type": "string",
+        "meaning": "exception type",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "policy_id",
+        "logical_type": "string",
+        "meaning": "policy id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "workspace_id",
+        "logical_type": "string",
+        "meaning": "workspace id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "approval_status",
+        "logical_type": "string",
+        "meaning": "approval status",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "applicable",
+        "logical_type": "string",
+        "meaning": "applicable",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "applicability_reason",
+        "logical_type": "string",
+        "meaning": "applicability reason",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "effective_from",
+        "logical_type": "string",
+        "meaning": "effective from",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "effective_to",
+        "logical_type": "string",
+        "meaning": "effective to",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      }
+    ],
+    "vw_stale_models_and_reports": [
+      {
+        "name": "assessment_key",
+        "logical_type": "string",
+        "meaning": "assessment key",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "assessment_date",
+        "logical_type": "string",
+        "meaning": "assessment date",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "assessment_version",
+        "logical_type": "string",
+        "meaning": "assessment version",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "evidence_cutoff",
+        "logical_type": "string",
+        "meaning": "evidence cutoff",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "evidence_baseline",
+        "logical_type": "string",
+        "meaning": "evidence baseline",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "rule_version_id",
+        "logical_type": "string",
+        "meaning": "rule version id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "analytical_contract_version",
+        "logical_type": "string",
+        "meaning": "analytical contract version",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "gold_run_id",
+        "logical_type": "string",
+        "meaning": "gold run id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "model_id",
+        "logical_type": "string",
+        "meaning": "model id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "model_name",
+        "logical_type": "string",
+        "meaning": "model name",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "model_workspace_id",
+        "logical_type": "string",
+        "meaning": "model workspace id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "report_id",
+        "logical_type": "string",
+        "meaning": "report id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "report_name",
+        "logical_type": "string",
+        "meaning": "report name",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "report_workspace_id",
+        "logical_type": "string",
+        "meaning": "report workspace id",
+        "nullable": true,
+        "key_participation": true,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "last_successful_refresh_at",
+        "logical_type": "string",
+        "meaning": "last successful refresh at",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "hours_beyond_threshold",
+        "logical_type": "string",
+        "meaning": "hours beyond threshold",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "freshness_classification",
+        "logical_type": "string",
+        "meaning": "freshness classification",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "cross_workspace_binding",
+        "logical_type": "string",
+        "meaning": "cross workspace binding",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "has_associated_report",
+        "logical_type": "string",
+        "meaning": "has associated report",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
+      },
+      {
+        "name": "evidence_status",
+        "logical_type": "string",
+        "meaning": "evidence status",
+        "nullable": true,
+        "key_participation": false,
+        "unit": null,
+        "missing_value_behavior": "nullable unless required by the implemented Gold schema"
       }
     ]
   }

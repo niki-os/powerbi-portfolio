@@ -1,9 +1,9 @@
 """Gold v2 analytical transformation foundation."""
 
 SCHEMA_VERSION = "gold-schema-0"
-TRANSFORM_VERSION = "gold-v2-de07b-1"
-ANALYTICAL_CONTRACT_VERSION = "gold-analytical-de07b-1"
-BUSINESS_RULE_VERSION = "kinfield-gold-rules-de07b-1"
+TRANSFORM_VERSION = "gold-v2-de07b1-1"
+ANALYTICAL_CONTRACT_VERSION = "gold-analytical-de07b1-1"
+BUSINESS_RULE_VERSION = "kinfield-gold-rules-de07b1-1"
 ATTRIBUTION_RULE_VERSION = "silver-attribution-de07a1-1"
 TAXONOMY_VERSION = "kinfield-activity-ops-1"
 SILVER_TRANSFORM_VERSION = "silver-v2-de07a1-1"

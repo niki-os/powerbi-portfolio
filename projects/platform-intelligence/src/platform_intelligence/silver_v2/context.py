@@ -41,6 +41,10 @@ APPROVED_BASELINES = {
         "tenant_id": "kinfield-fictional",
         "publication_eligible": False,
     },
+    "kinfield-gold-inventory-governance-validation-1": {
+        "tenant_id": "kinfield-fictional",
+        "publication_eligible": False,
+    },
 }
 
 

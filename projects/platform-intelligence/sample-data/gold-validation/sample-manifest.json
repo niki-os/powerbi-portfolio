@@ -1,0 +1,190 @@
+{
+  "baseline_id": "kinfield-gold-inventory-governance-validation-1",
+  "candidate_status": "parallel_gold_v2_migration_candidate",
+  "gold_run_id": "gv2-dba7a15b8e32c6b9",
+  "publication_status": "published",
+  "schema_version": "gold-schema-0",
+  "tables": {
+    "dim_capacity_as_of": {
+      "csv": "shared/dim_capacity_as_of.csv",
+      "rows": 4,
+      "sample_rows": 4,
+      "sha256": "aa83068af6b31bf6724cf5d55a5acabb22f7f1fe44608ec67754ee7b562679bb"
+    },
+    "dim_content_as_of": {
+      "csv": "shared/dim_content_as_of.csv",
+      "rows": 28,
+      "sample_rows": 28,
+      "sha256": "395828f09cac3774d2dac912d74c4c8dd3c65e2711c4cd79d9f1a2950b620515"
+    },
+    "dim_gateway_as_of": {
+      "csv": "shared/dim_gateway_as_of.csv",
+      "rows": 0,
+      "sample_rows": 0,
+      "sha256": "ec9182a13b6d1cc76440f9341fb63a31cceafee1d061ef4ae805d883438bb046"
+    },
+    "dim_principal_as_of": {
+      "csv": "shared/dim_principal_as_of.csv",
+      "rows": 72,
+      "sample_rows": 72,
+      "sha256": "c194250bdbc13d1c1d4d0334a2b88994e85cff7d5577a2365947a189703f556c"
+    },
+    "dim_semantic_model_as_of": {
+      "csv": "shared/dim_semantic_model_as_of.csv",
+      "rows": 10,
+      "sample_rows": 10,
+      "sha256": "a9f522db08614748478755f8cb16da45e1e39ff7c9d88db5387f1bcc73fe9b3b"
+    },
+    "dim_workspace_as_of": {
+      "csv": "shared/dim_workspace_as_of.csv",
+      "rows": 68,
+      "sample_rows": 68,
+      "sha256": "dd5f930a8fd9b5f393b832c50499017a053d45b8ddaa79cd20937f5a03a1d4e4"
+    },
+    "fact_activity_attribution": {
+      "csv": "inventory/fact_activity_attribution.csv",
+      "rows": 18,
+      "sample_rows": 18,
+      "sha256": "4d5b37fcdc30786088e9f1ccaf70482c806ba25c292719e575e8185890734d1a"
+    },
+    "fact_approved_external_admin": {
+      "csv": "governance/fact_approved_external_admin.csv",
+      "rows": 7,
+      "sample_rows": 7,
+      "sha256": "5554a67e9f282d20e2b34724942ec9147857c6ae2a5ec16b8bf288b99d2319b1"
+    },
+    "fact_assessment_kpi": {
+      "csv": "assessment/fact_assessment_kpi.csv",
+      "rows": 28,
+      "sample_rows": 28,
+      "sha256": "78c9c31d711ef1068e78b66a813de760efd20f3e8f4cee7affa941d113712580"
+    },
+    "fact_content_inactivity": {
+      "csv": "inventory/fact_content_inactivity.csv",
+      "rows": 38,
+      "sample_rows": 38,
+      "sha256": "ab3669916b3369556da010b167a246ace87ead452602d94ecaee2cd675a878fc"
+    },
+    "fact_content_lifecycle": {
+      "csv": "inventory/fact_content_lifecycle.csv",
+      "rows": 38,
+      "sample_rows": 38,
+      "sha256": "6d64a9786a55d343d1bc810a4aa94b8c7380a3430205520bb0756eb206274e2a"
+    },
+    "fact_evidence_sufficiency": {
+      "csv": "evidence/fact_evidence_sufficiency.csv",
+      "rows": 28,
+      "sample_rows": 28,
+      "sha256": "d275fdb87eb7f2c4d0b57391dfe93726b085e6b774bd60866557230e1d6237d1"
+    },
+    "fact_freshness_requirement": {
+      "csv": "inventory/fact_freshness_requirement.csv",
+      "rows": 20,
+      "sample_rows": 20,
+      "sha256": "c809325fdad0850adf34834be9aa281db16db29e729a6b895d03a03a36628082"
+    },
+    "fact_governance_exception": {
+      "csv": "governance/fact_governance_exception.csv",
+      "rows": 12,
+      "sample_rows": 12,
+      "sha256": "90ec3c7699b70579687dc8389b35cf0d229b32799277ec468dabd265b5cdc65f"
+    },
+    "fact_item_permission_state": {
+      "csv": "governance/fact_item_permission_state.csv",
+      "rows": 8,
+      "sample_rows": 8,
+      "sha256": "88555a1c8885d772799cd3b7c13e1b674ec0f17df83de6f73403a1d123429f28"
+    },
+    "fact_kpi_contribution": {
+      "csv": "assessment/fact_kpi_contribution.csv",
+      "rows": 279,
+      "sample_rows": 250,
+      "sha256": "24e958686b054a68016fd58d42e0e875657359c29cbd03e49515a32165feded1"
+    },
+    "fact_model_refresh_state": {
+      "csv": "inventory/fact_model_refresh_state.csv",
+      "rows": 10,
+      "sample_rows": 10,
+      "sha256": "7d1b326ba7fc2e7f2083e427cb52e5f70b98033b483c228d9af1ca2d2e1b5a54"
+    },
+    "fact_ownership_state": {
+      "csv": "inventory/fact_ownership_state.csv",
+      "rows": 40,
+      "sample_rows": 40,
+      "sha256": "3a02396da79e755051bc08a468195c7fea03cafc5e59e7bac3d4d57330428398"
+    },
+    "fact_workspace_access_state": {
+      "csv": "governance/fact_workspace_access_state.csv",
+      "rows": 219,
+      "sample_rows": 219,
+      "sha256": "3fe9b51839d88fed6a86a54c0d328a6ad832f10aaa8d980178bb16897e2ac941"
+    },
+    "fact_workspace_governance_classification": {
+      "csv": "governance/fact_workspace_governance_classification.csv",
+      "rows": 65,
+      "sample_rows": 65,
+      "sha256": "1b727b7718dffc134a211bae6c69621b1752412cb89745b4265dbf728813b455"
+    },
+    "gold_assessment_context": {
+      "csv": "shared/gold_assessment_context.csv",
+      "rows": 4,
+      "sample_rows": 4,
+      "sha256": "27aa6c1b584974835ba125e079bb6d8944732c47dd415e86b1f6076c6f33bf22"
+    },
+    "gold_business_rule_version": {
+      "csv": "shared/gold_business_rule_version.csv",
+      "rows": 1,
+      "sample_rows": 1,
+      "sha256": "708482ddb65a9be34c9deedaa6c0d29bb1322f56238a65a91af42a8386e1f6d1"
+    },
+    "gold_date": {
+      "csv": "shared/gold_date.csv",
+      "rows": 106,
+      "sample_rows": 106,
+      "sha256": "b1bd1fb4b25b04922c3a74ef547114a96c4a86fb23e86fe0673ab5dba0e98a42"
+    },
+    "gold_transformation_run": {
+      "csv": "shared/gold_transformation_run.csv",
+      "rows": 1,
+      "sample_rows": 1,
+      "sha256": "9db1ca7f3165a46cbb344c2b4d2617fad8898f1d9520d713549564da27aa8371"
+    },
+    "vw_content_inactivity_distribution": {
+      "csv": "views/vw_content_inactivity_distribution.csv",
+      "rows": 6,
+      "sample_rows": 6,
+      "sha256": "226733d4d320adf294c206aab06fdcee492ce7fc335ddc97b56139b239c12936"
+    },
+    "vw_governance_exceptions": {
+      "csv": "views/vw_governance_exceptions.csv",
+      "rows": 12,
+      "sample_rows": 12,
+      "sha256": "b213940857389773583636809c639abd0c9ddbebc8f2c64f4291a6bddd57fc25"
+    },
+    "vw_orphaned_content": {
+      "csv": "views/vw_orphaned_content.csv",
+      "rows": 38,
+      "sample_rows": 38,
+      "sha256": "667e40da881759418bb04a96caa0e5e8cb6183c7c95a58020572f6ca63b005e7"
+    },
+    "vw_stale_models_and_reports": {
+      "csv": "views/vw_stale_models_and_reports.csv",
+      "rows": 30,
+      "sample_rows": 30,
+      "sha256": "09e26165e8668ac900957fed54d009d3722cd2830df3588663bb096deb6925de"
+    },
+    "vw_unused_content_investigation": {
+      "csv": "views/vw_unused_content_investigation.csv",
+      "rows": 38,
+      "sample_rows": 38,
+      "sha256": "54fb95527982da61e6598c007f56abeb6e4a2a40bec84226237e77f736d204f8"
+    },
+    "vw_workspace_access": {
+      "csv": "views/vw_workspace_access.csv",
+      "rows": 219,
+      "sample_rows": 219,
+      "sha256": "e70838ac225a6594c910be7637c1e92a2abae14ba3ac4b7f890fc5d2d94fae17"
+    }
+  },
+  "transform_version": "gold-v2-de07b1-1"
+}

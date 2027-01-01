@@ -24,6 +24,7 @@
 !**/sample-data/bronze/**/*.csv
 !**/sample-data/silver/**/*.csv
 !**/sample-data/gold/**/*.csv
+!**/sample-data/gold-validation/**/*.csv
 !**/docs/engineering/**/*.csv
 
 # Power BI local settings/cache

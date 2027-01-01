@@ -1,6 +1,6 @@
 {
   "contract_status": "approved_definitions_preserved",
-  "implementation_note": "DE-07B implemented candidate Gold v2 calculations for the seven assigned KPIs. Official definitions and scoring semantics are unchanged.",
+  "implementation_note": "DE-07B implemented candidate Gold v2 calculations for the seven assigned KPIs. DE-07B.1 records the authoritative implemented references in implemented-kpi-contracts.json. Official definitions, thresholds, and scoring semantics are unchanged.",
   "kpi_count": 22,
   "metrics": [
     {

@@ -1,0 +1,156 @@
+{
+  "contract_id": "gold-historical-attribute-selection-de07b1-1",
+  "contract_status": "implemented_de07b1",
+  "principle": "A complete observation null confirms absence only when the observation source expresses that attribute. A source that omits an attribute cannot clear a previously observed value. Non-null values remain usable evidence even when a source is not listed as expressing the attribute.",
+  "silver_presence_limitation": "Silver v2 does not preserve per-attribute presence flags. Source identity, source contracts, and Bronze payload evidence determine whether a null is an omission or a confirmed absence.",
+  "historical_fabric_items_limitation": "kinfield-evidence-4 fabric.items payloads contain id, displayName, type, description, and folderId. They omit workspaceId and datasetId. folderId is not workspace identity. Observation resource_id is also absent, so Silver report_observation.workspace_key and semantic_model_observation.workspace_key remain null for those rows.",
+  "observation_tables": {
+    "workspace_observation": {
+      "fabric.admin_workspaces": [
+        "workspace_name",
+        "workspace_type",
+        "workspace_state",
+        "capacity_id",
+        "workspace_description",
+        "domain_id",
+        "is_on_dedicated_capacity",
+        "workspace_tags"
+      ],
+      "powerbi.workspace_scanner": [
+        "workspace_name",
+        "workspace_type",
+        "workspace_state",
+        "capacity_id",
+        "workspace_description",
+        "domain_id",
+        "is_on_dedicated_capacity",
+        "workspace_tags"
+      ]
+    },
+    "report_observation": {
+      "powerbi.workspace_scanner": [
+        "workspace_key",
+        "report_name",
+        "dataset_id",
+        "dataset_workspace_id",
+        "report_format",
+        "report_type",
+        "endorsement",
+        "created_by",
+        "created_at",
+        "modified_by",
+        "sensitivity_label",
+        "web_url"
+      ],
+      "powerbi.admin_reports": [
+        "workspace_key",
+        "report_name",
+        "dataset_id",
+        "dataset_workspace_id",
+        "report_format",
+        "report_type",
+        "endorsement",
+        "created_by",
+        "created_at",
+        "modified_by",
+        "sensitivity_label",
+        "web_url"
+      ],
+      "fabric.items": [
+        "report_name"
+      ],
+      "fabric.admin_items": [
+        "report_name"
+      ]
+    },
+    "semantic_model_observation": {
+      "powerbi.workspace_scanner": [
+        "workspace_key",
+        "model_name",
+        "model_description",
+        "configured_by",
+        "target_storage_mode",
+        "schema_retrieval_error",
+        "schema_may_not_be_up_to_date",
+        "is_refreshable"
+      ],
+      "powerbi.admin_datasets": [
+        "workspace_key",
+        "model_name",
+        "model_description",
+        "configured_by",
+        "target_storage_mode",
+        "is_refreshable"
+      ],
+      "fabric.items": [
+        "model_name",
+        "model_description"
+      ],
+      "fabric.admin_items": [
+        "model_name",
+        "model_description"
+      ]
+    },
+    "directory_principal_observation": {
+      "graph.users": [
+        "display_name",
+        "user_principal_name",
+        "account_enabled",
+        "user_type"
+      ],
+      "graph.groups": [
+        "display_name",
+        "user_type"
+      ],
+      "graph.service_principals": [
+        "display_name",
+        "account_enabled",
+        "user_type"
+      ]
+    },
+    "capacity_observation": {
+      "powerbi.capacities": [
+        "capacity_name",
+        "sku_name",
+        "capacity_state",
+        "region_name"
+      ]
+    },
+    "gateway_observation": {
+      "powerbi.gateways": [
+        "gateway_name",
+        "gateway_status"
+      ]
+    }
+  },
+  "preferred_sources": {
+    "workspace_observation": [
+      "fabric.admin_workspaces",
+      "powerbi.workspace_scanner"
+    ],
+    "report_observation.report_name": [
+      "fabric.admin_items",
+      "fabric.items",
+      "powerbi.admin_reports",
+      "powerbi.workspace_scanner"
+    ],
+    "report_observation.workspace_key": [
+      "powerbi.workspace_scanner",
+      "powerbi.admin_reports",
+      "fabric.items",
+      "fabric.admin_items"
+    ],
+    "semantic_model_observation.model_name": [
+      "fabric.admin_items",
+      "fabric.items",
+      "powerbi.admin_datasets",
+      "powerbi.workspace_scanner"
+    ],
+    "semantic_model_observation.workspace_key": [
+      "powerbi.workspace_scanner",
+      "powerbi.admin_datasets",
+      "fabric.items",
+      "fabric.admin_items"
+    ]
+  }
+}

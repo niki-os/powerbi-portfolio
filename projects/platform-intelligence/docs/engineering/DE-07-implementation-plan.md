@@ -32,9 +32,11 @@ Catalog remains 89 tables. Production Gold remains on legacy Silver.
 
 Scope: shared context, inventory, inactivity, ownership, access, exceptions, governance classifications, related views, and candidate KPI dispositions.
 
-Status: implemented as parallel Gold v2 migration candidates. See `DE-07B-gold-inventory-governance-implementation.md`.
+Status: implemented as parallel Gold v2 migration candidates. DE-07B was conditionally accepted. DE-07B.1 completed targeted validation and contract hardening, subject to owner acceptance. See `DE-07B.1-gold-foundation-validation.md`.
 
 Acceptance: unused, stale, orphaned, and four governance KPIs can be calculated from Gold facts using corrected Silver evidence, without changing official definitions. Candidate results are not replacement official assessments.
+
+The five additional catalog objects implemented during DE-07B remain accepted: `fact_freshness_requirement`, `fact_model_refresh_state`, `vw_stale_models_and_reports`, `fact_assessment_kpi`, `fact_kpi_contribution`, and `fact_evidence_sufficiency` for the seven assigned KPIs. DE-07C remains deferred until DE-07B.1 is accepted.
 
 ## DE-07C — Semantic Model & Data Health and Reliability & Operations
 

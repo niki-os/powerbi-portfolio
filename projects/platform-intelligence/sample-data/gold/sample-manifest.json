@@ -1,7 +1,7 @@
 {
   "baseline_id": "kinfield-evidence-4",
   "candidate_status": "parallel_gold_v2_migration_candidate",
-  "gold_run_id": "gv2-e9e8e9bda9749219",
+  "gold_run_id": "gv2-aaf235276ef07a09",
   "publication_status": "published",
   "schema_version": "gold-schema-0",
   "tables": {
@@ -9,133 +9,133 @@
       "csv": "shared/dim_capacity_as_of.csv",
       "rows": 32,
       "sample_rows": 32,
-      "sha256": "e1ee79b8cf91541b32c8283504e4cd34863d7347f9363bdf749495b9d0ac16df"
+      "sha256": "db783bfdd1a3d7382765866df0b8947812b1efb7ee33b261ab89dce9df35b1de"
     },
     "dim_content_as_of": {
       "csv": "shared/dim_content_as_of.csv",
       "rows": 277,
       "sample_rows": 277,
-      "sha256": "ae2dbe5fe59dd27354380832e215f37af1829e0af078bb368dfc59bf3a8c7704"
+      "sha256": "d73fa7e1cd609fe06ec3288d7e632f2fda0a25e7bdee178bc7bb60afc2cc26b7"
     },
     "dim_gateway_as_of": {
       "csv": "shared/dim_gateway_as_of.csv",
       "rows": 16,
       "sample_rows": 16,
-      "sha256": "cfa0b0ca6843de92cea31039afccc2faa215c8dcb255d3572e79c8740238a368"
+      "sha256": "4068425043a1907081402b31359ae2e09cad3a01edb25ae9ac12a2bfbc7120f5"
     },
     "dim_principal_as_of": {
       "csv": "shared/dim_principal_as_of.csv",
       "rows": 144,
       "sample_rows": 144,
-      "sha256": "fae84f1a2a6a4277ce00ed7544c341237446969645554e51f7e671d9ae87dea0"
+      "sha256": "c7d6308e271e7ad83f11d939422083d19cd837bb061c0140bb26af53b7a1002b"
     },
     "dim_semantic_model_as_of": {
       "csv": "shared/dim_semantic_model_as_of.csv",
       "rows": 193,
       "sample_rows": 193,
-      "sha256": "fc3af1d1cb9ebe9e07e60fe198657c9ed6e7e682faa9d4354bce42111d3639cc"
+      "sha256": "ac8bd0469c5604372b14afaf22d0f952672a26d39e6f9c8b5994602fedb2b4b2"
     },
     "dim_workspace_as_of": {
       "csv": "shared/dim_workspace_as_of.csv",
       "rows": 192,
       "sample_rows": 192,
-      "sha256": "dd3f337d6a0b6baa66b9e4380d01b11cdd4fd89f06d88e2d873ce0540442c406"
+      "sha256": "27ade6bdfcd15ee58395e312dce3ebf48cfd46031d38f26a1a83cf98dfebb305"
     },
     "fact_activity_attribution": {
       "csv": "inventory/fact_activity_attribution.csv",
       "rows": 204676,
       "sample_rows": 250,
-      "sha256": "16801035f9d055d46297eebef20726ebf7d737a28e12f790a0dfba9e426f9739"
+      "sha256": "2aee670e53801491898ffa2a3c38576ac997bd7e1040332f19b8bf62d0f7741e"
     },
     "fact_approved_external_admin": {
       "csv": "governance/fact_approved_external_admin.csv",
       "rows": 11,
       "sample_rows": 11,
-      "sha256": "dc4637a38eaf91c5fcae37c503fb48e3f6563ce9f66e33e27be1a21c05a26400"
+      "sha256": "6d7bce372abe5d5b669657bfbe73bac672ddae232f44bc5fa225ac6c82e4d6f5"
     },
     "fact_assessment_kpi": {
       "csv": "assessment/fact_assessment_kpi.csv",
       "rows": 56,
       "sample_rows": 56,
-      "sha256": "c3425343674def1d8f186dc01c14a9b1ab2f16c12f8dddf2fdada0f24f3eea8b"
+      "sha256": "c06a1bca65a7d5f843393a8b75033d10defe5455dfd02c3006ac682f21b8184f"
     },
     "fact_content_inactivity": {
       "csv": "inventory/fact_content_inactivity.csv",
       "rows": 470,
       "sample_rows": 470,
-      "sha256": "2fc9c0d7622994e6024c80ca21a3cb7278c4b4fb29432ca6ba7f3b33191b4af5"
+      "sha256": "179aa98cf8b798696c5e38ce5b4cc61e005c31a018bf7167285cfd8a08e80441"
     },
     "fact_content_lifecycle": {
       "csv": "inventory/fact_content_lifecycle.csv",
       "rows": 470,
       "sample_rows": 470,
-      "sha256": "b85edea75ee7b946f5606c956e10ef1fa97edaa98bcded441118d22d0cccb3fd"
+      "sha256": "090bfb256e30c229106ab4441109b63e6dc37189833b4a5c80978966aeec272a"
     },
     "fact_evidence_sufficiency": {
       "csv": "evidence/fact_evidence_sufficiency.csv",
       "rows": 56,
       "sample_rows": 56,
-      "sha256": "dada860be1a063b1bad3663986c6f960c23b4bad38b811cc306ce2f5e0cdf538"
+      "sha256": "06c343f36f7f0a9739b2d66912aa1cbf69e130fdd6d3a53cc77304b34dc24c6a"
     },
     "fact_freshness_requirement": {
       "csv": "inventory/fact_freshness_requirement.csv",
       "rows": 224,
       "sample_rows": 224,
-      "sha256": "0b1da154792a0ff580ecfb6305f9ce3ef0441146c5dbef7554e1fbe324f05d80"
+      "sha256": "b8bb835ab7fd411b2d255aeb582c7d46300ea236c86127407aa335ad57e013dc"
     },
     "fact_governance_exception": {
       "csv": "governance/fact_governance_exception.csv",
       "rows": 72,
       "sample_rows": 72,
-      "sha256": "66a27c81bf38ee93b52f35dba4d5bf76d2dd2ebf60011820b8a59b5622dd3172"
+      "sha256": "719d4091833d12f721b7a49a3b08e206d61a9a3aceeaf9922794d43c7d1f445a"
     },
     "fact_item_permission_state": {
       "csv": "governance/fact_item_permission_state.csv",
       "rows": 333,
       "sample_rows": 333,
-      "sha256": "0d0abd1941259888e54886e81f05237214bc768d1b646c8c6c1f740015a759e7"
+      "sha256": "0fb703323036c976a966b0997b0f39aa9e4ae1b6cad5912a0b39e83dd967e0c3"
     },
     "fact_kpi_contribution": {
       "csv": "assessment/fact_kpi_contribution.csv",
       "rows": 1553,
       "sample_rows": 250,
-      "sha256": "faff935dff037a2f2fd849e837fdcbd8ab02e8857a4d2235d0808248d654cf5c"
+      "sha256": "9844d4e48c691a379000319607b59d0658837e27009dea5120798f11d1a29f46"
     },
     "fact_model_refresh_state": {
       "csv": "inventory/fact_model_refresh_state.csv",
       "rows": 193,
       "sample_rows": 193,
-      "sha256": "2c244ee873aa25c4d183ccabe08534c703f20c8f001b9ec1064d3aee344d8a6f"
+      "sha256": "953faeae57550b3117237cad1f8627ae584caeeba3765adea1aef79d059ab351"
     },
     "fact_ownership_state": {
       "csv": "inventory/fact_ownership_state.csv",
       "rows": 470,
       "sample_rows": 470,
-      "sha256": "d1d0b55595ca8c201f92120297cbb766d7c78b2b0ff75dd188bdf409f97ff3a8"
+      "sha256": "2c05d8c5a64bb61edce8cbe3da7d163f0c5f2b498643a514fe297f5c1c60cd5b"
     },
     "fact_workspace_access_state": {
       "csv": "governance/fact_workspace_access_state.csv",
-      "rows": 402,
-      "sample_rows": 402,
-      "sha256": "f0a67ac44c179153319de0a2bf08f52e4377dd45f45e3fcbc0fd0eef0bc411b7"
+      "rows": 404,
+      "sample_rows": 404,
+      "sha256": "c323286f8b7aae5548b139272cff17327858fe673951fa07db205835ca43e7fd"
     },
     "fact_workspace_governance_classification": {
       "csv": "governance/fact_workspace_governance_classification.csv",
       "rows": 186,
       "sample_rows": 186,
-      "sha256": "3d0de8296cebc9d6305e2720f772b7318185cfe03ff0229649447e85d7955b71"
+      "sha256": "68d81c9b65067f3511b94a1d2bc7ff7aab1379cf7bcd3f96ee74ce9f271ebb5e"
     },
     "gold_assessment_context": {
       "csv": "shared/gold_assessment_context.csv",
       "rows": 8,
       "sample_rows": 8,
-      "sha256": "1a7eb1ba86a3c97e81d695b5ee57c845657bc34cd7382d09e6a59e8772d1a79a"
+      "sha256": "1b7c4f5f7caccc18f6a3a375f04d46b5db6bd649f8f5e227729514d0524f5c8e"
     },
     "gold_business_rule_version": {
       "csv": "shared/gold_business_rule_version.csv",
       "rows": 1,
       "sample_rows": 1,
-      "sha256": "58362a5f3a89ae2fc706deb20b0432582c45bcff44f63e3f98222ac4e27a61c2"
+      "sha256": "15f840ac9bff73b4fa9121e8455bce96c5f61fc9820f9f4da7fc8b189849c61e"
     },
     "gold_date": {
       "csv": "shared/gold_date.csv",
@@ -147,44 +147,44 @@
       "csv": "shared/gold_transformation_run.csv",
       "rows": 1,
       "sample_rows": 1,
-      "sha256": "7f57412067181f4672200f8d29a4e357a57ac03b73c2cbfd80f8e8f16e0e5d48"
+      "sha256": "cf2a6358edc335fcf76d03efaf735dea4f7548e4fd54a6e469e2994e9c90eb1b"
     },
     "vw_content_inactivity_distribution": {
       "csv": "views/vw_content_inactivity_distribution.csv",
-      "rows": 46,
-      "sample_rows": 46,
-      "sha256": "ceb270da334765b33e0218fbf702fe3bcae42000f2e044328a53f0ef2c91807f"
+      "rows": 40,
+      "sample_rows": 40,
+      "sha256": "33c2c3dd52e05d461c045492988726a42d80d8d6e0a498f5ad48c9ee4687874b"
     },
     "vw_governance_exceptions": {
       "csv": "views/vw_governance_exceptions.csv",
       "rows": 72,
       "sample_rows": 72,
-      "sha256": "ed0f10cbb111a44a6cdb8ea337b21b612ccf64fde6edd35747002cd6ab558df9"
+      "sha256": "f453fa6a8985a96d380c590f770556eec242bec54abbf236fd588abd12714823"
     },
     "vw_orphaned_content": {
       "csv": "views/vw_orphaned_content.csv",
       "rows": 470,
       "sample_rows": 470,
-      "sha256": "614b7b8ce2e6c25929483c1c4d9b5a4588f51015cf20cd1773fbc7a312e3a35d"
+      "sha256": "06142c6f8b45204402cdedc8291ff11ebef12bc94fe5a137168abf014970a059"
     },
     "vw_stale_models_and_reports": {
       "csv": "views/vw_stale_models_and_reports.csv",
       "rows": 292,
       "sample_rows": 292,
-      "sha256": "bd76b1866c8a52975530f5d91b9bf352a787c9ca7cfc15e96b7c8752c804b33e"
+      "sha256": "5248420d8d0d6c47fefc52d33f1d5d5e75632b156d8f0471504cbcfc931253a8"
     },
     "vw_unused_content_investigation": {
       "csv": "views/vw_unused_content_investigation.csv",
       "rows": 470,
       "sample_rows": 470,
-      "sha256": "3e89668b274b3222cfbed59cda3e91380769463e7cc9d7e228803674e187adf3"
+      "sha256": "73879e47b3b10d8e54e326a9343681af6d3871b3ac773eb0217f7755cbd695b1"
     },
     "vw_workspace_access": {
       "csv": "views/vw_workspace_access.csv",
-      "rows": 402,
-      "sample_rows": 402,
-      "sha256": "79d9f016a7d25e8d1f990b84500fc4f6ad27132d56ee79c5732e7a76e06d48e0"
+      "rows": 404,
+      "sample_rows": 404,
+      "sha256": "f70239ad9aa6abff755cda86ccb85d2e0fdeb898ecf7b6b2dc6ac50a2e362ae0"
     }
   },
-  "transform_version": "gold-v2-de07b-1"
+  "transform_version": "gold-v2-de07b1-1"
 }

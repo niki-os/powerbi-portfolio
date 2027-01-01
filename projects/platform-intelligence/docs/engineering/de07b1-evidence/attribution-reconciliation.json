@@ -1,0 +1,22 @@
+{
+  "canonical_activity_events": 19997,
+  "qualifying_consumption_events": 19953,
+  "silver_attribution_rows": 39967,
+  "silver_attribution_kinds": {
+    "direct_report": 19992,
+    "event_level_model": 19947,
+    "indirect_model": 4,
+    "missing_historical_binding": 1,
+    "direct_model": 1,
+    "competing_structural_binding": 22
+  },
+  "gold_attribution_rows": 204676,
+  "gold_december_event_level_model": 19947,
+  "gold_december_indirect_model": 4,
+  "gold_december_direct_model": 1,
+  "gold_december_competing_structural": 22,
+  "unresolved_export_preserved": true,
+  "model_a118_consumption_rows": 1,
+  "competing_counted_as_consumption": 0,
+  "ok": true
+}

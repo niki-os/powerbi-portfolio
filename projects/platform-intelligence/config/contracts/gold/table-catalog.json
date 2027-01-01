@@ -1,5 +1,5 @@
 {
-  "contract_status": "de07b_partially_implemented",
+  "contract_status": "de07b1_foundation_validated",
   "physical_table_count": 41,
   "consumption_view_count": 15,
   "tables": [
@@ -236,7 +236,7 @@
       "domain": "model_health",
       "grain": "Model freshness requirement",
       "primary_key": "freshness_req_id",
-      "implementation_phase": "DE-07C",
+      "implementation_phase": "DE-07B",
       "publication_eligibility": "published",
       "contract_status": "implemented_de07b",
       "implementation_status": "implemented",
@@ -248,7 +248,7 @@
       "domain": "model_health",
       "grain": "Model refresh state as of an assessment",
       "primary_key": "refresh_state_id",
-      "implementation_phase": "DE-07C",
+      "implementation_phase": "DE-07B",
       "publication_eligibility": "published",
       "contract_status": "implemented_de07b",
       "implementation_status": "implemented",
@@ -420,7 +420,7 @@
       "domain": "evidence",
       "grain": "Evidence sufficiency for an analytical result",
       "primary_key": "sufficiency_id",
-      "implementation_phase": "DE-07E",
+      "implementation_phase": "DE-07B",
       "publication_eligibility": "published",
       "contract_status": "implemented_de07b",
       "implementation_status": "implemented",
@@ -432,7 +432,7 @@
       "domain": "assessment",
       "grain": "KPI actual for an assessment identity",
       "primary_key": "assessment_kpi_id",
-      "implementation_phase": "DE-07E",
+      "implementation_phase": "DE-07B",
       "publication_eligibility": "published",
       "contract_status": "implemented_de07b",
       "implementation_status": "implemented",
@@ -444,7 +444,7 @@
       "domain": "assessment",
       "grain": "KPI contributing entity",
       "primary_key": "contribution_id",
-      "implementation_phase": "DE-07E",
+      "implementation_phase": "DE-07B",
       "publication_eligibility": "published",
       "contract_status": "implemented_de07b",
       "implementation_status": "implemented",
@@ -484,7 +484,7 @@
     {
       "name": "vw_stale_models_and_reports",
       "domain": "model_health",
-      "implementation_phase": "DE-07C",
+      "implementation_phase": "DE-07B",
       "contract_status": "implemented_de07b",
       "implementation_status": "implemented",
       "independent_validation_status": "independently_validated",
@@ -581,5 +581,5 @@
       "implementation_status": "not_implemented"
     }
   ],
-  "implementation_note": "DE-07B implemented the shared foundation, Inventory Hygiene, Governance & Security, candidate KPI outputs for the seven assigned KPIs, and the assigned consumption views. Freshness facts and stale-model diagnostics were implemented because DE-07B requires KPI 2. Candidate KPI, contribution, and sufficiency outputs were implemented for the seven DE-07B KPIs only. Remaining DE-07C, DE-07D, and DE-07E tables were not created as empty placeholders."
+  "implementation_note": "DE-07B implemented the shared foundation, Inventory Hygiene, Governance & Security, candidate KPI outputs for the seven assigned KPIs, and the assigned consumption views. DE-07B.1 retained the accepted 24-table and six-view implementation, distinguished last-known from assessment-confirmed access, and independently validated the implemented objects. Freshness facts and stale-model diagnostics were implemented because DE-07B requires KPI 2. Candidate KPI, contribution, and sufficiency outputs were implemented for the seven DE-07B KPIs only. Remaining DE-07C, DE-07D, and DE-07E tables were not created as empty placeholders."
 }

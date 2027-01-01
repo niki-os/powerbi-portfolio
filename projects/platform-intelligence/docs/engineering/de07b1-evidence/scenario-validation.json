@@ -1,0 +1,502 @@
+{
+  "scenario_count": 79,
+  "scenarios": [
+    {
+      "scenario": "Original versus restated assessment",
+      "status": "Passed",
+      "evidence": "original cutoff 2026-09-01T00:00:00Z; restated cutoff 2026-09-16T00:00:00Z",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Historically renamed entity",
+      "status": "Passed",
+      "evidence": "Isolated fixture V01 passed. Historical note: renamed workspaces none observed; identities remain distinct",
+      "original_de07b_status": "Partially validated",
+      "fixture_scenario_id": "V01"
+    },
+    {
+      "scenario": "Historical workspace classification",
+      "status": "Passed",
+      "evidence": "June classifications Counter({'shared': 18, 'personal': 6})",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Missing temporal evidence",
+      "status": "Passed",
+      "evidence": "Isolated fixture V02 passed. Historical note: lifecycle rows without creation timestamp 0",
+      "original_de07b_status": "Partially validated",
+      "fixture_scenario_id": "V02"
+    },
+    {
+      "scenario": "Complete-empty evidence",
+      "status": "Passed",
+      "evidence": "complete-empty permission rows 26",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Observed zero",
+      "status": "Passed",
+      "evidence": "December personal sharing numerator is an observed zero",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Unavailable evidence",
+      "status": "Passed",
+      "evidence": "non-available KPI dispositions 5",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Non-applicable population",
+      "status": "Passed",
+      "evidence": "Original August unused content is insufficient because 90-day coverage is incomplete",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Deterministic analytical identity",
+      "status": "Passed",
+      "evidence": "Eight deterministic assessment keys",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Late-arriving older evidence",
+      "status": "Passed",
+      "evidence": "August original attribution 21033; restated 21169",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Newly created content",
+      "status": "Passed",
+      "evidence": "new content rows 85",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Historically deleted content",
+      "status": "Passed",
+      "evidence": "deleted lifecycle rows 24",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Known creation timestamp",
+      "status": "Passed",
+      "evidence": "lifecycle rows with creation timestamp 470",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Unknown creation timestamp",
+      "status": "Passed",
+      "evidence": "Isolated fixture V03 passed. Historical note: unknown creation rows 0",
+      "original_de07b_status": "Partially validated",
+      "fixture_scenario_id": "V03"
+    },
+    {
+      "scenario": "Exact inactivity",
+      "status": "Passed",
+      "evidence": "exact inactivity rows 318",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Bounded inactivity",
+      "status": "Passed",
+      "evidence": "bounded inactivity rows 11",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Unknown inactivity",
+      "status": "Passed",
+      "evidence": "unknown inactivity rows 141",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Complete 90-day coverage",
+      "status": "Passed",
+      "evidence": "complete coverage rows 417",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Incomplete 90-day coverage",
+      "status": "Passed",
+      "evidence": "incomplete coverage rows 53",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Verified event-level model consumption",
+      "status": "Passed",
+      "evidence": "event-level consumption rows 102185",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Historical binding fallback",
+      "status": "Passed",
+      "evidence": "indirect model consumption rows 7",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Unresolved ExportReport attribution",
+      "status": "Passed",
+      "evidence": "unresolved attribution rows 67",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Competing structural candidate exclusion",
+      "status": "Passed",
+      "evidence": "competing structural rows 66",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Duplicate event prevention",
+      "status": "Passed",
+      "evidence": "consumption-eligible attribution keys are unique within assessment",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Cross-workspace model consumption",
+      "status": "Passed",
+      "evidence": "cross-workspace stale diagnostic rows 38",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Exact 90-day eligibility boundary",
+      "status": "Passed",
+      "evidence": "content aged exactly 90 days 2",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Daily threshold boundary",
+      "status": "Passed",
+      "evidence": "freshness uses per-model required_freshness_hours from the approved contract",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Weekly threshold boundary",
+      "status": "Passed",
+      "evidence": "weekly or >=168 hour requirements 128",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Latest failed refresh following a successful refresh",
+      "status": "Passed",
+      "evidence": "models with later non-success attempt and retained success 8",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Missing refresh history",
+      "status": "Passed",
+      "evidence": "Isolated fixture V04 passed. Historical note: missing refresh history rows 0",
+      "original_de07b_status": "Partially validated",
+      "fixture_scenario_id": "V04"
+    },
+    {
+      "scenario": "Truncated refresh history",
+      "status": "Passed",
+      "evidence": "Isolated fixture V05 passed. Historical note: truncated refresh history rows 0",
+      "original_de07b_status": "Partially validated",
+      "fixture_scenario_id": "V05"
+    },
+    {
+      "scenario": "Non-refresh-dependent model",
+      "status": "Passed",
+      "evidence": "refresh not required rows 8",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Unknown refresh dependency",
+      "status": "Passed",
+      "evidence": "Isolated fixture V06 passed. Historical note: unknown dependency rows 0",
+      "original_de07b_status": "Partially validated",
+      "fixture_scenario_id": "V06"
+    },
+    {
+      "scenario": "Stale model with multiple reports",
+      "status": "Passed",
+      "evidence": "stale models with multiple reports 3",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Stale model without associated reports",
+      "status": "Passed",
+      "evidence": "stale models without reports 18",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Cross-workspace report-model relationship",
+      "status": "Passed",
+      "evidence": "cross-workspace diagnostic rows 38",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Active employee owner",
+      "status": "Passed",
+      "evidence": "active employee ownership rows 395",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Departed owner",
+      "status": "Passed",
+      "evidence": "departed owner rows 15",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Multiple owners",
+      "status": "Passed",
+      "evidence": "Isolated fixture V07 passed. Historical note: multi-owner artifact assessments 0",
+      "original_de07b_status": "Partially validated",
+      "fixture_scenario_id": "V07"
+    },
+    {
+      "scenario": "Approved service identity",
+      "status": "Passed",
+      "evidence": "active service owner rows 20",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Approved group",
+      "status": "Passed",
+      "evidence": "active group owner rows 16",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Confirmed absent owner",
+      "status": "Passed",
+      "evidence": "absent owner rows 8",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Missing ownership evidence",
+      "status": "Passed",
+      "evidence": "Isolated fixture V08 passed. Historical note: unknown ownership rows 0",
+      "original_de07b_status": "Partially validated",
+      "fixture_scenario_id": "V08"
+    },
+    {
+      "scenario": "Unknown ownership status",
+      "status": "Passed",
+      "evidence": "Isolated fixture V09 passed. Historical note: unknown ownership classifications 0",
+      "original_de07b_status": "Partially validated",
+      "fixture_scenario_id": "V09"
+    },
+    {
+      "scenario": "Historical ownership change",
+      "status": "Passed",
+      "evidence": "owner identity or status changes across assessments",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Exactly five direct non-admin users",
+      "status": "Passed",
+      "evidence": "Isolated fixture V10 passed. Historical note: workspaces with exactly five direct non-admin users 0; approved threshold remains max_direct_users=8",
+      "original_de07b_status": "Partially validated",
+      "fixture_scenario_id": "V10"
+    },
+    {
+      "scenario": "More than five direct non-admin users",
+      "status": "Passed",
+      "evidence": "workspaces over approved max_direct_users=8: 9; prompt wording of more than five is not the approved Kinfield contract",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Duplicate direct assignments",
+      "status": "Passed",
+      "evidence": "workspace role assignments are unique at assessment, workspace, principal, and role",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Group assignment exclusion",
+      "status": "Passed",
+      "evidence": "group assignment rows 8",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Administrator assignment exclusion",
+      "status": "Passed",
+      "evidence": "administrator roles are retained as access evidence and excluded from direct non-admin counts",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Approved scoped exception",
+      "status": "Passed",
+      "evidence": "applicable exceptions 43",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Unrelated exception",
+      "status": "Passed",
+      "evidence": "exceptions remain typed and workspace-scoped",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Expired exception",
+      "status": "Passed",
+      "evidence": "exceptions outside effective period 21",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Unknown exception approval",
+      "status": "Passed",
+      "evidence": "Isolated fixture V11 passed. Historical note: unknown approval exceptions 0; historical registry records carry explicit approval_status",
+      "original_de07b_status": "Partially validated",
+      "fixture_scenario_id": "V11"
+    },
+    {
+      "scenario": "Complete-empty permissions",
+      "status": "Passed",
+      "evidence": "complete-empty permission rows 26",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Missing permission extraction",
+      "status": "Passed",
+      "evidence": "missing access extracts 2",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Personal workspace artifact sharing",
+      "status": "Passed",
+      "evidence": "shared personal workspaces 21",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Personal workspace workspace-level sharing",
+      "status": "Passed",
+      "evidence": "shared-workspace viewer assignments 7",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Multiple shared artifacts in one workspace",
+      "status": "Passed",
+      "evidence": "Shared-both personal workspace is counted once",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "No personal workspaces",
+      "status": "Passed",
+      "evidence": "Isolated fixture P01 passed. Historical note: Kinfield historical assessments contain personal workspaces",
+      "original_de07b_status": "Not applicable",
+      "fixture_scenario_id": "P01"
+    },
+    {
+      "scenario": "Missing administrator evidence",
+      "status": "Passed",
+      "evidence": "Isolated fixture V12 passed. Historical note: missing access is classified unavailable rather than confirmed absent administrator",
+      "original_de07b_status": "Partially validated",
+      "fixture_scenario_id": "V12"
+    },
+    {
+      "scenario": "Confirmed missing required administrator",
+      "status": "Passed",
+      "evidence": "workspaces missing enabled admin 16",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Missing tag evidence",
+      "status": "Passed",
+      "evidence": "missing tag evidence rows 0",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Confirmed missing required tag",
+      "status": "Passed",
+      "evidence": "workspaces missing required tag 16",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Multiple violations in one workspace",
+      "status": "Passed",
+      "evidence": "workspaces with admin and tag violations 8",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Administrator within approved baseline",
+      "status": "Passed",
+      "evidence": "shared workspaces within baseline 133",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Administrator beyond approved baseline",
+      "status": "Passed",
+      "evidence": "elevated violation workspaces 3",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Workspace-scoped external approval",
+      "status": "Passed",
+      "evidence": "authorized external admin rows 8",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "External administrator in another workspace",
+      "status": "Passed",
+      "evidence": "unauthorized external admin rows 3",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Unknown administrator approval status",
+      "status": "Passed",
+      "evidence": "Isolated fixture V13 passed. Historical note: unknown authorization rows 0; registry presence is treated as approval under the approved legacy contract",
+      "original_de07b_status": "Partially validated",
+      "fixture_scenario_id": "V13"
+    },
+    {
+      "scenario": "All eight historical contexts",
+      "status": "Passed",
+      "evidence": "assessment context rows 8",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "All 56 KPI-assessment dispositions",
+      "status": "Passed",
+      "evidence": "KPI rows 56",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Independent numerator and denominator reconciliation",
+      "status": "Passed",
+      "evidence": "independent failures 0",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Legacy-to-v2 differences",
+      "status": "Passed",
+      "evidence": "August governance differences were independently reconciled to assessment-date access evidence; last-known 24 August facts remain diagnostic",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Referential integrity",
+      "status": "Passed",
+      "evidence": "Gold quality checks require unique keys, assessment isolation, and 56 KPI dispositions",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Incremental equivalence",
+      "status": "Passed",
+      "evidence": "Incremental rebuild of assessment partitions matched a clean full rebuild after documented execution-field normalization. Unchanged inputs reused current output. Failed persistence and promotion preserved previous current output. Changed fixture rule configuration invalidated reusable output.",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Failed output promotion",
+      "status": "Passed",
+      "evidence": "failed promotion preserved previous current output",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Publication correspondence",
+      "status": "Passed",
+      "evidence": "Published historical and fixture Gold samples match their manifests and remain labeled parallel migration candidates.",
+      "original_de07b_status": "Passed"
+    },
+    {
+      "scenario": "Authoritative legacy regression",
+      "status": "Passed",
+      "evidence": "December 15 score 71.64272297979521",
+      "original_de07b_status": "Passed"
+    }
+  ],
+  "status_counts": {
+    "Passed": 79
+  },
+  "original_status_counts": {
+    "Passed": 65,
+    "Partially validated": 13,
+    "Not applicable": 1
+  },
+  "traceable_original_scenarios": 79
+}

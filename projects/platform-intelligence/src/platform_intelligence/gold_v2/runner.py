@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import time
 from datetime import datetime, timezone
@@ -45,9 +46,11 @@ def silver_fingerprint(silver_root: Path, baseline: str) -> str:
     manifest = silver_root / baseline / SILVER_SCHEMA_VERSION / "current" / "manifest.json"
     if manifest.is_file():
         digest.append(f"manifest:{sha256_file(manifest)}")
-    import hashlib
-
     return hashlib.sha256("\n".join(digest).encode("utf-8")).hexdigest()
+
+
+def config_fingerprint(config: dict) -> str:
+    return hashlib.sha256(json.dumps(config, sort_keys=True, default=str).encode("utf-8")).hexdigest()
 
 
 def transform(
@@ -57,15 +60,17 @@ def transform(
     baseline: str,
     mode: str = "full",
     fault: str | None = None,
+    config_path: Path | None = None,
 ) -> dict:
     started = time.perf_counter()
     started_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    config = json.loads((project_root / "config" / "analytics.json").read_text(encoding="utf-8"))
+    config = json.loads((config_path or (project_root / "config" / "analytics.json")).read_text(encoding="utf-8"))
     silver = load_silver(silver_root, baseline)
     silver_manifest = silver.get("manifest") or {}
     silver_version = silver_manifest.get("transform_version") or SILVER_TRANSFORM_VERSION
     fingerprint = silver_fingerprint(silver_root, baseline)
-    run_id = "gv2-" + gold_key(baseline, SCHEMA_VERSION, TRANSFORM_VERSION, silver_version, fingerprint)[:16]
+    rules_fingerprint = config_fingerprint(config)
+    run_id = "gv2-" + gold_key(baseline, SCHEMA_VERSION, TRANSFORM_VERSION, silver_version, fingerprint, rules_fingerprint)[:16]
     output_base = output_root / baseline / SCHEMA_VERSION
     current = output_base / "current"
     staging = output_base / "staging"
@@ -76,7 +81,10 @@ def transform(
             previous_state.get("silver_fingerprint") == fingerprint
             and previous_state.get("transform_version") == TRANSFORM_VERSION
             and previous_state.get("business_rule_version") == BUSINESS_RULE_VERSION
+            and previous_state.get("analytical_contract_version") == ANALYTICAL_CONTRACT_VERSION
+            and previous_state.get("schema_version") == SCHEMA_VERSION
             and previous_state.get("attribution_rule_version") == ATTRIBUTION_RULE_VERSION
+            and previous_state.get("config_fingerprint") == rules_fingerprint
         ):
             manifest = json.loads((current / "manifest.json").read_text(encoding="utf-8"))
             manifest["mode"] = "incremental"
@@ -104,12 +112,19 @@ def transform(
             "started_at": started_at,
             "completed_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "run_status": "succeeded",
-            "assessment_count": 8,
+            "assessment_count": len(config.get("assessment_runs") or []),
         }
     ]
     if fault == "after_build":
         raise TransformFault("Injected transformation fault after build")
-    quality = validate_tables(tables)
+    assessment_count = len(config.get("assessment_runs") or [])
+    historical = baseline == "kinfield-evidence-4"
+    quality = validate_tables(
+        tables,
+        expected_assessments=assessment_count,
+        expected_kpis=assessment_count * 7,
+        require_august_pair=historical,
+    )
     if not quality["ok"]:
         write_json(staging / "quality-failures.json", quality)
         raise TransformFault("Gold v2 quality validation failed: " + "; ".join(quality["failures"][:8]))
@@ -142,16 +157,10 @@ def transform(
         "input": "silver_v2",
         "legacy_gold_overwritten": False,
         "silver_fingerprint": fingerprint,
+        "config_fingerprint": rules_fingerprint,
         "incremental_disposition": "rebuilt_assessment_partitions" if mode == "incremental" else "full_rebuild",
         "recomputed_assessment_partitions": [
-            "2026-06-30|kinfield-assessment-1",
-            "2026-07-31|kinfield-assessment-1",
-            "2026-08-31|kinfield-assessment-1",
-            "2026-08-31|kinfield-assessment-1-restated",
-            "2026-09-30|kinfield-assessment-1",
-            "2026-10-31|kinfield-assessment-1",
-            "2026-11-30|kinfield-assessment-1",
-            "2026-12-15|kinfield-assessment-1",
+            f"{run['assessment_date']}|{run['assessment_version']}" for run in config.get("assessment_runs") or []
         ],
         "incremental_granularity": "assessment_partition_rebuild",
     }
@@ -166,10 +175,13 @@ def transform(
             "silver_transform_version": silver_version,
             "attribution_rule_version": ATTRIBUTION_RULE_VERSION,
             "business_rule_version": BUSINESS_RULE_VERSION,
+            "analytical_contract_version": ANALYTICAL_CONTRACT_VERSION,
+            "schema_version": SCHEMA_VERSION,
             "gold_run_id": run_id,
             "last_success_at": completed_at,
             "mode": mode,
             "silver_fingerprint": fingerprint,
+            "config_fingerprint": rules_fingerprint,
         },
     )
     return manifest

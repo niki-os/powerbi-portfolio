@@ -1,0 +1,18 @@
+{
+  "assessment_version": "kinfield-gold-validation-1",
+  "policy_version": "kinfield-gold-validation-policy-1",
+  "publication_time": "2026-12-18T00:00:00Z",
+  "evidence_generation_version": "kinfield-gold-inventory-governance-validation-1",
+  "activity_classification_version": "kinfield-activity-ops-1",
+  "unused_definition_version": "kinfield-unused-2",
+  "evidence_start": "2026-09-01",
+  "evidence_end": "2026-12-15",
+  "assessment_runs": [
+    {"assessment_date": "2026-12-08", "assessment_version": "kinfield-gold-validation-1", "evidence_cutoff": "2026-12-09T00:00:00Z", "publication_time": "2026-12-09T00:00:00Z"},
+    {"assessment_date": "2026-12-12", "assessment_version": "kinfield-gold-validation-1", "evidence_cutoff": "2026-12-13T00:00:00Z", "publication_time": "2026-12-13T00:00:00Z"},
+    {"assessment_date": "2026-12-15", "assessment_version": "kinfield-gold-validation-1", "evidence_cutoff": "2026-12-16T00:00:00Z", "publication_time": "2026-12-16T00:00:00Z"},
+    {"assessment_date": "2026-12-15", "assessment_version": "kinfield-gold-validation-1-restated", "evidence_cutoff": "2026-12-18T00:00:00Z", "publication_time": "2026-12-18T00:00:00Z", "restatement_reason": "Late-arriving older observation", "supersedes": "kinfield-gold-validation-1"}
+  ],
+  "unused_observation_days": 90,
+  "access_missing_limit": 0.10
+}
