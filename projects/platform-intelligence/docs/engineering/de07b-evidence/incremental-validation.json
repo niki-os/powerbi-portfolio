@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "fail_closed": true,
+  "initial_full_seconds": 40.462,
+  "initial_incremental_seconds": 42.891,
+  "unchanged_incremental_seconds": 17.876,
+  "changed_incremental_seconds": 26.712,
+  "unchanged_disposition": "unchanged_input_reused_current",
+  "changed_disposition": "rebuilt_assessment_partitions",
+  "initial_table_mismatches": [],
+  "changed_table_mismatches": [],
+  "full_run_id": "gv2-e9e8e9bda9749219",
+  "summary": "Incremental rebuild of assessment partitions matched a clean full rebuild after documented execution-field normalization.",
+  "granularity": "assessment_partition_rebuild"
+}

@@ -1,0 +1,78 @@
+{
+  "canonical_activity_events": 19997,
+  "silver_attribution_rows": 39967,
+  "silver_attribution_kinds": {
+    "direct_report": 19992,
+    "event_level_model": 19947,
+    "indirect_model": 4,
+    "missing_historical_binding": 1,
+    "direct_model": 1,
+    "competing_structural_binding": 22
+  },
+  "gold_december_attribution_rows": 39967,
+  "gold_december_consumption_eligible": 39904,
+  "gold_december_direct_report_eligible": 19952,
+  "gold_december_direct_report_non_consumption": 40,
+  "gold_december_event_level_model": 19947,
+  "gold_december_indirect_model": 4,
+  "gold_december_direct_model": 1,
+  "gold_december_competing_structural": 22,
+  "gold_december_unresolved": [
+    {
+      "activity_event_id": "17e41285dd5f323f2e47f4ad2e14c9af7d6480344a37295bc7a33839ded6533c",
+      "operation_name": "ExportReport",
+      "target_artifact_id": "d68b6ba4-7c74-57c3-b03c-8aa39ec6f129",
+      "resolution_status": "resolved",
+      "consumption_eligible": true
+    },
+    {
+      "activity_event_id": "17e41285dd5f323f2e47f4ad2e14c9af7d6480344a37295bc7a33839ded6533c",
+      "operation_name": "ExportReport",
+      "target_artifact_id": null,
+      "resolution_status": "unresolved",
+      "consumption_eligible": false
+    }
+  ],
+  "model_a118_december": [
+    {
+      "assessment_key": "2026-12-15|kinfield-assessment-1",
+      "assessment_date": "2026-12-15",
+      "assessment_version": "kinfield-assessment-1",
+      "evidence_cutoff": "2026-12-16T00:00:00Z",
+      "evidence_baseline": "kinfield-evidence-4",
+      "rule_version_id": "kinfield-gold-rules-de07b-1",
+      "analytical_contract_version": "gold-analytical-de07b-1",
+      "gold_run_id": "gv2-e9e8e9bda9749219",
+      "inactivity_fact_id": "45280986e69002953ff29a26a28fd7e761b03afe05039904c4a1f8a67bec23e1",
+      "artifact_id": "a118e99c-cf4d-5817-a886-8209275d2426",
+      "item_type": "semantic_model",
+      "workspace_id": "106ff32d-b2a9-54a9-aee3-aa86da05d57a",
+      "created_at": "2024-06-01 00:00:00.000000Z",
+      "content_age_days": 927,
+      "last_qualifying_consumption_at": "2026-12-02 09:30:00.000000Z",
+      "activity_coverage_start": "2026-09-17",
+      "activity_coverage_end": "2026-12-15",
+      "coverage_complete_90d": true,
+      "unresolved_attribution_exposure": false,
+      "inactivity_days": 13,
+      "inactivity_lower_bound_days": null,
+      "inactivity_evidence_classification": "exact",
+      "inactivity_bucket": "le_30",
+      "usage_classification": "eligible_used",
+      "unused_90d_flag": false,
+      "unused_kpi_eligible": true,
+      "evidence_status": "available",
+      "reason_code": "qualifying_consumption"
+    }
+  ],
+  "model_a118_attribution": [
+    {
+      "event_at": "2026-12-02 09:30:00.000000Z",
+      "operation_name": "ViewReport",
+      "attribution_kind": "event_level_model",
+      "consumption_eligible": true
+    }
+  ],
+  "august_original_events": 10531,
+  "august_restated_events": 10599
+}

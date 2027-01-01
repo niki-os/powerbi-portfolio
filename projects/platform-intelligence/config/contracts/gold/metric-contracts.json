@@ -1,5 +1,6 @@
 {
-  "contract_status": "proposed_de07a",
+  "contract_status": "approved_definitions_preserved",
+  "implementation_note": "DE-07B implemented candidate Gold v2 calculations for the seven assigned KPIs. Official definitions and scoring semantics are unchanged.",
   "kpi_count": 22,
   "metrics": [
     {

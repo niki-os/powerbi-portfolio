@@ -1,5 +1,5 @@
 {
-  "contract_status": "proposed_de07a",
+  "contract_status": "de07b_partially_implemented",
   "relationships": [
     {
       "from_table": "dim_workspace_as_of",

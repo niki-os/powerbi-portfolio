@@ -1,6 +1,6 @@
 # Gold metric contracts
 
-Contract status: approved definitions preserved. DE-07A.1 restored Silver evidence dependencies and did not recalculate official assessments.
+Contract status: approved definitions preserved. DE-07B calculated candidate Gold v2 results for the seven assigned KPIs without changing official definitions or publishing replacement official assessments.
 
 Machine-readable metrics: `config/contracts/gold/metric-contracts.json`.
 

@@ -2,6 +2,8 @@
   "contract_status": "proposed_de07a_corrected_de07a1",
   "attribution_rule_version": "silver-attribution-de07a1-1",
   "production_gold_source": "legacy_silver",
+  "gold_v2_source": "silver_v2",
+  "gold_v2_status": "parallel_migration_candidate",
   "mappings": [
     {
       "legacy_gold": "gold.kpis.unused_content",

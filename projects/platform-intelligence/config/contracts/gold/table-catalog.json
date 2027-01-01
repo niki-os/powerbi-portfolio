@@ -1,5 +1,5 @@
 {
-  "contract_status": "proposed_de07a",
+  "contract_status": "de07b_partially_implemented",
   "physical_table_count": 41,
   "consumption_view_count": 15,
   "tables": [
@@ -10,7 +10,10 @@
       "primary_key": "assessment_key",
       "implementation_phase": "DE-07B",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "implemented_de07b",
+      "implementation_status": "implemented",
+      "independent_validation_status": "independently_validated",
+      "publication_status": "published"
     },
     {
       "name": "gold_date",
@@ -19,7 +22,10 @@
       "primary_key": "date_key",
       "implementation_phase": "DE-07B",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "implemented_de07b",
+      "implementation_status": "implemented",
+      "independent_validation_status": "independently_validated",
+      "publication_status": "published"
     },
     {
       "name": "gold_transformation_run",
@@ -28,7 +34,10 @@
       "primary_key": "gold_run_id",
       "implementation_phase": "DE-07B",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "implemented_de07b",
+      "implementation_status": "implemented",
+      "independent_validation_status": "independently_validated",
+      "publication_status": "published"
     },
     {
       "name": "gold_business_rule_version",
@@ -37,7 +46,10 @@
       "primary_key": "rule_version_id",
       "implementation_phase": "DE-07B",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "implemented_de07b",
+      "implementation_status": "implemented",
+      "independent_validation_status": "independently_validated",
+      "publication_status": "published"
     },
     {
       "name": "dim_workspace_as_of",
@@ -46,7 +58,10 @@
       "primary_key": "workspace_as_of_id",
       "implementation_phase": "DE-07B",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "implemented_de07b",
+      "implementation_status": "implemented",
+      "independent_validation_status": "independently_validated",
+      "publication_status": "published"
     },
     {
       "name": "dim_content_as_of",
@@ -55,7 +70,10 @@
       "primary_key": "content_as_of_id",
       "implementation_phase": "DE-07B",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "implemented_de07b",
+      "implementation_status": "implemented",
+      "independent_validation_status": "independently_validated",
+      "publication_status": "published"
     },
     {
       "name": "dim_semantic_model_as_of",
@@ -64,7 +82,10 @@
       "primary_key": "model_as_of_id",
       "implementation_phase": "DE-07B",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "implemented_de07b",
+      "implementation_status": "implemented",
+      "independent_validation_status": "independently_validated",
+      "publication_status": "published"
     },
     {
       "name": "dim_principal_as_of",
@@ -73,7 +94,10 @@
       "primary_key": "principal_as_of_id",
       "implementation_phase": "DE-07B",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "implemented_de07b",
+      "implementation_status": "implemented",
+      "independent_validation_status": "independently_validated",
+      "publication_status": "published"
     },
     {
       "name": "dim_capacity_as_of",
@@ -82,7 +106,10 @@
       "primary_key": "capacity_as_of_id",
       "implementation_phase": "DE-07B",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "implemented_de07b",
+      "implementation_status": "implemented",
+      "independent_validation_status": "independently_validated",
+      "publication_status": "published"
     },
     {
       "name": "dim_gateway_as_of",
@@ -91,7 +118,10 @@
       "primary_key": "gateway_as_of_id",
       "implementation_phase": "DE-07B",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "implemented_de07b",
+      "implementation_status": "implemented",
+      "independent_validation_status": "independently_validated",
+      "publication_status": "published"
     },
     {
       "name": "fact_content_lifecycle",
@@ -100,7 +130,10 @@
       "primary_key": "lifecycle_fact_id",
       "implementation_phase": "DE-07B",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "implemented_de07b",
+      "implementation_status": "implemented",
+      "independent_validation_status": "independently_validated",
+      "publication_status": "published"
     },
     {
       "name": "fact_content_inactivity",
@@ -109,7 +142,10 @@
       "primary_key": "inactivity_fact_id",
       "implementation_phase": "DE-07B",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "implemented_de07b",
+      "implementation_status": "implemented",
+      "independent_validation_status": "independently_validated",
+      "publication_status": "published"
     },
     {
       "name": "fact_activity_attribution",
@@ -118,7 +154,10 @@
       "primary_key": "attribution_fact_id",
       "implementation_phase": "DE-07B",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "implemented_de07b",
+      "implementation_status": "implemented",
+      "independent_validation_status": "independently_validated",
+      "publication_status": "published_sample"
     },
     {
       "name": "fact_ownership_state",
@@ -127,7 +166,10 @@
       "primary_key": "ownership_fact_id",
       "implementation_phase": "DE-07B",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "implemented_de07b",
+      "implementation_status": "implemented",
+      "independent_validation_status": "independently_validated",
+      "publication_status": "published"
     },
     {
       "name": "fact_workspace_access_state",
@@ -136,7 +178,10 @@
       "primary_key": "access_fact_id",
       "implementation_phase": "DE-07B",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "implemented_de07b",
+      "implementation_status": "implemented",
+      "independent_validation_status": "independently_validated",
+      "publication_status": "published"
     },
     {
       "name": "fact_item_permission_state",
@@ -145,7 +190,10 @@
       "primary_key": "permission_fact_id",
       "implementation_phase": "DE-07B",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "implemented_de07b",
+      "implementation_status": "implemented",
+      "independent_validation_status": "independently_validated",
+      "publication_status": "published"
     },
     {
       "name": "fact_governance_exception",
@@ -154,7 +202,10 @@
       "primary_key": "exception_fact_id",
       "implementation_phase": "DE-07B",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "implemented_de07b",
+      "implementation_status": "implemented",
+      "independent_validation_status": "independently_validated",
+      "publication_status": "published"
     },
     {
       "name": "fact_approved_external_admin",
@@ -163,7 +214,10 @@
       "primary_key": "admin_fact_id",
       "implementation_phase": "DE-07B",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "implemented_de07b",
+      "implementation_status": "implemented",
+      "independent_validation_status": "independently_validated",
+      "publication_status": "published"
     },
     {
       "name": "fact_workspace_governance_classification",
@@ -172,7 +226,10 @@
       "primary_key": "governance_class_id",
       "implementation_phase": "DE-07B",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "implemented_de07b",
+      "implementation_status": "implemented",
+      "independent_validation_status": "independently_validated",
+      "publication_status": "published"
     },
     {
       "name": "fact_freshness_requirement",
@@ -181,7 +238,10 @@
       "primary_key": "freshness_req_id",
       "implementation_phase": "DE-07C",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "implemented_de07b",
+      "implementation_status": "implemented",
+      "independent_validation_status": "independently_validated",
+      "publication_status": "published"
     },
     {
       "name": "fact_model_refresh_state",
@@ -190,7 +250,10 @@
       "primary_key": "refresh_state_id",
       "implementation_phase": "DE-07C",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "implemented_de07b",
+      "implementation_status": "implemented",
+      "independent_validation_status": "independently_validated",
+      "publication_status": "published"
     },
     {
       "name": "fact_refresh_event",
@@ -199,7 +262,8 @@
       "primary_key": "refresh_fact_id",
       "implementation_phase": "DE-07C",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "proposed_de07a",
+      "implementation_status": "not_implemented"
     },
     {
       "name": "fact_report_model_binding",
@@ -208,7 +272,8 @@
       "primary_key": "binding_fact_id",
       "implementation_phase": "DE-07C",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "proposed_de07a",
+      "implementation_status": "not_implemented"
     },
     {
       "name": "fact_model_reuse_state",
@@ -217,7 +282,8 @@
       "primary_key": "reuse_fact_id",
       "implementation_phase": "DE-07C",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "proposed_de07a",
+      "implementation_status": "not_implemented"
     },
     {
       "name": "fact_gateway_architecture",
@@ -226,7 +292,8 @@
       "primary_key": "architecture_fact_id",
       "implementation_phase": "DE-07C",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "proposed_de07a",
+      "implementation_status": "not_implemented"
     },
     {
       "name": "fact_gateway_availability_interval",
@@ -235,7 +302,8 @@
       "primary_key": "gateway_interval_fact_id",
       "implementation_phase": "DE-07C",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "proposed_de07a",
+      "implementation_status": "not_implemented"
     },
     {
       "name": "fact_incident",
@@ -244,7 +312,8 @@
       "primary_key": "incident_fact_id",
       "implementation_phase": "DE-07C",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "proposed_de07a",
+      "implementation_status": "not_implemented"
     },
     {
       "name": "fact_capacity_utilization_hour",
@@ -253,7 +322,8 @@
       "primary_key": "capacity_hour_fact_id",
       "implementation_phase": "DE-07C",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "proposed_de07a",
+      "implementation_status": "not_implemented"
     },
     {
       "name": "fact_adoption_period",
@@ -262,7 +332,8 @@
       "primary_key": "adoption_fact_id",
       "implementation_phase": "DE-07D",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "proposed_de07a",
+      "implementation_status": "not_implemented"
     },
     {
       "name": "fact_endorsed_consumption",
@@ -271,7 +342,8 @@
       "primary_key": "endorsed_fact_id",
       "implementation_phase": "DE-07D",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "proposed_de07a",
+      "implementation_status": "not_implemented"
     },
     {
       "name": "fact_workspace_attention",
@@ -280,7 +352,8 @@
       "primary_key": "attention_fact_id",
       "implementation_phase": "DE-07D",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "proposed_de07a",
+      "implementation_status": "not_implemented"
     },
     {
       "name": "fact_license_assignment",
@@ -289,7 +362,8 @@
       "primary_key": "license_fact_id",
       "implementation_phase": "DE-07D",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "proposed_de07a",
+      "implementation_status": "not_implemented"
     },
     {
       "name": "fact_user_entitlement",
@@ -298,7 +372,8 @@
       "primary_key": "entitlement_fact_id",
       "implementation_phase": "DE-07D",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "proposed_de07a",
+      "implementation_status": "not_implemented"
     },
     {
       "name": "fact_workspace_workload_requirement",
@@ -307,7 +382,8 @@
       "primary_key": "workload_fact_id",
       "implementation_phase": "DE-07D",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "proposed_de07a",
+      "implementation_status": "not_implemented"
     },
     {
       "name": "fact_workspace_placement",
@@ -316,7 +392,8 @@
       "primary_key": "placement_fact_id",
       "implementation_phase": "DE-07D",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "proposed_de07a",
+      "implementation_status": "not_implemented"
     },
     {
       "name": "fact_expenditure",
@@ -325,7 +402,8 @@
       "primary_key": "expenditure_fact_id",
       "implementation_phase": "DE-07D",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "proposed_de07a",
+      "implementation_status": "not_implemented"
     },
     {
       "name": "fact_capacity_efficiency",
@@ -334,7 +412,8 @@
       "primary_key": "efficiency_fact_id",
       "implementation_phase": "DE-07D",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "proposed_de07a",
+      "implementation_status": "not_implemented"
     },
     {
       "name": "fact_evidence_sufficiency",
@@ -343,7 +422,10 @@
       "primary_key": "sufficiency_id",
       "implementation_phase": "DE-07E",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "implemented_de07b",
+      "implementation_status": "implemented",
+      "independent_validation_status": "independently_validated",
+      "publication_status": "published"
     },
     {
       "name": "fact_assessment_kpi",
@@ -352,7 +434,10 @@
       "primary_key": "assessment_kpi_id",
       "implementation_phase": "DE-07E",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "implemented_de07b",
+      "implementation_status": "implemented",
+      "independent_validation_status": "independently_validated",
+      "publication_status": "published"
     },
     {
       "name": "fact_kpi_contribution",
@@ -361,7 +446,10 @@
       "primary_key": "contribution_id",
       "implementation_phase": "DE-07E",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "implemented_de07b",
+      "implementation_status": "implemented",
+      "independent_validation_status": "independently_validated",
+      "publication_status": "published_sample"
     },
     {
       "name": "fact_assessment_evidence_coverage",
@@ -370,7 +458,8 @@
       "primary_key": "coverage_id",
       "implementation_phase": "DE-07E",
       "publication_eligibility": "published",
-      "contract_status": "proposed_de07a"
+      "contract_status": "proposed_de07a",
+      "implementation_status": "not_implemented"
     }
   ],
   "views": [
@@ -378,91 +467,119 @@
       "name": "vw_content_inactivity_distribution",
       "domain": "inventory",
       "implementation_phase": "DE-07B",
-      "contract_status": "proposed_de07a"
+      "contract_status": "implemented_de07b",
+      "implementation_status": "implemented",
+      "independent_validation_status": "independently_validated",
+      "publication_status": "published"
     },
     {
       "name": "vw_unused_content_investigation",
       "domain": "inventory",
       "implementation_phase": "DE-07B",
-      "contract_status": "proposed_de07a"
+      "contract_status": "implemented_de07b",
+      "implementation_status": "implemented",
+      "independent_validation_status": "independently_validated",
+      "publication_status": "published"
     },
     {
       "name": "vw_stale_models_and_reports",
       "domain": "model_health",
       "implementation_phase": "DE-07C",
-      "contract_status": "proposed_de07a"
+      "contract_status": "implemented_de07b",
+      "implementation_status": "implemented",
+      "independent_validation_status": "independently_validated",
+      "publication_status": "published"
     },
     {
       "name": "vw_orphaned_content",
       "domain": "inventory",
       "implementation_phase": "DE-07B",
-      "contract_status": "proposed_de07a"
+      "contract_status": "implemented_de07b",
+      "implementation_status": "implemented",
+      "independent_validation_status": "independently_validated",
+      "publication_status": "published"
     },
     {
       "name": "vw_workspace_access",
       "domain": "governance",
       "implementation_phase": "DE-07B",
-      "contract_status": "proposed_de07a"
+      "contract_status": "implemented_de07b",
+      "implementation_status": "implemented",
+      "independent_validation_status": "independently_validated",
+      "publication_status": "published"
     },
     {
       "name": "vw_governance_exceptions",
       "domain": "governance",
       "implementation_phase": "DE-07B",
-      "contract_status": "proposed_de07a"
+      "contract_status": "implemented_de07b",
+      "implementation_status": "implemented",
+      "independent_validation_status": "independently_validated",
+      "publication_status": "published"
     },
     {
       "name": "vw_model_reuse",
       "domain": "model_health",
       "implementation_phase": "DE-07C",
-      "contract_status": "proposed_de07a"
+      "contract_status": "proposed_de07a",
+      "implementation_status": "not_implemented"
     },
     {
       "name": "vw_refresh_trends",
       "domain": "model_health",
       "implementation_phase": "DE-07C",
-      "contract_status": "proposed_de07a"
+      "contract_status": "proposed_de07a",
+      "implementation_status": "not_implemented"
     },
     {
       "name": "vw_gateway_availability",
       "domain": "reliability",
       "implementation_phase": "DE-07C",
-      "contract_status": "proposed_de07a"
+      "contract_status": "proposed_de07a",
+      "implementation_status": "not_implemented"
     },
     {
       "name": "vw_incident_history",
       "domain": "reliability",
       "implementation_phase": "DE-07C",
-      "contract_status": "proposed_de07a"
+      "contract_status": "proposed_de07a",
+      "implementation_status": "not_implemented"
     },
     {
       "name": "vw_capacity_utilization",
       "domain": "reliability",
       "implementation_phase": "DE-07C",
-      "contract_status": "proposed_de07a"
+      "contract_status": "proposed_de07a",
+      "implementation_status": "not_implemented"
     },
     {
       "name": "vw_adoption_trends",
       "domain": "adoption",
       "implementation_phase": "DE-07D",
-      "contract_status": "proposed_de07a"
+      "contract_status": "proposed_de07a",
+      "implementation_status": "not_implemented"
     },
     {
       "name": "vw_licensing_placement",
       "domain": "licensing",
       "implementation_phase": "DE-07D",
-      "contract_status": "proposed_de07a"
+      "contract_status": "proposed_de07a",
+      "implementation_status": "not_implemented"
     },
     {
       "name": "vw_commercial_efficiency",
       "domain": "finops",
       "implementation_phase": "DE-07D",
-      "contract_status": "proposed_de07a"
+      "contract_status": "proposed_de07a",
+      "implementation_status": "not_implemented"
     },
     {
       "name": "vw_evidence_completeness",
       "domain": "evidence",
       "implementation_phase": "DE-07E",
-      "contract_status": "proposed_de07a"
+      "contract_status": "proposed_de07a",
+      "implementation_status": "not_implemented"
     }
-  ]
+  ],
+  "implementation_note": "DE-07B implemented the shared foundation, Inventory Hygiene, Governance & Security, candidate KPI outputs for the seven assigned KPIs, and the assigned consumption views. Freshness facts and stale-model diagnostics were implemented because DE-07B requires KPI 2. Candidate KPI, contribution, and sufficiency outputs were implemented for the seven DE-07B KPIs only. Remaining DE-07C, DE-07D, and DE-07E tables were not created as empty placeholders."
 }

@@ -1,0 +1,206 @@
+{
+  "ok": true,
+  "analytics_hash": "8F5E0ABED6E04A20F319BE7F561B0E9ED5D3507983D56AFB117DE94A0A084F59",
+  "scoring_hash": "33D7B5526239ABB75F2BC3F1DA48130ABEA7A6B48D8F5A933BDEA2D3ACD4BF22",
+  "expected_analytics_hash": "8F5E0ABED6E04A20F319BE7F561B0E9ED5D3507983D56AFB117DE94A0A084F59",
+  "expected_scoring_hash": "33D7B5526239ABB75F2BC3F1DA48130ABEA7A6B48D8F5A933BDEA2D3ACD4BF22",
+  "official_platform_score": 71.64272297979521,
+  "expected_score": 71.64272297979521,
+  "inspect_exit_code": 0,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\Niki2\\OneDrive\\Documents\\powerbi-portfolio\\projects\\platform-intelligence\\.venv\\Scripts\\python.exe",
+        "-m",
+        "platform_intelligence",
+        "--project",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de04.1-continue\\projects\\platform-intelligence",
+        "generate"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 6.901,
+      "stdout": "Generated Kinfield evidence. activity=19932 refreshes=2881 snapshots=44\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Niki2\\OneDrive\\Documents\\powerbi-portfolio\\projects\\platform-intelligence\\.venv\\Scripts\\python.exe",
+        "-m",
+        "platform_intelligence",
+        "--project",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de04.1-continue\\projects\\platform-intelligence",
+        "validate-evidence"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 9.965,
+      "stdout": "Evidence checks passed (19932 activity events, 2881 refreshes, 44 snapshots).\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Niki2\\OneDrive\\Documents\\powerbi-portfolio\\projects\\platform-intelligence\\.venv\\Scripts\\python.exe",
+        "-m",
+        "platform_intelligence",
+        "--project",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de04.1-continue\\projects\\platform-intelligence",
+        "--runtime",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de07b-regression-runtime",
+        "replay"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 411.465,
+      "stdout": "Replay manifests=4423 incomplete=0 snapshots=44 extracted_at=2026-12-16T00:00:00+00:00\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Niki2\\OneDrive\\Documents\\powerbi-portfolio\\projects\\platform-intelligence\\.venv\\Scripts\\python.exe",
+        "-m",
+        "platform_intelligence",
+        "--project",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de04.1-continue\\projects\\platform-intelligence",
+        "--runtime",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de07b-regression-runtime",
+        "recover-activity"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.763,
+      "stdout": "Recovered activity day=2026-08-15 available_at=2026-09-10T00:00:00Z status=complete\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Niki2\\OneDrive\\Documents\\powerbi-portfolio\\projects\\platform-intelligence\\.venv\\Scripts\\python.exe",
+        "-m",
+        "platform_intelligence",
+        "--project",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de04.1-continue\\projects\\platform-intelligence",
+        "--runtime",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de07b-regression-runtime",
+        "verify-bronze-integrity"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 143.578,
+      "stdout": "{\n  \"corrupt\": [],\n  \"missing\": [],\n  \"note\": \"Unreferenced payloads are reported and are not deleted.\",\n  \"observations\": 5133,\n  \"ok\": true,\n  \"unreferenced_payloads\": [],\n  \"verified_payload_references\": 5133\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Niki2\\OneDrive\\Documents\\powerbi-portfolio\\projects\\platform-intelligence\\.venv\\Scripts\\python.exe",
+        "-m",
+        "platform_intelligence",
+        "--project",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de04.1-continue\\projects\\platform-intelligence",
+        "build-analytics",
+        "--bronze",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de07b-regression-runtime",
+        "--output",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de07b-regression-analytics"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 224.317,
+      "stdout": "Analytics tables written. silver_activity=19997 kpi_rows=176 elapsed_seconds=223.606\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Niki2\\OneDrive\\Documents\\powerbi-portfolio\\projects\\platform-intelligence\\.venv\\Scripts\\python.exe",
+        "-m",
+        "platform_intelligence",
+        "--project",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de04.1-continue\\projects\\platform-intelligence",
+        "run-assessments",
+        "--output",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de07b-regression-analytics"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.853,
+      "stdout": "Scoring written. kpi_scores=176 subjects=48 platforms=8 critical=32 opportunities=171 elapsed_seconds=0.864\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Niki2\\OneDrive\\Documents\\powerbi-portfolio\\projects\\platform-intelligence\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de04.1-continue\\projects\\platform-intelligence\\validation\\validate_analytics.py",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de07b-regression-analytics"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 23.079,
+      "stdout": "Independent checks passed for 176 KPI-assessment combinations.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Niki2\\OneDrive\\Documents\\powerbi-portfolio\\projects\\platform-intelligence\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de04.1-continue\\projects\\platform-intelligence\\validation\\validate_inventory_hygiene.py",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de07b-regression-analytics"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 24.388,
+      "stdout": "Independent Inventory Hygiene checks passed for 8 assessments.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Niki2\\OneDrive\\Documents\\powerbi-portfolio\\projects\\platform-intelligence\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de04.1-continue\\projects\\platform-intelligence\\validation\\validate_scoring.py",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de07b-regression-analytics"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.197,
+      "stdout": "Scoring validation passed. checks=484\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Niki2\\OneDrive\\Documents\\powerbi-portfolio\\projects\\platform-intelligence\\.venv\\Scripts\\python.exe",
+        "-m",
+        "platform_intelligence",
+        "--project",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de04.1-continue\\projects\\platform-intelligence",
+        "export-analytics",
+        "--output",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de07b-regression-analytics",
+        "--export",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de07b-regression-export"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.62,
+      "stdout": "Exported 55 Gold CSV tables.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Niki2\\OneDrive\\Documents\\powerbi-portfolio\\projects\\platform-intelligence\\.venv\\Scripts\\python.exe",
+        "-m",
+        "platform_intelligence",
+        "--project",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de04.1-continue\\projects\\platform-intelligence",
+        "export-scoring",
+        "--output",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de07b-regression-analytics",
+        "--export",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de07b-regression-scoring-export"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.477,
+      "stdout": "Exported 12 scoring CSV tables.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\Niki2\\OneDrive\\Documents\\powerbi-portfolio\\projects\\platform-intelligence\\.venv\\Scripts\\python.exe",
+        "-m",
+        "platform_intelligence",
+        "--project",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de04.1-continue\\projects\\platform-intelligence",
+        "inspect-assessment",
+        "--output",
+        "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de07b-regression-analytics"
+      ],
+      "exit_code": 0,
+      "stdout": "red_kpi_count\": 22, \"scoring_configuration_version\": \"kinfield-score-1\", \"subject_score_finops_capacity\": 28.609756097560975, \"subject_score_governance_security\": 51.5625, \"subject_score_inventory_content_hygiene\": 32.10758377425044, \"subject_score_reliability_operations\": 93.33333333333331, \"subject_score_semantic_model_data_health\": 93.2983682983683, \"subject_score_usage_adoption\": 74.19130434782609, \"uncapped_platform_score\": 62.18380764188985, \"uncapped_possible_lower_bound\": null, \"uncapped_possible_upper_bound\": null, \"unevaluated_critical_conditions\": \"\", \"weighted_evidence_coverage\": 0.9999987104095739}\n{\"applicable_critical_cap\": null, \"applicable_kpi_count\": 22, \"assessment_completeness\": \"complete\", \"assessment_date\": \"2026-10-31\", \"assessment_version\": \"kinfield-assessment-1\", \"bounds_are_official_score\": false, \"confirmed_critical_conditions\": \"\", \"critical_evidence_complete\": true, \"display_official_score\": 63.2, \"official_grade\": \"D\", \"official_platform_score\": 63.18074136394145, \"possible_lower_bound\": null, \"possible_upper_bound\": null, \"score_reduction_from_cap\": 0.0, \"scored_kpi_count\": 22, \"scoring_configuration_version\": \"kinfield-score-1\", \"subject_score_finops_capacity\": 28.609756097560975, \"subject_score_governance_security\": 51.5625, \"subject_score_inventory_content_hygiene\": 35.72833599149388, \"subject_score_reliability_operations\": 93.33333333333331, \"subject_score_semantic_model_data_health\": 94.5983086680761, \"subject_score_usage_adoption\": 75.25221409318445, \"uncapped_platform_score\": 63.18074136394145, \"uncapped_possible_lower_bound\": null, \"uncapped_possible_upper_bound\": null, \"unevaluated_critical_conditions\": \"\", \"weighted_evidence_coverage\": 0.999998755475906}\n{\"applicable_critical_cap\": 79, \"applicable_kpi_count\": 22, \"assessment_completeness\": \"complete\", \"assessment_date\": \"2026-11-30\", \"assessment_version\": \"kinfield-assessment-1\", \"bounds_are_official_score\": false, \"confirmed_critical_conditions\": \"open_severity_1_incident,excessive_rejected_capacity_operations\", \"critical_evidence_complete\": true, \"display_official_score\": 66.9, \"official_grade\": \"D\", \"official_platform_score\": 66.89130221057717, \"possible_lower_bound\": null, \"possible_upper_bound\": null, \"score_reduction_from_cap\": 0.0, \"scored_kpi_count\": 22, \"scoring_configuration_version\": \"kinfield-score-1\", \"subject_score_finops_capacity\": 27.047256097560975, \"subject_score_governance_security\": 51.5625, \"subject_score_inventory_content_hygiene\": 60.84991992679021, \"subject_score_reliability_operations\": 86.66666666666666, \"subject_score_semantic_model_data_health\": 95.01946842728967, \"subject_score_usage_adoption\": 80.20200214515552, \"uncapped_platform_score\": 66.89130221057717, \"uncapped_possible_lower_bound\": null, \"uncapped_possible_upper_bound\": null, \"unevaluated_critical_conditions\": \"\", \"weighted_evidence_coverage\": 0.9999215534979423}\n{\"applicable_critical_cap\": null, \"applicable_kpi_count\": 22, \"assessment_completeness\": \"complete\", \"assessment_date\": \"2026-12-15\", \"assessment_version\": \"kinfield-assessment-1\", \"bounds_are_official_score\": false, \"confirmed_critical_conditions\": \"\", \"critical_evidence_complete\": true, \"display_official_score\": 71.6, \"official_grade\": \"C\", \"official_platform_score\": 71.64272297979521, \"possible_lower_bound\": null, \"possible_upper_bound\": null, \"score_reduction_from_cap\": 0.0, \"scored_kpi_count\": 22, \"scoring_configuration_version\": \"kinfield-score-1\", \"subject_score_finops_capacity\": 38.91255752794214, \"subject_score_governance_security\": 76.5625, \"subject_score_inventory_content_hygiene\": 49.815275474479456, \"subject_score_reliability_operations\": 86.22222222222221, \"subject_score_semantic_model_data_health\": 94.858934169279, \"subject_score_usage_adoption\": 83.48484848484848, \"uncapped_platform_score\": 71.64272297979521, \"uncapped_possible_lower_bound\": null, \"uncapped_possible_upper_bound\": null, \"unevaluated_critical_conditions\": \"\", \"weighted_evidence_coverage\": 0.9999974279835392}\n",
+      "stderr": ""
+    }
+  ]
+}

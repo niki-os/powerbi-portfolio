@@ -26,7 +26,7 @@ Related documents: [gap register](engineering-gap-register.md), [target architec
 | DE-08 Pipeline orchestration and monitoring | Keep, as a local runner. Do not add Airflow or Fabric pipelines for appearance |
 | DE-09 Contract testing, data quality, and fault injection | Keep. Expand after the simulator exists |
 | DE-10 Enterprise-scale performance testing | Keep. Benchmark before any distributed-processing decision |
-| DE-11 Deployment portability and configuration | Keep. Overlays, packaging, and secret references |
+| DE-11 Deployment portability and configuration | Keep and strengthen as Enterprise Portability & Deployment, including Databricks-compatible packaging, storage adapters, and deployment procedures |
 | DE-12 Independent end-to-end engineering validation | Keep |
 | DE-04P Initial engineering portfolio publication | Added. Publish the completed DE-01 through DE-04 foundation before Bronze work |
 | DE-07P Medallion architecture portfolio update | Added. Add the Transform showcase after Gold, using actual Bronze-to-Silver-to-Gold evidence |
@@ -296,21 +296,21 @@ After DE-02:
 
 **Approvals.** Technology stack decision after measurements.
 
-## DE-11 — Deployment portability and configuration
+## DE-11 — Enterprise Portability & Deployment
 
-**Objective.** Make environment transfer a configuration, credential, and infrastructure task wherever the code allows.
+**Objective.** Make environment transfer a configuration, credential, storage, and infrastructure task wherever the code allows, including Databricks-compatible execution.
 
-**Scope.** Environment overlays, secret references, endpoint configuration, packaging, install procedure, config validation, logging redaction. Include Python package structure, build configuration, wheel generation, dependency management, installation validation, clean-environment execution, and notebook-environment compatibility assessment. Do not advertise a wheel until one has been built and validated.
+**Scope.** Installable Python wheel, clean-environment installation validation, configuration-driven simulated and enterprise execution modes, Databricks-compatible ingestion entry points, pluggable storage and transformation interfaces, Spark and Delta compatibility assessment, enterprise authentication and permission matrix, Databricks notebook examples, initial and incremental deployment procedures, monitoring, recovery, rollback, enterprise security, restricted metadata requirements, deployment architecture, and runbook.
 
-**Dependencies.** DE-03. Can overlap later phases.
+**Dependencies.** DE-03. Can overlap later phases. DE-07B documented Gold portability dependencies and did not implement a Databricks adapter.
 
-**Expected changes.** Configuration and packaging. No live tenant connection.
+**Expected changes.** Configuration, packaging, storage adapters, and deployment procedures. No live tenant connection.
 
-**Deliverables.** Overlay examples, install notes, transfer checklist, and a validated installable wheel if packaging succeeds.
+**Deliverables.** See `DE-11-enterprise-deployment-plan.md`.
 
-**Acceptance.** Kinfield-to-enterprise differences are listed as configuration, credentials, infrastructure, permissions, tenant administration, policy, validation, or code. Remaining code changes are explicit.
+**Acceptance.** Kinfield-to-enterprise differences are listed as configuration, credentials, infrastructure, permissions, tenant administration, policy, validation, or code. Remaining code changes are explicit. DE-11 alone does not establish readiness for a specific enterprise tenant.
 
-**Validation.** Config validation and overlay tests.
+**Validation.** Config validation, overlay tests, wheel installation, and Spark or Delta compatibility assessment where those tests are actually executed.
 
 **Effort.** Medium.
 

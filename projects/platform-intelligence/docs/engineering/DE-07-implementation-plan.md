@@ -2,7 +2,7 @@
 
 DE-07A designed the Gold architecture. DE-07A.1 completed the targeted Silver compatibility corrections required before production Gold implementation.
 
-DE-07B must not begin until the owner accepts DE-07A.1.
+DE-07A.1 is accepted because the owner issued DE-07B. DE-07B implemented the shared Gold foundation, Inventory Hygiene, Governance & Security, and candidate results for the seven assigned KPIs. Official assessments remain on legacy Gold.
 
 ## Shared prerequisites
 
@@ -30,9 +30,11 @@ Catalog remains 89 tables. Production Gold remains on legacy Silver.
 
 ## DE-07B — Inventory Hygiene and Governance & Security
 
-Scope: shared context, inventory, inactivity, ownership, access, exceptions, governance classifications, related views.
+Scope: shared context, inventory, inactivity, ownership, access, exceptions, governance classifications, related views, and candidate KPI dispositions.
 
-Acceptance: unused, stale, orphaned, and four governance KPIs can be calculated from Gold facts using corrected Silver evidence, without changing official definitions.
+Status: implemented as parallel Gold v2 migration candidates. See `DE-07B-gold-inventory-governance-implementation.md`.
+
+Acceptance: unused, stale, orphaned, and four governance KPIs can be calculated from Gold facts using corrected Silver evidence, without changing official definitions. Candidate results are not replacement official assessments.
 
 ## DE-07C — Semantic Model & Data Health and Reliability & Operations
 

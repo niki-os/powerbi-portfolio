@@ -1,5 +1,6 @@
 {
-  "contract_status": "proposed_de07a",
+  "contract_status": "de07b_partially_implemented",
+  "implementation_note": "DE-07B implemented columns for the shared foundation, Inventory Hygiene, Governance & Security, candidate KPI outputs, and assigned views. Remaining tables stay proposed.",
   "tables": {
     "gold_assessment_context": [
       {

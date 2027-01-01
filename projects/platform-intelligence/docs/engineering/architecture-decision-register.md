@@ -434,10 +434,23 @@ DE-07A originally used D-07A-02 for architecture submission and D-07A-03 for tar
 | D-07A-03 | Preserve `kinfield-evidence-4` as the authoritative historical analytical baseline | Approved |
 | D-07A-04 | Preserve existing KPI definitions, scoring curves, weights, grade thresholds, critical conditions, incomplete-assessment behavior, and improvement-opportunity semantics | Approved |
 
+## DE-07B recorded decisions
+
+| Identifier | Decision | Status |
+| --- | --- | --- |
+| D-07B-00 | DE-07A.1 is accepted because the owner issued DE-07B | Recorded |
+| D-07B-01 | Close targeted Silver compatibility corrections | Approved |
+| D-07B-02 | Implement DE-07B, including the shared Gold foundation | Approved and implemented as parallel Gold v2 candidates |
+| D-07B-03 | Preserve corrected attribution semantics and independently reconcile legitimate analytical differences | Approved |
+| D-07B-04 | Preserve the authoritative historical baseline until controlled cutover | Approved |
+| D-07B-05 | Strengthen DE-11 to explicitly include Databricks-compatible enterprise deployment and portability | Approved |
+
+The seven previously approved DE-07A decisions remain in force.
+
 ## Remaining decisions requiring later approval
 
 1. Whether tenant-state ingestion evidence may become a later official analytical baseline after DE-05 through DE-07 validation.
 2. Whether Option B should later change official entitlement evaluation using service plan evidence.
-3. Owner acceptance of DE-07A.1 before DE-07B begins.
+3. Owner acceptance of DE-07B before DE-07C begins.
 
 The six DE-01 unresolved decisions are closed by ADR-15 through ADR-20. Decisions 7 through 10 are closed by ADR-21 through ADR-24. Decisions 11 through 13 are closed by ADR-26 through ADR-28.

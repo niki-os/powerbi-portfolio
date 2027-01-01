@@ -1,6 +1,6 @@
 # Gold analytical table catalog
 
-Contract status: proposed. Not implemented.
+Contract status: DE-07B implemented the shared foundation, Inventory Hygiene, Governance & Security, candidate KPI outputs for the seven assigned KPIs, and the assigned consumption views. Remaining tables are not implemented.
 
 Physical tables: 41. Consumption views: 15. Table count is not an optimization target.
 

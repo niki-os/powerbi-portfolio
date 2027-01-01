@@ -1102,6 +1102,14 @@ Carry-forward gaps remain open and are assigned as follows:
 | Restricted metadata controls | DE-11 |
 | Incomplete structural parser coverage | DE-11 |
 
+## DE-07B notes
+
+DE-07B implemented the shared Gold v2 foundation, Inventory Hygiene, Governance & Security, and candidate KPI dispositions. Official assessments remain on legacy Gold. No new authoritative baseline was promoted.
+
+Closed only where independently demonstrated: none of the carry-forward acquisition, employment, CU-seconds, service-plan, XMLA, Get Pages, field-consumption, parser-coverage, enterprise-scale, Spark/Delta, enterprise-security, or dual-write gaps.
+
+Remain open: remaining unresolved `ExportReport` model attribution, unverified non-`ViewReport` identifier semantics, historical employment observation limitations, missing CU-seconds, historical service plan limitations, incomplete structural parser coverage, changed contract-version validation, invalid manifest recovery, corrupt Bronze payload handling, intermittent Scanner resume failure, enterprise-scale performance, Spark and Delta adaptation, enterprise security controls, and legacy dual-write retirement.
+
 ## DE-07A.1 notes
 
 DE-07A.1 restored the dropped supplementary attributes and implemented verified `ViewReport` event-level attribution. Closed: DE-07A-G073 and D-07-LIC-01.

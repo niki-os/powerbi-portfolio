@@ -260,6 +260,24 @@ def main(argv: list[str] | None = None) -> int:
     publish_silver.add_argument("--baseline", default="kinfield-metadata-acquisition-1")
     publish_silver.add_argument("--silver", help="Silver v2 output directory. Defaults to <runtime>/silver-v2.")
     publish_silver.add_argument("--destination", default="sample-data/silver")
+    transform_gold = sub.add_parser("transform-gold-v2", help="Transform Gold v2 analytical tables from Silver v2 evidence.")
+    transform_gold.add_argument("--silver", help="Silver v2 output directory. Defaults to <runtime>/silver-v2.")
+    transform_gold.add_argument("--baseline", default="kinfield-evidence-4")
+    transform_gold.add_argument("--mode", default="full", choices=["full", "incremental"])
+    transform_gold.add_argument("--output", help="Gold v2 output directory. Defaults to <runtime>/gold-v2.")
+    transform_gold.add_argument("--fault", help="Optional injected fault point for recovery tests.")
+    inspect_gold = sub.add_parser("inspect-gold-v2", help="Inspect Gold v2 transformation status and tables.")
+    inspect_gold.add_argument("--baseline", default="kinfield-evidence-4")
+    inspect_gold.add_argument("--output", help="Gold v2 output directory. Defaults to <runtime>/gold-v2.")
+    inspect_gold.add_argument("--table")
+    query_gold = sub.add_parser("query-gold-v2", help="Run DuckDB SQL against Gold v2 Parquet output.")
+    query_gold.add_argument("--baseline", default="kinfield-evidence-4")
+    query_gold.add_argument("--output", help="Gold v2 output directory. Defaults to <runtime>/gold-v2.")
+    query_gold.add_argument("--sql", required=True)
+    publish_gold = sub.add_parser("publish-gold-samples", help="Publish approved fictional Gold v2 CSV samples.")
+    publish_gold.add_argument("--baseline", default="kinfield-evidence-4")
+    publish_gold.add_argument("--gold", help="Gold v2 output directory. Defaults to <runtime>/gold-v2.")
+    publish_gold.add_argument("--destination", default="sample-data/gold")
 
     args = parser.parse_args(_hoist_globals(list(argv) if argv is not None else sys.argv[1:]))
     if args.version:
@@ -559,6 +577,13 @@ def main(argv: list[str] | None = None) -> int:
         "publish-silver-samples",
     }:
         return _handle_silver_v2_command(args, root, runtime)
+    if args.command in {
+        "transform-gold-v2",
+        "inspect-gold-v2",
+        "query-gold-v2",
+        "publish-gold-samples",
+    }:
+        return _handle_gold_v2_command(args, root, runtime)
     try:
         window = parse_window(args.window) if args.window else default_window(config)
     except ConfigError as exc:
@@ -624,6 +649,69 @@ def _consolidated_metadata_summary(runtime: Path, summary: dict) -> dict:
             "Raw expressions and definition payloads are excluded from this summary.",
         ],
     }
+
+
+def _handle_gold_v2_command(args, root: Path, runtime: Path) -> int:
+    from platform_intelligence.gold_v2.exploration import query
+    from platform_intelligence.gold_v2.publication import PublicationError, publish_samples
+    from platform_intelligence.gold_v2.runner import gold_current, transform
+    from platform_intelligence.gold_v2 import SCHEMA_VERSION
+
+    output_root = Path(getattr(args, "output", None) or getattr(args, "gold", None) or (root / "runtime" / "gold-v2")).resolve()
+    silver_root = Path(getattr(args, "silver", None) or (root / "runtime" / "silver-v2")).resolve()
+    baseline = getattr(args, "baseline", "kinfield-evidence-4")
+    current = gold_current(output_root, baseline)
+    if args.command == "transform-gold-v2":
+        try:
+            manifest = transform(
+                root,
+                silver_root,
+                output_root,
+                baseline,
+                mode=getattr(args, "mode", "full"),
+                fault=getattr(args, "fault", None),
+            )
+        except Exception as exc:
+            print(f"Gold v2 transformation failed: {exc}", file=sys.stderr)
+            return 1
+        print(json.dumps({key: manifest[key] for key in manifest if key != "tables"}, indent=2, sort_keys=True))
+        print(json.dumps({name: item["row_count"] for name, item in manifest["tables"].items()}, indent=2, sort_keys=True))
+        return 0
+    if args.command == "inspect-gold-v2":
+        manifest_path = current / "manifest.json"
+        if not manifest_path.is_file():
+            print("Gold v2 output is missing. Run transform-gold-v2 first.", file=sys.stderr)
+            return 2
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if args.table:
+            print(json.dumps(manifest["tables"].get(args.table), indent=2, sort_keys=True))
+        else:
+            print(json.dumps(manifest, indent=2, sort_keys=True))
+        return 0
+    if args.command == "query-gold-v2":
+        table_dir = current / "tables"
+        if not table_dir.is_dir():
+            print("Gold v2 tables are missing. Run transform-gold-v2 first.", file=sys.stderr)
+            return 2
+        rows = query(table_dir, args.sql)
+        print(json.dumps(rows, indent=2, default=str))
+        return 0
+    if args.command == "publish-gold-samples":
+        manifest_path = current / "manifest.json"
+        if not manifest_path.is_file():
+            print("Gold v2 output is missing. Run transform-gold-v2 first.", file=sys.stderr)
+            return 2
+        destination = Path(args.destination)
+        if not destination.is_absolute():
+            destination = root / destination
+        try:
+            published = publish_samples(current, destination, json.loads(manifest_path.read_text(encoding="utf-8")))
+        except PublicationError as exc:
+            print(str(exc), file=sys.stderr)
+            return 1
+        print(json.dumps({"published_tables": len(published["tables"]), "destination": str(destination)}, indent=2))
+        return 0
+    return 2
 
 
 def _handle_silver_v2_command(args, root: Path, runtime: Path) -> int:
@@ -835,6 +923,13 @@ def _handle_ingest_command(args, root: Path, runtime: Path) -> int:
         "publish-silver-samples",
     }:
         return _handle_silver_v2_command(args, root, runtime)
+    if args.command in {
+        "transform-gold-v2",
+        "inspect-gold-v2",
+        "query-gold-v2",
+        "publish-gold-samples",
+    }:
+        return _handle_gold_v2_command(args, root, runtime)
     if args.command == "run-de041e-scenarios":
         sys.path.insert(0, str(root))
         from validation.run_de041e_scenarios import main as scenario_main

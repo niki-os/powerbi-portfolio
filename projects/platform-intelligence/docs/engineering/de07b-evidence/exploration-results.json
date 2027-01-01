@@ -1,0 +1,884 @@
+{
+  "ok": true,
+  "queries": [
+    {
+      "title": "1. Historical inventory by workspace and artifact type",
+      "status": "executed",
+      "elapsed_seconds": 0.652,
+      "row_count": 18,
+      "preview": [
+        {
+          "assessment_date": "2026-12-15",
+          "assessment_version": "kinfield-assessment-1",
+          "workspace_id": "106ff32d-b2a9-54a9-aee3-aa86da05d57a",
+          "artifact_type": "report",
+          "item_count": 11
+        },
+        {
+          "assessment_date": "2026-12-15",
+          "assessment_version": "kinfield-assessment-1",
+          "workspace_id": "106ff32d-b2a9-54a9-aee3-aa86da05d57a",
+          "artifact_type": "semantic_model",
+          "item_count": 6
+        },
+        {
+          "assessment_date": "2026-12-15",
+          "assessment_version": "kinfield-assessment-1",
+          "workspace_id": "2d7f7314-c2f2-57ac-b036-49f2abe01dc6",
+          "artifact_type": "report",
+          "item_count": 1
+        },
+        {
+          "assessment_date": "2026-12-15",
+          "assessment_version": "kinfield-assessment-1",
+          "workspace_id": "3def3263-22bc-5a09-9d96-20f9cb11691e",
+          "artifact_type": "report",
+          "item_count": 1
+        },
+        {
+          "assessment_date": "2026-12-15",
+          "assessment_version": "kinfield-assessment-1",
+          "workspace_id": "3fedd500-18d5-5f85-817a-b892007ce48b",
+          "artifact_type": "report",
+          "item_count": 1
+        },
+        {
+          "assessment_date": "2026-12-15",
+          "assessment_version": "kinfield-assessment-1",
+          "workspace_id": "6e875467-6c6d-5587-bd88-4a48c94567c9",
+          "artifact_type": "report",
+          "item_count": 1
+        },
+        {
+          "assessment_date": "2026-12-15",
+          "assessment_version": "kinfield-assessment-1",
+          "workspace_id": "714b0400-da05-5d22-8d23-9192cbf28e25",
+          "artifact_type": "report",
+          "item_count": 1
+        },
+        {
+          "assessment_date": "2026-12-15",
+          "assessment_version": "kinfield-assessment-1",
+          "workspace_id": "714b0400-da05-5d22-8d23-9192cbf28e25",
+          "artifact_type": "semantic_model",
+          "item_count": 4
+        }
+      ],
+      "error": null
+    },
+    {
+      "title": "2. Exact and bounded inactivity distribution",
+      "status": "executed",
+      "elapsed_seconds": 0.417,
+      "row_count": 7,
+      "preview": [
+        {
+          "assessment_date": "2026-12-15",
+          "inactivity_evidence_classification": "exact",
+          "inactivity_bucket": "d181_365",
+          "item_count": 5
+        },
+        {
+          "assessment_date": "2026-12-15",
+          "inactivity_evidence_classification": "exact",
+          "inactivity_bucket": "d31_60",
+          "item_count": 3
+        },
+        {
+          "assessment_date": "2026-12-15",
+          "inactivity_evidence_classification": "exact",
+          "inactivity_bucket": "d61_90",
+          "item_count": 4
+        },
+        {
+          "assessment_date": "2026-12-15",
+          "inactivity_evidence_classification": "exact",
+          "inactivity_bucket": "d91_180",
+          "item_count": 2
+        },
+        {
+          "assessment_date": "2026-12-15",
+          "inactivity_evidence_classification": "exact",
+          "inactivity_bucket": "gt_365",
+          "item_count": 6
+        },
+        {
+          "assessment_date": "2026-12-15",
+          "inactivity_evidence_classification": "exact",
+          "inactivity_bucket": "le_30",
+          "item_count": 47
+        },
+        {
+          "assessment_date": "2026-12-15",
+          "inactivity_evidence_classification": "unknown",
+          "inactivity_bucket": "unbucketed",
+          "item_count": 9
+        }
+      ],
+      "error": null
+    },
+    {
+      "title": "3. Confirmed unused content",
+      "status": "executed",
+      "elapsed_seconds": 0.371,
+      "row_count": 13,
+      "preview": [
+        {
+          "artifact_id": "241d043b-f1d8-5d3e-ad9e-742555fa2686",
+          "item_type": "report",
+          "workspace_id": "714b0400-da05-5d22-8d23-9192cbf28e25",
+          "content_age_days": 285,
+          "last_qualifying_consumption_at": "2026-07-01 18:00:00.000000Z",
+          "reason_code": "no_qualifying_consumption"
+        },
+        {
+          "artifact_id": "3b55b8ce-87c1-5c23-945a-f69df8f08fa2",
+          "item_type": "report",
+          "workspace_id": "f35854a5-84c9-5152-9365-75b293b5d9ce",
+          "content_age_days": 543,
+          "last_qualifying_consumption_at": null,
+          "reason_code": "no_qualifying_consumption"
+        },
+        {
+          "artifact_id": "3f33f93b-2e2e-5c31-846f-99490016ed63",
+          "item_type": "report",
+          "workspace_id": "106ff32d-b2a9-54a9-aee3-aa86da05d57a",
+          "content_age_days": 257,
+          "last_qualifying_consumption_at": null,
+          "reason_code": "no_qualifying_consumption"
+        },
+        {
+          "artifact_id": "57d0587e-201e-58d7-8772-40ab50aaf8dc",
+          "item_type": "report",
+          "workspace_id": "f35854a5-84c9-5152-9365-75b293b5d9ce",
+          "content_age_days": 270,
+          "last_qualifying_consumption_at": null,
+          "reason_code": "no_qualifying_consumption"
+        },
+        {
+          "artifact_id": "c24d6120-561c-59a6-bf6c-6d38a6177c8e",
+          "item_type": "report",
+          "workspace_id": "e269a061-9662-5bca-b7ed-0b0b31ce7aa2",
+          "content_age_days": 286,
+          "last_qualifying_consumption_at": "2026-05-04 18:00:00.000000Z",
+          "reason_code": "no_qualifying_consumption"
+        },
+        {
+          "artifact_id": "16d1fca6-6ec8-5778-9739-61b250cb1863",
+          "item_type": "semantic_model",
+          "workspace_id": "106ff32d-b2a9-54a9-aee3-aa86da05d57a",
+          "content_age_days": 666,
+          "last_qualifying_consumption_at": null,
+          "reason_code": "no_qualifying_consumption"
+        },
+        {
+          "artifact_id": "1907aaf7-12b6-5854-8593-c0a143b7fb71",
+          "item_type": "semantic_model",
+          "workspace_id": "714b0400-da05-5d22-8d23-9192cbf28e25",
+          "content_age_days": 848,
+          "last_qualifying_consumption_at": null,
+          "reason_code": "no_qualifying_consumption"
+        },
+        {
+          "artifact_id": "2f7572c9-b872-5c2b-b3fe-3e3d4cb91f3e",
+          "item_type": "semantic_model",
+          "workspace_id": "714b0400-da05-5d22-8d23-9192cbf28e25",
+          "content_age_days": 402,
+          "last_qualifying_consumption_at": "2026-07-01 18:00:00.000000Z",
+          "reason_code": "no_qualifying_consumption"
+        }
+      ],
+      "error": null
+    },
+    {
+      "title": "4. Unknown consumption evidence",
+      "status": "executed",
+      "elapsed_seconds": 0.335,
+      "row_count": 39,
+      "preview": [
+        {
+          "artifact_id": "05c8c788-7299-5429-a051-255ccfc0fdda",
+          "item_type": "semantic_model",
+          "workspace_id": "106ff32d-b2a9-54a9-aee3-aa86da05d57a",
+          "usage_classification": "insufficient_evidence",
+          "reason_code": "incomplete_activity_window",
+          "evidence_status": "insufficient"
+        },
+        {
+          "artifact_id": "075a6404-e6d9-559f-97bf-18eee5aba81d",
+          "item_type": "report",
+          "workspace_id": "bfa6e158-2f7f-52fa-b4c7-fdd8c4e458ee",
+          "usage_classification": "insufficient_evidence",
+          "reason_code": "incomplete_activity_window",
+          "evidence_status": "insufficient"
+        },
+        {
+          "artifact_id": "0d241446-963d-5c6f-bf56-2e3f38087d62",
+          "item_type": "report",
+          "workspace_id": "f35854a5-84c9-5152-9365-75b293b5d9ce",
+          "usage_classification": "insufficient_evidence",
+          "reason_code": "incomplete_activity_window",
+          "evidence_status": "insufficient"
+        },
+        {
+          "artifact_id": "16d1fca6-6ec8-5778-9739-61b250cb1863",
+          "item_type": "semantic_model",
+          "workspace_id": "106ff32d-b2a9-54a9-aee3-aa86da05d57a",
+          "usage_classification": "insufficient_evidence",
+          "reason_code": "incomplete_activity_window",
+          "evidence_status": "insufficient"
+        },
+        {
+          "artifact_id": "1907aaf7-12b6-5854-8593-c0a143b7fb71",
+          "item_type": "semantic_model",
+          "workspace_id": "714b0400-da05-5d22-8d23-9192cbf28e25",
+          "usage_classification": "insufficient_evidence",
+          "reason_code": "incomplete_activity_window",
+          "evidence_status": "insufficient"
+        },
+        {
+          "artifact_id": "2130b57d-70d4-5c4f-b1f3-1fc5b79a8fb9",
+          "item_type": "report",
+          "workspace_id": "106ff32d-b2a9-54a9-aee3-aa86da05d57a",
+          "usage_classification": "insufficient_evidence",
+          "reason_code": "incomplete_activity_window",
+          "evidence_status": "insufficient"
+        },
+        {
+          "artifact_id": "241d043b-f1d8-5d3e-ad9e-742555fa2686",
+          "item_type": "report",
+          "workspace_id": "714b0400-da05-5d22-8d23-9192cbf28e25",
+          "usage_classification": "insufficient_evidence",
+          "reason_code": "incomplete_activity_window",
+          "evidence_status": "insufficient"
+        },
+        {
+          "artifact_id": "25f8697c-097e-5729-9e58-0a12e8e83d95",
+          "item_type": "semantic_model",
+          "workspace_id": "106ff32d-b2a9-54a9-aee3-aa86da05d57a",
+          "usage_classification": "insufficient_evidence",
+          "reason_code": "incomplete_activity_window",
+          "evidence_status": "insufficient"
+        }
+      ],
+      "error": null
+    },
+    {
+      "title": "5. Model consumption through multiple reports",
+      "status": "executed",
+      "elapsed_seconds": 0.405,
+      "row_count": 18,
+      "preview": [
+        {
+          "model_id": "9db993ea-8412-54e9-b37c-400acbde441b",
+          "consumption_events": 5452
+        },
+        {
+          "model_id": "05c8c788-7299-5429-a051-255ccfc0fdda",
+          "consumption_events": 5199
+        },
+        {
+          "model_id": "ac1cfb6e-8acd-529a-bbdf-edc10f1b1811",
+          "consumption_events": 1227
+        },
+        {
+          "model_id": "25f8697c-097e-5729-9e58-0a12e8e83d95",
+          "consumption_events": 1220
+        },
+        {
+          "model_id": "6f520326-39be-5bac-ba27-d2bd84dc276f",
+          "consumption_events": 1198
+        },
+        {
+          "model_id": "4fd73311-9536-560d-99a8-ed99fddc6d75",
+          "consumption_events": 1166
+        },
+        {
+          "model_id": "5ccb6b27-c3bb-55eb-ab72-f86b57432dca",
+          "consumption_events": 689
+        },
+        {
+          "model_id": "e54eff32-33e7-514d-9e60-dfebac5f5b7d",
+          "consumption_events": 688
+        }
+      ],
+      "error": null
+    },
+    {
+      "title": "6. Stale semantic models",
+      "status": "executed",
+      "elapsed_seconds": 0.323,
+      "row_count": 5,
+      "preview": [
+        {
+          "model_id": "1907aaf7-12b6-5854-8593-c0a143b7fb71",
+          "workspace_id": "714b0400-da05-5d22-8d23-9192cbf28e25",
+          "last_successful_refresh_at": "2026-12-14 04:15:00.000000Z",
+          "hours_beyond_threshold": 19.749722222222225,
+          "freshness_classification": "confirmed_stale"
+        },
+        {
+          "model_id": "2f7572c9-b872-5c2b-b3fe-3e3d4cb91f3e",
+          "workspace_id": "714b0400-da05-5d22-8d23-9192cbf28e25",
+          "last_successful_refresh_at": "2026-12-14 04:15:00.000000Z",
+          "hours_beyond_threshold": 19.749722222222225,
+          "freshness_classification": "confirmed_stale"
+        },
+        {
+          "model_id": "9db993ea-8412-54e9-b37c-400acbde441b",
+          "workspace_id": "bfa6e158-2f7f-52fa-b4c7-fdd8c4e458ee",
+          "last_successful_refresh_at": "2026-12-14 04:15:00.000000Z",
+          "hours_beyond_threshold": 19.749722222222225,
+          "freshness_classification": "confirmed_stale"
+        },
+        {
+          "model_id": "ac1cfb6e-8acd-529a-bbdf-edc10f1b1811",
+          "workspace_id": "bfa6e158-2f7f-52fa-b4c7-fdd8c4e458ee",
+          "last_successful_refresh_at": "2026-12-14 04:15:00.000000Z",
+          "hours_beyond_threshold": 19.749722222222225,
+          "freshness_classification": "confirmed_stale"
+        },
+        {
+          "model_id": "c9ef07e8-0ebe-52ac-a2f7-3cfa41f4125d",
+          "workspace_id": "714b0400-da05-5d22-8d23-9192cbf28e25",
+          "last_successful_refresh_at": "2026-12-14 04:15:00.000000Z",
+          "hours_beyond_threshold": 19.749722222222225,
+          "freshness_classification": "confirmed_stale"
+        }
+      ],
+      "error": null
+    },
+    {
+      "title": "7. Reports affected by stale models",
+      "status": "executed",
+      "elapsed_seconds": 0.373,
+      "row_count": 5,
+      "preview": [
+        {
+          "report_id": "241d043b-f1d8-5d3e-ad9e-742555fa2686",
+          "report_name": "Tied attention two",
+          "report_workspace_id": "714b0400-da05-5d22-8d23-9192cbf28e25",
+          "model_id": "2f7572c9-b872-5c2b-b3fe-3e3d4cb91f3e",
+          "model_workspace_id": "714b0400-da05-5d22-8d23-9192cbf28e25",
+          "cross_workspace_binding": false
+        },
+        {
+          "report_id": "447995b2-1548-570c-88e3-8f2c4e2a3c4d",
+          "report_name": "Unendorsed pipeline report",
+          "report_workspace_id": "bfa6e158-2f7f-52fa-b4c7-fdd8c4e458ee",
+          "model_id": "9db993ea-8412-54e9-b37c-400acbde441b",
+          "model_workspace_id": "bfa6e158-2f7f-52fa-b4c7-fdd8c4e458ee",
+          "cross_workspace_binding": false
+        },
+        {
+          "report_id": "47c51aa6-35ba-505a-8d09-ab5b5dac8a7f",
+          "report_name": "Promoted pipeline report",
+          "report_workspace_id": "bfa6e158-2f7f-52fa-b4c7-fdd8c4e458ee",
+          "model_id": "9db993ea-8412-54e9-b37c-400acbde441b",
+          "model_workspace_id": "bfa6e158-2f7f-52fa-b4c7-fdd8c4e458ee",
+          "cross_workspace_binding": false
+        },
+        {
+          "report_id": "5f9feb2e-0069-5d5a-8d5c-09139d428e5a",
+          "report_name": "Concentrated commercial report",
+          "report_workspace_id": "bfa6e158-2f7f-52fa-b4c7-fdd8c4e458ee",
+          "model_id": "9db993ea-8412-54e9-b37c-400acbde441b",
+          "model_workspace_id": "bfa6e158-2f7f-52fa-b4c7-fdd8c4e458ee",
+          "cross_workspace_binding": false
+        },
+        {
+          "report_id": "075a6404-e6d9-559f-97bf-18eee5aba81d",
+          "report_name": "Endorsed in September",
+          "report_workspace_id": "bfa6e158-2f7f-52fa-b4c7-fdd8c4e458ee",
+          "model_id": "ac1cfb6e-8acd-529a-bbdf-edc10f1b1811",
+          "model_workspace_id": "bfa6e158-2f7f-52fa-b4c7-fdd8c4e458ee",
+          "cross_workspace_binding": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "title": "8. Stale models without reports",
+      "status": "executed",
+      "elapsed_seconds": 0.298,
+      "row_count": 2,
+      "preview": [
+        {
+          "model_id": "1907aaf7-12b6-5854-8593-c0a143b7fb71",
+          "model_name": "Plant gateway model",
+          "model_workspace_id": "714b0400-da05-5d22-8d23-9192cbf28e25",
+          "last_successful_refresh_at": "2026-12-14 04:15:00.000000Z"
+        },
+        {
+          "model_id": "c9ef07e8-0ebe-52ac-a2f7-3cfa41f4125d",
+          "model_name": "Operations recovery",
+          "model_workspace_id": "714b0400-da05-5d22-8d23-9192cbf28e25",
+          "last_successful_refresh_at": "2026-12-14 04:15:00.000000Z"
+        }
+      ],
+      "error": null
+    },
+    {
+      "title": "9. Confirmed orphaned content",
+      "status": "executed",
+      "elapsed_seconds": 0.392,
+      "row_count": 5,
+      "preview": [
+        {
+          "artifact_id": "16d1fca6-6ec8-5778-9739-61b250cb1863",
+          "item_type": "semantic_model",
+          "workspace_id": "106ff32d-b2a9-54a9-aee3-aa86da05d57a",
+          "ownership_classification": "confirmed_orphaned",
+          "owner_count": 1
+        },
+        {
+          "artifact_id": "447995b2-1548-570c-88e3-8f2c4e2a3c4d",
+          "item_type": "report",
+          "workspace_id": "bfa6e158-2f7f-52fa-b4c7-fdd8c4e458ee",
+          "ownership_classification": "confirmed_orphaned",
+          "owner_count": 1
+        },
+        {
+          "artifact_id": "8fe50cc8-900a-5565-ab64-6835027becde",
+          "item_type": "report",
+          "workspace_id": "106ff32d-b2a9-54a9-aee3-aa86da05d57a",
+          "ownership_classification": "confirmed_orphaned",
+          "owner_count": 1
+        },
+        {
+          "artifact_id": "ad28d999-e967-56ca-9362-8e299ffae219",
+          "item_type": "semantic_model",
+          "workspace_id": "106ff32d-b2a9-54a9-aee3-aa86da05d57a",
+          "ownership_classification": "confirmed_orphaned",
+          "owner_count": 1
+        },
+        {
+          "artifact_id": "f1454cb6-6394-5eaa-b639-e71df2ebfbdf",
+          "item_type": "report",
+          "workspace_id": "106ff32d-b2a9-54a9-aee3-aa86da05d57a",
+          "ownership_classification": "confirmed_orphaned",
+          "owner_count": 1
+        }
+      ],
+      "error": null
+    },
+    {
+      "title": "10. Approved non-person ownership",
+      "status": "executed",
+      "elapsed_seconds": 0.599,
+      "row_count": 5,
+      "preview": [
+        {
+          "artifact_id": "2130b57d-70d4-5c4f-b1f3-1fc5b79a8fb9",
+          "item_type": "report",
+          "workspace_id": "106ff32d-b2a9-54a9-aee3-aa86da05d57a",
+          "ownership_classification": "valid_approved_non_person",
+          "owner_count": 1
+        },
+        {
+          "artifact_id": "4cb405ce-8725-57ec-93be-8c26d0c8ddb2",
+          "item_type": "report",
+          "workspace_id": "106ff32d-b2a9-54a9-aee3-aa86da05d57a",
+          "ownership_classification": "valid_approved_non_person",
+          "owner_count": 1
+        },
+        {
+          "artifact_id": "6f520326-39be-5bac-ba27-d2bd84dc276f",
+          "item_type": "semantic_model",
+          "workspace_id": "106ff32d-b2a9-54a9-aee3-aa86da05d57a",
+          "ownership_classification": "valid_approved_non_person",
+          "owner_count": 1
+        },
+        {
+          "artifact_id": "a118e99c-cf4d-5817-a886-8209275d2426",
+          "item_type": "semantic_model",
+          "workspace_id": "106ff32d-b2a9-54a9-aee3-aa86da05d57a",
+          "ownership_classification": "valid_approved_non_person",
+          "owner_count": 1
+        },
+        {
+          "artifact_id": "cfd898c8-fafd-5911-bc0d-5dbdc4d55760",
+          "item_type": "semantic_model",
+          "workspace_id": "bfa6e158-2f7f-52fa-b4c7-fdd8c4e458ee",
+          "ownership_classification": "valid_approved_non_person",
+          "owner_count": 1
+        }
+      ],
+      "error": null
+    },
+    {
+      "title": "11. Workspace direct individual access",
+      "status": "executed",
+      "elapsed_seconds": 0.474,
+      "row_count": 6,
+      "preview": [
+        {
+          "workspace_id": "ddc69fa9-69f5-5208-9c79-912ac6e5a3f6",
+          "direct_users": 11
+        },
+        {
+          "workspace_id": "7ba399b7-ccbf-5108-93eb-a564095418b9",
+          "direct_users": 4
+        },
+        {
+          "workspace_id": "106ff32d-b2a9-54a9-aee3-aa86da05d57a",
+          "direct_users": 2
+        },
+        {
+          "workspace_id": "4556ae8c-d510-5859-be0c-8518dea8a488",
+          "direct_users": 2
+        },
+        {
+          "workspace_id": "65648db8-e346-5917-8846-9824d544794f",
+          "direct_users": 1
+        },
+        {
+          "workspace_id": "6e875467-6c6d-5587-bd88-4a48c94567c9",
+          "direct_users": 1
+        }
+      ],
+      "error": null
+    },
+    {
+      "title": "12. Personal workspace sharing",
+      "status": "executed",
+      "elapsed_seconds": 0.374,
+      "row_count": 6,
+      "preview": [
+        {
+          "workspace_id": "2d7f7314-c2f2-57ac-b036-49f2abe01dc6",
+          "personal_workspace_shared": false,
+          "evidence_status": "available"
+        },
+        {
+          "workspace_id": "3fedd500-18d5-5f85-817a-b892007ce48b",
+          "personal_workspace_shared": false,
+          "evidence_status": "available"
+        },
+        {
+          "workspace_id": "6e875467-6c6d-5587-bd88-4a48c94567c9",
+          "personal_workspace_shared": false,
+          "evidence_status": "available"
+        },
+        {
+          "workspace_id": "bdd8d4dc-76bd-5a98-94ac-1ef70db155b4",
+          "personal_workspace_shared": false,
+          "evidence_status": "available"
+        },
+        {
+          "workspace_id": "ef8578f8-a3b6-5e97-8c91-6adbb73feb50",
+          "personal_workspace_shared": false,
+          "evidence_status": "available"
+        },
+        {
+          "workspace_id": "f3fb58af-e05a-5722-99ae-22a4108e2f35",
+          "personal_workspace_shared": false,
+          "evidence_status": "available"
+        }
+      ],
+      "error": null
+    },
+    {
+      "title": "13. Workspace compliance reasons",
+      "status": "executed",
+      "elapsed_seconds": 0.34,
+      "row_count": 17,
+      "preview": [
+        {
+          "workspace_id": "0b0509e0-54eb-5955-80e6-690d4a6fd0a2",
+          "compliance_reasons": "structurally_compliant",
+          "missing_enabled_admin": false,
+          "missing_required_tag": false
+        },
+        {
+          "workspace_id": "0d173a62-121b-51c5-95d5-4bd9dcd73ed9",
+          "compliance_reasons": "structurally_compliant",
+          "missing_enabled_admin": false,
+          "missing_required_tag": false
+        },
+        {
+          "workspace_id": "106ff32d-b2a9-54a9-aee3-aa86da05d57a",
+          "compliance_reasons": "structurally_compliant",
+          "missing_enabled_admin": false,
+          "missing_required_tag": false
+        },
+        {
+          "workspace_id": "1b54a346-69ae-5750-95ea-0b0cf1d51844",
+          "compliance_reasons": "structurally_compliant",
+          "missing_enabled_admin": false,
+          "missing_required_tag": false
+        },
+        {
+          "workspace_id": "28e7025a-4762-55c0-a533-37a85ea86e36",
+          "compliance_reasons": "structurally_compliant",
+          "missing_enabled_admin": false,
+          "missing_required_tag": false
+        },
+        {
+          "workspace_id": "2cfebf5f-db1f-56d1-a8ef-fcadfe71f1da",
+          "compliance_reasons": "missing_tag",
+          "missing_enabled_admin": false,
+          "missing_required_tag": true
+        },
+        {
+          "workspace_id": "3d530e04-706f-54e2-94e8-fd9bdae8ab4c",
+          "compliance_reasons": "structurally_compliant",
+          "missing_enabled_admin": false,
+          "missing_required_tag": false
+        },
+        {
+          "workspace_id": "3def3263-22bc-5a09-9d96-20f9cb11691e",
+          "compliance_reasons": "structurally_compliant",
+          "missing_enabled_admin": false,
+          "missing_required_tag": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "title": "14. Elevated access",
+      "status": "executed",
+      "elapsed_seconds": 0.403,
+      "row_count": 18,
+      "preview": [
+        {
+          "workspace_id": "f35854a5-84c9-5152-9365-75b293b5d9ce",
+          "elevated_access_violation": true,
+          "unknown_approval_status": false
+        },
+        {
+          "workspace_id": "0b0509e0-54eb-5955-80e6-690d4a6fd0a2",
+          "elevated_access_violation": false,
+          "unknown_approval_status": false
+        },
+        {
+          "workspace_id": "0d173a62-121b-51c5-95d5-4bd9dcd73ed9",
+          "elevated_access_violation": false,
+          "unknown_approval_status": false
+        },
+        {
+          "workspace_id": "106ff32d-b2a9-54a9-aee3-aa86da05d57a",
+          "elevated_access_violation": false,
+          "unknown_approval_status": false
+        },
+        {
+          "workspace_id": "1b54a346-69ae-5750-95ea-0b0cf1d51844",
+          "elevated_access_violation": false,
+          "unknown_approval_status": false
+        },
+        {
+          "workspace_id": "28e7025a-4762-55c0-a533-37a85ea86e36",
+          "elevated_access_violation": false,
+          "unknown_approval_status": false
+        },
+        {
+          "workspace_id": "2cfebf5f-db1f-56d1-a8ef-fcadfe71f1da",
+          "elevated_access_violation": false,
+          "unknown_approval_status": false
+        },
+        {
+          "workspace_id": "3d530e04-706f-54e2-94e8-fd9bdae8ab4c",
+          "elevated_access_violation": false,
+          "unknown_approval_status": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "title": "15. External administrator authorization",
+      "status": "executed",
+      "elapsed_seconds": 0.399,
+      "row_count": 2,
+      "preview": [
+        {
+          "workspace_id": "bfa6e158-2f7f-52fa-b4c7-fdd8c4e458ee",
+          "principal_id": "5c54d759-add0-584f-9294-a99ec064505d",
+          "authorization_classification": "confirmed_authorized",
+          "approval_status": "registry_presence",
+          "evidence_status": "available"
+        },
+        {
+          "workspace_id": "f35854a5-84c9-5152-9365-75b293b5d9ce",
+          "principal_id": "39198366-7bef-5c54-867b-a141f9261505",
+          "authorization_classification": "confirmed_unauthorized",
+          "approval_status": null,
+          "evidence_status": "available"
+        }
+      ],
+      "error": null
+    },
+    {
+      "title": "16. Original versus restated assessment comparison",
+      "status": "executed",
+      "elapsed_seconds": 0.387,
+      "row_count": 2,
+      "preview": [
+        {
+          "assessment_version": "kinfield-assessment-1",
+          "evidence_cutoff": "2026-09-01T00:00:00Z",
+          "measurement_period_start": "2026-08-01",
+          "measurement_period_end": "2026-08-31"
+        },
+        {
+          "assessment_version": "kinfield-assessment-1-restated",
+          "evidence_cutoff": "2026-09-16T00:00:00Z",
+          "measurement_period_start": "2026-08-01",
+          "measurement_period_end": "2026-08-31"
+        }
+      ],
+      "error": null
+    },
+    {
+      "title": "17. Candidate KPI results and evidence status",
+      "status": "executed",
+      "elapsed_seconds": 0.395,
+      "row_count": 56,
+      "preview": [
+        {
+          "assessment_date": "2026-06-30",
+          "assessment_version": "kinfield-assessment-1",
+          "kpi_id": "elevated_access_sprawl",
+          "numerator": 0,
+          "denominator": 18,
+          "actual_value": 0.0,
+          "evidence_status": "available",
+          "candidate_disposition": "parallel_gold_v2_migration_candidate"
+        },
+        {
+          "assessment_date": "2026-06-30",
+          "assessment_version": "kinfield-assessment-1",
+          "kpi_id": "individual_access_policy_violation_rate",
+          "numerator": 0,
+          "denominator": 16,
+          "actual_value": 0.0,
+          "evidence_status": "available",
+          "candidate_disposition": "parallel_gold_v2_migration_candidate"
+        },
+        {
+          "assessment_date": "2026-06-30",
+          "assessment_version": "kinfield-assessment-1",
+          "kpi_id": "non_compliant_workspace_rate",
+          "numerator": 3,
+          "denominator": 17,
+          "actual_value": 0.17647058823529413,
+          "evidence_status": "available",
+          "candidate_disposition": "parallel_gold_v2_migration_candidate"
+        },
+        {
+          "assessment_date": "2026-06-30",
+          "assessment_version": "kinfield-assessment-1",
+          "kpi_id": "orphaned_content_rate",
+          "numerator": 5,
+          "denominator": 43,
+          "actual_value": 0.11627906976744186,
+          "evidence_status": "available",
+          "candidate_disposition": "parallel_gold_v2_migration_candidate"
+        },
+        {
+          "assessment_date": "2026-06-30",
+          "assessment_version": "kinfield-assessment-1",
+          "kpi_id": "personal_workspace_sharing_rate",
+          "numerator": 3,
+          "denominator": 5,
+          "actual_value": 0.6,
+          "evidence_status": "available",
+          "candidate_disposition": "parallel_gold_v2_migration_candidate"
+        },
+        {
+          "assessment_date": "2026-06-30",
+          "assessment_version": "kinfield-assessment-1",
+          "kpi_id": "stale_content_rate",
+          "numerator": 5,
+          "denominator": 19,
+          "actual_value": 0.2631578947368421,
+          "evidence_status": "available",
+          "candidate_disposition": "parallel_gold_v2_migration_candidate"
+        },
+        {
+          "assessment_date": "2026-06-30",
+          "assessment_version": "kinfield-assessment-1",
+          "kpi_id": "unused_content_rate",
+          "numerator": 19,
+          "denominator": 40,
+          "actual_value": 0.475,
+          "evidence_status": "available",
+          "candidate_disposition": "parallel_gold_v2_migration_candidate"
+        },
+        {
+          "assessment_date": "2026-07-31",
+          "assessment_version": "kinfield-assessment-1",
+          "kpi_id": "elevated_access_sprawl",
+          "numerator": 1,
+          "denominator": 18,
+          "actual_value": 0.05555555555555555,
+          "evidence_status": "available",
+          "candidate_disposition": "parallel_gold_v2_migration_candidate"
+        }
+      ],
+      "error": null
+    },
+    {
+      "title": "18. Legacy-to-v2 analytical differences are recorded in the reconciliation matrix.",
+      "status": "executed",
+      "elapsed_seconds": 0.346,
+      "row_count": 6,
+      "preview": [
+        {
+          "assessment_date": "2026-08-31",
+          "assessment_version": "kinfield-assessment-1",
+          "kpi_id": "elevated_access_sprawl",
+          "numerator": 1,
+          "denominator": 17,
+          "actual_value": 0.058823529411764705,
+          "evidence_status": "available"
+        },
+        {
+          "assessment_date": "2026-08-31",
+          "assessment_version": "kinfield-assessment-1",
+          "kpi_id": "individual_access_policy_violation_rate",
+          "numerator": 1,
+          "denominator": 16,
+          "actual_value": 0.0625,
+          "evidence_status": "available"
+        },
+        {
+          "assessment_date": "2026-08-31",
+          "assessment_version": "kinfield-assessment-1",
+          "kpi_id": "non_compliant_workspace_rate",
+          "numerator": 3,
+          "denominator": 16,
+          "actual_value": 0.1875,
+          "evidence_status": "available"
+        },
+        {
+          "assessment_date": "2026-08-31",
+          "assessment_version": "kinfield-assessment-1-restated",
+          "kpi_id": "elevated_access_sprawl",
+          "numerator": 1,
+          "denominator": 17,
+          "actual_value": 0.058823529411764705,
+          "evidence_status": "available"
+        },
+        {
+          "assessment_date": "2026-08-31",
+          "assessment_version": "kinfield-assessment-1-restated",
+          "kpi_id": "individual_access_policy_violation_rate",
+          "numerator": 1,
+          "denominator": 16,
+          "actual_value": 0.0625,
+          "evidence_status": "available"
+        },
+        {
+          "assessment_date": "2026-08-31",
+          "assessment_version": "kinfield-assessment-1-restated",
+          "kpi_id": "non_compliant_workspace_rate",
+          "numerator": 3,
+          "denominator": 16,
+          "actual_value": 0.1875,
+          "evidence_status": "available"
+        }
+      ],
+      "error": null
+    }
+  ]
+}
