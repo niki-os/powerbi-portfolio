@@ -1,0 +1,35 @@
+[
+  {
+    "arrow_type": "utf8",
+    "key_participation": true,
+    "logical_type": "string",
+    "meaning": "Parent-scoped table key.",
+    "missing_value_behavior": "required",
+    "name": "table_key",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": true,
+    "logical_type": "string",
+    "meaning": "Model key.",
+    "missing_value_behavior": "required",
+    "name": "model_key",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": true,
+    "logical_type": "string",
+    "meaning": "Table name.",
+    "missing_value_behavior": "required",
+    "name": "table_name",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  }
+]

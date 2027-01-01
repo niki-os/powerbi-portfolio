@@ -1,2 +1,2 @@
-approved_admin_id,principal_id
-b792b45abea421d534edc4040b910b975ad4c3ab31ff495139e82a19fe63e00c,5c54d759-add0-584f-9294-a99ec064505d
+approved_admin_id,principal_id,workspace_id,role_scope,effective_from,effective_to,approval_status,source_authority,tenant_id,source_observation_id,evidence_availability_at,acquired_at,completeness_status,lineage_id,transformation_run_id
+9429e8588f8a0284f3054c03aae8a22e2ec3f59a9e4f31bbdae04012f3a52cf5,5c54d759-add0-584f-9294-a99ec064505d,bfa6e158-2f7f-52fa-b4c7-fdd8c4e458ee,,2026-04-01,,,supplementary.approved_external_admins,kinfield-fictional,obs-9742ba4e792a0643c4850c8d35a0afb1,2026-12-16 00:00:00.000000Z,2026-12-16 00:00:00.000000Z,complete,5f02823f4d50c92c81387a120bbb040ae04cb67391c736318cca54d468bd9669,sv2-be5472f99329b5a0

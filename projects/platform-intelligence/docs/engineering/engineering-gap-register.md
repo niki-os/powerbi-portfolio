@@ -1081,7 +1081,7 @@ DE-07A designed the proposed Gold architecture and audited actual Silver v2 attr
 
 New material defects:
 
-- DE-07A-G073: Silver v2 dropped Gold-critical supplementary attributes that remain in Bronze, including ownership status, lifecycle timestamps, freshness flags, typed exceptions, approved-admin workspace scope, workload capacity placement, and expenditure period end. Assigned to targeted Silver correction before the affected DE-07B through DE-07D work.
+- DE-07A-G073: Silver v2 dropped Gold-critical supplementary attributes that remain in Bronze, including ownership status, lifecycle timestamps, freshness flags, typed exceptions, approved-admin workspace scope, workload capacity placement, and expenditure period end. Closed in DE-07A.1 after independent Bronze-to-Silver validation of the restored attributes.
 
 Carry-forward gaps remain open and are assigned as follows:
 
@@ -1102,7 +1102,11 @@ Carry-forward gaps remain open and are assigned as follows:
 | Restricted metadata controls | DE-11 |
 | Incomplete structural parser coverage | DE-11 |
 
-Remain open: DE-07B through DE-07F, DE-07A-G073, D-07-LIC-01, G058, G072, live tenant validation, XMLA, Get Pages, field consumption, comprehensive DAX and M parsing, enterprise security, and the intermittent Scanner resume failure.
+## DE-07A.1 notes
+
+DE-07A.1 restored the dropped supplementary attributes and implemented verified `ViewReport` event-level attribution. Closed: DE-07A-G073 and D-07-LIC-01.
+
+Remain open: DE-07B through DE-07F, G058, G072, live tenant validation, XMLA, Get Pages, field consumption, comprehensive DAX and M parsing, enterprise security, unsupported acquisition interfaces, missing CU-seconds, historical service plan limitations, missing independent employment observations, unverified non-`ViewReport` event identifier semantics, genuine historical source conflicts, incomplete structural parser coverage, and the intermittent Scanner resume failure.
 
 ## Defects versus preferences
 

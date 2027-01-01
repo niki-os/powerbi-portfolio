@@ -18,6 +18,7 @@ PUBLISHABLE_BASELINES = {
     "kinfield-evidence-4",
     "kinfield-silver-operational-validation-1",
     "kinfield-silver-integration-validation-1",
+    "kinfield-silver-de07a1-validation-1",
 }
 PROHIBITED = ("bearer ", "client_secret", "access_token", "-----begin")
 RESTRICTED_TABLES = {"model_expression", "model_data_source", "semantic_model_definition_observation"}
@@ -46,7 +47,7 @@ def _representative_sample(name: str, rows: list[dict], key: str) -> list[dict]:
 
     predicates = {
         "activity_event": lambda row: str(row.get("event_at") or "").startswith("2026-08-15") or row.get("operation_name") in {"ViewReport", "CreateReport", "RefreshDataset"},
-        "activity_attribution": lambda row: row.get("attribution_kind") in {"indirect_model", "missing_historical_binding", "conflicting_historical_binding"},
+        "activity_attribution": lambda row: row.get("attribution_kind") in {"missing_historical_binding", "conflicting_historical_binding", "unresolved_model", "competing_structural_binding", "indirect_model", "direct_model", "event_level_model"},
         "refresh_event": lambda row: row.get("refresh_status") in {"Failed", "Completed", "Unknown"},
         "gateway_availability_interval": lambda row: row.get("availability_state") in {"unavailable", "unknown", "available"} or row.get("interval_state") in {"unavailable", "unknown", "available"},
         "capacity_utilization_observation": lambda row: row.get("telemetry_observed") is False or row.get("utilization_pct") == 0 or (row.get("delayed_operations") or 0) > 0,
@@ -66,9 +67,20 @@ def _representative_sample(name: str, rows: list[dict], key: str) -> list[dict]:
     }
     predicate = predicates.get(name)
     if predicate:
-        for row in ordered:
-            if predicate(row):
-                add(row)
+        matching = [row for row in ordered if predicate(row)]
+        if name == "activity_attribution":
+            priority = {
+                "missing_historical_binding": 0,
+                "conflicting_historical_binding": 1,
+                "unresolved_model": 2,
+                "competing_structural_binding": 3,
+                "indirect_model": 4,
+                "direct_model": 5,
+                "event_level_model": 6,
+            }
+            matching.sort(key=lambda row: (priority.get(row.get("attribution_kind"), 9), str(row.get(key) or "")))
+        for row in matching:
+            add(row)
             if len(selected) >= SAMPLE_LIMIT:
                 return selected
     for row in ordered:

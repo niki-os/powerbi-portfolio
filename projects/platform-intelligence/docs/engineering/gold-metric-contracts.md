@@ -1,6 +1,6 @@
 # Gold metric contracts
 
-Contract status: proposed. Official definitions are preserved. DE-07A did not recalculate official assessments.
+Contract status: approved definitions preserved. DE-07A.1 restored Silver evidence dependencies and did not recalculate official assessments.
 
 Machine-readable metrics: `config/contracts/gold/metric-contracts.json`.
 
@@ -41,7 +41,7 @@ December 15 legacy actuals below are the current authoritative Gold results. The
 - Missing evidence: no successful refresh or missing history is unknown.
 - Gold tables: `fact_freshness_requirement`, `fact_model_refresh_state`.
 - December 15 legacy: 5 / 27 = 0.18518518518518517.
-- Blocker: Silver v2 currently drops `refresh_dependent`.
+- Silver dependency: `freshness_requirement.refresh_dependent` is restored. Historical effective dates were not supplied.
 
 ### Orphaned content rate
 
@@ -50,7 +50,7 @@ December 15 legacy actuals below are the current authoritative Gold results. The
 - Missing ownership: unknown, not orphaned.
 - Gold tables: `fact_ownership_state`.
 - December 15 legacy: 5 / 67 = 0.07462686567164178.
-- Blocker: Silver v2 currently drops `owner_status` and effective dates.
+- Silver dependency: `ownership_assignment.owner_status` and effective dates are restored. Employment observations remain unavailable.
 
 ### Individual access policy violation rate
 
@@ -77,7 +77,7 @@ December 15 legacy actuals below are the current authoritative Gold results. The
 - Numerator: shared workspaces with an unapproved guest administrator or more than one member administrator.
 - Denominator: eligible shared workspaces.
 - December 15 legacy: 0 / 17 = 0.
-- Blocker: Silver v2 currently drops workspace scope from approved external admins.
+- Silver dependency: approved-admin `workspace_id` is restored. Historical approval status was not supplied.
 
 ### Refresh failure rate
 
@@ -92,7 +92,7 @@ December 15 legacy actuals below are the current authoritative Gold results. The
 - Denominator: completed refreshes with both timestamps.
 - Failed refreshes excluded.
 - December 15 legacy: 15 / 174 = 0.08620689655172414.
-- Blocker: Silver v2 currently drops `duration_threshold_minutes`.
+- Silver dependency: `freshness_requirement.duration_threshold_minutes` is restored.
 
 ### Model reuse rate
 
@@ -159,7 +159,7 @@ December 15 legacy actuals below are the current authoritative Gold results. The
 - Denominator: active monthly users.
 - Zero users with positive expenditure: unavailable.
 - December 15 legacy: 2006 / 15 = 133.73333333333332.
-- Blocker: Silver v2 currently drops expenditure `period_end`.
+- Silver dependency: expenditure `period_end` is restored.
 
 ### Unused capacity cost
 
@@ -179,7 +179,7 @@ December 15 legacy actuals below are the current authoritative Gold results. The
 - Numerator: workspaces meeting both license and placement requirements.
 - Denominator: eligible classified workspaces.
 - December 15 legacy: 6 / 15 = 0.4.
-- Owner decision: D-07-LIC-01. Official definition unchanged.
+- Owner decision: D-07-LIC-01 approved Options A and C. Official definition unchanged. Silver `capacity_placement` is restored.
 
 ## Reusable measurements versus KPI calculations
 

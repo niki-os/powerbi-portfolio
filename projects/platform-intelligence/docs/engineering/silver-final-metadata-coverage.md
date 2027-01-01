@@ -2,6 +2,8 @@
 
 Denominator: 97 cataloged metadata attributes.
 
+DE-07A.1 did not change metadata acquisition coverage. The supplementary attribute audit is separate and is documented in `silver-supplementary-attribute-audit.md`. Metadata coverage remains:
+
 | Coverage | Count |
 | --- | --- |
 | Acquired or acquired if returned | 84 |

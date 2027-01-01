@@ -13,6 +13,7 @@ from platform_intelligence.silver_v2.history import completeness_of, envelope
 from platform_intelligence.silver_v2.identity import entity_key, observation_key
 from platform_intelligence.silver_v2.identity_resolution import source_observation_time
 from platform_intelligence.silver_v2.quality import issue
+from platform_intelligence.silver_v2.attribution import attribute_activity
 from platform_intelligence.silver_v2.taxonomy import classify_operation, taxonomy_rows
 
 DE06E_TABLES = [
@@ -279,59 +280,7 @@ def _activity(builder, observation: dict, payload: object, seen: dict[str, dict]
 
 
 def _attribute_activity(builder) -> None:
-    reports = {row["report_id"]: row for row in builder.tables["report"]}
-    models = {row["model_id"]: row for row in builder.tables["semantic_model"]}
-    artifacts = {row["artifact_id"]: row for row in builder.tables["artifact"]}
-    bindings_by_report: dict[str, list[dict]] = {}
-    report_keys = {row["report_key"]: row["report_id"] for row in builder.tables["report"]}
-    for binding in builder.tables["report_model_binding"]:
-        report_id = report_keys.get(binding.get("report_key"))
-        if report_id:
-            bindings_by_report.setdefault(report_id, []).append(binding)
-    classifications = {row["activity_event_id"]: row for row in builder.tables["activity_classification"]}
-    for event in builder.tables["activity_event"]:
-        classified = classify_operation(builder.context.project_root, event.get("operation_name"))
-        env = {key: event[key] for key in ("tenant_id", "source_observation_id", "evidence_availability_at", "acquired_at", "completeness_status", "lineage_id", "transformation_run_id")}
-        report_id = event.get("report_id")
-        model_id = event.get("model_id")
-        event_at = _as_text(event.get("event_at"))
-        if report_id:
-            resolved = report_id in reports or report_id in artifacts
-            kind = "direct_report" if resolved else "unresolved_report"
-            _add_attribution(builder, event, report_id, kind, None, env)
-        if model_id and classified["item_attribution"] in {"model_only", "contextual_report_or_model"} and not report_id:
-            resolved = model_id in models or model_id in artifacts
-            _add_attribution(builder, event, model_id, "direct_model" if resolved else "unresolved_model", None, env)
-        elif model_id and not report_id:
-            resolved = model_id in models or model_id in artifacts
-            _add_attribution(builder, event, model_id, "direct_model" if resolved else "unresolved_model", None, env)
-        if classified["activity_category"] == "consumption" and classified["item_attribution"] in {"report_and_bound_model", "contextual_report_or_model"} and report_id:
-            binding, binding_status = _historical_binding(builder, bindings_by_report.get(report_id) or [], event_at)
-            if binding and binding.get("model_id"):
-                _add_attribution(builder, event, binding.get("model_id"), "indirect_model", binding.get("source_observation_id"), env)
-            else:
-                _add_attribution(builder, event, None, binding_status, None, env)
-        if not report_id and not model_id:
-            _add_attribution(builder, event, None, "missing_native_identifier", None, env)
-        classification = classifications.get(event["activity_event_id"])
-        if classification and classification.get("activity_category") != "consumption" and classified["item_attribution"] == "none":
-            continue
-
-
-def _add_attribution(builder, event: dict, target: str | None, kind: str, binding_observation_id: str | None, env: dict) -> None:
-    attribution_id = observation_key("attribution", event["activity_event_id"], target or "", kind)
-    builder.add(
-        "activity_attribution",
-        {
-            "attribution_id": attribution_id,
-            "activity_event_id": event["activity_event_id"],
-            "target_artifact_id": target,
-            "attribution_kind": kind,
-            "binding_observation_id": binding_observation_id,
-            **env,
-        },
-        (attribution_id,),
-    )
+    attribute_activity(builder, _historical_binding, _as_text)
 
 
 def _binding_covers_event(builder, binding: dict, event_at: str | None) -> bool:
@@ -537,6 +486,7 @@ def _gateway_intervals(builder, observation: dict, payload: object) -> None:
 def _gateway_architecture(builder, observation: dict, payload: object) -> None:
     if completeness_of(observation) not in {"complete", "partial"} or payload is None:
         return
+    _, env = _env(builder, observation)
     for item in records(payload):
         assignment_id = observation_key("gateway_architecture", item.get("model_id") or "", item.get("architecture_class") or "", observation["observation_id"])
         builder.add(
@@ -545,6 +495,8 @@ def _gateway_architecture(builder, observation: dict, payload: object) -> None:
                 "architecture_assignment_id": assignment_id,
                 "model_id": item.get("model_id"),
                 "architecture_class": item.get("architecture_class"),
+                "source_authority": "supplementary.gateway_architecture",
+                **env,
             },
             (assignment_id,),
         )
@@ -895,13 +847,21 @@ def _ownership(builder, observation: dict, payload: object) -> None:
         builder.completeness(observation, "source", "supplementary.ownership_registry", "complete_empty")
     for item in rows:
         assignment_id = observation_key("ownership", item.get("item_id") or "", item.get("owner_principal_id") or "", observation["observation_id"])
+        owner_kind = item.get("owner_kind") or item.get("ownership_role")
         builder.add(
             "ownership_assignment",
             {
                 "ownership_assignment_id": assignment_id,
                 "artifact_id": item.get("item_id") or item.get("artifact_id"),
                 "owner_principal_id": item.get("owner_principal_id"),
-                "ownership_role": item.get("owner_kind") or item.get("ownership_role") or "owner",
+                "ownership_role": owner_kind or "owner",
+                "item_type": item.get("item_type") or item.get("artifact_type"),
+                "owner_kind": owner_kind,
+                "owner_status": item.get("owner_status"),
+                "effective_from": _date(item.get("effective_from")),
+                "effective_to": _date(item.get("effective_to")),
+                "approval_status": item.get("approval_status"),
+                "source_authority": "supplementary.ownership_registry",
                 **env,
             },
             (assignment_id,),
@@ -948,6 +908,15 @@ def _lifecycle(builder, observation: dict, payload: object) -> None:
                 "lifecycle_observation_id": observation_id,
                 "artifact_id": item.get("content_id") or item.get("artifact_id"),
                 "lifecycle_state": item.get("lifecycle_status") or item.get("lifecycle_state"),
+                "artifact_type": item.get("content_type") or item.get("artifact_type"),
+                "workspace_id": item.get("workspace_id"),
+                "created_at": _utc(item.get("created_at")),
+                "deleted_at": _utc(item.get("deleted_at")),
+                "effective_from": _date(item.get("effective_from")),
+                "effective_to": _date(item.get("effective_to")),
+                "source_observed_at": _utc(item.get("observed_at")),
+                "source_classification": item.get("source_classification"),
+                "source_authority": "supplementary.content_lifecycle",
                 **env,
             },
             (observation_id,),
@@ -957,15 +926,27 @@ def _lifecycle(builder, observation: dict, payload: object) -> None:
 def _freshness(builder, observation: dict, payload: object) -> None:
     if completeness_of(observation) not in {"complete", "partial"} or payload is None:
         return
+    _, env = _env(builder, observation)
     for item in records(payload):
         requirement_id = observation_key("freshness", item.get("model_id") or "", observation["observation_id"])
-        hours = item.get("max_age_hours") or item.get("required_freshness_hours")
+        hours = item.get("max_age_hours") if item.get("max_age_hours") is not None else item.get("required_freshness_hours")
+        duration = item.get("duration_threshold_minutes")
+        dependent = item.get("refresh_dependent")
         builder.add(
             "freshness_requirement",
             {
                 "freshness_requirement_id": requirement_id,
                 "model_id": item.get("model_id"),
                 "required_freshness_hours": None if hours is None else int(hours),
+                "refresh_dependent": None if dependent is None else bool(dependent),
+                "freshness_class": item.get("freshness_class"),
+                "duration_threshold_minutes": None if duration is None else int(duration),
+                "duration_threshold_unit": None if duration is None else (item.get("duration_threshold_unit") or "minutes"),
+                "effective_from": _date(item.get("effective_from")),
+                "effective_to": _date(item.get("effective_to")),
+                "exception_reference": item.get("exception_reference") or item.get("approved_exception_reference"),
+                "source_authority": "supplementary.freshness_requirements",
+                **env,
             },
             (requirement_id,),
         )
@@ -978,12 +959,14 @@ def _policy(builder, observation: dict, payload: object) -> None:
     if not isinstance(document, dict):
         return
     policy_id = document.get("policy_id") or document.get("version") or "policy"
+    _, env = _env(builder, observation)
     builder.add(
         "governance_policy",
         {
             "policy_id": policy_id,
             "policy_version": document.get("version") or document.get("policy_version"),
             "policy_document": json.dumps(document, sort_keys=True),
+            **env,
         },
         (policy_id,),
     )
@@ -992,6 +975,7 @@ def _policy(builder, observation: dict, payload: object) -> None:
 def _exceptions(builder, observation: dict, payload: object) -> None:
     if completeness_of(observation) not in {"complete", "partial"} or payload is None:
         return
+    _, env = _env(builder, observation)
     for item in records(payload):
         exception_id = item.get("exception_id") or observation_key("exception", observation["observation_id"], item.get("reason") or "")
         builder.add(
@@ -1000,6 +984,18 @@ def _exceptions(builder, observation: dict, payload: object) -> None:
                 "exception_id": exception_id,
                 "exception_scope": item.get("workspace_id") or item.get("exception_scope"),
                 "exception_reason": item.get("reason") or item.get("exception_reason"),
+                "exception_type": item.get("exception_type"),
+                "policy_id": item.get("policy_id"),
+                "workspace_id": item.get("workspace_id"),
+                "principal_id": item.get("principal_id"),
+                "artifact_id": item.get("artifact_id") or item.get("item_id"),
+                "approval_status": item.get("approval_status"),
+                "approval_reference": item.get("approval_reference"),
+                "effective_from": _date(item.get("effective_from")),
+                "effective_to": _date(item.get("effective_to")),
+                "source_observed_at": _utc(item.get("observed_at")),
+                "source_authority": "supplementary.governance_exceptions",
+                **env,
             },
             (exception_id,),
         )
@@ -1008,11 +1004,22 @@ def _exceptions(builder, observation: dict, payload: object) -> None:
 def _admins(builder, observation: dict, payload: object) -> None:
     if completeness_of(observation) not in {"complete", "partial"} or payload is None:
         return
+    _, env = _env(builder, observation)
     for item in records(payload):
         admin_id = observation_key("approved_admin", item.get("principal_id") or "", item.get("workspace_id") or "", observation["observation_id"])
         builder.add(
             "approved_external_admin",
-            {"approved_admin_id": admin_id, "principal_id": item.get("principal_id")},
+            {
+                "approved_admin_id": admin_id,
+                "principal_id": item.get("principal_id"),
+                "workspace_id": item.get("workspace_id"),
+                "role_scope": item.get("role_scope") or item.get("role"),
+                "effective_from": _date(item.get("effective_from")),
+                "effective_to": _date(item.get("effective_to")),
+                "approval_status": item.get("approval_status"),
+                "source_authority": "supplementary.approved_external_admins",
+                **env,
+            },
             (admin_id,),
         )
 
@@ -1020,6 +1027,7 @@ def _admins(builder, observation: dict, payload: object) -> None:
 def _adoption(builder, observation: dict, payload: object) -> None:
     if completeness_of(observation) not in {"complete", "partial"} or payload is None:
         return
+    _, env = _env(builder, observation)
     document = payload.get("document") if isinstance(payload, dict) else None
     rows = records(payload)
     if isinstance(document, dict):
@@ -1037,19 +1045,47 @@ def _adoption(builder, observation: dict, payload: object) -> None:
                     target_id = observation_key("adoption_target", str(scope), observation["observation_id"])
                     builder.add(
                         "adoption_target",
-                        {"adoption_target_id": target_id, "target_scope": str(scope), "target_value": None if numeric is None else float(numeric)},
+                        {
+                            "adoption_target_id": target_id,
+                            "target_scope": str(scope),
+                            "target_value": None if numeric is None else float(numeric),
+                            "period_start": _date(item.get("period_start")),
+                            "period_end": _date(item.get("period_end")),
+                            "source_authority": "supplementary.adoption_targets",
+                            **env,
+                        },
                         (target_id,),
                     )
                 continue
             if isinstance(value, dict):
                 continue
             target_id = observation_key("adoption_target", key, observation["observation_id"])
-            builder.add("adoption_target", {"adoption_target_id": target_id, "target_scope": key, "target_value": None if value is None else float(value)}, (target_id,))
+            builder.add(
+                "adoption_target",
+                {
+                    "adoption_target_id": target_id,
+                    "target_scope": key,
+                    "target_value": None if value is None else float(value),
+                    "period_start": None,
+                    "period_end": None,
+                    "source_authority": "supplementary.adoption_targets",
+                    **env,
+                },
+                (target_id,),
+            )
     for item in rows:
         target_id = observation_key("adoption_target", item.get("target_scope") or "", observation["observation_id"])
         builder.add(
             "adoption_target",
-            {"adoption_target_id": target_id, "target_scope": item.get("target_scope"), "target_value": item.get("target_value")},
+            {
+                "adoption_target_id": target_id,
+                "target_scope": item.get("target_scope"),
+                "target_value": item.get("target_value"),
+                "period_start": _date(item.get("period_start")),
+                "period_end": _date(item.get("period_end")),
+                "source_authority": "supplementary.adoption_targets",
+                **env,
+            },
             (target_id,),
         )
 
@@ -1057,14 +1093,23 @@ def _adoption(builder, observation: dict, payload: object) -> None:
 def _workload(builder, observation: dict, payload: object) -> None:
     if completeness_of(observation) not in {"complete", "partial"} or payload is None:
         return
+    _, env = _env(builder, observation)
     for item in records(payload):
         requirement_id = observation_key("workload", item.get("workspace_id") or item.get("workload_id") or "", observation["observation_id"])
+        license_requirement = item.get("license_requirement") or item.get("required_sku")
         builder.add(
             "workload_requirement",
             {
                 "workload_requirement_id": requirement_id,
                 "workload_id": item.get("workload_id") or item.get("workspace_id"),
-                "required_sku": item.get("required_sku") or item.get("license_requirement"),
+                "required_sku": license_requirement,
+                "workspace_id": item.get("workspace_id"),
+                "license_requirement": license_requirement,
+                "capacity_placement": item.get("capacity_placement"),
+                "effective_from": _date(item.get("effective_from")),
+                "effective_to": _date(item.get("effective_to")),
+                "source_authority": "supplementary.workload_requirements",
+                **env,
             },
             (requirement_id,),
         )
@@ -1138,7 +1183,7 @@ def _license_cost(builder, observation: dict, payload: object) -> None:
     for item in rows:
         if _after_cutoff(builder, item.get("period_start")):
             continue
-        expenditure_id = observation_key("license_expenditure", item.get("period_start") or "", item.get("sku_part_number") or "", observation["observation_id"])
+        expenditure_id = observation_key("license_expenditure", item.get("period_start") or "", item.get("period_end") or "", item.get("sku_part_number") or "", str(item.get("amount") if item.get("amount") is not None else item.get("amount_demonstration_dollars") or ""), observation["observation_id"])
         builder.add(
             "license_expenditure",
             {
@@ -1147,6 +1192,9 @@ def _license_cost(builder, observation: dict, payload: object) -> None:
                 "sku_part_number": item.get("sku_part_number"),
                 "amount": _amount(item),
                 "currency_code": item.get("currency_code") or item.get("currency") or ("USD" if "amount_demonstration_dollars" in item else None),
+                "period_end": _date(item.get("period_end")),
+                "expenditure_category": item.get("expenditure_category") or "license",
+                "source_authority": "supplementary.license_expenditure",
                 **env,
             },
             (expenditure_id,),
@@ -1161,7 +1209,7 @@ def _capacity_cost(builder, observation: dict, payload: object) -> None:
     for item in records(payload):
         if _after_cutoff(builder, item.get("period_start")):
             continue
-        expenditure_id = observation_key("capacity_expenditure", item.get("capacity_id") or "", item.get("period_start") or "", observation["observation_id"])
+        expenditure_id = observation_key("capacity_expenditure", item.get("capacity_id") or "", item.get("period_start") or "", item.get("period_end") or "", str(item.get("amount") if item.get("amount") is not None else item.get("amount_demonstration_dollars") or ""), observation["observation_id"])
         builder.add(
             "capacity_expenditure",
             {
@@ -1170,6 +1218,9 @@ def _capacity_cost(builder, observation: dict, payload: object) -> None:
                 "capacity_id": item.get("capacity_id"),
                 "amount": _amount(item),
                 "currency_code": item.get("currency_code") or item.get("currency") or ("USD" if "amount_demonstration_dollars" in item else None),
+                "period_end": _date(item.get("period_end")),
+                "expenditure_category": item.get("expenditure_category") or "capacity",
+                "source_authority": "supplementary.capacity_expenditure",
                 **env,
             },
             (expenditure_id,),

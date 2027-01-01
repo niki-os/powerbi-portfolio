@@ -1,0 +1,772 @@
+{
+  "checks": [
+    {
+      "name": "ownership.count",
+      "ok": true,
+      "detail": {
+        "silver": 78,
+        "bronze": 78
+      }
+    },
+    {
+      "name": "ownership.business_values",
+      "ok": true,
+      "detail": {
+        "mismatches": [],
+        "status_counts": {
+          "absent": 1,
+          "active": 72,
+          "departed": 3,
+          "disabled": 2
+        },
+        "multi_owner_items": 2,
+        "effective_to": 2
+      }
+    },
+    {
+      "name": "lifecycle.timestamps",
+      "ok": true,
+      "detail": {
+        "silver": 76,
+        "bronze": 76,
+        "created": 76,
+        "deleted": 3,
+        "mismatch": []
+      }
+    },
+    {
+      "name": "freshness.requirements",
+      "ok": true,
+      "detail": {
+        "rows": 28,
+        "refresh_dependent": {
+          "True": 27,
+          "False": 1
+        },
+        "mismatch": []
+      }
+    },
+    {
+      "name": "exceptions.typed",
+      "ok": true,
+      "detail": {
+        "rows": 9,
+        "types": {
+          "direct_user_limit": 4,
+          "structural_compliance": 2,
+          "personal_sharing": 1,
+          "single_report_model": 1,
+          "workload_placement": 1
+        },
+        "mismatch": []
+      }
+    },
+    {
+      "name": "admins.scope",
+      "ok": true,
+      "detail": {
+        "rows": 1,
+        "mismatch": []
+      }
+    },
+    {
+      "name": "workload.placement",
+      "ok": true,
+      "detail": {
+        "rows": 23,
+        "placements": {
+          "dedicated": 21,
+          "shared_only": 1,
+          "shared_or_dedicated": 1
+        },
+        "mismatch": []
+      }
+    },
+    {
+      "name": "expenditure.period_end",
+      "ok": true,
+      "detail": {
+        "capacity": 35,
+        "license": 9,
+        "capacity_partial": 3
+      }
+    },
+    {
+      "name": "permissions.effective",
+      "ok": true,
+      "detail": {
+        "silver": 8,
+        "bronze": 8
+      }
+    },
+    {
+      "name": "activity.counts",
+      "ok": true,
+      "detail": {
+        "events": 19997,
+        "consumption": 19953,
+        "kinds": {
+          "direct_report": 19992,
+          "event_level_model": 19947,
+          "indirect_model": 4,
+          "missing_historical_binding": 1,
+          "direct_model": 1,
+          "competing_structural_binding": 22
+        },
+        "attribution_rows": 39967
+      }
+    },
+    {
+      "name": "attribution.duplicate_prevention",
+      "ok": true,
+      "detail": {
+        "duplicate_pairs": 0
+      }
+    },
+    {
+      "name": "attribution.non_consumption_model",
+      "ok": true,
+      "detail": {
+        "rows": 0
+      }
+    },
+    {
+      "name": "attribution.unresolved_not_zero",
+      "ok": true,
+      "detail": {
+        "unresolved_rows": 1
+      }
+    },
+    {
+      "name": "lineage.binding_count_stable",
+      "ok": true,
+      "detail": {
+        "bindings": 2740
+      }
+    },
+    {
+      "name": "scenario.ownership.active",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "scenario.ownership.departed",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "scenario.ownership.non_person",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "scenario.ownership.multiple",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "scenario.ownership.change",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "scenario.ownership.absent",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "scenario.ownership.unknown",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "scenario.lifecycle.created",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "scenario.lifecycle.deleted",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "scenario.lifecycle.unknown_creation",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "scenario.freshness.dependent",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "scenario.freshness.weekly",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "scenario.freshness.not_dependent",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "scenario.freshness.unknown",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "scenario.freshness.duration_change",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "scenario.exception.approved",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "scenario.exception.unrelated_policy",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "scenario.exception.expired",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "scenario.exception.revoked",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "scenario.admin.workspace_scope",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "scenario.admin.other_workspace_expired",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "scenario.workload.named_user",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "scenario.workload.shared_or_dedicated",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "scenario.workload.shared_only_change",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "scenario.license.multiple_origins",
+      "ok": true,
+      "detail": {
+        "rows": 2
+      }
+    },
+    {
+      "name": "scenario.commercial.zero",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "scenario.commercial.partial",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "scenario.commercial.overlap",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "scenario.attr.verified_event_model",
+      "ok": true,
+      "detail": {
+        "kinds": [
+          "direct_report",
+          "event_level_model"
+        ]
+      }
+    },
+    {
+      "name": "scenario.attr.unverified_download_binding",
+      "ok": true,
+      "detail": {
+        "kinds": [
+          "direct_report",
+          "indirect_model"
+        ]
+      }
+    },
+    {
+      "name": "scenario.attr.non_consumption",
+      "ok": true,
+      "detail": {
+        "kinds": []
+      }
+    },
+    {
+      "name": "scenario.attr.native_model",
+      "ok": true,
+      "detail": {
+        "kinds": [
+          "direct_model"
+        ]
+      }
+    },
+    {
+      "name": "scenario.attr.cross_workspace",
+      "ok": true,
+      "detail": {
+        "kinds": [
+          "direct_report",
+          "event_level_model"
+        ]
+      }
+    },
+    {
+      "name": "scenario.attr.missing_binding_event_model",
+      "ok": true,
+      "detail": {
+        "kinds": [
+          "direct_report",
+          "event_level_model"
+        ]
+      }
+    },
+    {
+      "name": "scenario.attr.unresolved_canonical",
+      "ok": true,
+      "detail": {
+        "kinds": [
+          "direct_report",
+          "unresolved_model"
+        ]
+      }
+    },
+    {
+      "name": "scenario.attr.missing_dataset_binding",
+      "ok": true,
+      "detail": {
+        "kinds": [
+          "direct_report",
+          "indirect_model"
+        ]
+      }
+    },
+    {
+      "name": "scenario.attr.unsupported",
+      "ok": true,
+      "detail": {
+        "kinds": [
+          "direct_report"
+        ]
+      }
+    },
+    {
+      "name": "scenario.attr.duplicate_event",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "scenario.attr.structural_disagreement",
+      "ok": true,
+      "detail": {
+        "kinds": [
+          "competing_structural_binding",
+          "direct_report",
+          "event_level_model"
+        ]
+      }
+    },
+    {
+      "name": "scenario.attr.lineage_independent",
+      "ok": true,
+      "detail": {
+        "bindings": 22
+      }
+    },
+    {
+      "name": "scenario.attr.binding_change_before",
+      "ok": true,
+      "detail": {
+        "kinds": [
+          "direct_report",
+          "indirect_model"
+        ]
+      }
+    },
+    {
+      "name": "scenario.attr.binding_change_after",
+      "ok": true,
+      "detail": {
+        "kinds": [
+          "direct_report",
+          "indirect_model"
+        ]
+      }
+    },
+    {
+      "name": "scenario.attr.later_effective",
+      "ok": true,
+      "detail": {
+        "kinds": [
+          "direct_report",
+          "indirect_model"
+        ]
+      }
+    },
+    {
+      "name": "scenario.attr.later_without_effective",
+      "ok": true,
+      "detail": {
+        "kinds": [
+          "direct_report",
+          "missing_historical_binding"
+        ]
+      }
+    },
+    {
+      "name": "scenario.attr.conflicting_binding",
+      "ok": true,
+      "detail": {
+        "kinds": [
+          "conflicting_historical_binding",
+          "direct_report"
+        ]
+      }
+    },
+    {
+      "name": "scenario.attr.multiple_paths_same_model",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "scenario.lifecycle.incomplete_absence",
+      "ok": true,
+      "detail": {
+        "deleted": [
+          "b2222222-2222-4222-8222-222222222222"
+        ]
+      }
+    },
+    {
+      "name": "scenario.temporal.present",
+      "ok": true,
+      "detail": {
+        "rows": 28
+      }
+    },
+    {
+      "name": "scenario.attr.cutoff_excludes_later_evidence",
+      "ok": true,
+      "detail": {
+        "cutoff_events": [
+          "evt-analyze-dataset",
+          "evt-change-before",
+          "evt-cross",
+          "evt-download-unverified",
+          "evt-dup",
+          "evt-effective",
+          "evt-late",
+          "evt-missing-bind",
+          "evt-no-dataset",
+          "evt-refresh-nonconsumption",
+          "evt-unknown-model",
+          "evt-unsupported",
+          "evt-view-verified"
+        ]
+      }
+    },
+    {
+      "name": "assessments.eight_contexts",
+      "ok": true,
+      "detail": [
+        {
+          "assessment_date": "2026-06-30",
+          "assessment_version": "kinfield-assessment-1",
+          "cutoff": "2026-07-01T00:00:00Z",
+          "cutoff_tables": "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de04.1-continue\\projects\\platform-intelligence\\runtime\\de07a1-cutoff-2026-07-01\\kinfield-evidence-4\\silver-schema-0\\current\\tables",
+          "ownership_rows": 46,
+          "ownership_with_status": 46,
+          "lifecycle_rows": 76,
+          "lifecycle_created": 76,
+          "freshness_rows": 28,
+          "freshness_refresh_dependent_known": 28,
+          "exception_rows": 9,
+          "admin_rows": 1,
+          "workload_rows": 23,
+          "workload_placement_known": 23,
+          "expenditure_rows": 12,
+          "expenditure_period_end": 12,
+          "activity_events": 6099,
+          "attribution_rows": 12194,
+          "event_level_model": 6095
+        },
+        {
+          "assessment_date": "2026-07-31",
+          "assessment_version": "kinfield-assessment-1",
+          "cutoff": "2026-08-01T00:00:00Z",
+          "cutoff_tables": "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de04.1-continue\\projects\\platform-intelligence\\runtime\\de07a1-cutoff-2026-08-01\\kinfield-evidence-4\\silver-schema-0\\current\\tables",
+          "ownership_rows": 49,
+          "ownership_with_status": 49,
+          "lifecycle_rows": 76,
+          "lifecycle_created": 76,
+          "freshness_rows": 28,
+          "freshness_refresh_dependent_known": 28,
+          "exception_rows": 9,
+          "admin_rows": 1,
+          "workload_rows": 23,
+          "workload_placement_known": 23,
+          "expenditure_rows": 16,
+          "expenditure_period_end": 16,
+          "activity_events": 8499,
+          "attribution_rows": 16969,
+          "event_level_model": 8470
+        },
+        {
+          "assessment_date": "2026-08-31",
+          "assessment_version": "kinfield-assessment-1",
+          "cutoff": "2026-09-01T00:00:00Z",
+          "cutoff_tables": "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de04.1-continue\\projects\\platform-intelligence\\runtime\\de07a1-cutoff-2026-09-01\\kinfield-evidence-4\\silver-schema-0\\current\\tables",
+          "ownership_rows": 53,
+          "ownership_with_status": 53,
+          "lifecycle_rows": 74,
+          "lifecycle_created": 74,
+          "freshness_rows": 28,
+          "freshness_refresh_dependent_known": 28,
+          "exception_rows": 9,
+          "admin_rows": 1,
+          "workload_rows": 23,
+          "workload_placement_known": 23,
+          "expenditure_rows": 20,
+          "expenditure_period_end": 20,
+          "activity_events": 10531,
+          "attribution_rows": 21033,
+          "event_level_model": 10502
+        },
+        {
+          "assessment_date": "2026-08-31",
+          "assessment_version": "kinfield-assessment-1-restated",
+          "cutoff": "2026-09-16T00:00:00Z",
+          "cutoff_tables": "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de04.1-continue\\projects\\platform-intelligence\\runtime\\de07a1-cutoff-2026-09-16\\kinfield-evidence-4\\silver-schema-0\\current\\tables",
+          "ownership_rows": 53,
+          "ownership_with_status": 53,
+          "lifecycle_rows": 74,
+          "lifecycle_created": 74,
+          "freshness_rows": 28,
+          "freshness_refresh_dependent_known": 28,
+          "exception_rows": 9,
+          "admin_rows": 1,
+          "workload_rows": 23,
+          "workload_placement_known": 23,
+          "expenditure_rows": 20,
+          "expenditure_period_end": 20,
+          "activity_events": 10599,
+          "attribution_rows": 21169,
+          "event_level_model": 10570
+        },
+        {
+          "assessment_date": "2026-09-30",
+          "assessment_version": "kinfield-assessment-1",
+          "cutoff": "2026-10-01T00:00:00Z",
+          "cutoff_tables": "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de04.1-continue\\projects\\platform-intelligence\\runtime\\de07a1-cutoff-2026-10-01\\kinfield-evidence-4\\silver-schema-0\\current\\tables",
+          "ownership_rows": 59,
+          "ownership_with_status": 59,
+          "lifecycle_rows": 74,
+          "lifecycle_created": 74,
+          "freshness_rows": 28,
+          "freshness_refresh_dependent_known": 28,
+          "exception_rows": 9,
+          "admin_rows": 1,
+          "workload_rows": 23,
+          "workload_placement_known": 23,
+          "expenditure_rows": 24,
+          "expenditure_period_end": 24,
+          "activity_events": 12899,
+          "attribution_rows": 25769,
+          "event_level_model": 12870
+        },
+        {
+          "assessment_date": "2026-10-31",
+          "assessment_version": "kinfield-assessment-1",
+          "cutoff": "2026-11-01T00:00:00Z",
+          "cutoff_tables": "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de04.1-continue\\projects\\platform-intelligence\\runtime\\de07a1-cutoff-2026-11-01\\kinfield-evidence-4\\silver-schema-0\\current\\tables",
+          "ownership_rows": 63,
+          "ownership_with_status": 63,
+          "lifecycle_rows": 74,
+          "lifecycle_created": 74,
+          "freshness_rows": 28,
+          "freshness_refresh_dependent_known": 28,
+          "exception_rows": 9,
+          "admin_rows": 1,
+          "workload_rows": 23,
+          "workload_placement_known": 23,
+          "expenditure_rows": 28,
+          "expenditure_period_end": 28,
+          "activity_events": 15499,
+          "attribution_rows": 30989,
+          "event_level_model": 15467
+        },
+        {
+          "assessment_date": "2026-11-30",
+          "assessment_version": "kinfield-assessment-1",
+          "cutoff": "2026-12-01T00:00:00Z",
+          "cutoff_tables": "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de04.1-continue\\projects\\platform-intelligence\\runtime\\de07a1-cutoff-2026-12-01\\kinfield-evidence-4\\silver-schema-0\\current\\tables",
+          "ownership_rows": 71,
+          "ownership_with_status": 71,
+          "lifecycle_rows": 73,
+          "lifecycle_created": 73,
+          "freshness_rows": 28,
+          "freshness_refresh_dependent_known": 28,
+          "exception_rows": 9,
+          "admin_rows": 1,
+          "workload_rows": 23,
+          "workload_placement_known": 23,
+          "expenditure_rows": 32,
+          "expenditure_period_end": 32,
+          "activity_events": 18298,
+          "attribution_rows": 36586,
+          "event_level_model": 18264
+        },
+        {
+          "assessment_date": "2026-12-15",
+          "assessment_version": "kinfield-assessment-1",
+          "cutoff": "2026-12-16T00:00:00Z",
+          "cutoff_tables": "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de04.1-continue\\projects\\platform-intelligence\\runtime\\de07a1-cutoff-2026-12-16\\kinfield-evidence-4\\silver-schema-0\\current\\tables",
+          "ownership_rows": 76,
+          "ownership_with_status": 76,
+          "lifecycle_rows": 73,
+          "lifecycle_created": 73,
+          "freshness_rows": 28,
+          "freshness_refresh_dependent_known": 28,
+          "exception_rows": 9,
+          "admin_rows": 1,
+          "workload_rows": 23,
+          "workload_placement_known": 23,
+          "expenditure_rows": 35,
+          "expenditure_period_end": 35,
+          "activity_events": 19997,
+          "attribution_rows": 39967,
+          "event_level_model": 19947
+        }
+      ]
+    },
+    {
+      "name": "assessments.august_restatement",
+      "ok": true,
+      "detail": {
+        "original": {
+          "assessment_date": "2026-08-31",
+          "assessment_version": "kinfield-assessment-1",
+          "cutoff": "2026-09-01T00:00:00Z",
+          "cutoff_tables": "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de04.1-continue\\projects\\platform-intelligence\\runtime\\de07a1-cutoff-2026-09-01\\kinfield-evidence-4\\silver-schema-0\\current\\tables",
+          "ownership_rows": 53,
+          "ownership_with_status": 53,
+          "lifecycle_rows": 74,
+          "lifecycle_created": 74,
+          "freshness_rows": 28,
+          "freshness_refresh_dependent_known": 28,
+          "exception_rows": 9,
+          "admin_rows": 1,
+          "workload_rows": 23,
+          "workload_placement_known": 23,
+          "expenditure_rows": 20,
+          "expenditure_period_end": 20,
+          "activity_events": 10531,
+          "attribution_rows": 21033,
+          "event_level_model": 10502
+        },
+        "restated": {
+          "assessment_date": "2026-08-31",
+          "assessment_version": "kinfield-assessment-1-restated",
+          "cutoff": "2026-09-16T00:00:00Z",
+          "cutoff_tables": "C:\\Users\\Niki2\\AppData\\Local\\Temp\\de04.1-continue\\projects\\platform-intelligence\\runtime\\de07a1-cutoff-2026-09-16\\kinfield-evidence-4\\silver-schema-0\\current\\tables",
+          "ownership_rows": 53,
+          "ownership_with_status": 53,
+          "lifecycle_rows": 74,
+          "lifecycle_created": 74,
+          "freshness_rows": 28,
+          "freshness_refresh_dependent_known": 28,
+          "exception_rows": 9,
+          "admin_rows": 1,
+          "workload_rows": 23,
+          "workload_placement_known": 23,
+          "expenditure_rows": 20,
+          "expenditure_period_end": 20,
+          "activity_events": 10599,
+          "attribution_rows": 21169,
+          "event_level_model": 10570
+        }
+      }
+    },
+    {
+      "name": "assessments.68_event_recovery",
+      "ok": true,
+      "detail": {
+        "original": 0,
+        "restated": 68,
+        "delta": 68
+      }
+    },
+    {
+      "name": "assessments.measurement_period_not_expanded",
+      "ok": true,
+      "detail": {
+        "original": "2026-08-31",
+        "restated": "2026-08-31"
+      }
+    }
+  ],
+  "passed": 67,
+  "failed": [],
+  "reconciliation": {
+    "previous_kinds": {
+      "direct_report": 19992,
+      "indirect_model": 19196,
+      "conflicting_historical_binding": 336,
+      "missing_historical_binding": 420,
+      "direct_model": 5
+    },
+    "current_kinds": {
+      "direct_report": 19992,
+      "event_level_model": 19947,
+      "indirect_model": 4,
+      "missing_historical_binding": 1,
+      "direct_model": 1,
+      "competing_structural_binding": 22
+    },
+    "missing_420": {
+      "counts": {
+        "resolved_event_level": 419,
+        "remain_unresolved": 1
+      },
+      "operations": {
+        "ViewReport": 419,
+        "ExportReport": 1
+      },
+      "population": 420
+    },
+    "conflict_336": {
+      "counts": {
+        "resolved_event_level": 336
+      },
+      "operations": {
+        "ViewReport": 336
+      },
+      "population": 336
+    },
+    "model_a118e99c_consumption_known": true,
+    "model_a118e99c_present": true,
+    "current_event_level": 19947,
+    "current_unresolved_model": 1
+  }
+}

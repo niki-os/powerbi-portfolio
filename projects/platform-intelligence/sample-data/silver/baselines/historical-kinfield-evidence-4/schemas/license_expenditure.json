@@ -55,6 +55,39 @@
     "timezone": null
   },
   {
+    "arrow_type": "date32",
+    "key_participation": false,
+    "logical_type": "date",
+    "meaning": "Expenditure period end.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "period_end",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Expenditure category.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "expenditure_category",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Authoritative source identifier.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "source_authority",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
     "arrow_type": "utf8",
     "key_participation": false,
     "logical_type": "string",

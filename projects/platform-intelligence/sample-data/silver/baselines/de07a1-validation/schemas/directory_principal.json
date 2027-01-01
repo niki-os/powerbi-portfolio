@@ -1,0 +1,46 @@
+[
+  {
+    "arrow_type": "utf8",
+    "key_participation": true,
+    "logical_type": "string",
+    "meaning": "Deterministic principal key.",
+    "missing_value_behavior": "required",
+    "name": "principal_key",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": true,
+    "logical_type": "string",
+    "meaning": "Tenant identifier.",
+    "missing_value_behavior": "required",
+    "name": "tenant_id",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": true,
+    "logical_type": "string",
+    "meaning": "Directory object identifier.",
+    "missing_value_behavior": "required",
+    "name": "principal_id",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "User, group, or service principal.",
+    "missing_value_behavior": "required",
+    "name": "principal_type",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  }
+]

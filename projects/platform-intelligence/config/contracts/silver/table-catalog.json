@@ -1,11 +1,11 @@
 {
   "approval_required": false,
-  "contract_status": "approved_de06f",
+  "contract_status": "approved_de07a1",
   "schema_version": "silver-schema-0",
   "tables": [
     {
       "classification": "relationship",
-      "column_count": 12,
+      "column_count": 21,
       "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
       "consumers": [
         "observability",
@@ -201,7 +201,7 @@
     },
     {
       "classification": "reference_dataset",
-      "column_count": 3,
+      "column_count": 13,
       "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
       "consumers": [
         "adoption"
@@ -232,7 +232,7 @@
     },
     {
       "classification": "reference_dataset",
-      "column_count": 2,
+      "column_count": 15,
       "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
       "consumers": [
         "governance"
@@ -352,7 +352,7 @@
     },
     {
       "classification": "relationship",
-      "column_count": 12,
+      "column_count": 16,
       "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
       "consumers": [
         "governance"
@@ -436,7 +436,7 @@
     },
     {
       "classification": "periodic_observation",
-      "column_count": 12,
+      "column_count": 15,
       "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
       "consumers": [
         "finops"
@@ -577,7 +577,7 @@
     },
     {
       "classification": "entity_observation",
-      "column_count": 10,
+      "column_count": 19,
       "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
       "consumers": [
         "governance",
@@ -826,7 +826,7 @@
     },
     {
       "classification": "reference_dataset",
-      "column_count": 3,
+      "column_count": 18,
       "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
       "consumers": [
         "observability"
@@ -898,7 +898,7 @@
     },
     {
       "classification": "reference_dataset",
-      "column_count": 3,
+      "column_count": 11,
       "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
       "consumers": [
         "observability"
@@ -1003,7 +1003,7 @@
     },
     {
       "classification": "reference_dataset",
-      "column_count": 3,
+      "column_count": 21,
       "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
       "consumers": [
         "governance"
@@ -1034,7 +1034,7 @@
     },
     {
       "classification": "reference_dataset",
-      "column_count": 3,
+      "column_count": 10,
       "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
       "consumers": [
         "governance"
@@ -1204,7 +1204,7 @@
     },
     {
       "classification": "periodic_observation",
-      "column_count": 12,
+      "column_count": 15,
       "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
       "consumers": [
         "finops"
@@ -2072,7 +2072,7 @@
     },
     {
       "classification": "relationship",
-      "column_count": 11,
+      "column_count": 18,
       "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
       "consumers": [
         "governance",
@@ -3151,7 +3151,7 @@
     },
     {
       "classification": "reference_dataset",
-      "column_count": 3,
+      "column_count": 16,
       "completeness_behavior": "Retain partial and unauthorized observations with explicit completeness.",
       "consumers": [
         "finops"

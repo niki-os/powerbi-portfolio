@@ -1,0 +1,29 @@
+{
+  "rows": 167,
+  "dispositions": {
+    "Preserved through relational decomposition": 10,
+    "Preserved directly": 68,
+    "Preserved through normalization": 12,
+    "Redundant source metadata": 60,
+    "Unsupported or unavailable": 17
+  },
+  "unmapped": [],
+  "restored_field_names": [
+    "approval_status",
+    "capacity_placement",
+    "created_at",
+    "deleted_at",
+    "duration_threshold_minutes",
+    "effective_from",
+    "effective_to",
+    "exception_type",
+    "freshness_class",
+    "item_type",
+    "license_requirement",
+    "owner_kind",
+    "owner_status",
+    "period_end",
+    "refresh_dependent",
+    "workspace_id"
+  ]
+}

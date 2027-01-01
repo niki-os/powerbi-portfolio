@@ -1,6 +1,10 @@
 # Silver legacy compatibility matrix
 
-`legacy_silver_compat_map` contains 36 attribute-level mappings. It is a migration aid, not the authoritative Silver architecture.
+`legacy_silver_compat_map` contains 64 attribute-level mappings after DE-07A.1. It is a migration aid, not the authoritative Silver architecture.
+
+Restored business attributes now map from legacy supplementary tables to Silver v2, including ownership status and effective dates, lifecycle timestamps, refresh dependency and duration thresholds, typed exceptions, approved-admin workspace scope, workload capacity placement, and expenditure period end.
+
+Identity compatibility is not business-value compatibility. Independent validation compared actual restored values with Bronze payloads. Attribution coverage differs from legacy behavior where verified event-level evidence is now used. Those differences are documented for later Gold review and were not forced to equality.
 
 Classifications used:
 

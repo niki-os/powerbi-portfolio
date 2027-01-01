@@ -1,0 +1,2 @@
+policy_id,policy_version,policy_document,tenant_id,source_observation_id,evidence_availability_at,acquired_at,completeness_status,lineage_id,transformation_run_id
+de07a1-policy,de07a1-policy,"{""max_direct_users"": 10, ""policy_id"": ""de07a1-policy"", ""version"": ""de07a1-policy""}",kinfield-fictional,obs-fbd84e28ba4c2df341844b662006a4c7,2026-12-10 10:00:00.000000Z,2026-12-10 10:00:00.000000Z,complete,f290facf6f647ffbb651597b1ce5c0f7efd380d9e52d85b70a3679e2c8b508d2,sv2-6a729d13f68f456a

@@ -1,0 +1,1 @@
+incident_id,severity,category,opened_at,tenant_id,source_observation_id,evidence_availability_at,acquired_at,completeness_status,lineage_id,transformation_run_id

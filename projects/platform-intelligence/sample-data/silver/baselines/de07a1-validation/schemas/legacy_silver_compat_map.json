@@ -1,0 +1,189 @@
+[
+  {
+    "arrow_type": "utf8",
+    "key_participation": true,
+    "logical_type": "string",
+    "meaning": "Compatibility map key.",
+    "missing_value_behavior": "required",
+    "name": "compat_map_id",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Legacy Silver table.",
+    "missing_value_behavior": "required",
+    "name": "legacy_table",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Legacy Silver attribute.",
+    "missing_value_behavior": "required",
+    "name": "legacy_attribute",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Legacy grain.",
+    "missing_value_behavior": "required",
+    "name": "legacy_grain",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Silver v2 table.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "silver_v2_table",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Silver v2 attribute.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "silver_v2_attribute",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Silver v2 grain.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "silver_v2_grain",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Required relationship.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "required_relationship",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Required historical context.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "required_historical_context",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Required filter.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "required_filter",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Required transformation.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "required_transformation",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Completeness semantics.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "completeness_semantics",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Compatibility classification.",
+    "missing_value_behavior": "required",
+    "name": "compatibility_classification",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Known semantic difference.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "semantic_difference",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Validation status.",
+    "missing_value_behavior": "required",
+    "name": "validation_status",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Compatibility alias retained from the original contract.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "proposed_table",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Compatibility alias retained from the original contract.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "mapping_status",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  }
+]

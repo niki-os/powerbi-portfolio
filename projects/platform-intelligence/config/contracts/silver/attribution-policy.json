@@ -1,0 +1,59 @@
+{
+  "attribution_rule_version": "silver-attribution-de07a1-1",
+  "previous_attribution_rule_version": "silver-attribution-de06e-1",
+  "taxonomy_version": "kinfield-activity-ops-1",
+  "source_contract_version": "source-catalog-2",
+  "transform_version": "silver-v2-de07a1-1",
+  "hierarchy": [
+    "authoritative_event_level_model",
+    "historically_valid_report_model_binding",
+    "unresolved"
+  ],
+  "verified_event_model_operations": {
+    "ViewReport": {
+      "native_field": "DatasetId",
+      "semantics": "Dataset where the ViewReport event occurred, paired with ReportId in the official Get Activity Events sample.",
+      "qualifying_consumption": true,
+      "creates_structural_binding": false
+    }
+  },
+  "native_model_operations": [
+    "AnalyzeInExcelDataset"
+  ],
+  "unverified_event_model_operations": [
+    "DownloadReport",
+    "ExportReport",
+    "PrintReport",
+    "AnalyzeInExcel",
+    "AnalyzeInExcelReport"
+  ],
+  "non_consumption_operations_do_not_create_model_consumption": true,
+  "duplicate_prevention": "One consumption attribution per activity event and canonical model.",
+  "unresolved_is_not_non_consumption": true,
+  "documentation": [
+    {
+      "title": "Datasets - Get Activity Events",
+      "url": "https://learn.microsoft.com/en-us/rest/api/power-bi/admin/get-activity-events",
+      "retrieved": "2027-01-01",
+      "relevant": "Sample ViewReport response includes ReportId, DatasetId, and DatasetName."
+    },
+    {
+      "title": "Track user activities in Power BI",
+      "url": "https://learn.microsoft.com/en-us/power-bi/guidance/admin-activity-log",
+      "retrieved": "2027-01-01",
+      "relevant": "Sample ViewReport activity record includes DatasetId and DatasetName."
+    },
+    {
+      "title": "Power BI, Power BI Embedded, and Fabric operation list",
+      "url": "https://learn.microsoft.com/en-us/fabric/admin/operation-list",
+      "retrieved": "2027-01-01",
+      "relevant": "ViewReport is recorded when a report is viewed. A ViewReport event is also generated per page when exporting a report."
+    },
+    {
+      "title": "Office 365 Management Activity API schema",
+      "url": "https://learn.microsoft.com/en-us/office/office-365-management-api/office-365-management-activity-api-schema",
+      "retrieved": "2027-01-01",
+      "relevant": "Power BI schema documents DatasetName as the name of the dataset where the event occurred. DatasetId is not independently defined in that schema table."
+    }
+  ]
+}

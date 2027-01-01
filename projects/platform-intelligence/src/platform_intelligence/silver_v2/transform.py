@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from datetime import date, datetime
 
 from platform_intelligence.silver_v2.extract import artifact_type, graph_member_type, records, scanner_result, values, workspace_tags
 from platform_intelligence.silver_v2.history import completeness_of, envelope
@@ -17,6 +18,17 @@ from platform_intelligence.silver_v2.structural import DE06C_TABLES, consume_def
 
 def _origin(observation: dict) -> str:
     return ((observation.get("provenance") or {}).get("origin") or "unknown")
+
+
+def _permission_date(value):
+    if not value:
+        return None
+    if isinstance(value, date) and not isinstance(value, datetime):
+        return value
+    try:
+        return date.fromisoformat(str(value)[:10])
+    except ValueError:
+        return None
 
 
 def _payload_id(observation: dict) -> str | None:
@@ -326,6 +338,10 @@ class Builder:
                 "principal_id": principal_id or principal_ref,
                 "access_right": access_right,
                 "evidence_source": evidence_source,
+                "workspace_id": user.get("workspace_id"),
+                "effective_from": _permission_date(user.get("effective_from")),
+                "effective_to": _permission_date(user.get("effective_to")),
+                "observation_kind": user.get("observation_kind"),
                 **env,
             },
             (assignment_id,),

@@ -413,19 +413,31 @@ These decisions were approved by the project owner for DE-06. They do not implem
 | Identifier | Decision | Status |
 | --- | --- | --- |
 | D-07A-00 | DE-06F is accepted because the owner issued DE-07A. Silver development is closed except for targeted corrections of material defects | Recorded |
-| D-07A-01 | DE-07 is subdivided into DE-07A through DE-07F and DE-07P. Physical Gold does not have to mirror the six scoring subjects | Approved by owner issuance of DE-07A |
-| D-07A-02 | Proposed Gold architecture, contracts, and investigations are submitted for owner approval. Production Gold is not implemented in DE-07A | Proposed |
-| D-07A-03 | Targeted Silver correction is required for dropped supplementary attributes before affected Gold implementation | Proposed. Awaiting owner approval |
-| D-07A-ATTR-01 | Unresolved or conflicting model attribution is not proof of non-consumption. Event model identifiers are not fabricated historical bindings | Proposed. Awaiting owner approval |
-| D-07-LIC-01 | Recommend Option C for Gold licensing and placement intelligence, and Option A for the official KPI until a definition change is approved | Proposed. Awaiting owner approval |
+| D-07A-01 | Approve the proposed reusable Gold architecture: 41 tables, 15 consumption views, shared analytical context, reusable facts, assessment-specific KPI outputs, and separate scoring outputs. Production Gold is not implemented in DE-07A.1 | Approved by owner issuance of DE-07A.1 |
+| D-07A-02 | Restore missing supplementary attributes and audit remaining supplementary source-to-Silver mappings | Approved and implemented in DE-07A.1 |
+| D-07A-03 | Preserve `kinfield-evidence-4` as the authoritative historical analytical baseline | Approved |
+| D-07A-04 | Preserve existing KPI definitions, scoring curves, weights, grade thresholds, critical conditions, incomplete-assessment behavior, and improvement-opportunity semantics | Approved |
+| D-07A-ATTR-01 | Use verified event-level model identifiers, then historically valid report-model bindings. Preserve unresolved outcomes. Event-level attribution does not establish a structural binding | Approved and implemented where verified |
+| D-07-LIC-01 | Preserve the official combined KPI. Design separate entitlement and placement intelligence. Defer Option B | Approved |
+
+DE-07A originally used D-07A-02 for architecture submission and D-07A-03 for targeted Silver correction. DE-07A.1 owner issuance approved the 41-table architecture under D-07A-01 and assigned D-07A-02, D-07A-03, and D-07A-04 as recorded above.
+
+## DE-07A.1 recorded decisions
+
+| Identifier | Decision | Status |
+| --- | --- | --- |
+| D-07A-00 | DE-06F acceptance is retained. Silver development remains closed except for targeted compatibility corrections | Accepted |
+| D-07A-01 | Approve the proposed reusable Gold architecture: 41 tables, 15 consumption views, shared context, reusable facts, assessment KPI outputs, and separate scoring outputs. Do not implement production Gold in this phase | Approved |
+| D-07A-02 | Restore missing supplementary attributes and audit remaining supplementary source-to-Silver mappings | Approved and implemented |
+| D-07A-ATTR-01 | Use verified event-level model identifiers, then historically valid report-model bindings. Preserve unresolved outcomes. Event-level attribution does not establish a structural binding | Approved and implemented where verified |
+| D-07-LIC-01 | Preserve the official combined Workload-to-License Alignment KPI. Design separate entitlement and placement intelligence. Defer Option B | Approved |
+| D-07A-03 | Preserve `kinfield-evidence-4` as the authoritative historical analytical baseline | Approved |
+| D-07A-04 | Preserve existing KPI definitions, scoring curves, weights, grade thresholds, critical conditions, incomplete-assessment behavior, and improvement-opportunity semantics | Approved |
 
 ## Remaining decisions requiring later approval
 
-1. Whether `assignedLicenses` is sufficient for the approved workload-to-license KPI, or whether the KPI evidence wording must change. DE-07A recommends preserving the official combined KPI and separating reusable entitlement and placement intelligence.
-2. Whether tenant-state ingestion evidence may become a later official analytical baseline after DE-05 through DE-07 validation.
-3. Whether the proposed DE-07A Gold architecture and targeted Silver corrections are approved.
-4. Whether unused-content model attribution may use event model identifiers when the historical binding is unknown.
-
-The six DE-01 unresolved decisions are closed by ADR-15 through ADR-20. Decisions 7 through 10 are closed by ADR-21 through ADR-24. Decisions 11 through 13 are closed by ADR-26 through ADR-28.
+1. Whether tenant-state ingestion evidence may become a later official analytical baseline after DE-05 through DE-07 validation.
+2. Whether Option B should later change official entitlement evaluation using service plan evidence.
+3. Owner acceptance of DE-07A.1 before DE-07B begins.
 
 The six DE-01 unresolved decisions are closed by ADR-15 through ADR-20. Decisions 7 through 10 are closed by ADR-21 through ADR-24. Decisions 11 through 13 are closed by ADR-26 through ADR-28.

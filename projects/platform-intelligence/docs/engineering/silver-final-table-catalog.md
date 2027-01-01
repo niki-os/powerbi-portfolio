@@ -1,6 +1,8 @@
 # Silver final table catalog
 
-This is the authoritative DE-06F Silver catalog. The original 85-table catalog was a design baseline.
+This is the authoritative Silver catalog after DE-07A.1 targeted compatibility corrections. The original 85-table catalog was a design baseline. The catalog remains 89 tables. DE-07A.1 extended existing tables and did not add a table.
+
+Transformation version: `silver-v2-de07a1-1`. Attribution rule version: `silver-attribution-de07a1-1`.
 
 - Original catalog count: 85
 - Final approved catalog count: 89
@@ -10,7 +12,7 @@ This is the authoritative DE-06F Silver catalog. The original 85-table catalog w
 
 | Table | Domain | Grain | Primary key | Historical pattern | Historical rows | Metadata rows | Publication |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `activity_attribution` | activity | one attribution per event and target | attribution_id | versioned_derived | 39949 | 9 | published_or_sampled |
+| `activity_attribution` | activity | one attribution per event and target | attribution_id | versioned_derived | 39967 | 9 | published_or_sampled |
 | `activity_classification` | activity | one classification per event and taxonomy version | classification_id | versioned_derived | 19997 | 6 | published_or_sampled |
 | `activity_coverage_period` | activity | one coverage day | coverage_period_id | periodic_observation | 259 | 1 | published_or_sampled |
 | `activity_event` | activity | one activity event | activity_event_id | immutable_event | 19997 | 6 | published_or_sampled |
@@ -42,7 +44,7 @@ This is the authoritative DE-06F Silver catalog. The original 85-table catalog w
 | `group_membership_observation` | identity | one membership observation | membership_observation_id | append_observation | 0 | 8 | published_or_sampled |
 | `incident` | governance | one incident | incident_id | immutable_event | 20 | 1 | published_or_sampled |
 | `incident_observation` | governance | one incident observation | incident_observation_id | append_observation | 20 | 1 | published_or_sampled |
-| `legacy_silver_compat_map` | quality | one compatibility mapping | compat_map_id | versioned_reference | 36 | 36 | published_or_sampled |
+| `legacy_silver_compat_map` | quality | one compatibility mapping | compat_map_id | versioned_reference | 64 | 36 | published_or_sampled |
 | `license_expenditure` | licensing | one expenditure observation | license_expenditure_id | periodic_observation | 9 | 1 | published_or_sampled |
 | `license_service_plan` | licensing | one SKU service plan observation | service_plan_observation_id | append_observation | 0 | 0 | published_or_sampled |
 | `license_sku` | licensing | one SKU observation | sku_observation_id | append_observation | 44 | 1 | published_or_sampled |

@@ -1,0 +1,233 @@
+[
+  {
+    "arrow_type": "utf8",
+    "key_participation": true,
+    "logical_type": "string",
+    "meaning": "Attribution key.",
+    "missing_value_behavior": "required",
+    "name": "attribution_id",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": true,
+    "logical_type": "string",
+    "meaning": "Activity event key.",
+    "missing_value_behavior": "required",
+    "name": "activity_event_id",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Attributed artifact identifier.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "target_artifact_id",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "direct, indirect, unresolved, or unsupported.",
+    "missing_value_behavior": "required",
+    "name": "attribution_kind",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Historical binding used for indirect attribution.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "binding_observation_id",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Attribution method used for this row.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "attribution_method",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Versioned attribution rule.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "attribution_rule_version",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Activity taxonomy version.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "taxonomy_version",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "resolved, unresolved, or conflicting.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "resolution_status",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Reason attribution remains unresolved.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "unresolved_reason",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Structural or event attribution conflict status.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "conflict_status",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Event-level native model identifier when present.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "native_model_id",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Native activity operation.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "source_operation",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "bool",
+    "key_participation": false,
+    "logical_type": "boolean",
+    "meaning": "Whether this row is a consumption attribution.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "counts_as_consumption",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Fictional or enterprise tenant identifier.",
+    "missing_value_behavior": "required",
+    "name": "tenant_id",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Bronze observation identifier.",
+    "missing_value_behavior": "required",
+    "name": "source_observation_id",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "timestamp[us, UTC]",
+    "key_participation": false,
+    "logical_type": "timestamp_utc",
+    "meaning": "When the evidence became available.",
+    "missing_value_behavior": "required",
+    "name": "evidence_availability_at",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": "UTC"
+  },
+  {
+    "arrow_type": "timestamp[us, UTC]",
+    "key_participation": false,
+    "logical_type": "timestamp_utc",
+    "meaning": "Acquisition completion time when recorded.",
+    "missing_value_behavior": "null_with_availability_status",
+    "name": "acquired_at",
+    "nullable": true,
+    "sensitivity": "operational",
+    "timezone": "UTC"
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Observation completeness.",
+    "missing_value_behavior": "required",
+    "name": "completeness_status",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Evidence lineage identifier.",
+    "missing_value_behavior": "required",
+    "name": "lineage_id",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  },
+  {
+    "arrow_type": "utf8",
+    "key_participation": false,
+    "logical_type": "string",
+    "meaning": "Silver transformation run identifier.",
+    "missing_value_behavior": "required",
+    "name": "transformation_run_id",
+    "nullable": false,
+    "sensitivity": "operational",
+    "timezone": null
+  }
+]
